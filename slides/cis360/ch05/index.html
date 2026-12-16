@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 5 classroom presentation: Data Transformation and Feature Engineering.">
+  <meta name="theme-color" content="#002E5D">
+  <title>CIS360: Data Transformation and Feature Engineering</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23ffc845' stroke='%23002e5d' stroke-width='4'/%3E%3Ccircle cx='32' cy='25' r='8.5' fill='%23002e5d'/%3E%3Cpath d='M27 31h10l2.5 17H24.5z' fill='%23002e5d'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Data Transformation and Feature Engineering" data-course="cis360"
+  data-chapter="ch05" data-palette="golden-hour">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- SLIDE 1 -->
+    <section class="slide dark active title-slide" data-notes="Good to see you. Last week you repaired a messy file. This week nothing is broken. The facts are right, and they're sitting in five different places. Read the two questions on the screen. Take a guess: which file would you open first? Hold on to that guess, because we're going to check it on the next slide.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Course illustration created for this deck.">
+      <div class="title-art">
+        <img src="assets/title-dock-rail.png" alt="A rail of bike docks at dawn. Five crates of separate bike parts sit behind it, and one dock stands empty.">
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 5</div>
+        <h1>Data Transformation and Feature Engineering</h1>
+        <p class="lede">Which stations earn their docks, and who rides on weekends? Five files. Which one has the answer?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Transform, stage 5 of 10. Plan, Acquire, Govern, and Clean are complete.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li aria-current="step">Transform</li>
+          <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide s02" data-notes="Here's the decision. The general manager has docks to place and crews to schedule. Look at the first question, trips per dock. Trips are in one file and docks are in another. Chapter 2 told you why: a well-run system stores each fact once. So nobody made a mistake here. This is what company data looks like on a normal day, and putting it together is your job.&#10;&#10;Time: 2-5 minutes.">
+      <div class="brand">CIS360 · 5.1</div>
+      <div class="content">
+        <h2>Every answer exists. No one file has it.</h2>
+        <div class="s02-grid">
+          <dl class="decision">
+            <dt>Who decides:</dt><dd>the general manager of Valley Cycle Share</dd>
+            <dt>What:</dt><dd>where docks and crews go</dd>
+            <dt>Evidence needed:</dt><dd>trips per dock, and trips per day for weekends and weekdays</dd>
+          </dl>
+          <div class="s02-map-box wide-art" tabindex="0" role="group" aria-label="Five data files mapped to the general manager's two questions. The trips per dock question connects to both stations and the two trips files. The weekends question connects to the trips files. Riders and ops sheet sit separately.">
+            <svg viewBox="0 0 760 440" role="img" aria-label="Five file cards: stations on the left with 60 rows, trips Q1 and trips Q2 in the center with 1,933 and 1,667 rows, riders on the right with 800 rows, and ops sheet below with 62 rows. One connector labeled trips per dock reaches both stations and trips. A second connector labeled weekends reaches trips.">
+              <!-- Question pill 1: trips per dock -> touches stations AND trips -->
+              <rect x="34" y="16" width="214" height="44" rx="6" fill="#002e5d"/>
+              <text x="141" y="44" text-anchor="middle" fill="#ffc845" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">trips per dock</text>
+              <!-- Connector branches from trips per dock to stations (left) and trips (center) -->
+              <path d="M110 60 L110 120" stroke="#7c3626" stroke-width="3.5" fill="none"/>
+              <circle cx="110" cy="124" r="6" fill="#7c3626"/>
+              <path d="M190 60 L190 88 L335 88 L335 112" stroke="#7c3626" stroke-width="3.5" fill="none"/>
+              <circle cx="335" cy="116" r="6" fill="#7c3626"/>
+
+              <!-- Question pill 2: weekends -> touches trips -->
+              <rect x="394" y="16" width="164" height="44" rx="6" fill="#002e5d"/>
+              <text x="476" y="44" text-anchor="middle" fill="#ffc845" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">weekends</text>
+              <path d="M442 60 L442 112" stroke="#002e5d" stroke-width="3.5" fill="none"/>
+              <circle cx="442" cy="116" r="6" fill="#002e5d"/>
+
+              <!-- Stations card (left, canyon, notched left edge) -->
+              <path d="M16 126 H226 V282 H16 V222 L28 204 L16 186 Z" fill="#7c3626" stroke="#001a36" stroke-width="2.5"/>
+              <text x="40" y="166" fill="#ffc845" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">STATIONS</text>
+              <text x="40" y="200" fill="#ffffff" font-size="20" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">60 rows</text>
+              <text x="40" y="232" fill="#fff0cf" font-size="17" font-weight="600" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">district</text>
+              <text x="40" y="258" fill="#fff0cf" font-size="17" font-weight="600" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">and docks</text>
+
+              <!-- Trips group (center, gold, solid tiles) -->
+              <rect x="256" y="118" width="248" height="80" rx="6" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="276" y="150" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">TRIPS Q1</text>
+              <text x="276" y="180" fill="#001a36" font-size="21" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">1,933 rows</text>
+
+              <rect x="256" y="212" width="248" height="80" rx="6" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="276" y="244" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">TRIPS Q2</text>
+              <text x="276" y="274" fill="#001a36" font-size="21" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">1,667 rows</text>
+
+              <!-- Riders card (right, mid navy, rounded right edge) -->
+              <path d="M534 126 H702 Q744 126 744 168 V240 Q744 282 702 282 H534 Z" fill="#1d5ea3" stroke="#001a36" stroke-width="2.5"/>
+              <text x="554" y="166" fill="#ffe3a3" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">RIDERS</text>
+              <text x="554" y="200" fill="#ffffff" font-size="20" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">800 rows</text>
+              <text x="554" y="232" fill="#e3ecf5" font-size="17" font-weight="600" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">birth year</text>
+              <text x="554" y="258" fill="#e3ecf5" font-size="17" font-weight="600" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">and plan</text>
+
+              <!-- Ops sheet card (below center) -->
+              <rect x="170" y="330" width="420" height="88" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="194" y="365" fill="#7c3626" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">OPS SHEET</text>
+              <text x="194" y="398" fill="#001a36" font-size="19" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">62 rows, one column per month</text>
+            </svg>
+          </div>
+        </div>
+        <p class="field-note">Trips don't know docks. Stations don't know trips.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide s03" data-notes="Three targets. Today we combine. Next time we build new columns and write the whole thing as one chain. If you only keep one idea from today, keep the middle one. A join chooses who gets counted, and pandas won't tell you it happened unless you ask.&#10;&#10;Time: 5-6 minutes.">
+      <div class="brand">CIS360 · Chapter 5</div>
+      <div class="content">
+        <h2>Three things you'll be able to do</h2>
+        <ol class="target-rows">
+          <li>
+            <span class="mono-tile m1" aria-hidden="true">5.1</span>
+            <p><strong>5.1 Apply:</strong> Build one table from many files.</p>
+          </li>
+          <li>
+            <span class="mono-tile m2" aria-hidden="true">5.2</span>
+            <p><strong>5.2 Analyze:</strong> Choose a join by the rows it keeps.</p>
+          </li>
+          <li>
+            <span class="mono-tile m3" aria-hidden="true">5.3</span>
+            <p><strong>5.3 Create:</strong> Design features and deliver them as one readable chain.</p>
+          </li>
+        </ol>
+        <p class="field-note">Today: 5.1 and 5.2. Next meeting: 5.3 and the lab.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide dark s04" data-notes="Meet trip T20260001. We'll follow this one row for both meetings. Somebody rode 27.8 minutes starting at 5:19 in the morning on New Year's Day. What district was that? The row can't say. It only has a station id, and that id is a key. Same with the rider. Watch for this row, because it's going to grow a lot.&#10;&#10;Time: 6-8 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>This trip holds keys. The answers are somewhere else.</h2>
+        <div class="s04-stage">
+          <div class="record-card">
+            <div class="record-head">
+              <span class="record-id">T20260001</span>
+              <span class="src-tag tile-trips">trips</span>
+            </div>
+            <div class="record-fields">
+              <div class="r-field tile-trips"><span class="k">started_at</span><span class="v">2026-01-01 05:19</span></div>
+              <div class="r-field tile-trips is-key"><span class="k">rider_id</span><span class="v">R5160</span></div>
+              <div class="r-field tile-trips"><span class="k">bike_type</span><span class="v">classic</span></div>
+              <div class="r-field tile-trips is-key"><span class="k">start_station_id</span><span class="v">ST-145</span></div>
+              <div class="r-field tile-trips is-key"><span class="k">end_station_id</span><span class="v">ST-113</span></div>
+              <div class="r-field tile-trips"><span class="k">duration_minutes</span><span class="v">27.8</span></div>
+            </div>
+          </div>
+
+          <div class="s04-rail-wrap wide-art" tabindex="0" role="group" aria-label="Dock rail showing three key values from T20260001 lined up above empty dimension slots: ST-145 over an empty stations slot, R5160 over an empty riders slot, and ST-113 over a second empty stations slot.">
+            <svg viewBox="0 0 960 190" role="img" aria-label="Three brass keys labeled ST-145, R5160, and ST-113 aligned directly above three empty lock slots on a steel dock rail labeled stations, riders, and stations.">
+              <!-- Horizontal steel rail -->
+              <rect x="20" y="148" width="920" height="18" rx="4" fill="#1d5ea3" stroke="#86a8d1" stroke-width="2"/>
+
+              <!-- Key 1: ST-145 -> stations empty slot -->
+              <g transform="translate(80, 10)">
+                <rect x="0" y="0" width="160" height="44" rx="22" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+                <circle cx="24" cy="22" r="7" fill="#002e5d"/>
+                <text x="92" y="29" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">ST-145</text>
+                <path d="M80 44 V78 M80 60 H92 M80 70 H90" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
+                <!-- Empty slot -->
+                <rect x="4" y="88" width="152" height="60" rx="6" fill="none" stroke="#ffe3a3" stroke-width="2.5" stroke-dasharray="7 5"/>
+                <text x="80" y="125" text-anchor="middle" fill="#ffe3a3" font-size="18" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">stations</text>
+              </g>
+
+              <!-- Key 2: R5160 -> riders empty slot -->
+              <g transform="translate(400, 10)">
+                <rect x="0" y="0" width="160" height="44" rx="22" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+                <circle cx="24" cy="22" r="7" fill="#002e5d"/>
+                <text x="92" y="29" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">R5160</text>
+                <path d="M80 44 V78 M80 60 H92 M80 70 H90" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
+                <!-- Empty slot -->
+                <rect x="4" y="88" width="152" height="60" rx="26" fill="none" stroke="#86a8d1" stroke-width="2.5" stroke-dasharray="7 5"/>
+                <text x="80" y="125" text-anchor="middle" fill="#e3ecf5" font-size="18" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">riders</text>
+              </g>
+
+              <!-- Key 3: ST-113 -> stations empty slot -->
+              <g transform="translate(720, 10)">
+                <rect x="0" y="0" width="160" height="44" rx="22" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+                <circle cx="24" cy="22" r="7" fill="#002e5d"/>
+                <text x="92" y="29" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">ST-113</text>
+                <path d="M80 44 V78 M80 60 H92 M80 70 H90" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
+                <!-- Empty slot -->
+                <rect x="4" y="88" width="152" height="60" rx="6" fill="none" stroke="#ffe3a3" stroke-width="2.5" stroke-dasharray="7 5"/>
+                <text x="80" y="125" text-anchor="middle" fill="#ffe3a3" font-size="18" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">stations</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="key-chips">
+            <span class="key-chip st">ST-145 is a key into stations</span>
+            <span class="key-chip rd">R5160 is a key into riders</span>
+            <span class="key-chip st">ST-113 is a key into stations again</span>
+          </div>
+          <p class="term-line"><strong>Fact table:</strong> events. <strong>Dimension table:</strong> context about them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide s05" data-notes="The ops team built this sheet for people, and it's good at that. Run your eye across ST-101 and you see its whole spring. Now ask pandas for the average by month. You'd write groupby month, and there's no month column. The months are headings. Nothing is missing, it's just locked up. And look at the first two rows. They go to zero in March. Keep that in your pocket.&#10;&#10;Time: 8-11 minutes.">
+      <div class="brand">CIS360 · 5.1</div>
+      <div class="content">
+        <h2>You can't group by a column name</h2>
+        <div class="s05-compare">
+          <div class="s05-panel">
+            <div class="table-scroll" tabindex="0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">station_id</th>
+                  <th scope="col"><span class="m-pill m1">2026-01</span></th>
+                  <th scope="col"><span class="m-pill m2">2026-02</span></th>
+                  <th scope="col"><span class="m-pill m3">2026-03</span></th>
+                  <th scope="col"><span class="m-pill m4">2026-04</span></th>
+                  <th scope="col"><span class="m-pill m5">2026-05</span></th>
+                  <th scope="col"><span class="m-pill m6">2026-06</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ST-090</th><td>9</td><td>16</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td>
+                </tr>
+                <tr>
+                  <th scope="row">ST-095</th><td>20</td><td>17</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td>
+                </tr>
+                <tr class="focus">
+                  <th scope="row">ST-101</th><td>10</td><td>5</td><td>14</td><td>9</td><td>10</td><td>2</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="quiet-tag">ST-090 and ST-095: quiet after February. Remember these two.</p>
+            <p class="table-cap"><strong>Wide:</strong> your eyes like it. One row per station.</p>
+          </div>
+
+          <span class="s05-arrow" aria-hidden="true">→</span>
+
+          <div class="s05-panel">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">station_id</th>
+                  <th scope="col">month</th>
+                  <th scope="col">trip_starts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m1">2026-01</span></td><td>10</td></tr>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m2">2026-02</span></td><td>5</td></tr>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m3">2026-03</span></td><td>14</td></tr>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m4">2026-04</span></td><td>9</td></tr>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m5">2026-05</span></td><td>10</td></tr>
+                <tr><th scope="row">ST-101</th><td><span class="m-pill m6">2026-06</span></td><td>2</td></tr>
+              </tbody>
+            </table>
+            <p class="table-cap"><strong>Long:</strong> your code likes it. One row per station and month.</p>
+          </div>
+        </div>
+        <p class="field-note">Month is a fact about the trip count. It belongs in a column.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide gold s06" data-notes="Commit to two numbers, rows and columns. Take a full minute. If you said 62 times 7, you counted the id as a month. The id column gets repeated, it doesn't get melted. Every cell that held a count becomes its own row. Then look at the sum, 3,600. We haven't opened a single trip file yet, and we already know what they should add up to.&#10;&#10;Time: 11-15 minutes.">
+      <div class="brand">CIS360 · 5.1</div>
+      <div class="content">
+        <h2>Check: how many rows come out of the melt?</h2>
+        <div class="s06-layout">
+          <p class="lede">The sheet is 62 rows by 7 columns: one id and six months. Write down the shape of the long table before you look.</p>
+          <figure class="run s06-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">df_monthly = df_wide.<span class="function">melt</span>(id_vars=<span class="string">'station_id'</span>,
+                          var_name=<span class="string">'month'</span>,
+                          value_name=<span class="string">'trip_starts'</span>)
+<span class="function">print</span>(df_monthly.shape)
+<span class="function">print</span>(df_monthly[<span class="string">'trip_starts'</span>].<span class="function">sum</span>())</pre>
+          </figure>
+          <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+          <div class="answer">
+            <div class="s06-reveal-grid">
+              <div class="stack">
+                <div class="s06-out">
+                  <span class="out-badge">(372, 3)</span>
+                  <span class="out-badge">3600</span>
+                </div>
+                <p>62 stations times 6 months is 372 rows. Three columns: which station, which month, how many.</p>
+                <p><strong>The shape changed and the total didn't. That total is your free test.</strong></p>
+              </div>
+              <div class="melt-grid-fig">
+                <svg viewBox="0 0 260 110" role="img" aria-label="A 62 by 6 grid of melted month cells beside the repeated station_id column, representing 372 rows.">
+                  <rect x="10" y="14" width="26" height="82" rx="3" fill="#7c3626"/>
+                  <rect x="46" y="14" width="204" height="82" rx="3" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                  <g stroke="#002e5d" stroke-opacity=".35" stroke-width="1.2">
+                    <line x1="80" y1="14" x2="80" y2="96"/><line x1="114" y1="14" x2="114" y2="96"/>
+                    <line x1="148" y1="14" x2="148" y2="96"/><line x1="182" y1="14" x2="182" y2="96"/>
+                    <line x1="216" y1="14" x2="216" y2="96"/>
+                    <line x1="46" y1="28" x2="250" y2="28"/><line x1="46" y1="42" x2="250" y2="42"/>
+                    <line x1="46" y1="56" x2="250" y2="56"/><line x1="46" y1="70" x2="250" y2="70"/>
+                    <line x1="46" y1="84" x2="250" y2="84"/>
+                  </g>
+                </svg>
+                <p>62 x 6 = 372 cells, so 372 rows</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide s07" data-notes="You used pivot tables in CIS215. Here's the part that was never said out loud. Pivot wants exactly one value per cell. When you see that ValueError, pandas is telling you there were two and it won't guess. Pivot table will combine them, and you have to say how. There are 350 electric trips from Downtown. One cell can only show a summary, so own the choice of mean.&#10;&#10;Time: 15-17 minutes.">
+      <div class="brand">CIS360 · 5.1</div>
+      <div class="content">
+        <h2>One value per cell, or many? That picks the function.</h2>
+        <div class="s07-cols">
+          <div class="s07-card">
+            <h3><code>pivot()</code> is strict</h3>
+            <p>One value for each row and column pair. Give it two and it stops.</p>
+            <div class="s07-art wide-art" tabindex="0" role="group" aria-label="Diagram of pivot strictness: one cell receiving one value passes with a green check, while a second cell receiving two values stops with a red cross.">
+              <svg viewBox="0 0 540 190" role="img" aria-label="Left cell receives one value, ST-101 2026-01 10, and passes with a green check mark. Right cell receives two values and stops with a red stop badge.">
+                <!-- Valid 1-to-1 -->
+                <rect x="10" y="14" width="230" height="44" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <text x="125" y="42" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">ST-101 · 2026-01 · 10</text>
+                <path d="M125 58 V94" stroke="#2f7d54" stroke-width="3.5"/>
+                <polygon points="118,88 132,88 125,98" fill="#2f7d54"/>
+                <rect x="65" y="102" width="120" height="58" rx="6" fill="#e8f5ef" stroke="#2f7d54" stroke-width="3"/>
+                <text x="125" y="138" text-anchor="middle" fill="#001a36" font-size="22" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">10</text>
+                <circle cx="195" cy="108" r="16" fill="#2f7d54"/>
+                <path d="M188 108 L193 113 L203 102" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Duplicate 2-to-1 stop -->
+                <rect x="284" y="14" width="110" height="44" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <text x="339" y="42" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">12.4</text>
+                <rect x="414" y="14" width="110" height="44" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <text x="469" y="42" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">15.2</text>
+                <path d="M339 58 L392 96 M469 58 L416 96" stroke="#a6321f" stroke-width="3.5"/>
+                <rect x="344" y="102" width="120" height="58" rx="6" fill="#fdf2f0" stroke="#a6321f" stroke-width="3"/>
+                <text x="404" y="138" text-anchor="middle" fill="#a6321f" font-size="19" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">STOP</text>
+                <circle cx="474" cy="108" r="16" fill="#a6321f"/>
+                <path d="M467 101 L481 115 M481 101 L467 115" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="err-line">ValueError: Index contains duplicate entries, cannot reshape</p>
+          </div>
+
+          <div class="s07-card">
+            <h3><code>pivot_table()</code> combines</h3>
+            <p>Many values per cell. You choose how to combine them, with <code>aggfunc='mean'</code>.</p>
+            <div class="s07-art wide-art" tabindex="0" role="group" aria-label="Diagram of pivot_table combining 350 tick marks through a funnel labeled mean into one cell showing 13.8.">
+              <svg viewBox="0 0 540 190" role="img" aria-label="A dense band of 350 trip tick marks flows through a funnel labeled aggfunc='mean' into a single summary cell displaying 13.8.">
+                <!-- Dense strip of tick marks representing 350 trips -->
+                <rect x="36" y="12" width="468" height="36" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2"/>
+                <g stroke="#1d5ea3" stroke-width="3">
+                  <line x1="54" y1="20" x2="54" y2="40"/><line x1="68" y1="20" x2="68" y2="40"/><line x1="82" y1="20" x2="82" y2="40"/>
+                  <line x1="96" y1="20" x2="96" y2="40"/><line x1="110" y1="20" x2="110" y2="40"/><line x1="124" y1="20" x2="124" y2="40"/>
+                  <line x1="138" y1="20" x2="138" y2="40"/><line x1="152" y1="20" x2="152" y2="40"/><line x1="166" y1="20" x2="166" y2="40"/>
+                  <line x1="180" y1="20" x2="180" y2="40"/><line x1="194" y1="20" x2="194" y2="40"/><line x1="208" y1="20" x2="208" y2="40"/>
+                  <line x1="222" y1="20" x2="222" y2="40"/><line x1="236" y1="20" x2="236" y2="40"/><line x1="250" y1="20" x2="250" y2="40"/>
+                  <line x1="264" y1="20" x2="264" y2="40"/><line x1="278" y1="20" x2="278" y2="40"/><line x1="292" y1="20" x2="292" y2="40"/>
+                  <line x1="306" y1="20" x2="306" y2="40"/><line x1="320" y1="20" x2="320" y2="40"/><line x1="334" y1="20" x2="334" y2="40"/>
+                  <line x1="348" y1="20" x2="348" y2="40"/><line x1="362" y1="20" x2="362" y2="40"/><line x1="376" y1="20" x2="376" y2="40"/>
+                  <line x1="390" y1="20" x2="390" y2="40"/><line x1="404" y1="20" x2="404" y2="40"/><line x1="418" y1="20" x2="418" y2="40"/>
+                  <line x1="432" y1="20" x2="432" y2="40"/><line x1="446" y1="20" x2="446" y2="40"/><line x1="460" y1="20" x2="460" y2="40"/>
+                  <line x1="474" y1="20" x2="474" y2="40"/><line x1="488" y1="20" x2="488" y2="40"/>
+                </g>
+                <!-- Funnel -->
+                <polygon points="88,54 452,54 318,108 222,108" fill="#002e5d"/>
+                <text x="270" y="88" text-anchor="middle" fill="#ffc845" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">350 values → mean</text>
+                <!-- Summary cell -->
+                <rect x="195" y="118" width="150" height="58" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="270" y="155" text-anchor="middle" fill="#001a36" font-size="26" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">13.8</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Downtown electric trips: 350 values, one cell, 13.8 minutes.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide dark s08" data-notes="Two files, same eight columns, different rows. That's a stack. Check the columns yourself, because concat won't complain if they don't match. It fills the holes with NaN. Then the good part. We counted 3,600 from the ops sheet, and now we count 3,600 from the trip files. Two sources that were put together separately agree. Write both numbers in your notebook.&#10;&#10;Time: 17-20 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Same columns? Stack them. Then check the count against another source.</h2>
+        <div class="s08-top">
+          <figure class="run s08-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python"><span class="function">print</span>(<span class="function">list</span>(df_q1.columns) == <span class="function">list</span>(df_q2.columns))
+df_trips = pd.<span class="function">concat</span>([df_q1, df_q2], ignore_index=<span class="keyword">True</span>)
+<span class="function">print</span>(<span class="function">len</span>(df_q1), <span class="function">len</span>(df_q2), <span class="function">len</span>(df_trips))</pre>
+            <pre class="output" aria-label="Output">True
+1933 1667 3600</pre>
+          </figure>
+
+          <div class="s08-blocks wide-art" tabindex="0" role="group" aria-label="Two proportional gold blocks of 1,933 and 1,667 rows stack into one 3,600-row block, matching a 3,600-row ops sheet block beside it.">
+            <svg viewBox="0 0 460 270" role="img" aria-label="Proportional stack diagram: trips Q1 (1,933 rows) and trips Q2 (1,667 rows) combine into stacked trips (3,600 rows), which equals the melted ops sheet total of 3,600.">
+              <!-- Left: Q1 (1933 -> 107.4 units) + Q2 (1667 -> 92.6 units) -->
+              <rect x="16" y="24" width="114" height="106" rx="5" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="73" y="68" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">Q1</text>
+              <text x="73" y="96" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,933</text>
+
+              <rect x="16" y="140" width="114" height="92" rx="5" fill="#ffe3a3" stroke="#001a36" stroke-width="2.5"/>
+              <text x="73" y="178" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">Q2</text>
+              <text x="73" y="206" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,667</text>
+
+              <!-- Arrow -->
+              <text x="150" y="138" text-anchor="middle" fill="#ffc845" font-size="26" font-weight="800">→</text>
+
+              <!-- Middle: Stacked 3,600 (200 units) -->
+              <rect x="172" y="30" width="116" height="200" rx="5" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="230" y="114" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">TRIPS</text>
+              <text x="230" y="148" text-anchor="middle" fill="#001a36" font-size="22" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">3,600</text>
+
+              <!-- Equals sign -->
+              <text x="309" y="140" text-anchor="middle" fill="#2f7d54" font-size="30" font-weight="800">=</text>
+
+              <!-- Right: Ops sheet 3,600 (200 units) -->
+              <rect x="330" y="30" width="116" height="200" rx="5" fill="#fff0cf" stroke="#2f7d54" stroke-width="3"/>
+              <text x="388" y="114" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">OPS</text>
+              <text x="388" y="148" text-anchor="middle" fill="#001a36" font-size="22" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">3,600</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="s08-ev">
+          <div><span class="ev-k">Claim</span><p>No trip went missing.</p></div>
+          <div><span class="ev-k">Evidence</span><p>Trip files stacked: 3,600. Ops sheet melted: 3,600.</p></div>
+        </div>
+
+        <p class="limit"><strong>What this can't tell you:</strong> whether both sources missed the same trip.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide s09" data-notes="You've written merges with on and how. Two more arguments go in every one from now on. Validate says what you believe: many trips, one station. If the data disagrees, it stops right there. Indicator adds a column that says where each row matched. Look at our trip. It just learned it was Downtown, at a station with 21 docks. Now look at the 62. Why would a trip start somewhere we've never heard of?&#10;&#10;Time: 20-24 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Different columns, shared key? Merge, and make it talk.</h2>
+        <div class="s09-top">
+          <figure class="run s09-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">df_located = df_trips.<span class="function">merge</span>(
+    df_stations, how=<span class="string">'left'</span>,
+    left_on=<span class="string">'start_station_id'</span>, right_on=<span class="string">'station_id'</span>,
+    validate=<span class="string">'m:1'</span>, indicator=<span class="keyword">True</span>)
+<span class="function">print</span>(df_located[<span class="string">'_merge'</span>].<span class="function">value_counts</span>())</pre>
+          </figure>
+
+          <div class="s09-side">
+            <div class="merge-counts">
+              <div class="mc-box"><span>both</span><strong>3538</strong></div>
+              <div class="mc-box warn"><span>left_only</span><strong>62</strong></div>
+              <div class="mc-box"><span>right_only</span><strong>0</strong></div>
+            </div>
+            <div class="callout-pair">
+              <p class="callout-item"><code>validate='m:1'</code>: many trips, one station. If that's false, stop.</p>
+              <p class="callout-item"><code>indicator=True</code>: tell me where each row found its match.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="s09-rail" role="img" aria-label="Trip T20260001 locks into station slot ST-145 on the dock rail and gains two canyon stations tiles: district Downtown and docks 21.">
+          <span class="rail-slot-tag">Dock rail · Locked</span>
+          <div class="rail-tile tile-trips"><small>trips</small><strong>T20260001 · 27.8m</strong></div>
+          <span class="rail-lock">KEY ST-145</span>
+          <div class="rail-tile tile-stations"><small>stations · district</small><strong>Downtown</strong></div>
+          <div class="rail-tile tile-stations"><small>stations · docks</small><strong>21</strong></div>
+        </div>
+
+        <p class="field-note">62 trips start at a station the station table doesn't list.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide dark s10" data-notes="Remember the two rows I asked you to keep in your pocket? Here they are. Nine plus sixteen is 25. Twenty plus seventeen is 37. Those are our 62 trips. The stations were taken out of service in March, so they left the active table. The rides stayed in the trip file, as they should. A missing match can be a typo, and it can also be a true story. Look before you delete.&#10;&#10;Time: 24-27 minutes.&#10;Visual: Course illustration created for this deck.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>The 62 aren't errors. They're history.</h2>
+        <div class="s10-split">
+          <figure class="visual-art print-frame">
+            <img src="assets/closed-station.png" alt="An empty sidewalk corner with bolt plates where bike docks once stood. Tire tracks still lead up to the spot.">
+            <figcaption>The station is gone. The rides still happened.</figcaption>
+          </figure>
+          <div class="s10-right">
+            <p class="s10-claim">Two stations closed in March. Their winter trips stayed in the trip file.</p>
+            <p class="s10-ev-line">ST-095: 37 trips. ST-090: 25 trips. Ops sheet, March to June: 0 and 0.</p>
+            <table class="data-table s10-table">
+              <thead>
+                <tr>
+                  <th scope="col">station_id</th><th scope="col">Jan</th><th scope="col">Feb</th>
+                  <th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th>
+                  <th scope="col">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ST-090</th><td>9</td><td>16</td>
+                  <td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td>
+                  <td class="sum-col">25</td>
+                </tr>
+                <tr>
+                  <th scope="row">ST-095</th><td>20</td><td>17</td>
+                  <td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td><td class="dim-zero">0</td>
+                  <td class="sum-col">37</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="field-note">Ask what the unmatched rows have in common before you call them dirty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide gold s11" data-notes="Write down two letters before anybody talks. Now turn to a neighbor and defend yours. It's tempting to want one rule, like always use left. Look at B. If you keep the casual trips, they sit there with no age, and they can't help. Inner isn't losing data there. It's naming the population. But use inner on A and you just told the general manager that 1,084 rides never happened.&#10;&#10;Time: 27-31 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Check: two questions, two joins</h2>
+        <div class="s11-grid">
+          <div class="stack">
+            <p class="lede">1,084 trips have no <code>rider_id</code>. They're casual riders with no account. Choose left or inner for each question, and say why.</p>
+            <div class="s11-qs">
+              <p class="s11-q">A. How does ridership split by district?</p>
+              <p class="s11-q">B. How does trip length vary by rider age?</p>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>A is left:</strong> 3,600 rows. Casual trips are ridership too.</p>
+              <p><strong>B is inner:</strong> 2,516 rows. Age exists for members only, so members are who the answer is about.</p>
+              <p><strong>Neither join is the correct one until you know the question.</strong></p>
+            </div>
+          </div>
+
+          <div class="s11-rails" role="img" aria-label="Two stacked dock rails on a 0 to 3,600 scale. Top rail shows left join keeping 2,516 matched rows plus 1,084 hatched NaN rows for 3,600 total. Bottom rail shows inner join keeping 2,516 matched rows with a dashed empty outline where 1,084 rows are omitted." data-revealed-label="Two stacked dock rails on a 0 to 3,600 scale. Top rail answers question A with a left join: 3,600 rows, including 1,084 casual trips as NaN. Bottom rail answers question B with an inner join: 2,516 member rows with 1,084 casual trips omitted.">
+            <div class="rail-bar-group">
+              <div class="rail-bar-head">
+                <span>Left join · 3,600 rows</span>
+                <span class="rail-q-badge">Question A</span>
+              </div>
+              <div class="rail-track">
+                <span class="rail-solid">2,516 matched</span>
+                <span class="rail-nan">1,084 NaN</span>
+              </div>
+            </div>
+
+            <div class="rail-bar-group">
+              <div class="rail-bar-head">
+                <span>Inner join · 2,516 rows</span>
+                <span class="rail-q-badge">Question B</span>
+              </div>
+              <div class="rail-track">
+                <span class="rail-solid">2,516 matched</span>
+                <span class="rail-empty">1,084 omitted</span>
+              </div>
+            </div>
+
+            <div class="rail-scale" aria-hidden="true">
+              <span>0</span><span>1,800</span><span>3,600 trips</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide gold s12" data-notes="This one gets people, because a left join is supposed to keep your rows. It does. It can also copy them. If you said 3,601, you were thinking one extra row in, one extra row out. Follow a single trip. It looks for ST-101, finds two, and takes both. Fifty trips do that. No error, no warning, and your totals are now too high. Validate is the one word that turns this into a loud stop.&#10;&#10;Time: 31-34 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Check: the station table lists ST-101 twice. How many rows come out?</h2>
+        <div class="s12-top">
+          <div class="stack">
+            <p class="lede">Someone adds a second ST-101 row to <code>stations.csv</code>. 50 trips start at ST-101. You left join 3,600 trips. Predict the row count:</p>
+            <div class="s12-choices">
+              <span class="s12-pill">3,600</span>
+              <span class="s12-pill">3,601</span>
+              <span class="s12-pill">3,650</span>
+            </div>
+          </div>
+
+          <div class="s12-diagram wide-art" tabindex="0" role="group" aria-label="One trip at ST-101 meets two duplicate ST-101 rows in stations.csv. Output row count is hidden until revealed." data-revealed-label="One trip at ST-101 meets two duplicate ST-101 rows in stations.csv and comes out as two trip rows. 1 in, 2 out, 50 times gives 3,650 rows.">
+            <svg viewBox="0 0 560 205" role="img" aria-label="Diagram of a trip matching two duplicate station rows.">
+              <!-- 1 trip tile on left -->
+              <rect x="12" y="66" width="136" height="68" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="80" y="96" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1 trip</text>
+              <text x="80" y="120" text-anchor="middle" fill="#001a36" font-size="16" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">ST-101</text>
+
+              <!-- Arrows to two ST-101 slots -->
+              <path d="M148 92 L198 54 M148 108 L198 146" stroke="#002e5d" stroke-width="3"/>
+
+              <!-- Two identical ST-101 canyon slots -->
+              <rect x="202" y="22" width="136" height="60" rx="6" fill="#7c3626" stroke="#001a36" stroke-width="2.5"/>
+              <text x="270" y="59" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">ST-101</text>
+
+              <rect x="202" y="118" width="136" height="60" rx="6" fill="#7c3626" stroke="#001a36" stroke-width="2.5"/>
+              <text x="270" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">ST-101</text>
+
+              <!-- Output: hidden ? before reveal, 2 trip tiles after reveal -->
+              <g class="before-only">
+                <path d="M338 52 L392 92 M338 148 L392 108" stroke="#002e5d" stroke-width="3" stroke-dasharray="6 5"/>
+                <rect x="398" y="62" width="146" height="76" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="7 5"/>
+                <text x="471" y="110" text-anchor="middle" fill="#002e5d" font-size="28" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">?</text>
+              </g>
+
+              <g class="reveal-only">
+                <path d="M338 52 L396 52 M338 148 L396 148" stroke="#a6321f" stroke-width="3.5"/>
+                <rect x="400" y="22" width="148" height="58" rx="6" fill="#ffc845" stroke="#a6321f" stroke-width="3"/>
+                <text x="474" y="58" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">trip copy 1</text>
+                <rect x="400" y="118" width="148" height="58" rx="6" fill="#ffc845" stroke="#a6321f" stroke-width="3"/>
+                <text x="474" y="154" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">trip copy 2</text>
+                <text x="280" y="198" text-anchor="middle" fill="#a6321f" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1 in, 2 out, 50 times</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <div class="s12-ans-stack">
+            <p><strong>3,650.</strong> Each of the 50 trips finds two partners, so each one comes out twice.</p>
+            <p>With <code>validate='m:1'</code> you never see that table. You get this:</p>
+            <p class="err-line">MergeError: Merge keys are not unique in right dataset...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide s13" data-notes="We need the station table twice, once for where the trip began and once for where it ended. Both copies bring a district column, and you can't have two columns with one name. So you name the role. Our trip went from Downtown to University. Do that for every trip and you can see where bikes pile up and where they run out, which is what the crew with the truck needs before sunrise.&#10;&#10;Time: 34-36 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>One station table, two roles</h2>
+        <p class="lede">Every trip has a start and an end. Both live in <code>stations</code>. Name each role with <code>suffixes=('_start', '_end')</code>.</p>
+
+        <div class="s13-rail-row" role="img" aria-label="Trip T20260001 sits on the dock rail between two canyon station cards: ST-145 tagged start on the left with district_start Downtown and docks_start 21, and ST-113 tagged end on the right with district_end University and docks_end 18.">
+          <div class="s13-card tile-stations">
+            <div class="s13-card-head">
+              <span>ST-145</span>
+              <span class="role-badge">start</span>
+            </div>
+            <div class="s13-kv">
+              <span>district_start: Downtown</span>
+              <span>docks_start: 21</span>
+            </div>
+          </div>
+
+          <span class="s13-conn" aria-hidden="true">←</span>
+
+          <div class="s13-card tile-trips">
+            <div class="s13-card-head">
+              <span>T20260001</span>
+              <span>trips</span>
+            </div>
+            <div class="s13-kv">
+              <span>start_station_id: ST-145</span>
+              <span>end_station_id: ST-113</span>
+            </div>
+          </div>
+
+          <span class="s13-conn" aria-hidden="true">→</span>
+
+          <div class="s13-card tile-stations">
+            <div class="s13-card-head">
+              <span>ST-113</span>
+              <span class="role-badge">end</span>
+            </div>
+            <div class="s13-kv">
+              <span>district_end: University</span>
+              <span>docks_end: 18</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="s13-flow"><strong>Top flow:</strong> Downtown to Downtown, 218 trips. Then Arts District to Downtown, 193.</p>
+        <p class="field-note">Accept <code>_x</code> and <code>_y</code> and the next reader has to guess.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide s14" data-notes="Open a notebook at the data pack root and run Section 5.2's loading cells. Predict first, on paper, both parts. You've already seen what you need for the count. The months take one more thought, so think back to the two stations. I'll walk around. If you finish early, find the month that loses the most trips. With two minutes left, trade the Explain answer with a neighbor and see if you'd believe their report.&#10;&#10;Time: 36-46 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Your turn: the rows a join erases</h2>
+        <p class="lede">Try It Yourself 5.2. Ten minutes, your own notebook.</p>
+        <div class="tiy-grid">
+          <ol class="tiy-steps">
+            <li>
+              <span class="time-chip">2 min</span>
+              <p><strong>Predict.</strong> Rerun the station merge with <code>how='inner'</code>. How many rows? Which two months of the ops sheet will now disagree?</p>
+            </li>
+            <li>
+              <span class="time-chip">4 min</span>
+              <p><strong>Run.</strong> Check the row count, then count trips by month.</p>
+            </li>
+            <li>
+              <span class="time-chip">4 min</span>
+              <p><strong>Explain.</strong> Name one report where inner is the honest choice, and one where it misleads.</p>
+            </li>
+          </ol>
+
+          <div class="nb-mock">
+            <div class="nb-cell">
+              <div class="nb-bar">In [1]: Starter</div>
+              <pre class="code" aria-label="Python">df_trips[<span class="string">'started_at'</span>] = pd.<span class="function">to_datetime</span>(
+    df_trips[<span class="string">'started_at'</span>])</pre>
+            </div>
+            <div class="nb-cell">
+              <div class="nb-bar">In [2]: Your turn</div>
+              <div class="nb-empty"># Run the inner merge and count trips by month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide dark s15" data-notes="Last thing today. A join is a decision, so it gets a sentence. Three parts: what you did, what you kept, what's missing. Look at the model and then write yours for the inner join. One line. That sentence is what lets somebody trust your table without rerunning it. Next time we stop collecting columns and start building the ones nobody stored.&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>Name the join and what it left out, in one breath</h2>
+        <div class="s15-model">
+          <div class="s15-part p-join">
+            <span class="part-label">Join</span>
+            <p class="part-text">Left join on <code>rider_id</code>.</p>
+          </div>
+          <div class="s15-part p-rows">
+            <span class="part-label">Rows</span>
+            <p class="part-text">All 3,600 trips kept.</p>
+          </div>
+          <div class="s15-part p-gap">
+            <span class="part-label">Gap</span>
+            <p class="part-text">Casual trips have no rider facts.</p>
+          </div>
+        </div>
+
+        <div class="s15-frame" aria-label="Sentence frame with three parts">
+          <div class="s15-slot p-join">[Join type] on [key].</div>
+          <div class="s15-slot p-rows">[Rows kept].</div>
+          <div class="s15-slot p-gap">[What's blank or gone].</div>
+        </div>
+
+        <p class="lede">Write yours for the inner join you just ran. One line, in a Markdown cell.</p>
+        <p class="limit"><strong>What a row count can't tell you:</strong> whether the rows you lost mattered to the question.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide s16" data-notes="Close everything. Answer all three on paper before I reveal any of them. If number two slowed you down, that's the one to go back to in 5.2. Look at our trip at the bottom. It knows its district, its docks, its rider's birth year, and the plan. Now, can it tell me if it was a weekend? It has a timestamp. It doesn't have that column. So we build it.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 5.2</div>
+      <div class="content">
+        <h2>From memory: what does each step decide?</h2>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Transform, stage 5 of 10. Plan, Acquire, Govern, and Clean are complete.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li aria-current="step">Transform</li>
+          <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+        <p class="lede">Notes closed. Three questions.</p>
+
+        <div class="s16-list">
+          <div class="s16-item">
+            <p>1. Two files have the same columns. Which verb?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer"><code>concat</code>. Same columns stack.</div>
+          </div>
+          <div class="s16-item">
+            <p>2. Your merge comes back with more rows than you started with. What's true about the other table?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Its key repeats. <code>validate='m:1'</code> would have stopped it.</div>
+          </div>
+          <div class="s16-item">
+            <p>3. An inner join on <code>rider_id</code> drops 1,084 trips. Whose are they?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Casual riders. They have no account, so there's nothing to match.</div>
+          </div>
+        </div>
+
+        <div class="row-strip" role="img" aria-label="Trip T20260001 so far: duration_minutes 27.8 from trips, district Downtown and docks 21 from stations, birth_year 1995 and plan Plus from riders.">
+          <span class="row-strip-id">T20260001</span>
+          <div class="rail-tile tile-trips"><small>trips · duration</small><strong>27.8 min</strong></div>
+          <div class="rail-tile tile-stations"><small>stations · district</small><strong>Downtown</strong></div>
+          <div class="rail-tile tile-stations"><small>stations · docks</small><strong>21</strong></div>
+          <div class="rail-tile tile-riders"><small>riders · birth_year</small><strong>1995</strong></div>
+          <div class="rail-tile tile-riders"><small>riders · plan</small><strong>Plus</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 -->
+    <section class="slide gold s17" data-notes="Here are the raw counts, and they're correct. Weekdays, 2,307. Weekends, 1,293. Your coworker wants to send fewer crews out on Saturday. Vote on paper. Who said yes? The chart sure looks like it. Now count the days. There are 129 weekdays in that half year and 52 weekend days. Of course the weekday pile is taller. So what would make this fair? Say it before I click.&#10;&#10;Time: 4-8 minutes.">
+      <div class="brand">CIS360 · 5.3</div>
+      <div class="content">
+        <h2>Check: are weekends quiet?</h2>
+        <div class="s17-grid">
+          <div class="chart-card">
+            <span class="chart-title">Trips, January to June 2026</span>
+            <svg viewBox="0 0 480 285" role="img" aria-label="Bar chart from 0 to 2,500 trips. Weekday: 2,307 trips. Weekend: 1,293 trips." data-revealed-label="Bar chart from 0 to 2,500 trips. Weekday: 2,307 trips over 129 weekdays. Weekend: 1,293 trips over 52 weekend days. Different day counts make raw totals misleading.">
+              <!-- Y-axis & gridlines (y=230 is 0, y=30 is 2500 -> 0.08 px per trip) -->
+              <line x1="76" y1="230" x2="450" y2="230" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="76" y1="150" x2="450" y2="150" stroke="#002e5d" stroke-opacity=".18" stroke-width="1.5"/>
+              <line x1="76" y1="70" x2="450" y2="70" stroke="#002e5d" stroke-opacity=".18" stroke-width="1.5"/>
+              <text x="66" y="236" text-anchor="end" fill="#001a36" font-size="16" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="66" y="156" text-anchor="end" fill="#001a36" font-size="16" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">1,000</text>
+              <text x="66" y="76" text-anchor="end" fill="#001a36" font-size="16" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">2,000</text>
+              <text x="18" y="34" fill="#002e5d" font-size="16" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Trips</text>
+
+              <!-- Weekday: 2,307 -> height 184.6, y = 45.4 -->
+              <rect x="128" y="45" width="110" height="185" rx="4" fill="#002e5d"/>
+              <text x="183" y="37" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">2,307</text>
+              <text x="183" y="256" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Weekday</text>
+              <text class="day-count" x="183" y="278" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">129 days</text>
+
+              <!-- Weekend: 1,293 -> height 103.4, y = 126.6 -->
+              <rect x="296" y="127" width="110" height="103" rx="4" fill="#002e5d"/>
+              <text x="351" y="118" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,293</text>
+              <text x="351" y="256" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Weekend</text>
+              <text class="day-count" x="351" y="278" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">52 days</text>
+            </svg>
+          </div>
+
+          <div class="stack">
+            <p class="lede">A coworker wants to cut weekend crews. Do you agree? Commit: yes, no, or can't say yet.</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>Can't say yet.</strong> The half year has 129 weekdays and 52 weekend days. You're comparing two piles built over different amounts of time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 -->
+    <section class="slide s18" data-notes="The first line is the feature. Monday is 0, so 5 and 6 are the weekend. Then divide each pile by its own number of days. Normalize strips the clock off the timestamp, so every date counts once. Now it's about 25 trips on a weekend day and about 18 on a weekday. The story flipped, and we didn't change one trip. Look at the question too. Are weekends busy gets you a yes or a no. The stronger one names the measure, the period, and the decision. Try starting with To what extent.&#10;&#10;Time: 8-11 minutes.">
+      <div class="brand">CIS360 · 5.3</div>
+      <div class="content">
+        <h2>Per day, weekends run heavier</h2>
+        <div class="s18-top">
+          <figure class="run s18-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">df_full[<span class="string">'is_weekend'</span>] = (
+    df_full[<span class="string">'started_at'</span>].dt.day_of_week &gt;= <span class="keyword">5</span>)
+counts = df_full.<span class="function">groupby</span>(<span class="string">'is_weekend'</span>).<span class="function">size</span>()
+days = (df_full[<span class="string">'started_at'</span>].dt.<span class="function">normalize</span>()
+        .<span class="function">groupby</span>(df_full[<span class="string">'is_weekend'</span>]).<span class="function">nunique</span>())
+<span class="function">print</span>((counts / days).<span class="function">round</span>(<span class="keyword">1</span>))</pre>
+            <pre class="output" aria-label="Output">False  17.9
+True   24.9</pre>
+          </figure>
+
+          <div class="s18-flip wide-art" tabindex="0" role="group" aria-label="Comparison showing raw total trips (weekday 2,307, weekend 1,293) flipping when divided by day count to trips per day (weekday 17.9, weekend 24.9 highlighted in gold).">
+            <svg viewBox="0 0 580 265" role="img" aria-label="Two zero-baseline charts side by side. Left, raw total trips: weekday 2,307 exceeds weekend 1,293. Right, trips per day: weekend 24.9 in gold exceeds weekday 17.9 in navy, proving weekends are busier per day.">
+              <!-- Left small copy: Raw totals (0..2500 -> y=215..65, h=150) -->
+              <text x="108" y="26" text-anchor="middle" fill="#002e5d" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">Total trips</text>
+              <line x1="20" y1="215" x2="196" y2="215" stroke="#002e5d" stroke-width="2"/>
+              <rect x="34" y="77" width="60" height="138" rx="3" fill="#4d80ba"/>
+              <text x="64" y="68" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">2,307</text>
+              <text x="64" y="238" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Wkdy</text>
+              <rect x="122" y="137" width="60" height="78" rx="3" fill="#4d80ba"/>
+              <text x="152" y="128" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,293</text>
+              <text x="152" y="238" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Wknd</text>
+
+              <!-- Arrow -->
+              <text x="228" y="145" text-anchor="middle" fill="#7c3626" font-size="28" font-weight="800">→</text>
+
+              <!-- Right main chart: Trips per day (0..30 -> y=215..45, 5.667 px per trip) -->
+              <text x="424" y="26" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">Trips per day</text>
+              <line x1="292" y1="215" x2="556" y2="215" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="292" y1="130" x2="556" y2="130" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <line x1="292" y1="45" x2="556" y2="45" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <text x="284" y="220" text-anchor="end" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="284" y="135" text-anchor="end" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">15</text>
+              <text x="284" y="50" text-anchor="end" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">30</text>
+
+              <!-- Weekday: 17.9 -> h = 101.4, y = 113.6 -->
+              <rect x="322" y="114" width="90" height="101" rx="4" fill="#002e5d"/>
+              <text x="367" y="104" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">17.9</text>
+              <text x="367" y="242" text-anchor="middle" fill="#001a36" font-size="17" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Weekday</text>
+
+              <!-- Weekend: 24.9 -> h = 141.1, y = 73.9 (GOLD FOCUS) -->
+              <rect x="444" y="74" width="90" height="141" rx="4" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <text x="489" y="64" text-anchor="middle" fill="#001a36" font-size="22" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">24.9</text>
+              <text x="489" y="242" text-anchor="middle" fill="#7c3626" font-size="17" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Weekend</text>
+            </svg>
+            <span class="s18-cap">Same trips. Fair comparison.</span>
+          </div>
+        </div>
+
+        <div class="s18-rewrite">
+          <span class="old-q">“Are weekends busy?”</span>
+          <span class="rw-arr" aria-hidden="true">→</span>
+          <span class="new-q">“To what extent do trips per day differ between weekends and weekdays, January to June 2026, so we can set crew schedules?”</span>
+        </div>
+
+        <p class="limit"><strong>What this can't tell you:</strong> who's riding, or why weekends run heavier.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 -->
+    <section class="slide dark s19" data-notes="You can't tell if 27.8 is long until you pick something to compare it to. In CIS215, groupby always squeezed many rows down to a few. Transform does the same math and then hands the answer back to every row. So our trip sits next to its own Downtown average, and it ran 10.7 minutes over. Ask what's typical, aggregate. Ask how this one compares, transform. These are matched trips only, since a trip with no district has nobody to stand against.&#10;&#10;Time: 11-14 minutes.">
+      <div class="brand">CIS360 · 5.3</div>
+      <div class="content">
+        <h2>Is 27.8 minutes long? Ask its own district.</h2>
+        <div class="s19-top">
+          <figure class="run s19-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">district_avg = (
+    df_matched.<span class="function">groupby</span>(<span class="string">'district'</span>)[<span class="string">'duration_minutes'</span>]
+    .<span class="function">transform</span>(<span class="string">'mean'</span>))
+df_matched = df_matched.<span class="function">assign</span>(
+    vs_district=df_matched[<span class="string">'duration_minutes'</span>]
+                - district_avg)</pre>
+          </figure>
+
+          <div class="s19-flow" role="img" aria-label="Aggregate collapses trips into 5 district averages (University 17.0, Downtown 17.1). Transform returns those averages onto all 3,538 trip rows so T20260001 at 27.8 minutes sits beside Downtown average 17.1 and gets a built feature vs_district of +10.7.">
+            <div class="s19-box">
+              <div class="s19-box-head"><span>Aggregate</span><span>5 rows</span></div>
+              <table class="s19-mini">
+                <thead><tr><th scope="col">district</th><th scope="col">avg</th></tr></thead>
+                <tbody>
+                  <tr><td>University</td><td>17.0</td></tr>
+                  <tr><td>Downtown</td><td>17.1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <span class="s19-arrow" aria-hidden="true">→</span>
+
+            <div class="s19-box">
+              <div class="s19-box-head"><span>Transform</span><span>3,538 rows</span></div>
+              <table class="s19-mini">
+                <thead><tr><th scope="col">trip</th><th scope="col">district</th><th scope="col">min</th><th scope="col">avg</th><th scope="col">vs_district</th></tr></thead>
+                <tbody>
+                  <tr><td>T20260000</td><td>University</td><td>15.1</td><td>17.0</td><td>-1.9</td></tr>
+                  <tr class="focus-row">
+                    <td>T20260001</td><td>Downtown</td><td>27.8</td><td>17.1</td>
+                    <td><span class="built-chip tile-built">+10.7 <small>built</small></span></td>
+                  </tr>
+                  <tr><td>T20260002</td><td>Downtown</td><td>17.4</td><td>17.1</td><td>+0.3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="s19-lines">
+          <p class="s19-line-card"><strong>Aggregate:</strong> what's typical for a district? Five rows back.</p>
+          <p class="s19-line-card"><strong>Transform:</strong> how does this trip compare? 3,538 rows back.</p>
+        </div>
+        <p class="s19-small"><code>df_matched</code> is the 3,538 trips with a listed station.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 20 -->
+    <section class="slide s20" data-notes="Two functions, and the names look like twins. The difference is who's in charge of the lines. Pricing already decided that long means over 40 minutes, so we use cut, and only 9 trips make it. That small number is a finding. With qcut you'd split ages into four groups with about the same number of trips in each. Use qcut on the pricing question and a quarter of your trips become long, because you told it to make a quarter. Our trip, 27.8, lands in medium.&#10;&#10;Time: 14-17 minutes.&#10;Visual: Course illustration created for this deck.">
+      <div class="brand">CIS360 · 5.3</div>
+      <div class="content">
+        <h2>Who draws the lines: you, or the data?</h2>
+        <figure class="s20-band">
+          <img src="assets/two-sorters.png" alt="Two people sort ribbons. One uses fixed slots that fill unevenly. The other moves the dividers until four stacks are about even.">
+        </figure>
+
+        <div class="s20-cols">
+          <div class="s20-card">
+            <div class="s20-head">
+              <h3><code>cut()</code>: you set the boundaries.</h3>
+              <code>bins=[0, 10, 20, 40, 75]</code>
+            </div>
+            <svg viewBox="0 0 480 185" role="img" aria-label="Bar chart on a shared 0 to 1,800 trips scale for cut(). Quick 640, short 1,762, medium 1,189, and long 9 highlighted in gold, proving only 9 trips exceed 40 minutes.">
+              <!-- Shared y-axis 0..1800 -> y=145..25 (120px tall, 1/15 px per trip) -->
+              <line x1="68" y1="145" x2="462" y2="145" stroke="#002e5d" stroke-width="2"/>
+              <line x1="68" y1="85" x2="462" y2="85" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <line x1="68" y1="25" x2="462" y2="25" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <text x="60" y="150" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="60" y="90" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">900</text>
+              <text x="60" y="30" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">1,800</text>
+
+              <!-- quick 640 -> h=42.7 -->
+              <rect x="86" y="102" width="72" height="43" rx="3" fill="#002e5d"/>
+              <text x="122" y="95" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">640</text>
+              <text x="122" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">quick</text>
+
+              <!-- short 1762 -> h=117.5 -->
+              <rect x="182" y="28" width="72" height="117" rx="3" fill="#002e5d"/>
+              <text x="218" y="21" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,762</text>
+              <text x="218" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">short</text>
+
+              <!-- medium 1189 -> h=79.3 -->
+              <rect x="278" y="66" width="72" height="79" rx="3" fill="#002e5d"/>
+              <text x="314" y="59" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1,189</text>
+              <text x="314" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">medium</text>
+
+              <!-- long 9 -> h=4 visible sliver in gold -->
+              <rect x="374" y="140" width="72" height="5" rx="1" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <text x="410" y="131" text-anchor="middle" fill="#7c3626" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">9</text>
+              <text x="410" y="170" text-anchor="middle" fill="#7c3626" font-size="15" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">long</text>
+            </svg>
+            <p>The pricing team says long starts past 40 minutes. Nine trips qualify.</p>
+          </div>
+
+          <div class="s20-card">
+            <div class="s20-head">
+              <h3><code>qcut()</code>: the data sets them.</h3>
+              <span>Age quartiles</span>
+            </div>
+            <svg viewBox="0 0 480 185" role="img" aria-label="Bar chart on the same 0 to 1,800 trips scale for qcut() age quartiles across 2,516 member trips: Q1 669, Q2 607, Q3 634, and Q4 606, showing four nearly even groups.">
+              <line x1="68" y1="145" x2="462" y2="145" stroke="#002e5d" stroke-width="2"/>
+              <line x1="68" y1="85" x2="462" y2="85" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <line x1="68" y1="25" x2="462" y2="25" stroke="#002e5d" stroke-opacity=".16" stroke-width="1.5"/>
+              <text x="60" y="150" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="60" y="90" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">900</text>
+              <text x="60" y="30" text-anchor="end" fill="#001a36" font-size="14" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">1,800</text>
+
+              <!-- Q1 669 -> h=44.6 -->
+              <rect x="86" y="100" width="72" height="45" rx="3" fill="#1d5ea3"/>
+              <text x="122" y="93" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">669</text>
+              <text x="122" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">Q1</text>
+
+              <!-- Q2 607 -> h=40.5 -->
+              <rect x="182" y="105" width="72" height="40" rx="3" fill="#1d5ea3"/>
+              <text x="218" y="98" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">607</text>
+              <text x="218" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">Q2</text>
+
+              <!-- Q3 634 -> h=42.3 -->
+              <rect x="278" y="103" width="72" height="42" rx="3" fill="#1d5ea3"/>
+              <text x="314" y="96" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">634</text>
+              <text x="314" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">Q3</text>
+
+              <!-- Q4 606 -> h=40.4 -->
+              <rect x="374" y="105" width="72" height="40" rx="3" fill="#1d5ea3"/>
+              <text x="410" y="98" text-anchor="middle" fill="#001a36" font-size="15" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">606</text>
+              <text x="410" y="170" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">Q4</text>
+            </svg>
+            <p>Each group holds about the same number of trips. Member trips only, 2,516.</p>
+          </div>
+        </div>
+
+        <p class="field-note">A rule somebody made needs <code>cut</code>. A fair-sized comparison needs <code>qcut</code>.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 21 -->
+    <section class="slide gold s21" data-notes="Pick one and write down why. If you picked 10 or 40, I see why. They sit right on a line. Those two are safe, because the right edge is included. Zero is the one that falls out, and pandas doesn't say a word. In our trips nothing lasted zero minutes, so we lost nothing. Bin the hour of the day and midnight is zero. Every feature can do this to you, so the habit is simple. Build it, then count the blanks.&#10;&#10;Time: 17-21 minutes.">
+      <div class="brand">CIS360 · 5.3</div>
+      <div class="content">
+        <h2>Check: which of these disappears?</h2>
+        <div class="s21-top">
+          <div class="stack">
+            <figure class="run s21-run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">minutes = pd.<span class="function">Series</span>([<span class="keyword">0</span>, <span class="keyword">8</span>, <span class="keyword">10</span>, <span class="keyword">40</span>, <span class="keyword">42.3</span>])
+<span class="function">print</span>(pd.<span class="function">cut</span>(minutes, bins=[<span class="keyword">0</span>, <span class="keyword">10</span>, <span class="keyword">20</span>, <span class="keyword">40</span>, <span class="keyword">75</span>],
+             labels=[<span class="string">'quick'</span>, <span class="string">'short'</span>, <span class="string">'medium'</span>, <span class="string">'long'</span>]))</pre>
+            </figure>
+            <p class="lede">One of these five comes back as <code>NaN</code>. Which one, and why?</p>
+          </div>
+
+          <div class="s21-line-box wide-art" tabindex="0" role="group" aria-label="A number line from 0 to 75 split at 0, 10, 20, 40, and 75 into quick, short, medium, and long bins. Five test values sit above the line: 0, 8, 10, 40, and 42.3." data-revealed-label="A number line from 0 to 75 showing open circles on each bin's left edge and filled circles on each right edge. 0 sits outside the first bin with a hatched NaN tile, while 8 and 10 land in quick, 40 in medium, and 42.3 in long.">
+            <svg viewBox="0 0 600 202" role="img" aria-label="Number line from 0 to 75 with bin cuts at 0, 10, 20, 40, and 75.">
+              <defs>
+                <pattern id="nanHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="#e4e8ee"/>
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#9aa5b4" stroke-width="3"/>
+                </pattern>
+              </defs>
+              <!-- Axis x=68 (0) to x=568 (75): 6.667 px per unit -->
+              <!-- 0->68, 10->135, 20->201, 40->335, 75->568 -->
+              <!-- Bin bands -->
+              <rect x="68" y="88" width="67" height="36" fill="#ffe3a3" stroke="#002e5d" stroke-width="1.5"/>
+              <rect x="135" y="88" width="66" height="36" fill="#fff0cf" stroke="#002e5d" stroke-width="1.5"/>
+              <rect x="201" y="88" width="134" height="36" fill="#ffe3a3" stroke="#002e5d" stroke-width="1.5"/>
+              <rect x="335" y="88" width="233" height="36" fill="#fff0cf" stroke="#002e5d" stroke-width="1.5"/>
+
+              <text x="101" y="112" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">quick</text>
+              <text x="168" y="112" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">short</text>
+              <text x="268" y="112" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">medium</text>
+              <text x="451" y="112" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">long</text>
+
+              <!-- Tick labels (font-size 18 so >= 16px rendered at 1920x1080) -->
+              <text x="68" y="150" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="135" y="150" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">10</text>
+              <text x="201" y="150" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">20</text>
+              <text x="335" y="150" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">40</text>
+              <text x="568" y="150" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">75</text>
+
+              <!-- Five test value markers along top -->
+              <text x="68" y="38" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="116" y="38" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">8</text>
+              <text x="154" y="38" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">10</text>
+              <text x="335" y="38" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">40</text>
+              <text x="404" y="38" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">42.3</text>
+
+              <!-- Drop stems to axis -->
+              <line x1="68" y1="46" x2="68" y2="84" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="121" y1="46" x2="121" y2="84" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="135" y1="46" x2="135" y2="84" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="335" y1="46" x2="335" y2="84" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="350" y1="46" x2="350" y2="84" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+
+              <!-- REVEAL ONLY: open left circles, filled right circles, NaN badge on 0 -->
+              <g class="reveal-only">
+                <!-- Open circles on left edge of each bin -->
+                <circle cx="72" cy="88" r="6" fill="#ffffff" stroke="#a6321f" stroke-width="2.5"/>
+                <circle cx="141" cy="88" r="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+                <circle cx="207" cy="88" r="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+                <circle cx="341" cy="88" r="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+                <!-- Filled circles on right edge of each bin -->
+                <circle cx="131" cy="88" r="6" fill="#002e5d"/>
+                <circle cx="197" cy="88" r="6" fill="#002e5d"/>
+                <circle cx="331" cy="88" r="6" fill="#002e5d"/>
+                <circle cx="564" cy="88" r="6" fill="#002e5d"/>
+                <!-- Hatched NaN box beside 0 -->
+                <rect x="6" y="162" width="136" height="32" rx="5" fill="url(#nanHatch)" stroke="#a6321f" stroke-width="2"/>
+                <text x="74" y="185" text-anchor="middle" fill="#a6321f" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">0 → NaN</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <div class="s21-ans">
+            <div class="s21-map-row">
+              <span class="map-chip nan">0 → NaN</span>
+              <span class="map-chip">8 → quick</span>
+              <span class="map-chip">10 → quick</span>
+              <span class="map-chip">40 → medium</span>
+              <span class="map-chip">42.3 → long</span>
+            </div>
+            <p>Each bin leaves out its left edge and includes its right. Zero has nowhere to go. <code>include_lowest=True</code> lets it in.</p>
+            <p>Same silence, two other places: <code>street</code>, split out of <code>station_name</code>, is blank on the 62 trips with no listed station. <code>plan_level</code> is blank on the 1,084 trips with no rider account.</p>
+            <p><strong>After every feature, count the blanks: <code>.isna().sum()</code>.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22 -->
+    <section class="slide s22" data-notes="Models read numbers, so labels have to become numbers. Before you type anything, ask if the category has an order. Plans do. Pro includes more than Plus, so 3 and 2 tell the truth. Bikes don't. An electric isn't more of a classic. Give each type its own true or false. Get this wrong and nothing turns red. I want you to think about what the model would learn from that, and the lab asks you for it.&#10;&#10;Time: 21-24 minutes.">
+      <div class="brand">CIS360 · 5.4</div>
+      <div class="content">
+        <h2>Does the category have an order?</h2>
+        <div class="s22-qbar">Is one of these more than another?</div>
+
+        <div class="s22-fork">
+          <div class="s22-branch">
+            <span class="branch-tag yes">Yes · Has an order</span>
+            <p>Basic, Plus, Pro. Each plan includes more than the last.</p>
+            <div class="s22-vis" role="img" aria-label="Three ascending steps labeled Basic 1, Plus 2 highlighted for trip T20260001, and Pro 3.">
+              <div class="step-blk s1">Basic<br>1</div>
+              <div class="step-blk s2">Plus<br>2</div>
+              <div class="step-blk s3">Pro<br>3</div>
+            </div>
+            <pre class="s22-code" aria-label="Python">df_full[<span class="string">'plan'</span>].<span class="function">map</span>(
+    {<span class="string">'Basic'</span>: <span class="keyword">1</span>, <span class="string">'Plus'</span>: <span class="keyword">2</span>, <span class="string">'Pro'</span>: <span class="keyword">3</span>})</pre>
+            <p><strong>T20260001:</strong> Plus becomes 2.</p>
+            <p class="s22-term"><strong>Ordinal encoding:</strong> integers that keep a ranking.</p>
+          </div>
+
+          <div class="s22-branch">
+            <span class="branch-tag no">No · Just different</span>
+            <p>Classic, electric. Just different.</p>
+            <div class="s22-vis switches" role="img" aria-label="Two independent on/off switches side by side: bike_classic is True (on) and bike_electric is False (off) for trip T20260001.">
+              <div class="sw-tile"><span>bike_classic</span><span class="sw-pill on">True</span></div>
+              <div class="sw-tile"><span>bike_electric</span><span class="sw-pill off">False</span></div>
+            </div>
+            <pre class="s22-code" aria-label="Python">pd.<span class="function">get_dummies</span>(
+    df_full, columns=[<span class="string">'bike_type'</span>], prefix=<span class="string">'bike'</span>)</pre>
+            <p><strong>T20260001:</strong> <code>bike_classic</code> True, <code>bike_electric</code> False.</p>
+            <p class="s22-term"><strong>One-hot encoding:</strong> one true/false column per category.</p>
+          </div>
+        </div>
+
+        <p class="field-note">pandas will let you pick the wrong one. What would a model believe if you did? You'll answer that in the lab.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 23 -->
+    <section class="slide dark s23" data-notes="Same trip, three numbers. Our 27.8 minutes is 0.63 on a zero-to-one scale and 1.44 as a z-score. The trip didn't change and its place in line didn't either. Some models measure how far apart two trips are. They need every column on the same ruler, or the minutes drown out everything else. Your general manager needs minutes. So ask who's going to read the number, then pick, and say which one you used.&#10;&#10;Time: 24-26 minutes.">
+      <div class="brand">CIS360 · 5.4</div>
+      <div class="content">
+        <h2>The same trip, three rulers. Who's reading?</h2>
+
+        <div class="s23-stage wide-art" tabindex="0" role="group" aria-label="Three stacked horizontal rulers aligned on one vertical gold line for trip T20260001 (27.8 minutes, 0.63 min-max, 1.44 z-score) and one dashed vertical line for the average (17.05 minutes, 0.36 min-max, 0 z-score).">
+          <svg viewBox="0 0 980 280" role="img" aria-label="Three aligned horizontal scales from x=190 to x=910. Ruler 1 minutes: 3.0 to 42.3, average 17.05, T20260001 27.8. Ruler 2 min-max: 0 to 1, average 0.36, T20260001 0.63. Ruler 3 z-score: -1.88 to 3.38, average 0, T20260001 1.44. All three averages align on one dashed line and all three T20260001 marks align on one solid gold line.">
+            <!-- Scale track spans x=190 to x=910 (width = 720)
+                 Average at 35.75% -> x = 190 + 257.4 = 447
+                 T20260001 at 63.1% -> x = 190 + 454.3 = 644 -->
+
+            <!-- Vertical alignment line: Average -->
+            <line x1="447" y1="30" x2="447" y2="255" stroke="#86a8d1" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="447" y="20" text-anchor="middle" fill="#bcd0e6" font-size="16" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">average</text>
+
+            <!-- Vertical alignment line: T20260001 (GOLD) -->
+            <line x1="644" y1="30" x2="644" y2="255" stroke="#ffc845" stroke-width="3.5"/>
+            <text x="644" y="20" text-anchor="middle" fill="#ffc845" font-size="17" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">T20260001</text>
+
+            <!-- RULER 1: Minutes (3.0 to 42.3) -->
+            <g transform="translate(0, 62)">
+              <text x="16" y="6" fill="#ffffff" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Minutes</text>
+              <line x1="190" y1="0" x2="910" y2="0" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <line x1="190" y1="-9" x2="190" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="910" y1="-9" x2="910" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="190" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">3.0</text>
+              <text class="halo" x="447" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">17.05</text>
+              <text x="910" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">42.3</text>
+              <circle cx="447" cy="0" r="6" fill="#86a8d1"/>
+              <circle cx="644" cy="0" r="9" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="664" y="-12" fill="#ffc845" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">27.8</text>
+            </g>
+
+            <!-- RULER 2: Min-max (0 to 1) -->
+            <g transform="translate(0, 146)">
+              <text x="16" y="6" fill="#ffffff" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Min-max</text>
+              <line x1="190" y1="0" x2="910" y2="0" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <line x1="190" y1="-9" x2="190" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="910" y1="-9" x2="910" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="190" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text class="halo" x="447" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0.36</text>
+              <text x="910" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">1</text>
+              <circle cx="447" cy="0" r="6" fill="#86a8d1"/>
+              <circle cx="644" cy="0" r="9" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="664" y="-12" fill="#ffc845" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">0.63</text>
+            </g>
+
+            <!-- RULER 3: Z-score (-1.88 to 3.38) -->
+            <g transform="translate(0, 230)">
+              <text x="16" y="6" fill="#ffffff" font-size="18" font-weight="800" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">Z-score</text>
+              <line x1="190" y1="0" x2="910" y2="0" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <line x1="190" y1="-9" x2="190" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="910" y1="-9" x2="910" y2="9" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="190" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">-1.88</text>
+              <text class="halo" x="447" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">0</text>
+              <text x="910" y="28" text-anchor="middle" fill="#bcd0e6" font-size="15" font-weight="700" font-family="SFMono-Regular, Menlo, monospace">3.38</text>
+              <circle cx="447" cy="0" r="6" fill="#86a8d1"/>
+              <circle cx="644" cy="0" r="9" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+              <text x="664" y="-12" fill="#ffc845" font-size="18" font-weight="800" font-family="SFMono-Regular, Menlo, monospace">1.44</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="s23-notes">
+          <p class="s23-card"><strong>Minutes: 27.8.</strong> For people.</p>
+          <p class="s23-card"><strong>Min-max: 0.63.</strong> For a model. 0 is the shortest trip, 1 is the longest.</p>
+          <p class="s23-card"><strong>Z-score: 1.44.</strong> For a model. 1.44 standard deviations above average.</p>
+        </div>
+
+        <p class="field-note">‘The average trip is 17 minutes’ works in a meeting. ‘The average trip is 0.36’ doesn't.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 24 -->
+    <section class="slide s24" data-notes="Somebody will ask you what made this table. You can send them forty cells, or this. Read it out loud with me: stack, attach, attach, derive, keep. Watch the row counts on the side. They hold at 3,600 until the last line, where we choose matched trips only. That choice is now in the code, where nobody can miss it. The d in each lambda is the table so far. Section 5.4 also shows apply for fares. Save that for logic that won't fit anything faster.&#10;&#10;Time: 26-30 minutes.">
+      <div class="brand">CIS360 · 5.4</div>
+      <div class="content">
+        <h2>Forty cells, or one expression someone can read?</h2>
+
+        <div class="s24-grid">
+          <figure class="run s24-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">df_pipeline = (pd.<span class="function">concat</span>([df_q1, df_q2], ignore_index=<span class="keyword">True</span>)
+    .<span class="function">merge</span>(df_stations, how=<span class="string">'left'</span>, validate=<span class="string">'m:1'</span>,
+           left_on=<span class="string">'start_station_id'</span>, right_on=<span class="string">'station_id'</span>)
+    .<span class="function">merge</span>(df_riders, how=<span class="string">'left'</span>, validate=<span class="string">'m:1'</span>, on=<span class="string">'rider_id'</span>)
+    .<span class="function">assign</span>(started_at=<span class="keyword">lambda</span> d: pd.<span class="function">to_datetime</span>(d[<span class="string">'started_at'</span>]),
+            is_weekend=<span class="keyword">lambda</span> d: d[<span class="string">'started_at'</span>].dt.day_of_week &gt;= <span class="keyword">5</span>)
+    .loc[<span class="keyword">lambda</span> d: d[<span class="string">'district'</span>].<span class="function">notna</span>()])</pre>
+            <pre class="output" aria-label="Output">df_pipeline.shape → (3538, 18)</pre>
+          </figure>
+
+          <ol class="s24-rail" aria-label="Pipeline step row counts from top to bottom: Stack 3,600, Attach stations 3,600, Attach riders 3,600, Derive 3,600, Keep matched trips 3,538.">
+            <li class="s24-step"><span>Stack</span><strong>3,600</strong></li>
+            <li class="s24-step"><span>Attach stations</span><strong>3,600</strong></li>
+            <li class="s24-step"><span>Attach riders</span><strong>3,600</strong></li>
+            <li class="s24-step"><span>Derive</span><strong>3,600</strong></li>
+            <li class="s24-step focus"><span>Keep matched trips</span><strong>3,538</strong></li>
+          </ol>
+        </div>
+
+        <p class="field-note"><code>lambda d:</code> means the table as it stands at this step.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 25 -->
+    <section class="slide s25" data-notes="First get the chain running the way it was on the last slide. Then copy the cell and swap those two lines. Predict before you run it, and be specific about which line complains. The error's going to be long. Start at the bottom, because that's where pandas says what went wrong. If yours runs fine, check whether your dates were already converted in an earlier cell. Trade explanations with a neighbor when you're done.&#10;&#10;Time: 30-41 minutes.">
+      <div class="brand">CIS360 · 5.4</div>
+      <div class="content">
+        <h2>Your turn: break the chain on purpose</h2>
+        <p class="lede">Try It Yourself 5.4. Eleven minutes.</p>
+
+        <div class="tiy-grid">
+          <ol class="tiy-steps">
+            <li>
+              <span class="time-chip">2 min</span>
+              <p><strong>Predict.</strong> Inside <code>.assign()</code>, put <code>is_weekend</code> above <code>started_at</code>. What happens, and at which line?</p>
+            </li>
+            <li>
+              <span class="time-chip">5 min</span>
+              <p><strong>Run.</strong> Build the chain, then make the swap on a copy. Read the last line of the error first.</p>
+            </li>
+            <li>
+              <span class="time-chip">4 min</span>
+              <p><strong>Explain.</strong> What does that tell you about how <code>.assign()</code> reads its lines?</p>
+            </li>
+          </ol>
+
+          <div class="nb-mock">
+            <div class="nb-cell">
+              <div class="nb-bar">In [ ]: Swap these two lines inside .assign()</div>
+              <div class="swap-box" role="img" aria-label="Two movable code tiles inside .assign() separated by a vertical swap arrow: started_at converts to datetime, and is_weekend reads started_at.dt.day_of_week >= 5.">
+                <span class="swap-head">.assign(</span>
+                <pre class="swap-tile">started_at=<span class="keyword">lambda</span> d: pd.<span class="function">to_datetime</span>(d[<span class="string">'started_at'</span>]),</pre>
+                <span class="swap-arrow" aria-hidden="true">⇅</span>
+                <pre class="swap-tile t2">is_weekend=<span class="keyword">lambda</span> d: d[<span class="string">'started_at'</span>].dt.day_of_week &gt;= <span class="keyword">5</span>)</pre>
+              </div>
+            </div>
+            <p class="extra-box"><strong>Finished?</strong> Add <code>trip_length</code> with <code>pd.cut()</code> and count its blanks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 26 -->
+    <section class="slide dark s26" data-notes="Same five files, and now you make the calls. Part 1 is meeting 1, in your hands. Part 2 answers the two questions from the first slide. For the docks one, think about what we did with days. Part 3 turns it into one chain with asserts, the way Chapter 4 taught you. Two written questions close the lab, and they count for a lot. Where do people lose ground? They write the join and skip the reason. Write the reason.&#10;&#10;Time: 41-46 minutes.">
+      <div class="brand">CIS360 · Lab 5A</div>
+      <div class="content">
+        <h2>Skills Lab 5A: Building the General Manager's Table</h2>
+        <p class="lede">You're the analyst. The general manager wants one table and two answers.</p>
+
+        <div class="s26-pipe">
+          <div class="s26-card">
+            <h3>Part 1: Assemble.</h3>
+            <p>Stack the trips, attach the stations, prove nothing went missing, and decide what to do with the unmatched trips.</p>
+          </div>
+          <span class="s26-arr" aria-hidden="true">→</span>
+          <div class="s26-card">
+            <h3>Part 2: Answer.</h3>
+            <p>Trips per day by weekend, trips by district and month, and trips per dock by station.</p>
+          </div>
+          <span class="s26-arr" aria-hidden="true">→</span>
+          <div class="s26-card">
+            <h3>Part 3: Deliver.</h3>
+            <p>Model-ready features in one chain, with three asserts that it has to pass.</p>
+          </div>
+          <span class="s26-arr" aria-hidden="true">→</span>
+          <div class="s26-out">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="6" y="10" width="52" height="44" rx="5" fill="#ffffff" stroke="#002e5d" stroke-width="3.5"/>
+              <rect x="6" y="10" width="52" height="12" rx="3" fill="#002e5d"/>
+              <line x1="6" y1="32" x2="58" y2="32" stroke="#002e5d" stroke-width="2.2"/>
+              <line x1="6" y1="43" x2="58" y2="43" stroke="#002e5d" stroke-width="2.2"/>
+              <line x1="24" y1="22" x2="24" y2="54" stroke="#002e5d" stroke-width="2.2"/>
+              <line x1="42" y1="22" x2="42" y2="54" stroke="#002e5d" stroke-width="2.2"/>
+            </svg>
+            <code>bikeshare_model_table.csv</code>
+          </div>
+        </div>
+
+        <div class="s26-footer">
+          <p class="field-note">The join decisions are yours this time. So is the sentence that defends each one.</p>
+          <span class="submit-chip">skills_lab_5a_lastname.ipynb</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 27 -->
+    <section class="slide s27" data-notes="Look at the row now. It came in with keys, and it's leaving with answers. Gold from trips, brown from stations, blue from riders, and the dashed ones are yours. So none of the five files had the answer. Before you go, write one line: a column you built, and the question it answers. Here's a thought for next week. We said weekends are busier. Could that gap be luck? How would you even check?&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · Chapter 5</div>
+      <div class="content">
+        <h2>So which file had the answer?</h2>
+        <p class="lede"><strong>None of them. You built the table that does.</strong></p>
+
+        <div class="s27-rail" role="img" aria-label="Complete dock rail for trip T20260001 with all nine slots filled: duration_minutes 27.8 from trips; district Downtown and docks 21 from stations; birth_year 1995 and plan Plus from riders; and four built features: is_weekend False, trip_length medium, vs_district +10.7, and plan_level 2.">
+          <div class="s27-rail-head">
+            <span>T20260001 · Every slot filled</span>
+            <span>trips · stations · riders · built</span>
+          </div>
+          <div class="s27-tiles">
+            <div class="s27-tile tile-trips"><small>trips</small><b>duration_minutes</b><strong>27.8</strong></div>
+            <div class="s27-tile tile-stations"><small>stations</small><b>district</b><strong>Downtown</strong></div>
+            <div class="s27-tile tile-stations"><small>stations</small><b>docks</b><strong>21</strong></div>
+            <div class="s27-tile tile-riders"><small>riders</small><b>birth_year</b><strong>1995</strong></div>
+            <div class="s27-tile tile-riders"><small>riders</small><b>plan</b><strong>Plus</strong></div>
+            <div class="s27-tile tile-built"><small>built</small><b>is_weekend</b><strong>False</strong></div>
+            <div class="s27-tile tile-built"><small>built</small><b>trip_length</b><strong>medium</strong></div>
+            <div class="s27-tile tile-built"><small>built</small><b>vs_district</b><strong>+10.7</strong></div>
+            <div class="s27-tile tile-built"><small>built</small><b>plan_level</b><strong>2</strong></div>
+          </div>
+        </div>
+
+        <div class="s27-answers">
+          <p class="s27-card"><strong>Weekends?</strong> More trips per day: 24.9 against 17.9. Who's on those bikes is the next thing to group by.</p>
+          <p class="s27-card"><strong>Which stations earn their docks?</strong> That's your lab.</p>
+        </div>
+
+        <p class="s27-exit">Exit prompt: Name one column you built and the question it answers.</p>
+
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Transform, stage 5 of 10. Next stage: Test, stage 6 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li aria-current="step">Transform</li>
+          <li class="next"><small>Next</small>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+
+        <p class="field-note">Chapter 6 asks if a difference like 24.9 against 17.9 could be luck.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    // A long phone slide ends at the controls. Start the next one at its title.
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    // Keep diagram descriptions in step with reveal buttons.
+    for (const button of document.querySelectorAll(".reveal")) {
+        const slide = button.closest(".slide");
+        const diagram = slide?.querySelector("[data-revealed-label]");
+        const prompt = diagram?.getAttribute("aria-label");
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            if (diagram) {
+                diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompt);
+            }
+        });
+    }
+  </script>
+</body>
+</html>

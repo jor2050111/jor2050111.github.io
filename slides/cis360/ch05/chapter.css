@@ -1,0 +1,2086 @@
+/* Chapter 5 | The dock rail: each slot has a key-shaped lock, and a bike
+   locks in only when its key matches. Golden-hour palette. */
+
+.slide {
+    --space: clamp(.7rem, 1.35vw, 1.65rem);
+    --tight: clamp(.45rem, .85vw, 1rem);
+    --type: clamp(1rem, 1.42vw, 1.54rem);
+
+    /* Semantic source colors (constant across every slide in ch05) */
+    --src-trips: #ffc845;
+    --src-trips-ink: #001a36;
+    --src-stations: #7c3626;
+    --src-stations-ink: #ffffff;
+    --src-riders: #1d5ea3;
+    --src-riders-ink: #ffffff;
+    --src-built-bg: #ffffff;
+    --src-built-ink: #001a36;
+    --src-nan-bg: repeating-linear-gradient(
+        -45deg,
+        #e4e8ee 0 6px,
+        #cfd6e0 6px 12px
+    );
+
+    /* Brand glyph: one dock post with a key-shaped lock slot */
+    --dock-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%23ffc845' stroke='%23002e5d' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='12.5' r='4.2' fill='%23002e5d'/%3E%3Cpath d='M13.5 15.5h5l1.3 8.5h-7.6z' fill='%23002e5d'/%3E%3C/svg%3E");
+
+    /* Background motif: faint dock rail along the bottom edge of dark slides,
+       with one empty slot in the middle. Painted as a background layer only. */
+    --dark-rail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 56'%3E%3Cg fill='none' stroke='%23ffc845' stroke-opacity='.24' stroke-width='2'%3E%3Cline x1='24' y1='42' x2='1076' y2='42' stroke-width='3'/%3E%3Crect x='110' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='119' cy='23' r='2.5'/%3E%3Crect x='275' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='284' cy='23' r='2.5'/%3E%3Crect x='440' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='449' cy='23' r='2.5'/%3E%3Crect x='541' y='10' width='22' height='32' rx='4' stroke-dasharray='4 3' stroke-opacity='.52'/%3E%3Ccircle cx='552' cy='22' r='3' stroke-opacity='.52'/%3E%3Crect x='660' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='669' cy='23' r='2.5'/%3E%3Crect x='825' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='834' cy='23' r='2.5'/%3E%3Crect x='980' y='14' width='18' height='28' rx='3'/%3E%3Ccircle cx='989' cy='23' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+
+    color: var(--ink);
+    isolation: isolate;
+}
+
+.slide.dark {
+    color: var(--white);
+    background-image: var(--dark-rail);
+    background-size: 62vw auto;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+
+.slide.dark.title-slide {
+    background-image: none;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    right: auto;
+    left: clamp(1.4rem, 4vw, 5rem);
+    font: 750 clamp(.78rem, 1.05vw, 1.08rem)/1.2 var(--code);
+    letter-spacing: .06em;
+}
+
+.brand::before {
+    content: "";
+    display: block;
+    width: 1.42em;
+    aspect-ratio: 1;
+    background: var(--dock-glyph) center / contain no-repeat;
+}
+
+.content {
+    width: min(100%, 96rem);
+    gap: var(--space);
+}
+
+.slide h2 {
+    letter-spacing: -.04em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.slide :is(.lede, .field-note) {
+    max-width: none;
+    text-wrap: pretty;
+}
+
+.stack {
+    display: grid;
+    gap: var(--tight);
+}
+
+.field-note {
+    font-weight: 700;
+    line-height: 1.28;
+    padding-left: .75em;
+    border-left: .25em solid var(--src-stations);
+    font-size: clamp(1.05rem, 1.55vw, 1.75rem);
+    color: var(--ink);
+}
+
+.dark .field-note {
+    color: var(--gold);
+    border-left-color: var(--gold);
+}
+
+.gold .field-note {
+    color: var(--navy);
+    border-left-color: var(--navy);
+}
+
+.slide .reveal { justify-self: start; }
+.slide .answer { padding: .62em .88em; }
+.slide .answer:empty { display: none; }
+figure, blockquote, dl, dd { margin: 0; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+
+/* Code chips inside white surfaces on dark slides must stay dark navy */
+.slide code {
+    font-family: var(--code);
+    font-size: .92em;
+    padding: .06em .28em;
+    border-radius: .18em;
+    background: color-mix(in srgb, var(--navy) 9%, transparent);
+    color: var(--navy);
+}
+
+.slide.dark code {
+    background: color-mix(in srgb, var(--white) 14%, transparent);
+    color: var(--gold);
+}
+
+.slide.dark :is(.answer, .run, .white-card, .tile-built, .tile-trips, .tile-nan, .data-table) code,
+.slide.dark .run .output code,
+.slide.dark .run figcaption code {
+    background: color-mix(in srgb, var(--navy) 9%, transparent);
+    color: var(--navy);
+}
+
+.slide.gold code {
+    background: color-mix(in srgb, var(--navy) 13%, transparent);
+    color: var(--navy);
+}
+
+/* Override pipeline completed color in golden-hour so checks read crisp */
+.pipeline .done {
+    background: var(--src-stations);
+    color: var(--white);
+    border-color: var(--white);
+}
+
+/* ── Source tiles (reused across slides 2, 4, 9, 11, 12, 13, 16, 19, 27) ── */
+.src-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    font: 750 var(--tag)/1.15 var(--code);
+    padding: .24em .62em;
+    border-radius: .2rem;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+}
+
+.tile-trips {
+    background: var(--src-trips);
+    color: var(--src-trips-ink);
+    border: .12rem solid var(--navy);
+    border-radius: .22rem;
+}
+
+.tile-stations {
+    background: var(--src-stations);
+    color: var(--src-stations-ink);
+    border: .12rem solid var(--navy-900);
+    border-radius: .22rem;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 66%, .42rem 50%, 0 34%);
+    padding-left: .95em;
+}
+
+.tile-riders {
+    background: var(--src-riders);
+    color: var(--src-riders-ink);
+    border: .12rem solid var(--navy-900);
+    border-radius: .22rem 1.2rem 1.2rem .22rem;
+}
+
+.tile-built {
+    background: var(--src-built-bg);
+    color: var(--src-built-ink);
+    border: .14rem dashed var(--navy);
+    border-radius: .22rem;
+}
+
+.tile-nan {
+    background: var(--src-nan-bg);
+    color: var(--navy-900);
+    border: .12rem solid var(--navy);
+    border-radius: .22rem;
+}
+
+.tile-src {
+    display: block;
+    font: 750 clamp(.7rem, .86vw, .88rem)/1.1 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    opacity: .88;
+}
+
+/* ── Slide 1: Title slide ─────────────────────────────────────────────── */
+.title-slide .title-art {
+    width: 100%;
+    inset: 0;
+    mask-image: none;
+}
+
+.title-slide .title-art img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: right center;
+}
+
+.title-slide .content {
+    margin: 0 auto;
+    justify-content: center;
+    z-index: 2;
+}
+
+.slide.title-slide .content h1 {
+    max-width: 72%;
+    letter-spacing: -.048em;
+    line-height: 1.03;
+}
+
+.title-slide .content .lede {
+    max-width: 39%;
+    text-wrap: balance;
+}
+
+.title-slide .eyebrow { margin-top: auto; }
+.title-slide .pipeline { margin-top: auto; }
+.title-slide .pipeline li:not([aria-current]):not(.done) {
+    background-color: var(--navy);
+}
+
+/* ── Slide 2: Decision card + Five-file map ──────────────────────────── */
+.s02-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    gap: clamp(1rem, 2.5vw, 2.8rem);
+    align-items: center;
+}
+
+.s02-map-box {
+    background: var(--white);
+    border: .1rem solid var(--navy);
+    border-radius: .35rem;
+    padding: clamp(.5rem, .9vw, 1rem);
+    box-shadow: var(--lift);
+}
+
+.s02-map-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ── Slide 3: Three plain target rows ────────────────────────────────── */
+.target-rows {
+    display: grid;
+    gap: clamp(.85rem, 1.6vw, 1.65rem);
+    margin-block: clamp(.3rem, 1vw, 1rem);
+}
+
+.target-rows li {
+    display: grid;
+    grid-template-columns: clamp(4.6rem, 6.2vw, 6.4rem) 1fr;
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: center;
+    padding-bottom: clamp(.75rem, 1.3vw, 1.3rem);
+    border-bottom: .1rem solid var(--edge);
+}
+
+.target-rows li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.mono-tile {
+    display: grid;
+    place-items: center;
+    height: clamp(3.6rem, 5vw, 4.8rem);
+    font: 800 clamp(1.4rem, 2.2vw, 2.2rem)/1 var(--code);
+    border-radius: .28rem;
+    border: .14rem solid var(--navy);
+    box-shadow: .22rem .22rem 0 var(--navy);
+}
+
+.mono-tile.m1 { background: var(--src-trips); color: var(--src-trips-ink); }
+.mono-tile.m2 { background: var(--src-stations); color: var(--src-stations-ink); }
+.mono-tile.m3 { background: var(--src-riders); color: var(--src-riders-ink); }
+
+.target-rows p {
+    font-size: clamp(1.25rem, 2.05vw, 2.25rem);
+    line-height: 1.22;
+    font-weight: 600;
+}
+
+.target-rows strong {
+    font-weight: 850;
+    color: var(--navy);
+}
+
+/* ── Slide 4: Traced trip T20260001 on the dock rail ─────────────────── */
+.s04-stage {
+    display: grid;
+    gap: clamp(.65rem, 1.25vw, 1.25rem);
+}
+
+.record-card {
+    background: var(--white);
+    color: var(--navy);
+    border: .14rem solid var(--gold);
+    border-radius: .36rem;
+    padding: clamp(.7rem, 1.2vw, 1.25rem);
+    box-shadow: var(--lift);
+}
+
+.record-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .65rem;
+    padding-bottom: .45rem;
+    border-bottom: .1rem solid var(--edge);
+}
+
+.record-id {
+    font: 800 clamp(1.15rem, 1.75vw, 1.9rem)/1.1 var(--code);
+    color: var(--navy);
+}
+
+.record-fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(.4rem, .7vw, .75rem);
+}
+
+.r-field {
+    padding: .5rem .6rem;
+    display: grid;
+    gap: .2rem;
+    align-content: start;
+}
+
+.r-field .k {
+    font: 700 clamp(.72rem, .92vw, .92rem)/1.15 var(--code);
+    color: var(--navy);
+}
+
+.r-field .v {
+    font: 800 clamp(.92rem, 1.25vw, 1.32rem)/1.2 var(--code);
+    color: var(--navy-900);
+}
+
+.r-field.is-key {
+    box-shadow: inset 0 -.26rem 0 var(--navy);
+}
+
+.s04-rail-wrap {
+    background: color-mix(in srgb, var(--navy-900) 65%, transparent);
+    border: .1rem solid color-mix(in srgb, var(--gold) 35%, transparent);
+    border-radius: .35rem;
+    padding: clamp(.4rem, .8vw, .85rem);
+}
+
+.s04-rail-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.key-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.key-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .38rem .8rem;
+    border-radius: .24rem;
+    font-size: clamp(.92rem, 1.25vw, 1.28rem);
+    font-weight: 700;
+}
+
+.key-chip.st {
+    background: var(--src-stations);
+    color: var(--white);
+    border: .1rem solid color-mix(in srgb, var(--white) 40%, transparent);
+}
+
+.key-chip.rd {
+    background: var(--src-riders);
+    color: var(--white);
+    border: .1rem solid color-mix(in srgb, var(--white) 40%, transparent);
+}
+
+.term-line {
+    font-size: var(--reading);
+    line-height: 1.35;
+}
+
+.dark .term-line strong {
+    color: var(--gold);
+}
+
+/* ── Slide 5: Wide vs Long table ─────────────────────────────────────── */
+.s05-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) auto minmax(0, .74fr);
+    gap: clamp(.65rem, 1.4vw, 1.6rem);
+    align-items: start;
+}
+
+.s05-arrow {
+    align-self: center;
+    font-size: clamp(1.8rem, 3.2vw, 3.4rem);
+    font-weight: 800;
+    color: var(--src-stations);
+    line-height: 1;
+}
+
+.s05-panel {
+    display: grid;
+    gap: .55rem;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.s05-panel .data-table {
+    font-size: clamp(.82rem, 1.08vw, 1.14rem);
+}
+
+.s05-panel .data-table :is(th, td) {
+    padding: clamp(.36rem, .58vw, .64rem) clamp(.38rem, .62vw, .68rem);
+    white-space: nowrap;
+}
+
+.m-pill {
+    display: inline-block;
+    padding: .12em .42em;
+    border-radius: .2rem;
+    font-family: var(--code);
+    font-weight: 750;
+    color: var(--navy-900);
+}
+
+.m1 { background: #ffe3a3; }
+.m2 { background: #ffd08a; }
+.m3 { background: #e8d4c8; }
+.m4 { background: #d4e3f2; }
+.m5 { background: #c5dcf0; }
+.m6 { background: #dde5cf; }
+
+.data-table thead .m-pill {
+    color: var(--navy-900);
+}
+
+.dim-zero {
+    color: #6b7280;
+}
+
+.quiet-tag {
+    display: inline-block;
+    font-size: clamp(.88rem, 1.15vw, 1.15rem);
+    font-weight: 700;
+    color: var(--src-stations);
+    background: var(--white);
+    border: .1rem dashed var(--src-stations);
+    border-radius: .22rem;
+    padding: .3rem .65rem;
+    justify-self: start;
+}
+
+.table-cap {
+    font-size: clamp(.95rem, 1.3vw, 1.32rem);
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+/* ── Slide 6: Check 1 (melt shape) ───────────────────────────────────── */
+.s06-layout {
+    display: grid;
+    gap: clamp(.65rem, 1.2vw, 1.2rem);
+}
+
+.s06-run .code {
+    font-size: clamp(.95rem, 1.38vw, 1.48rem);
+    line-height: 1.42;
+}
+
+.s06-reveal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    gap: clamp(.9rem, 1.8vw, 1.8rem);
+    align-items: center;
+}
+
+.s06-out {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-bottom: .45rem;
+}
+
+.out-badge {
+    display: inline-block;
+    font: 800 clamp(1.05rem, 1.5vw, 1.55rem)/1.2 var(--code);
+    background: var(--navy);
+    color: var(--gold);
+    padding: .25em .65em;
+    border-radius: .22rem;
+}
+
+.melt-grid-fig {
+    background: var(--canvas);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .65rem .8rem;
+    display: grid;
+    gap: .4rem;
+    justify-items: center;
+}
+
+.melt-grid-fig svg {
+    display: block;
+    width: 100%;
+    max-width: 17rem;
+    height: auto;
+}
+
+.melt-grid-fig p {
+    font: 750 clamp(.85rem, 1.1vw, 1.08rem)/1.2 var(--code);
+    color: var(--navy);
+    text-align: center;
+}
+
+/* ── Slide 7: pivot() vs pivot_table() ───────────────────────────────── */
+.s07-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+}
+
+.s07-card {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .34rem;
+    padding: clamp(.8rem, 1.35vw, 1.4rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .7rem;
+    align-content: start;
+}
+
+.s07-card h3 {
+    font-size: clamp(1.2rem, 1.8vw, 1.9rem);
+    color: var(--navy);
+    margin: 0;
+}
+
+.s07-card p {
+    font-size: clamp(.98rem, 1.32vw, 1.36rem);
+    line-height: 1.32;
+}
+
+.s07-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.err-line {
+    font: 700 clamp(.84rem, 1.08vw, 1.08rem)/1.3 var(--code);
+    color: var(--danger);
+    background: #fdf2f0;
+    border-left: .28rem solid var(--danger);
+    padding: .45rem .7rem;
+    border-radius: .18rem;
+}
+
+/* ── Slide 8: concat + cross-check ───────────────────────────────────── */
+.s08-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr);
+    gap: clamp(1rem, 2vw, 2.2rem);
+    align-items: center;
+}
+
+.s08-run .code {
+    font-size: clamp(.92rem, 1.28vw, 1.36rem);
+    line-height: 1.42;
+}
+
+.s08-run .output {
+    font-size: clamp(.95rem, 1.35vw, 1.45rem);
+}
+
+.s08-blocks {
+    background: color-mix(in srgb, var(--navy-900) 60%, transparent);
+    border: .1rem solid color-mix(in srgb, var(--gold) 35%, transparent);
+    border-radius: .34rem;
+    padding: .65rem;
+}
+
+.s08-blocks svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s08-ev {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+    gap: clamp(.9rem, 2vw, 2rem);
+    align-items: center;
+    padding: .7rem 1rem;
+    background: color-mix(in srgb, var(--white) 8%, transparent);
+    border-radius: .28rem;
+    border-left: .28rem solid var(--gold);
+}
+
+.s08-ev .ev-k {
+    display: block;
+    font: 750 var(--tag)/1.15 var(--code);
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .2rem;
+}
+
+.s08-ev p {
+    font-size: clamp(1.05rem, 1.45vw, 1.52rem);
+    line-height: 1.28;
+    font-weight: 650;
+}
+
+/* ── Slide 9: merge with validate & indicator + dock rail ────────────── */
+.s09-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, .66fr);
+    gap: clamp(.9rem, 1.8vw, 2rem);
+    align-items: stretch;
+}
+
+.s09-run .code {
+    font-size: clamp(.92rem, 1.25vw, 1.32rem);
+    line-height: 1.4;
+}
+
+.s09-side {
+    display: grid;
+    gap: .55rem;
+    align-content: space-between;
+}
+
+.merge-counts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+}
+
+.mc-box {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .5rem .45rem;
+    text-align: center;
+    box-shadow: var(--lift);
+}
+
+.mc-box span {
+    display: block;
+    font: 700 clamp(.74rem, .92vw, .92rem)/1.2 var(--code);
+    color: var(--navy);
+}
+
+.mc-box strong {
+    display: block;
+    font: 850 clamp(1.25rem, 1.9vw, 2rem)/1.15 var(--code);
+    color: var(--navy);
+    margin-top: .15rem;
+}
+
+.mc-box.warn {
+    background: var(--src-trips);
+    border-color: var(--navy);
+}
+
+.mc-box.warn strong {
+    color: var(--src-stations);
+}
+
+.callout-pair {
+    display: grid;
+    gap: .45rem;
+}
+
+.callout-item {
+    background: var(--white);
+    border-left: .28rem solid var(--navy);
+    padding: .45rem .65rem;
+    border-radius: .2rem;
+    font-size: clamp(.9rem, 1.18vw, 1.22rem);
+    line-height: 1.28;
+}
+
+.s09-rail {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: .34rem;
+    padding: .65rem .95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    border-bottom: .35rem solid var(--src-riders);
+}
+
+.rail-slot-tag {
+    font: 800 clamp(.8rem, 1vw, 1rem)/1.15 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--gold);
+    margin-right: .35rem;
+}
+
+.rail-tile {
+    padding: .35rem .7rem;
+    display: inline-grid;
+    gap: .1rem;
+    font-family: var(--code);
+}
+
+.rail-tile small {
+    font-size: clamp(.68rem, .84vw, .84rem);
+    font-weight: 700;
+    opacity: .88;
+}
+
+.rail-tile strong {
+    font-size: clamp(.92rem, 1.22vw, 1.26rem);
+    font-weight: 850;
+}
+
+.rail-lock {
+    font: 800 clamp(.82rem, 1.05vw, 1.05rem)/1 var(--code);
+    color: var(--gold);
+    padding: .2rem .45rem;
+    border: .1rem solid var(--gold);
+    border-radius: .2rem;
+}
+
+/* ── Slide 10: Closed stations evidence ──────────────────────────────── */
+.s10-split {
+    display: grid;
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+    gap: clamp(1rem, 2.2vw, 2.5rem);
+    align-items: center;
+}
+
+.s10-split .print-frame {
+    --art-height: none;
+    width: min(100%, 38vh);
+    justify-self: center;
+}
+
+.s10-right {
+    display: grid;
+    gap: clamp(.65rem, 1.15vw, 1.2rem);
+}
+
+.s10-claim {
+    font-size: clamp(1.25rem, 1.9vw, 2rem);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.s10-ev-line {
+    font-size: clamp(1rem, 1.32vw, 1.38rem);
+    color: var(--gold);
+    font-weight: 650;
+}
+
+.s10-table {
+    font-size: clamp(.86rem, 1.15vw, 1.18rem);
+}
+
+.s10-table :is(th, td) {
+    padding: .42rem .55rem;
+}
+
+.s10-table .sum-col {
+    background: var(--gold);
+    color: var(--navy-900);
+    font-weight: 850;
+}
+
+/* ── Slide 11: Check 2 (left vs inner rails) ─────────────────────────── */
+.s11-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: start;
+}
+
+.s11-qs {
+    display: grid;
+    gap: .5rem;
+}
+
+.s11-q {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .55rem .8rem;
+    font-size: clamp(1rem, 1.36vw, 1.42rem);
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.s11-rails {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: .34rem;
+    padding: clamp(.75rem, 1.25vw, 1.3rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .85rem;
+}
+
+.rail-bar-group {
+    display: grid;
+    gap: .32rem;
+}
+
+.rail-bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    font: 800 clamp(.92rem, 1.22vw, 1.24rem)/1.2 var(--code);
+    color: var(--navy);
+}
+
+.rail-q-badge {
+    display: none;
+    background: var(--navy);
+    color: var(--gold);
+    padding: .1em .5em;
+    border-radius: .2rem;
+    font-size: .92em;
+}
+
+.s11:has(.answer.show) .rail-q-badge {
+    display: inline-block;
+}
+
+.rail-track {
+    display: flex;
+    height: clamp(2.4rem, 3.6vw, 3.4rem);
+    border: .14rem solid var(--navy);
+    border-radius: .22rem;
+    overflow: hidden;
+    font: 800 clamp(.82rem, 1.08vw, 1.1rem)/1 var(--code);
+}
+
+.rail-solid {
+    width: 69.89%;
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+}
+
+.rail-nan {
+    width: 30.11%;
+    background: var(--src-nan-bg);
+    color: var(--navy-900);
+    border-left: .12rem solid var(--navy);
+    display: grid;
+    place-items: center;
+}
+
+.rail-empty {
+    width: 30.11%;
+    background: #ffffff;
+    color: var(--src-stations);
+    border-left: .14rem dashed var(--src-stations);
+    display: grid;
+    place-items: center;
+}
+
+.rail-scale {
+    display: flex;
+    justify-content: space-between;
+    font: 700 clamp(.8rem, 1vw, 1rem)/1 var(--code);
+    color: var(--navy);
+    border-top: .1rem solid var(--edge);
+    padding-top: .35rem;
+}
+
+/* ── Slide 12: Check 3 (duplicate key 3,650) ─────────────────────────── */
+.s12-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(.9rem, 2vw, 2.2rem);
+    align-items: center;
+}
+
+.s12-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.s12-pill {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: .26rem;
+    padding: .35rem .85rem;
+    font: 850 clamp(1.1rem, 1.55vw, 1.65rem)/1.15 var(--code);
+    color: var(--navy);
+}
+
+.s12-diagram {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: .34rem;
+    padding: .65rem;
+    box-shadow: var(--lift);
+}
+
+.s12-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s12-diagram .reveal-only { display: none; }
+.s12:has(.answer.show) .s12-diagram .reveal-only { display: inline; }
+.s12:has(.answer.show) .s12-diagram .before-only { display: none; }
+
+.s12-ans-stack {
+    display: grid;
+    gap: .5rem;
+}
+
+/* ── Slide 13: One station table, two roles ──────────────────────────── */
+.s13 .lede code {
+    white-space: nowrap;
+}
+
+.s13-rail-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+    gap: clamp(.5rem, 1vw, 1.1rem);
+    align-items: stretch;
+    padding: clamp(.8rem, 1.3vw, 1.35rem);
+    background: var(--navy);
+    border-radius: .36rem;
+    border-bottom: .4rem solid var(--src-riders);
+    box-shadow: var(--lift);
+}
+
+.s13-conn {
+    align-self: center;
+    font: 800 clamp(1.2rem, 2vw, 2.1rem)/1 var(--code);
+    color: var(--gold);
+}
+
+.s13-card {
+    padding: .75rem .9rem;
+    display: grid;
+    gap: .4rem;
+    align-content: start;
+}
+
+.s13-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+    font: 800 clamp(.85rem, 1.08vw, 1.1rem)/1.15 var(--code);
+}
+
+.role-badge {
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: .15em .5em;
+    border-radius: .18rem;
+    text-transform: uppercase;
+    font-size: .88em;
+}
+
+.s13-kv {
+    display: grid;
+    gap: .28rem;
+    font: 700 clamp(.88rem, 1.18vw, 1.22rem)/1.25 var(--code);
+}
+
+.s13-flow {
+    background: var(--white);
+    border-left: .28rem solid var(--navy);
+    padding: .55rem .9rem;
+    border-radius: .22rem;
+    font-size: clamp(1rem, 1.36vw, 1.42rem);
+    font-weight: 650;
+}
+
+/* ── Slide 14: Try It Yourself 5.2 ───────────────────────────────────── */
+.tiy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: clamp(.9rem, 1.8vw, 2rem);
+    align-items: start;
+}
+
+.tiy-steps {
+    display: grid;
+    gap: .7rem;
+}
+
+.tiy-steps li {
+    display: grid;
+    grid-template-columns: clamp(4.8rem, 6.2vw, 6.2rem) 1fr;
+    gap: .75rem;
+    align-items: start;
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .65rem .85rem;
+    box-shadow: var(--lift);
+}
+
+.time-chip {
+    background: var(--gold);
+    color: var(--navy-900);
+    border: .1rem solid var(--navy);
+    border-radius: .22rem;
+    text-align: center;
+    padding: .25rem .35rem;
+    font: 800 clamp(.84rem, 1.05vw, 1.06rem)/1.2 var(--code);
+}
+
+.tiy-steps p {
+    font-size: clamp(.98rem, 1.32vw, 1.36rem);
+    line-height: 1.32;
+}
+
+.nb-mock {
+    display: grid;
+    gap: .7rem;
+}
+
+.nb-cell {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .3rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+
+.nb-bar {
+    background: var(--navy);
+    color: var(--gold);
+    font: 750 clamp(.78rem, .98vw, .98rem)/1.2 var(--code);
+    padding: .35rem .75rem;
+}
+
+.nb-cell pre.code {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: .75rem .9rem;
+    font-size: clamp(.82rem, 1.25vw, 1.4rem);
+    background: var(--navy-900);
+    color: var(--white);
+    white-space: pre;
+}
+
+.nb-empty {
+    min-height: 5.5rem;
+    padding: .75rem .9rem;
+    background: #ffffff;
+    font: 600 clamp(.9rem, 1.15vw, 1.15rem)/1.3 var(--code);
+    color: #5b6778;
+    border-left: .28rem solid var(--src-riders);
+}
+
+/* ── Slide 15: Documentation sentence frame ──────────────────────────── */
+.s15-model {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.65rem, 1.2vw, 1.2rem);
+}
+
+.s15-part {
+    border-radius: .32rem;
+    padding: clamp(.8rem, 1.3vw, 1.35rem);
+    display: grid;
+    gap: .45rem;
+    align-content: start;
+}
+
+.s15-part .part-label {
+    font: 800 var(--tag)/1.1 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.s15-part .part-text {
+    font-size: clamp(1.2rem, 1.85vw, 1.98rem);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.s15-part.p-join {
+    background: var(--src-trips);
+    color: var(--navy-900);
+}
+
+.s15-part.p-rows {
+    background: var(--src-riders);
+    color: var(--white);
+}
+
+.s15-part.p-gap {
+    background: var(--src-stations);
+    color: var(--white);
+}
+
+.s15-part.p-join code {
+    background: color-mix(in srgb, var(--navy) 14%, transparent);
+    color: var(--navy-900);
+}
+
+.s15-frame {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.65rem, 1.2vw, 1.2rem);
+}
+
+.s15-slot {
+    border-radius: .26rem;
+    padding: .55rem .85rem;
+    font: 750 clamp(.98rem, 1.32vw, 1.38rem)/1.25 var(--code);
+    border: .14rem dashed;
+}
+
+.s15-slot.p-join { border-color: var(--gold); color: var(--gold); }
+.s15-slot.p-rows { border-color: #86a8d1; color: #e3ecf5; }
+.s15-slot.p-gap { border-color: #ffe3a3; color: #fff0cf; }
+
+/* ── Slide 16: Meeting 2 retrieval (3 reveals + T20260001 row) ─────────── */
+.s16-list {
+    display: grid;
+    gap: .55rem;
+}
+
+.s16-item {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .55rem .85rem;
+    box-shadow: var(--lift);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .45rem .9rem;
+    align-items: center;
+}
+
+.s16-item > p {
+    font-size: clamp(.98rem, 1.32vw, 1.38rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.s16-item .reveal {
+    min-height: 2.3rem;
+    padding: .3rem .75rem;
+    font-size: clamp(.86rem, 1.1vw, 1.12rem);
+}
+
+.s16-item .answer {
+    grid-column: 1 / -1;
+    padding: .42rem .75rem;
+    font-size: clamp(.92rem, 1.22vw, 1.28rem);
+    background: var(--canvas);
+    border-left: .24rem solid var(--src-stations);
+}
+
+.row-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .45rem;
+    padding: .55rem .75rem;
+    background: var(--navy);
+    border-radius: .3rem;
+    border-bottom: .3rem solid var(--src-riders);
+}
+
+.row-strip-id {
+    align-self: center;
+    font: 800 clamp(.88rem, 1.12vw, 1.14rem)/1.1 var(--code);
+    color: var(--gold);
+    margin-right: .35rem;
+}
+
+/* ── Slide 17: Check 4 (weekend bait chart) ──────────────────────────── */
+.s17-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: start;
+}
+
+.chart-card {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: .34rem;
+    padding: clamp(.65rem, 1.1vw, 1.15rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .45rem;
+}
+
+.chart-title {
+    font: 800 clamp(.92rem, 1.2vw, 1.24rem)/1.2 var(--code);
+    color: var(--navy);
+}
+
+.chart-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s17 .day-count { display: none; }
+.s17:has(.answer.show) .day-count { display: inline; }
+
+/* ── Slide 18: Per day, weekends run heavier ─────────────────────────── */
+.s18-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: clamp(.9rem, 1.8vw, 2rem);
+    align-items: center;
+}
+
+.s18-run .code {
+    font-size: clamp(.86rem, 1.16vw, 1.24rem);
+    line-height: 1.38;
+}
+
+.s18-run .output {
+    font-size: clamp(.88rem, 1.22vw, 1.3rem);
+    padding-block: .55rem;
+}
+
+.s18-flip {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .34rem;
+    padding: .65rem .8rem;
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .35rem;
+}
+
+.s18-flip svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s18-cap {
+    font: 750 clamp(.9rem, 1.18vw, 1.2rem)/1.2 var(--code);
+    color: var(--src-stations);
+    text-align: center;
+}
+
+.s18-rewrite {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: .65rem .9rem;
+    align-items: center;
+    background: var(--white);
+    border: .1rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .55rem .85rem;
+    font-size: clamp(.92rem, 1.22vw, 1.28rem);
+    line-height: 1.28;
+}
+
+.s18-rewrite .old-q {
+    color: var(--src-stations);
+    font-weight: 700;
+}
+
+.s18-rewrite .rw-arr {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.2em;
+}
+
+.s18-rewrite .new-q {
+    font-weight: 750;
+    color: var(--navy);
+}
+
+/* ── Slide 19: transform() vs aggregate ──────────────────────────────── */
+.s19-top {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: clamp(.75rem, 1.4vw, 1.6rem);
+    align-items: start;
+}
+
+.s19-run {
+    --gutter: clamp(4.4rem, 6vw, 7rem);
+}
+
+.s19-run .code {
+    font-size: clamp(.76rem, .95vw, 1.06rem);
+    line-height: 1.42;
+}
+
+.s19-flow {
+    display: grid;
+    grid-template-columns: minmax(0, .44fr) auto minmax(0, 1fr);
+    gap: .45rem;
+    align-items: center;
+}
+
+.s19-box {
+    background: var(--white);
+    color: var(--navy);
+    border-radius: .3rem;
+    padding: .55rem .65rem;
+    display: grid;
+    gap: .4rem;
+    box-shadow: var(--lift);
+}
+
+.s19-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .4rem;
+    font: 800 clamp(.78rem, .98vw, 1rem)/1.15 var(--code);
+    color: var(--navy);
+    border-bottom: .1rem solid var(--edge);
+    padding-bottom: .3rem;
+}
+
+.s19-box-head span:last-child {
+    color: var(--src-stations);
+}
+
+.s19-mini {
+    width: 100%;
+    border-collapse: collapse;
+    font: 700 clamp(.74rem, .92vw, .98rem)/1.25 var(--code);
+    font-variant-numeric: tabular-nums;
+}
+
+.s19-mini th, .s19-mini td {
+    padding: .28rem .28rem;
+    border-bottom: .06rem solid var(--edge);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.s19-mini tr > :first-child { text-align: left; }
+.s19-mini thead th { color: var(--src-riders); font-size: .88em; }
+.s19-mini .focus-row { background: var(--canvas); font-weight: 850; }
+
+.built-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .12rem .42rem;
+    font-weight: 850;
+}
+
+.built-chip small {
+    font-size: .72em;
+    text-transform: uppercase;
+    color: var(--src-riders);
+}
+
+.s19-arrow {
+    font-size: clamp(1.4rem, 2.2vw, 2.3rem);
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.s19-lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.s19-line-card {
+    background: color-mix(in srgb, var(--white) 9%, transparent);
+    border-left: .25rem solid var(--gold);
+    border-radius: .22rem;
+    padding: .5rem .8rem;
+    font-size: clamp(.95rem, 1.26vw, 1.32rem);
+    line-height: 1.28;
+}
+
+.s19-line-card strong { color: var(--gold); }
+
+.s19-small {
+    font-size: clamp(.88rem, 1.12vw, 1.14rem);
+    color: #e3ecf5;
+}
+
+/* ── Slide 20: cut() vs qcut() ───────────────────────────────────────── */
+.s20-band {
+    margin: 0;
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .3rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+
+.s20-band img {
+    display: block;
+    width: 100%;
+    max-height: 19vh;
+    object-fit: contain;
+    background: #fff0cf;
+}
+
+.s20-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.9rem, 1.8vw, 2rem);
+}
+
+.s20-card {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .3rem;
+    padding: .65rem .85rem;
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .4rem;
+}
+
+.s20-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.s20-head h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.48vw, 1.56rem);
+    color: var(--navy);
+}
+
+.s20-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s20-card p {
+    font-size: clamp(.9rem, 1.18vw, 1.22rem);
+    line-height: 1.26;
+}
+
+/* ── Slide 21: Check 5 (pd.cut boundary NaN) ─────────────────────────── */
+.s21-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    gap: clamp(.85rem, 1.6vw, 1.8rem);
+    align-items: center;
+}
+
+.s21-run {
+    --gutter: clamp(4.8rem, 6.4vw, 7.4rem);
+}
+
+.s21-run .code {
+    font-size: clamp(.82rem, 1.04vw, 1.12rem);
+    line-height: 1.4;
+}
+
+.s21-line-box {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: .32rem;
+    padding: .6rem .75rem;
+    box-shadow: var(--lift);
+}
+
+.s21-line-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s21 .reveal-only { display: none; }
+.s21:has(.answer.show) .reveal-only { display: inline; }
+
+.s21-ans {
+    display: grid;
+    gap: .38rem;
+    font-size: clamp(.92rem, 1.22vw, 1.28rem);
+}
+
+.s21-map-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.map-chip {
+    font: 800 clamp(.84rem, 1.08vw, 1.1rem)/1.2 var(--code);
+    padding: .2rem .55rem;
+    border-radius: .2rem;
+    background: var(--canvas);
+    border: .1rem solid var(--navy);
+    color: var(--navy);
+}
+
+.map-chip.nan {
+    background: var(--src-nan-bg);
+    border-color: var(--danger);
+    color: var(--navy-900);
+}
+
+/* ── Slide 22: Ordinal vs One-hot encoding ───────────────────────────── */
+.s22-qbar {
+    background: var(--navy);
+    color: var(--gold);
+    padding: .5rem 1.1rem;
+    border-radius: .28rem;
+    font-size: clamp(1.1rem, 1.55vw, 1.65rem);
+    font-weight: 800;
+    text-align: center;
+    justify-self: center;
+}
+
+.s22-fork {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.9rem, 2vw, 2.2rem);
+}
+
+.s22-branch {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .34rem;
+    padding: clamp(.7rem, 1.2vw, 1.25rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .55rem;
+    align-content: start;
+}
+
+.branch-tag {
+    display: inline-block;
+    justify-self: start;
+    padding: .18rem .65rem;
+    border-radius: .2rem;
+    font: 800 var(--tag)/1.2 var(--code);
+    text-transform: uppercase;
+}
+
+.branch-tag.yes { background: var(--src-trips); color: var(--navy-900); border: .1rem solid var(--navy); }
+.branch-tag.no { background: var(--src-riders); color: var(--white); }
+
+.s22-branch p {
+    font-size: clamp(.92rem, 1.22vw, 1.26rem);
+    line-height: 1.28;
+}
+
+.s22-code {
+    margin: 0;
+    padding: .5rem .7rem;
+    background: var(--navy-900);
+    color: var(--white);
+    border-radius: .22rem;
+    font: 600 clamp(.8rem, 1.16vw, 1.3rem)/1.35 var(--code);
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.s22-vis {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: .65rem;
+    padding: .45rem .5rem;
+    background: var(--canvas);
+    border-radius: .24rem;
+    min-height: 6.2rem;
+}
+
+.step-blk {
+    width: 6.2rem;
+    border: .12rem solid var(--navy);
+    border-radius: .2rem .2rem 0 0;
+    background: var(--white);
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font: 800 clamp(.8rem, 1vw, 1rem)/1.15 var(--code);
+    text-align: center;
+    padding: .25rem;
+}
+
+.step-blk.s1 { height: 3.1rem; }
+.step-blk.s2 { height: 4.2rem; background: var(--gold); box-shadow: inset 0 -.2rem var(--navy); }
+.step-blk.s3 { height: 5.3rem; }
+
+.switches {
+    align-items: center;
+}
+
+.sw-tile {
+    display: grid;
+    gap: .28rem;
+    justify-items: center;
+    padding: .45rem .85rem;
+    border: .12rem solid var(--navy);
+    border-radius: .26rem;
+    background: var(--white);
+    font: 750 clamp(.8rem, 1vw, 1rem)/1.15 var(--code);
+}
+
+.sw-pill {
+    display: inline-block;
+    padding: .16rem .65rem;
+    border-radius: 999px;
+    font-weight: 850;
+}
+
+.sw-pill.on { background: var(--gold); color: var(--navy-900); border: .1rem solid var(--navy); }
+.sw-pill.off { background: #e4e8ee; color: #364152; border: .1rem solid #86a8d1; }
+
+.s22-term {
+    padding-top: .35rem;
+    border-top: .08rem solid var(--edge);
+    color: var(--navy);
+}
+
+/* ── Slide 23: Three rulers ──────────────────────────────────────────── */
+.s23-stage {
+    background: color-mix(in srgb, var(--navy-900) 62%, transparent);
+    border: .12rem solid color-mix(in srgb, var(--gold) 38%, transparent);
+    border-radius: .36rem;
+    padding: clamp(.6rem, 1vw, 1.1rem);
+}
+
+.s23-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s23-notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.s23-card {
+    background: color-mix(in srgb, var(--white) 9%, transparent);
+    border-top: .24rem solid var(--gold);
+    border-radius: .24rem;
+    padding: .55rem .8rem;
+    font-size: clamp(.94rem, 1.24vw, 1.3rem);
+    line-height: 1.28;
+}
+
+.s23-card strong { color: var(--gold); }
+
+/* ── Slide 24: Method chain + vertical rail ──────────────────────────── */
+.s24-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, .52fr);
+    gap: clamp(.8rem, 1.6vw, 1.8rem);
+    align-items: stretch;
+}
+
+.s24-run .code {
+    font-size: clamp(.82rem, 1.08vw, 1.18rem);
+    line-height: 1.5;
+}
+
+.s24-run .output {
+    font-size: clamp(.88rem, 1.18vw, 1.26rem);
+    padding-block: .55rem;
+}
+
+.s24-rail {
+    position: relative;
+    display: grid;
+    gap: .45rem;
+    align-content: space-between;
+    padding-left: 1.1rem;
+    border-left: .22rem solid var(--navy);
+}
+
+.s24-step {
+    position: relative;
+    background: var(--white);
+    border: .1rem solid var(--navy);
+    border-radius: .24rem;
+    padding: .42rem .7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    box-shadow: var(--lift);
+}
+
+.s24-step::before {
+    content: "";
+    position: absolute;
+    left: -1.48rem;
+    width: .62rem;
+    height: .62rem;
+    border-radius: 50%;
+    background: var(--navy);
+    border: .12rem solid var(--canvas);
+}
+
+.s24-step span {
+    font-size: clamp(.88rem, 1.14vw, 1.18rem);
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.s24-step strong {
+    font: 800 clamp(.9rem, 1.18vw, 1.22rem)/1 var(--code);
+    color: var(--src-riders);
+}
+
+.s24-step.focus {
+    background: var(--gold);
+    border-width: .14rem;
+}
+
+.s24-step.focus::before {
+    background: var(--src-stations);
+}
+
+.s24-step.focus strong {
+    color: var(--src-stations);
+}
+
+/* ── Slide 25: Try It Yourself 5.4 (swap tiles) ──────────────────────── */
+.swap-box {
+    background: var(--navy-900);
+    padding: .75rem .85rem;
+    display: grid;
+    gap: .45rem;
+}
+
+.swap-head {
+    font: 700 clamp(.8rem, 1.02vw, 1.06rem)/1.2 var(--code);
+    color: #bcd0e6;
+}
+
+.swap-tile {
+    background: #102a49;
+    border: .12rem dashed var(--gold);
+    border-radius: .24rem;
+    padding: .45rem .65rem;
+    color: var(--white);
+    font: 650 clamp(.78rem, 1.02vw, 1.08rem)/1.3 var(--code);
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.swap-tile.t2 {
+    border-color: #86a8d1;
+}
+
+.swap-arrow {
+    justify-self: center;
+    font: 800 1.35rem/1 var(--code);
+    color: var(--gold);
+}
+
+.extra-box {
+    background: var(--white);
+    border-left: .28rem solid var(--src-stations);
+    border-radius: .22rem;
+    padding: .55rem .85rem;
+    font-size: clamp(.94rem, 1.24vw, 1.28rem);
+    line-height: 1.28;
+}
+
+/* ── Slide 26: Skills Lab 5A ─────────────────────────────────────────── */
+.s26-pipe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, .96fr);
+    gap: clamp(.4rem, .8vw, .85rem);
+    align-items: stretch;
+}
+
+.s26-arr {
+    align-self: center;
+    font: 800 clamp(1.3rem, 2vw, 2.2rem)/1 var(--code);
+    color: var(--gold);
+}
+
+.s26-card {
+    background: var(--white);
+    color: var(--navy);
+    border-top: .34rem solid var(--gold);
+    border-radius: .3rem;
+    padding: clamp(.7rem, 1.15vw, 1.2rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .45rem;
+    align-content: start;
+}
+
+.s26-card h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.45vw, 1.52rem);
+    color: var(--navy);
+}
+
+.s26-card p {
+    font-size: clamp(.9rem, 1.18vw, 1.24rem);
+    line-height: 1.3;
+}
+
+.s26-out {
+    background: var(--gold);
+    color: var(--navy-900);
+    border: .14rem solid var(--white);
+    border-radius: .3rem;
+    padding: .75rem .7rem;
+    display: grid;
+    gap: .4rem;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.s26-out svg {
+    width: 3.1rem;
+    height: 3.1rem;
+}
+
+.slide.dark .s26-out code {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: clamp(.72rem, .86vw, .9rem);
+    padding: .24em .48em;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.s26-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+}
+
+.submit-chip {
+    background: var(--white);
+    color: var(--navy);
+    border: .14rem solid var(--gold);
+    border-radius: .24rem;
+    padding: .35rem .8rem;
+    font: 800 clamp(.88rem, 1.15vw, 1.18rem)/1.2 var(--code);
+}
+
+/* ── Slide 27: Closing slide (finished dock rail) ────────────────────── */
+.s27-rail {
+    background: var(--navy);
+    border-radius: .34rem;
+    padding: .65rem .8rem;
+    border-bottom: .35rem solid var(--src-riders);
+    display: grid;
+    gap: .45rem;
+}
+
+.s27-rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font: 800 clamp(.84rem, 1.08vw, 1.1rem)/1.1 var(--code);
+    color: var(--gold);
+}
+
+.s27-tiles {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: .36rem;
+}
+
+.s27-tile {
+    padding: .34rem .4rem;
+    display: grid;
+    gap: .12rem;
+    align-content: space-between;
+    font-family: var(--code);
+}
+
+.s27-tile small {
+    font-size: clamp(.62rem, .74vw, .76rem);
+    font-weight: 700;
+    opacity: .9;
+}
+
+.s27-tile b {
+    font-size: clamp(.72rem, .88vw, .9rem);
+    font-weight: 750;
+}
+
+.s27-tile strong {
+    font-size: clamp(.86rem, 1.1vw, 1.15rem);
+    font-weight: 850;
+}
+
+.s27-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.s27-card {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .55rem .85rem;
+    font-size: clamp(.94rem, 1.24vw, 1.3rem);
+    line-height: 1.28;
+}
+
+.s27-exit {
+    background: var(--gold);
+    color: var(--navy-900);
+    border: .14rem solid var(--navy);
+    border-radius: .28rem;
+    padding: .5rem .9rem;
+    font-size: clamp(.96rem, 1.28vw, 1.34rem);
+    font-weight: 750;
+}
+
+/* ── Responsive rules (phone <= 760px) ───────────────────────────────── */
+@media (max-width: 760px) {
+    .slide {
+        padding-bottom: 5.5rem;
+    }
+
+    .slide.title-slide .content h1,
+    .title-slide .content .lede {
+        max-width: none;
+    }
+
+    /* Arrow buttons and the progress bar scroll with the page. */
+    body { position: relative; }
+    .nav, .progress { position: absolute; }
+
+    /* The cover art gets its own space under the title. */
+    .slide.title-slide.active {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 1.15rem;
+    }
+    .title-slide .content { display: contents; }
+    .title-slide .content > :is(h1, p, ol, div) { margin: 0; }
+    .title-slide .title-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 15rem;
+        opacity: 1;
+        mask-image: none;
+        order: 3;
+    }
+    .title-slide .title-art img { object-position: 84% center; }
+    .title-slide .pipeline { order: 4; }
+
+    .s10-table { font-size: .74rem; }
+    .s10-table :is(th, td) {
+        padding: .4rem .18rem;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+    .s10-table .sum-col { padding-inline: .3rem; }
+    .s11-rails .rail-empty { font-size: .62rem; white-space: nowrap; }
+
+    .s02-grid,
+    .s05-compare,
+    .s06-reveal-grid,
+    .s07-cols,
+    .s08-top,
+    .s08-ev,
+    .s09-top,
+    .s10-split,
+    .s11-grid,
+    .s12-top,
+    .s13-rail-row,
+    .tiy-grid,
+    .s15-model,
+    .s15-frame,
+    .s17-grid,
+    .s18-top,
+    .s18-rewrite,
+    .s19-top,
+    .s19-flow,
+    .s19-lines,
+    .s20-cols,
+    .s21-top,
+    .s22-fork,
+    .s23-notes,
+    .s24-grid,
+    .s26-pipe,
+    .s27-answers {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .s27-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .slide.dark .wide-art::after {
+        color: var(--gold);
+    }
+
+    .s05-arrow,
+    .s13-conn,
+    .s19-arrow,
+    .s26-arr,
+    .s18-rewrite .rw-arr {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    .s16-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .target-rows li {
+        grid-template-columns: 4.2rem 1fr;
+    }
+
+    .nb-cell pre.code,
+    .s22-code,
+    .swap-tile {
+        white-space: pre-wrap;
+    }
+}
+
+.halo { paint-order: stroke; stroke: #001f42; stroke-width: 7px; }
