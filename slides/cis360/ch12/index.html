@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 12 classroom presentation: Delivering Data-Driven Presentations.">
+  <meta name="theme-color" content="#7C3626">
+  <title>CIS360: Delivering Data-Driven Presentations</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%237c3626'/%3E%3Cpath d='M12 32 C12 20 26 20 32 32 C38 44 52 44 52 32 C52 20 38 20 32 32 C26 44 12 44 12 32 Z' fill='none' stroke='%23ece6d6' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffd573' stroke='%235e2a1d' stroke-width='3'/%3E%3Ccircle cx='28' cy='32' r='2.4' fill='%235e2a1d'/%3E%3Ccircle cx='36' cy='32' r='2.4' fill='%235e2a1d'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Delivering Data-Driven Presentations" data-course="cis360"
+  data-chapter="ch12" data-palette="canyon-sand">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide slide-01" data-notes="Your analysis is finished. It's correct, and nobody has acted on it. A board of directors has a decision to make, and what they get is your deck. You're not there to explain a confusing slide. So everything you'd say has to be written down, and every question they'd ask needs an answer waiting. That's this chapter, and it's your capstone too.&#10;&#10;Time: 0-2 minutes.&#10;Visual credit: generated illustration.">
+      <div class="title-art"><img src="assets/title-board-table.png" alt="A long empty boardroom table with a string-tied packet waiting at every chair."></div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 12</div>
+        <h1>Delivering Data-Driven Presentations</h1>
+        <p class="lede">You won't be in the room. Will the board still act on your work?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li class="done">Tell</li><li aria-current="step">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide step-1 slide-02" data-notes="Three jobs, in the order you'll do them. The first one happens with no slides open. The second one is the one people skip, because it means doubting your own best slide. The third is the part that travels without you. You've done the analysis part of this all semester, so today's work is about getting a decision out of it.&#10;&#10;Time: 2-4 minutes.">
+      <div class="brand">CIS360 · Chapter 12</div>
+      <div class="content">
+        <h2>Structure it, test it, package it</h2>
+        <ol class="s02-lanes">
+          <li class="lane-card lane-struct">
+            <div class="lane-head"><strong>Structure.</strong><span class="lane-tab">Objective 12.1</span></div>
+            <svg class="lane-art" viewBox="0 0 220 96" role="img" aria-label="One sheet with a single tab representing the four-line spine.">
+              <rect x="34" y="14" width="136" height="68" rx="5" fill="#f4e7e1" stroke="#7c3626" stroke-width="2.5"/>
+              <path d="M170 20 H190 Q196 20 196 26 V42 Q196 48 190 48 H170 Z" fill="#ffd573" stroke="#7c3626" stroke-width="2.2"/>
+              <line x1="52" y1="34" x2="146" y2="34" stroke="#7c3626" stroke-width="3" stroke-linecap="round"/>
+              <line x1="52" y1="48" x2="132" y2="48" stroke="#03488f" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="52" y1="62" x2="140" y2="62" stroke="#7c3626" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+            </svg>
+            <p>Run the deck from problem to recommendation, inside the question your analysis answers.</p>
+          </li>
+          <li class="lane-card lane-test">
+            <div class="lane-head"><strong>Test.</strong><span class="lane-tab">Objective 12.2</span></div>
+            <svg class="lane-art" viewBox="0 0 220 96" role="img" aria-label="A stack of checked sheets with two tabs representing evidence verification.">
+              <rect x="44" y="24" width="132" height="62" rx="5" fill="#ece6d6" stroke="#7c3626" stroke-width="2.2"/>
+              <rect x="36" y="16" width="132" height="62" rx="5" fill="#f4e7e1" stroke="#7c3626" stroke-width="2.2"/>
+              <rect x="28" y="8" width="132" height="62" rx="5" fill="#ffffff" stroke="#03488f" stroke-width="2.5"/>
+              <path d="M160 14 H180 Q186 14 186 20 V34 Q186 40 180 40 H160 Z" fill="#ece6d6" stroke="#7c3626" stroke-width="2"/>
+              <path d="M160 44 H180 Q186 44 186 50 V64 Q186 70 180 70 H160 Z" fill="#ffd573" stroke="#7c3626" stroke-width="2"/>
+              <rect x="46" y="24" width="56" height="10" rx="2" fill="#ffd573"/>
+              <rect x="46" y="42" width="90" height="14" rx="2" fill="#e3ecf5" stroke="#03488f" stroke-width="1.8"/>
+            </svg>
+            <p>Judge every slide and claim for what the data can and can't support.</p>
+          </li>
+          <li class="lane-card lane-pack">
+            <div class="lane-head"><strong>Package.</strong><span class="lane-tab">Objective 12.3</span></div>
+            <svg class="lane-art" viewBox="0 0 220 96" role="img" aria-label="A complete cloth-bound board packet with four tabs tied shut with a string and button.">
+              <path d="M166 14 H184 Q190 14 190 19 V28 Q190 33 184 33 H166 Z" fill="#ece6d6" stroke="#5e2a1d" stroke-width="1.8"/>
+              <path d="M166 34 H184 Q190 34 190 39 V48 Q190 53 184 53 H166 Z" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="1.8"/>
+              <path d="M166 54 H184 Q190 54 190 59 V68 Q190 73 184 73 H166 Z" fill="#ece6d6" stroke="#5e2a1d" stroke-width="1.8"/>
+              <path d="M166 74 H184 Q190 74 190 79 V84 Q190 88 184 88 H166 Z" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+              <rect x="28" y="10" width="138" height="78" rx="6" fill="#03488f" stroke="#002247" stroke-width="2.5"/>
+              <rect x="28" y="10" width="22" height="78" rx="4" fill="#002e5d"/>
+              <line x1="28" y1="49" x2="166" y2="49" stroke="#ece6d6" stroke-width="2.6"/>
+              <path d="M90 49 C90 39 102 39 107 49 C112 59 124 59 124 49 C124 39 112 39 107 49 C102 59 90 59 90 49 Z" fill="none" stroke="#ffd573" stroke-width="2.2"/>
+              <circle cx="107" cy="49" r="9.5" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+              <circle cx="104" cy="49" r="1.6" fill="#5e2a1d"/>
+              <circle cx="110" cy="49" r="1.6" fill="#5e2a1d"/>
+            </svg>
+            <p>Finish the deck, the speaker notes, the written answers, and the ethics review.</p>
+          </li>
+        </ol>
+        <p class="field-note">Today: the spine and the slides. Next meeting: the words, the hard questions, and the review.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide dark slide-03" data-notes="Picture one board member reading this the night before. They see the slide first. If they open the notes, they get your voice. If they disagree, they go looking for the answer. Three layers, and each one has its own job. People cram all three onto the slide, and that's how you end up with a wall of bullets. Ask: think of the last deck you were sent. Which layer was missing?&#10;&#10;Time: 4-7 minutes.&#10;Visual credit: generated illustration.">
+      <div class="brand">CIS360 · 12.1</div>
+      <div class="content">
+        <h2>A slide has three layers, and the board sees only the first</h2>
+        <div class="s03-split">
+          <div class="stack">
+            <ol class="layer-fan">
+              <li class="layer-sheet layer-1">
+                <span class="layer-tag">Layer 1 · Visible first</span>
+                <p><strong>On the slide:</strong> one claim and the evidence for it</p>
+              </li>
+              <li class="layer-sheet layer-2">
+                <span class="layer-tag">Layer 2 · Your voice</span>
+                <p><strong>In the speaker notes:</strong> the words you'd say</p>
+              </li>
+              <li class="layer-sheet layer-3">
+                <span class="layer-tag">Layer 3 · The skeptic's check</span>
+                <p><strong>In the written answers:</strong> what you'd say when they push back</p>
+              </li>
+            </ol>
+            <p class="field-note">If it's holding up your argument, it can't live only in your head.</p>
+          </div>
+          <figure class="visual-art print-frame s03-art">
+            <img src="assets/director-reading.png" alt="A board member reads a packet alone at a kitchen table, with an empty chair across from them.">
+            <figcaption>They read it alone. It still has to make sense.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide step-1 slide-04" data-notes="Same move we made in Chapter 1, and now your capstone depends on it. &quot;Are electric trips shorter?&quot; gets a yes, and the meeting's over. Read the strong one aloud and stop at each test. It's the bike-share data from Chapter 5, so every part has a column. Take two minutes and write your own. Then have a partner try to answer it with yes, no, or one number. If they can, it isn't done. &quot;To what extent&quot; is a helper, so nobody has to open that way.&#10;&#10;Time: 7-12 minutes.">
+      <div class="brand">CIS360 · 12.1</div>
+      <div class="content">
+        <h2>&ldquo;To what extent...?&rdquo; turns a topic into a question worth a board's time</h2>
+        <div class="weak-strip">
+          <span class="weak-label">Weak</span>
+          <span class="weak-q">&ldquo;Are electric trips shorter?&rdquo;</span>
+          <span class="weak-reply">Yes. Now what?</span>
+        </div>
+        <div class="rq">
+          <p class="rq-question"><span class="rq-open">To what extent</span> did <span class="rq-specific">trip length</span> differ between <span class="rq-specific">electric and classic bikes</span> <span class="rq-specific">from January to June 2026</span>, and <span class="rq-open">in which districts</span> was the gap widest?</p>
+          <p class="rq-decision">For the operations director, who decides where new electric bikes go.</p>
+          <ol class="rq-tests">
+            <li class="rq-open">1. It's open</li>
+            <li class="rq-specific">2. It's specific: what, for whom, when</li>
+            <li class="rq-data">3. Your data can answer it
+              <div>
+                <code>duration_minutes</code>
+                <code>bike_type</code>
+                <code>started_at</code>
+                <code>district</code>
+              </div>
+              <span class="rq-join">(joined from the stations file)</span>
+            </li>
+            <li class="rq-decision">4. Someone will use the answer</li>
+          </ol>
+        </div>
+        <div class="s04-foot">
+          <div class="s04-help">
+            <p>Stuck? Try starting with 'To what extent...?' It helps, and it's not required.</p>
+            <p class="small-note">Two or three testable questions sit under it. Those can be yes or no.</p>
+          </div>
+          <p class="s04-prompt">Write one for a dataset you might use in your capstone. Two minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide dark slide-05" data-notes="In Chapter 1, scope was a page you wrote. Now it's the first thing a board reads. Notice the dates and the count come straight out of the file, so nobody can mistype them. Then say what's outside the fence before someone asks. You might think that makes you look weak. It does the opposite. People trust the number inside the fence more once they've seen you draw the line.&#10;&#10;Time: 12-15 minutes.">
+      <div class="brand">CIS360 · 12.1</div>
+      <div class="content">
+        <h2>Slide one says what you studied and where it stops</h2>
+        <div class="s05-grid">
+          <figure class="run s05-run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python"><span class="function">print</span>(<span class="string">f"Scope: {df_sales['date'].min().date()} to "</span>
+      <span class="string">f"{df_sales['date'].max().date()}, {len(df_sales)} orders"</span>)
+<span class="function">print</span>(<span class="string">f"Headline: 2025 revenue ${rev_2025:,.0f}, "</span>
+      <span class="string">f"{rev_2025 / rev_2024 - 1:+.0%} year over year"</span>)</pre>
+            <pre class="output" aria-label="Output">Scope: 2024-01-01 to 2025-12-31, 7832 orders
+Headline: 2025 revenue $413,388, +8% year over year</pre>
+            <figcaption><strong>So</strong> Two full years of orders, and revenue rose about 8%.</figcaption>
+          </figure>
+          <div class="fence-panel" role="img" aria-label="Inside the fence: revenue, units, region, category, channel, 2024 to 2025. Outside the fence, in a dashed outline: costs and profit.">
+            <div class="fence-in">
+              <span class="fence-head">Inside the fence</span>
+              <div class="fence-chips">
+                <span>revenue</span><span>units</span><span>region</span>
+                <span>category</span><span>channel</span><span>2024 to 2025</span>
+              </div>
+            </div>
+            <div class="fence-out">
+              <span class="fence-head">Outside the fence</span>
+              <div class="fence-chips">
+                <span>costs</span><span>profit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> anything about profit. The file has revenue and no costs.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide step-1 slide-06" data-notes="Four lines, no design, about five minutes of work. Read them top to bottom and ask if each line earns the next. Look at the recommendation. The headline alone says waits fell, so roll it out everywhere. The finding says hold on, nights didn't move. A weak argument is cheap to fix when it's four lines long. It's expensive once you've built twelve slides around it.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 12.1</div>
+      <div class="content">
+        <h2>Four lines first, then the slides</h2>
+        <p class="case-bar">A hospital changed its triage system. Day-shift waits fell 12% on average. The other shifts didn't move.</p>
+        <div class="packet-spine">
+          <div class="spine-rail" aria-hidden="true">
+            <span class="spine-rail-line"></span>
+            <span class="spine-rail-tip"></span>
+          </div>
+          <ol class="spine-rows">
+            <li class="spine-row">
+              <p class="spine-body"><strong>Problem:</strong> To what extent did waits change after the new system, and on which shifts?</p>
+              <span class="spine-tab">Tab 1 · Problem</span>
+            </li>
+            <li class="spine-row">
+              <p class="spine-body"><strong>Analysis:</strong> We compared average waits before and after, shift by shift.</p>
+              <span class="spine-tab">Tab 2 · Analysis</span>
+            </li>
+            <li class="spine-row spine-finding">
+              <p class="spine-body"><strong>Finding:</strong> Day-shift waits fell 12%. No other shift moved.</p>
+              <span class="spine-tab">Tab 3 · Finding</span>
+            </li>
+            <li class="spine-row">
+              <p class="spine-body"><strong>Recommendation:</strong> Learn what the day shift does differently before paying to expand.</p>
+              <span class="spine-tab">Tab 4 · Action</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide dark slide-07" data-notes="Start at the end and walk back. Why those four regions? Because the West is far ahead. How far? Here's the number. Where did the number come from? That line of code. Nothing's missing, so the chain holds. Now ask what's thin about it. All of this is 2025. It says who's ahead, and it doesn't say who's growing. We'll come back and lean on that before we leave today.&#10;&#10;Time: 18-21 minutes.">
+      <div class="brand">CIS360 · 12.1</div>
+      <div class="content">
+        <h2>Walk the recommendation back to a number</h2>
+        <div class="walk-banner" aria-hidden="true">
+          <span>Back to code</span>
+          <span class="walk-arrow-line"></span>
+          <span>Start at recommendation</span>
+        </div>
+        <ol class="chain-grid" aria-label="Four-step trace from code to recommendation, checked backward from recommendation to code.">
+          <li class="chain-card">
+            <span class="chain-label">Code</span>
+            <div>
+              <code class="chain-code">by_region.tail(2)</code>
+              <p class="chain-sub"><code class="code-chip">by_region</code> is 2025 revenue by region, smallest first.</p>
+            </div>
+          </li>
+          <li class="chain-card chain-number">
+            <span class="chain-label">Number</span>
+            <p>West $142,642. Next region, Midwest: $69,277</p>
+          </li>
+          <li class="chain-card">
+            <span class="chain-label">Finding</span>
+            <p>one region takes in far more than any other</p>
+          </li>
+          <li class="chain-card chain-rec">
+            <span class="chain-label">Recommendation, first draft</span>
+            <p><strong>grow the other four regions</strong></p>
+          </li>
+        </ol>
+        <p class="field-note">If you can't get from the advice back to a number, cut the advice.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide step-1 slide-08" data-notes="Open the Chapter 12 notebook, or add to your Chapter 11 one. No charts, only four lines. Walk around and read recommendations. Watch for one that says &quot;cut Electronics&quot; or &quot;lower the prices&quot;. Ask them to walk it back to a number. They'll find the file doesn't say why sales fell, so the honest recommendation may be to go find out. Have two people read all four lines aloud.&#10;&#10;Time: 21-32 minutes (9 to work, 2 to share).">
+      <div class="brand">CIS360 · Try It 12.1</div>
+      <div class="content">
+        <h2>Your turn: build a spine for Electronics</h2>
+        <div class="try-layout">
+          <div class="stack">
+            <ol class="try-steps">
+              <li class="try-step"><strong>Predict (1 min).</strong> A colleague's first slide is titled 'Methodology'. What does the board do with it?</li>
+              <li class="try-step step-run"><strong>Run (6 min).</strong> In a Markdown cell, write the four-line spine for the Electronics finding alone. Start the problem line with your research question.</li>
+              <li class="try-step"><strong>Explain (2 min).</strong> Which line will the board remember? Why does the scope make them trust it?</li>
+            </ol>
+            <p class="given-box"><strong>Given:</strong> Electronics revenue, 2024 to 2025: -31%. Two years of orders. No costs, no reasons.</p>
+          </div>
+          <div class="nb-mock" role="img" aria-label="An empty Markdown notebook cell beside four blank packet tabs labeled Problem, Analysis, Finding, and Recommendation.">
+            <div class="nb-toolbar">
+              <span>ch12_spine.ipynb</span>
+              <span class="nb-mode">Markdown</span>
+            </div>
+            <div class="nb-body">
+              <div class="nb-cell-blank">
+                <span>## Electronics spine</span>
+                <span>1. Problem: <span class="nb-cursor"></span></span>
+                <span>2. Analysis:</span>
+                <span>3. Finding:</span>
+                <span>4. Recommendation:</span>
+              </div>
+              <ol class="blank-tabs">
+                <li>Problem</li>
+                <li>Analysis</li>
+                <li>Finding</li>
+                <li>Recommendation</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide step-2 slide-09" data-notes="Count ten seconds in silence, then ask for endings. You'll get five different ones, and that's the lesson. Every number up there is right. Nobody can tell what to do about it. When a slide doesn't say what it wants, each reader makes up their own version, and you aren't there to correct them. Leave the rest of the critique to them. They'll do one in the lab.&#10;&#10;Time: 32-34 minutes.">
+      <div class="brand">CIS360 · 12.2</div>
+      <div class="content">
+        <h2>What does this slide want you to believe?</h2>
+        <div class="slide-stage-wrap">
+          <div class="mock-slide" role="group" aria-label="Draft slide titled 2025 Revenue by Region, containing eight bullet points and five uniform blue bars.">
+            <div class="mock-head">
+              <h3>2025 Revenue by Region</h3>
+              <span class="mock-tag">Draft</span>
+            </div>
+            <div class="mock-s09-body">
+              <ul class="mock-bullets">
+                <li>West: $142,642</li>
+                <li>Midwest: $69,277</li>
+                <li>Southwest: $68,464</li>
+                <li>Northeast: $67,371</li>
+                <li>Southeast: $65,635</li>
+                <li>YoY: +8%</li>
+                <li>AOV: $100.46</li>
+                <li>Online: 61%</li>
+              </ul>
+              <div class="mock-bars" role="img" aria-label="Five uniform blue bars of 2025 revenue on a zero to 160,000 dollar scale: West 142,642, Midwest 69,277, Southwest 68,464, Northeast 67,371, Southeast 65,635.">
+                <div class="mock-bar-row"><span class="mock-bar-name">West</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:89.15%"></div></div><span class="mock-bar-val">$142,642</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Midwest</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:43.30%"></div></div><span class="mock-bar-val">$69,277</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Southwest</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:42.79%"></div></div><span class="mock-bar-val">$68,464</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Northeast</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:42.11%"></div></div><span class="mock-bar-val">$67,371</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Southeast</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:41.02%"></div></div><span class="mock-bar-val">$65,635</span></div>
+                <div class="mock-bar-axis" aria-hidden="true"><span></span><div class="mock-bar-ticks"><span>$0</span><span>$80k</span><span>$160k</span></div><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="s09-prompt-panel">
+            <span class="timer-tag">10 seconds</span>
+            <p>You have ten seconds. Finish this sentence: &ldquo;The board should...&rdquo;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide dark slide-10" data-notes="Flip back one slide, then forward. Same five numbers. The title turned into a sentence you could argue with. Your eye lands on one bar. What got cut didn't disappear, it moved to the notes. If you find a second idea on a slide, it gets a slide of its own. Ten clean ones beat three crowded ones. And now that you like this slide, we're going to put it on trial.&#10;&#10;Time: 34-37 minutes.">
+      <div class="brand">CIS360 · 12.2</div>
+      <div class="content">
+        <h2>The headline claims it. One chart proves it.</h2>
+        <div class="slide-stage-wrap">
+          <div class="mock-slide" role="group" aria-label="Draft 2 slide titled The West drove 2025 growth, showing five horizontal bars of 2025 revenue with West in gold and one note reading 2.1x the next region, 2025.">
+            <div class="mock-head">
+              <h3>The West drove 2025 growth</h3>
+              <span class="mock-tag draft-2">Draft 2</span>
+            </div>
+            <div class="mock-s10-body">
+              <div class="mock-bars" role="img" aria-label="Five horizontal bars of 2025 revenue from zero to 160,000 dollars. West is highlighted in gold at 142,642 dollars, with Midwest 69,277, Southwest 68,464, Northeast 67,371, and Southeast 65,635 in gray.">
+                <div class="mock-bar-row is-west"><span class="mock-bar-name">West</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:89.15%"></div></div><span class="mock-bar-val">$142,642</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Midwest</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:43.30%"></div></div><span class="mock-bar-val">$69,277</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Southwest</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:42.79%"></div></div><span class="mock-bar-val">$68,464</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Northeast</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:42.11%"></div></div><span class="mock-bar-val">$67,371</span></div>
+                <div class="mock-bar-row"><span class="mock-bar-name">Southeast</span><div class="mock-bar-track"><div class="mock-bar-fill" style="--w:41.02%"></div></div><span class="mock-bar-val">$65,635</span></div>
+                <div class="mock-bar-axis" aria-hidden="true"><span></span><div class="mock-bar-ticks"><span>$0</span><span>$80k</span><span>$160k</span></div><span></span></div>
+              </div>
+              <span class="mock-s10-note">2.1x the next region, 2025</span>
+            </div>
+          </div>
+          <ul class="callout-rail">
+            <li class="callout-item">A sentence somebody could disagree with</li>
+            <li class="callout-item">One chart</li>
+            <li class="callout-item">One mark in color</li>
+            <li class="callout-item">One number on the chart</li>
+          </ul>
+        </div>
+        <p class="field-note"><strong>Assertion-evidence model:</strong> the headline states a claim, and the body shows one piece of evidence for it.</p>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide gold slide-11" data-notes="Vote before anyone talks. A lot of hands will go up for &quot;proves it&quot;, because the slide looks so clean. That's the danger of a good design. A board member says, &quot;Growth since when?&quot; and you're stuck. The slide in your book has both years on it. This draft shows you why. Do this to your own best slide. Find the word doing the most work in the headline, then look for it in the chart.&#10;&#10;Time: 37-40 minutes.">
+      <div class="brand">CIS360 · 12.2</div>
+      <div class="content">
+        <h2>Check: does this chart prove &ldquo;growth&rdquo;?</h2>
+        <div class="s11-grid">
+          <div class="mini-slide" role="img" aria-label="Miniature copy of Draft 2 slide showing the headline The West drove 2025 growth and five horizontal bars of 2025 revenue." data-revealed-label="Draft 2 slide now shows an empty dashed box labeled 2024 question mark beside the 2025 bars, showing that the prior year is missing.">
+            <h3>The West drove 2025 growth</h3>
+            <div class="mini-chart-row">
+              <div class="missing-2024" aria-hidden="true">2024?</div>
+              <div class="mini-bars">
+                <div class="mini-bar is-west"><span>West</span><i style="--w:89.15%"></i><strong>$142,642</strong></div>
+                <div class="mini-bar"><span>Midwest</span><i style="--w:43.30%"></i><strong>$69,277</strong></div>
+                <div class="mini-bar"><span>Southwest</span><i style="--w:42.79%"></i><strong>$68,464</strong></div>
+                <div class="mini-bar"><span>Northeast</span><i style="--w:42.11%"></i><strong>$67,371</strong></div>
+                <div class="mini-bar"><span>Southeast</span><i style="--w:41.02%"></i><strong>$65,635</strong></div>
+              </div>
+            </div>
+            <span class="mock-s10-note">2.1x the next region, 2025</span>
+          </div>
+          <div class="stack">
+            <div class="trial-scale">
+              <div class="trial-card trial-cl"><span>Claim</span><strong>growth</strong></div>
+              <div class="trial-card trial-ev"><span>Evidence</span><strong>size in 2025</strong></div>
+            </div>
+            <div class="trial-meta">
+              <p><strong>Headline on trial:</strong> &ldquo;The West drove 2025 growth&rdquo;</p>
+              <p><strong>Evidence on trial:</strong> 2025 revenue by region: West $142,642, next region $69,277</p>
+            </div>
+            <p class="lede"><strong>Proves it, or doesn't? Vote, then say what's missing.</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">It doesn't. Growth compares two years, and these bars show one. The 2.1x compares two regions in the same year. The claim might be true. This chart can't tell you.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide step-2 slide-12" data-notes="You've met this data in Chapter 11, so pull the number out of your head. Reveal it and let it sit. The headline was true, and now the chart backs it. The other four aren't growing slowly. They're losing ground. Does that change what you'd ask the board for? &quot;Grow the other four&quot; was too easy. The book's version says find out what worked in the West and test it in the others. One missing year was hiding that.&#10;&#10;Time: 40-44 minutes.">
+      <div class="brand">CIS360 · 12.2</div>
+      <div class="content">
+        <h2>Check: the company grew 8%. How many of its five regions grew?</h2>
+        <div class="s12-grid">
+          <div class="stack">
+            <p class="lede"><strong>From memory, write a number from 1 to 5.</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>One. The West grew 55%, and the other four all shrank.</strong></p>
+              <p class="small-note">West: +$50,716. Other four together: -$20,325. Net: +$30,391, the 8%.</p>
+            </div>
+            <p class="limit s12-limit"><strong>What this can't tell you:</strong> why the West grew, or whether it would work anywhere else.</p>
+          </div>
+          <div class="s12-chart-box wide-art" tabindex="0" role="group" aria-label="Five regions on a $0 to $160,000 revenue chart, waiting for reveal." data-revealed-label="Paired 2024 and 2025 revenue bars by region from $0 to $160,000. Only West grew, from $91,926 to $142,642 (+55%). Midwest fell $74,928 to $69,277 (-8%), Southwest $71,670 to $68,464 (-4%), Northeast $70,911 to $67,371 (-5%), and Southeast $73,562 to $65,635 (-11%).">
+            <!-- Sealed state before reveal (gives nothing away) -->
+            <svg class="s12-svg-sealed" viewBox="0 0 760 440" aria-hidden="true">
+              <line x1="92" y1="364" x2="736" y2="364" stroke="#5e2a1d" stroke-width="2.5"/>
+              <line x1="92" y1="54" x2="92" y2="364" stroke="#5e2a1d" stroke-width="2.5"/>
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#6a6152" text-anchor="end">
+                <text x="80" y="370">$0</text>
+                <text x="80" y="292">$40k</text>
+                <text x="80" y="215">$80k</text>
+                <text x="80" y="137">$120k</text>
+                <text x="80" y="60">$160k</text>
+              </g>
+              <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                <line x1="92" y1="286" x2="736" y2="286"/>
+                <line x1="92" y1="209" x2="736" y2="209"/>
+                <line x1="92" y1="131" x2="736" y2="131"/>
+                <line x1="92" y1="54" x2="736" y2="54"/>
+              </g>
+              <g fill="#f4e7e1" stroke="#7c3626" stroke-width="2" stroke-dasharray="6 5">
+                <rect x="118" y="140" width="84" height="224" rx="4"/>
+                <rect x="242" y="140" width="84" height="224" rx="4"/>
+                <rect x="366" y="140" width="84" height="224" rx="4"/>
+                <rect x="490" y="140" width="84" height="224" rx="4"/>
+                <rect x="614" y="140" width="84" height="224" rx="4"/>
+              </g>
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="30" font-weight="800" fill="#7c3626" text-anchor="middle">
+                <text x="160" y="262">?</text>
+                <text x="284" y="262">?</text>
+                <text x="408" y="262">?</text>
+                <text x="532" y="262">?</text>
+                <text x="656" y="262">?</text>
+              </g>
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="19" font-weight="750" fill="#5e2a1d" text-anchor="middle">
+                <text x="160" y="396">West</text>
+                <text x="284" y="396">Midwest</text>
+                <text x="408" y="396">Southwest</text>
+                <text x="532" y="396">Northeast</text>
+                <text x="656" y="396">Southeast</text>
+              </g>
+              <text x="414" y="32" font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="750" fill="#03488f" text-anchor="middle">2024 vs. 2025 revenue by region (commit before reveal)</text>
+            </svg>
+            <!-- Revealed paired bar chart (Y-axis: 0 at y=364, 160,000 at y=54 => scale = 310 / 160000 = 0.0019375 px/$) -->
+            <svg class="s12-svg-revealed" viewBox="0 0 760 440" aria-hidden="true">
+              <!-- Legend -->
+              <rect x="468" y="14" width="22" height="16" rx="2" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.2"/>
+              <text x="498" y="28" font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#5e2a1d">2024</text>
+              <rect x="568" y="14" width="22" height="16" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+              <text x="598" y="28" font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#5e2a1d">2025 (West)</text>
+
+              <!-- Gridlines & Y-axis -->
+              <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                <line x1="92" y1="286.5" x2="736" y2="286.5"/>
+                <line x1="92" y1="209" x2="736" y2="209"/>
+                <line x1="92" y1="131.5" x2="736" y2="131.5"/>
+                <line x1="92" y1="54" x2="736" y2="54"/>
+              </g>
+              <line x1="92" y1="364" x2="736" y2="364" stroke="#5e2a1d" stroke-width="2.5"/>
+              <line x1="92" y1="54" x2="92" y2="364" stroke="#5e2a1d" stroke-width="2.5"/>
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#6a6152" text-anchor="end">
+                <text x="80" y="370">$0</text>
+                <text x="80" y="292">$40k</text>
+                <text x="80" y="215">$80k</text>
+                <text x="80" y="137">$120k</text>
+                <text x="80" y="60">$160k</text>
+              </g>
+
+              <!-- West: 2024=91926 (h=178.1, y=185.9), 2025=142642 (h=276.4, y=87.6) -->
+              <rect x="116" y="185.9" width="40" height="178.1" rx="2" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.4"/>
+              <rect x="162" y="87.6" width="42" height="276.4" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <text x="183" y="74" font-family="Avenir Next, Arial, sans-serif" font-size="22" font-weight="850" fill="#5e2a1d" text-anchor="middle">+55%</text>
+
+              <!-- Midwest: 2024=74928 (h=145.2, y=218.8), 2025=69277 (h=134.2, y=229.8) -->
+              <rect x="240" y="218.8" width="40" height="145.2" rx="2" fill="#ffffff" stroke="#6a6152" stroke-width="2.2"/>
+              <rect x="286" y="229.8" width="42" height="134.2" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.8"/>
+              <text x="284" y="204" font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#a6321f" text-anchor="middle">↓ -8%</text>
+
+              <!-- Southwest: 2024=71670 (h=138.9, y=225.1), 2025=68464 (h=132.6, y=231.4) -->
+              <rect x="364" y="225.1" width="40" height="138.9" rx="2" fill="#ffffff" stroke="#6a6152" stroke-width="2.2"/>
+              <rect x="410" y="231.4" width="42" height="132.6" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.8"/>
+              <text x="408" y="210" font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#a6321f" text-anchor="middle">↓ -4%</text>
+
+              <!-- Northeast: 2024=70911 (h=137.4, y=226.6), 2025=67371 (h=130.5, y=233.5) -->
+              <rect x="488" y="226.6" width="40" height="137.4" rx="2" fill="#ffffff" stroke="#6a6152" stroke-width="2.2"/>
+              <rect x="534" y="233.5" width="42" height="130.5" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.8"/>
+              <text x="532" y="212" font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#a6321f" text-anchor="middle">↓ -5%</text>
+
+              <!-- Southeast: 2024=73562 (h=142.5, y=221.5), 2025=65635 (h=127.2, y=236.8) -->
+              <rect x="612" y="221.5" width="40" height="142.5" rx="2" fill="#ffffff" stroke="#6a6152" stroke-width="2.2"/>
+              <rect x="658" y="236.8" width="42" height="127.2" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.8"/>
+              <text x="656" y="206" font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#a6321f" text-anchor="middle">↓ -11%</text>
+
+              <!-- X labels + 2025 totals -->
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="19" font-weight="800" fill="#5e2a1d" text-anchor="middle">
+                <text x="160" y="394">West</text>
+                <text x="284" y="394">Midwest</text>
+                <text x="408" y="394">Southwest</text>
+                <text x="532" y="394">Northeast</text>
+                <text x="656" y="394">Southeast</text>
+              </g>
+              <g font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#03488f" text-anchor="middle">
+                <text x="160" y="420">$142.6k</text>
+                <text x="284" y="420">$69.3k</text>
+                <text x="408" y="420">$68.5k</text>
+                <text x="532" y="420">$67.4k</text>
+                <text x="656" y="420">$65.6k</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide gold slide-13" data-notes="Two minutes to write, two to swap, then share a few. You know this data from Chapter 5. &quot;Electric is faster&quot; fails, because trip length isn't speed. &quot;Electric trips are shorter&quot; is closer, and it needs a size. Look at the Arts District, where the gap is 3.8 minutes before rounding, so &quot;five minutes everywhere&quot; wouldn't hold up. Let the weakest district set your wording. Bring one headline from your own notebook next time.&#10;&#10;Time: 44-50 minutes.">
+      <div class="brand">CIS360 · 12.2</div>
+      <div class="content">
+        <h2>Check: turn this label into a claim</h2>
+        <div class="headline-slot">
+          <div class="label-before"><span>&ldquo;Trip Duration by Bike Type&rdquo;</span><span class="slot-badge">Label</span></div>
+          <div class="label-after"><span>&ldquo;Electric trips ran about 4 to 6 minutes shorter in every district.&rdquo;</span><span class="slot-badge">Claim</span></div>
+        </div>
+        <div class="s13-grid">
+          <div class="stack">
+            <table class="data-table">
+              <caption>Average minutes, Chapter 5's bike share</caption>
+              <thead><tr><th scope="col">District</th><th scope="col">Classic</th><th scope="col">Electric</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Downtown</th><td>19.1</td><td class="focus">13.8</td></tr>
+                <tr><th scope="row">Arts District</th><td>18.3</td><td class="focus">14.6</td></tr>
+              </tbody>
+            </table>
+            <p class="small-note"><strong>Note:</strong> The other three districts look like Downtown.</p>
+          </div>
+          <div class="stack">
+            <div class="partner-checks">
+              <h3>Write the headline. Swap. Your partner asks three things:</h3>
+              <ul>
+                <li>Could someone disagree?</li>
+                <li>Is there a number?</li>
+                <li>Would one chart prove it?</li>
+              </ul>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">One that passes: 'Electric trips ran about 4 to 6 minutes shorter in every district.' It names a size, and five pairs of bars would prove it or sink it.</div>
+          </div>
+        </div>
+        <p class="field-note">Next meeting: the words that go under your slides.</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide step-3 slide-14" data-notes="Laptops closed. Two minutes on paper, then check with a neighbor. For the third one, ask for the exact sentence a board member would say. &quot;Growth since when?&quot; is the one I want stuck in your head. Then ask who brought a headline from their own notebook. Read two of them out loud and let the room ask the three partner questions from last time.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 12.1 and 12.2</div>
+      <div class="content">
+        <h2>From memory: claim, evidence, limit</h2>
+        <div class="s14-stage">
+          <div class="closed-packet" role="img" aria-label="A closed blue cloth board packet tied with a string and gold button, holding three recall questions." data-revealed-label="The board packet answers are open: the four-step spine, claim and evidence, and the missing 2024 baseline.">
+            <svg class="packet-clasp" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M10 32 C10 20 26 20 32 32 C38 44 54 44 54 32 C54 20 38 20 32 32 C26 44 10 44 10 32 Z" fill="none" stroke="#ece6d6" stroke-width="4"/>
+              <circle cx="32" cy="32" r="13" fill="#ffd573" stroke="#5e2a1d" stroke-width="3"/>
+              <circle cx="27.5" cy="32" r="2.4" fill="#5e2a1d"/>
+              <circle cx="36.5" cy="32" r="2.4" fill="#5e2a1d"/>
+            </svg>
+            <span>Notebooks closed</span>
+          </div>
+          <div class="stack">
+            <ol class="recall-slips">
+              <li class="recall-slip">1. Name the four steps of the spine, in order.</li>
+              <li class="recall-slip">2. What goes in the headline, and what goes under it?</li>
+              <li class="recall-slip">3. Our draft put 'The West drove 2025 growth' on a chart of 2025 alone. What was missing?</li>
+            </ol>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+            <div class="answer">1. Problem, analysis, finding, recommendation. 2. One claim, then one piece of evidence. 3. 2024. Growth needs both years.</div>
+          </div>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li class="done">Tell</li><li aria-current="step">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide dark slide-15" data-notes="The chapter teaches three habits for a talk: signposting, pacing, and engagement. You're going to write them down. Tell the reader where they are. Tell them where to look. Mark the spot where you'd stop talking for a second. Read these three lines aloud and notice they sound like a person. Write yours the same way. Say it out loud first, then type what you said. Every slide in your capstone deck needs notes like these.&#10;&#10;Time: 4-8 minutes.">
+      <div class="brand">CIS360 · 12.3</div>
+      <div class="content">
+        <h2>Speaker notes are the talk, written down</h2>
+        <div class="pres-window">
+          <div class="pres-chrome" aria-hidden="true">
+            <div class="pres-dots"><i></i><i></i><i></i></div>
+            <span>bike_share_board_deck · Slide + Speaker Notes</span>
+          </div>
+          <div class="pres-canvas">
+            <h3>Electric trips ran about 4 to 6 minutes shorter in every district</h3>
+            <div class="pres-chart wide-art" tabindex="0" role="group" aria-label="Paired bars of average bike-share trip duration in minutes from 0 to 25. Arts District: classic 18.3, electric 14.6. Downtown: classic 19.1, electric 13.8. Northside: classic 19.6, electric 13.8. Riverfront: classic 19.4, electric 13.9. University: classic 19.1, electric 13.9.">
+              <!-- Y-axis: 0 at y=198, 25 at y=38 => scale = 160 / 25 = 6.4 px/min -->
+              <svg viewBox="0 0 880 242" aria-hidden="true">
+                <!-- Legend -->
+                <rect x="610" y="6" width="20" height="14" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <text x="638" y="19" font-family="Avenir Next, Arial, sans-serif" font-size="16" font-weight="750" fill="#5e2a1d">Classic</text>
+                <rect x="724" y="6" width="20" height="14" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <text x="752" y="19" font-family="Avenir Next, Arial, sans-serif" font-size="16" font-weight="750" fill="#5e2a1d">Electric</text>
+
+                <!-- Gridlines & Y-axis -->
+                <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                  <line x1="78" y1="134" x2="856" y2="134"/>
+                  <line x1="78" y1="70" x2="856" y2="70"/>
+                  <line x1="78" y1="38" x2="856" y2="38"/>
+                </g>
+                <line x1="78" y1="198" x2="856" y2="198" stroke="#5e2a1d" stroke-width="2.2"/>
+                <line x1="78" y1="38" x2="78" y2="198" stroke="#5e2a1d" stroke-width="2.2"/>
+                <g font-family="Avenir Next, Arial, sans-serif" font-size="16" font-weight="700" fill="#6a6152" text-anchor="end">
+                  <text x="66" y="203">0</text>
+                  <text x="66" y="139">10</text>
+                  <text x="66" y="75">20</text>
+                  <text x="66" y="43">25 min</text>
+                </g>
+
+                <!-- Arts District: 18.3 (h=117.1, y=80.9), 14.6 (h=93.4, y=104.6) -->
+                <rect x="108" y="80.9" width="44" height="117.1" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <rect x="158" y="104.6" width="44" height="93.4" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <text x="130" y="72" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="750" fill="#5e2a1d" text-anchor="middle">18.3</text>
+                <text x="180" y="96" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#5e2a1d" text-anchor="middle">14.6</text>
+
+                <!-- Downtown: 19.1 (h=122.2, y=75.8), 13.8 (h=88.3, y=109.7) -->
+                <rect x="262" y="75.8" width="44" height="122.2" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <rect x="312" y="109.7" width="44" height="88.3" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <text x="284" y="67" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="750" fill="#5e2a1d" text-anchor="middle">19.1</text>
+                <text x="334" y="101" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#5e2a1d" text-anchor="middle">13.8</text>
+
+                <!-- Northside: 19.6 (h=125.4, y=72.6), 13.8 (h=88.3, y=109.7) -->
+                <rect x="416" y="72.6" width="44" height="125.4" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <rect x="466" y="109.7" width="44" height="88.3" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <text x="438" y="64" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="750" fill="#5e2a1d" text-anchor="middle">19.6</text>
+                <text x="488" y="101" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#5e2a1d" text-anchor="middle">13.8</text>
+
+                <!-- Riverfront: 19.4 (h=124.2, y=73.8), 13.9 (h=89.0, y=109.0) -->
+                <rect x="570" y="73.8" width="44" height="124.2" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <rect x="620" y="109.0" width="44" height="89.0" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <text x="592" y="65" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="750" fill="#5e2a1d" text-anchor="middle">19.4</text>
+                <text x="642" y="100" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#5e2a1d" text-anchor="middle">13.9</text>
+
+                <!-- University: 19.1 (h=122.2, y=75.8), 13.9 (h=89.0, y=109.0) -->
+                <rect x="724" y="75.8" width="44" height="122.2" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="1.5"/>
+                <rect x="774" y="109.0" width="44" height="89.0" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <text x="746" y="67" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="750" fill="#5e2a1d" text-anchor="middle">19.1</text>
+                <text x="796" y="100" font-family="SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" fill="#5e2a1d" text-anchor="middle">13.9</text>
+
+                <!-- X labels -->
+                <g font-family="Avenir Next, Arial, sans-serif" font-size="17" font-weight="750" fill="#5e2a1d" text-anchor="middle">
+                  <text x="155" y="226">Arts District</text>
+                  <text x="309" y="226">Downtown</text>
+                  <text x="463" y="226">Northside</text>
+                  <text x="617" y="226">Riverfront</text>
+                  <text x="771" y="226">University</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="notes-pane">
+            <span class="notes-pane-head">Speaker notes</span>
+            <ul class="notes-lines">
+              <li><span class="margin-tag">Where are we?</span><span><strong>Signpost:</strong> &ldquo;We've seen where people ride. Here's how long they stay out.&rdquo;</span></li>
+              <li><span class="margin-tag">Look here</span><span><strong>Point:</strong> &ldquo;Start with Downtown: 19 minutes on a classic bike, 14 on an electric. The other districts lean the same way.&rdquo;</span></li>
+              <li><span class="margin-tag">Slow down</span><span><strong>Pace:</strong> &ldquo;[Pause.] So before we buy more electric bikes, let's find out what shorter trips do to the docks.&rdquo;</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="field-note">If the notes repeat the slide, one of them isn't needed.</p>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide gold slide-16" data-notes="Expect this question first, every time. The quick check is to cut the year in half and see if the story survives. It does. Now be careful about what you say next. It's tempting to call it proven. Four totals aren't a test, so write &quot;the drop shows up in both halves of the year&quot; and stop. That sentence is safe, and it's still strong. Try this cut on one of your own findings. It takes a minute.&#10;&#10;Time: 8-12 minutes.">
+      <div class="brand">CIS360 · 12.3</div>
+      <div class="content">
+        <h2>Check: &ldquo;Is the Electronics drop real, or is it noise?&rdquo;</h2>
+        <div class="s16-grid">
+          <div class="s16-chart-box wide-art" tabindex="0" role="group" aria-label="Electronics revenue by half-year from $0 to $60,000. 2024 first half $46,544, 2024 second half $51,200, 2025 first half $34,320, 2025 second half $33,076. A dashed horizontal reference line at $46,544 runs across above both 2025 bars.">
+            <!-- Y-axis: 0 at y=362, 60000 at y=62 => scale = 300 / 60000 = 0.005 px/$ -->
+            <svg viewBox="0 0 680 420" aria-hidden="true">
+              <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                <line x1="94" y1="262" x2="648" y2="262"/>
+                <line x1="94" y1="162" x2="648" y2="162"/>
+                <line x1="94" y1="62" x2="648" y2="62"/>
+              </g>
+              <line x1="94" y1="362" x2="648" y2="362" stroke="#5e2a1d" stroke-width="2.5"/>
+              <line x1="94" y1="62" x2="94" y2="362" stroke="#5e2a1d" stroke-width="2.5"/>
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#6a6152" text-anchor="end">
+                <text x="82" y="368">$0</text>
+                <text x="82" y="268">$20k</text>
+                <text x="82" y="168">$40k</text>
+                <text x="82" y="68">$60k</text>
+              </g>
+
+              <!-- 2024 H1: 46544 -> h=232.72, y=129.28 -->
+              <rect x="130" y="129.3" width="94" height="232.7" rx="3" fill="#9f9686" stroke="#5e2a1d" stroke-width="2"/>
+              <text x="177" y="114" font-family="SFMono-Regular, Menlo, monospace" font-size="19" font-weight="800" fill="#5e2a1d" text-anchor="middle">$46,544</text>
+
+              <!-- 2024 H2: 51200 -> h=256.0, y=106.0 -->
+              <rect x="264" y="106.0" width="94" height="256.0" rx="3" fill="#9f9686" stroke="#5e2a1d" stroke-width="2"/>
+              <text x="311" y="91" font-family="SFMono-Regular, Menlo, monospace" font-size="19" font-weight="800" fill="#5e2a1d" text-anchor="middle">$51,200</text>
+
+              <!-- Dashed reference line at lowest 2024 bar ($46,544 -> y=129.3) -->
+              <line x1="94" y1="129.3" x2="648" y2="129.3" stroke="#03488f" stroke-width="2.4" stroke-dasharray="8 6"/>
+              <text x="644" y="118" font-family="Avenir Next, Arial, sans-serif" font-size="16" font-weight="750" fill="#03488f" text-anchor="end">2024 low: $46,544</text>
+
+              <!-- 2025 H1: 34320 -> h=171.6, y=190.4 -->
+              <rect x="398" y="190.4" width="94" height="171.6" rx="3" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <text x="445" y="175" font-family="SFMono-Regular, Menlo, monospace" font-size="19" font-weight="850" fill="#a6321f" text-anchor="middle">↓ $34,320</text>
+
+              <!-- 2025 H2: 33076 -> h=165.38, y=196.62 -->
+              <rect x="532" y="196.6" width="94" height="165.4" rx="3" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <text x="579" y="181" font-family="SFMono-Regular, Menlo, monospace" font-size="19" font-weight="850" fill="#a6321f" text-anchor="middle">↓ $33,076</text>
+
+              <!-- X-axis labels -->
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="800" fill="#5e2a1d" text-anchor="middle">
+                <text x="177" y="394">2024 H1</text>
+                <text x="311" y="394">2024 H2</text>
+                <text x="445" y="394">2025 H1</text>
+                <text x="579" y="394">2025 H2</text>
+              </g>
+            </svg>
+          </div>
+          <div class="stack">
+            <p class="s16-evidence-strip"><strong>Electronics revenue by half-year:</strong> 2024 first half $46,544 / 2024 second half $51,200 / 2025 first half $34,320 / 2025 second half $33,076</p>
+            <p class="lede"><strong>Which explanation do these four numbers rule out? Which one do they leave open?</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Ruled out: one bad month or one bad half dragged the year down. Both halves of 2025 sit below both halves of 2024. Still open: chance. Nobody ran a test like the ones in Chapter 6.</div>
+            <p class="limit s16-limit">A check on the pattern. Not a hypothesis test.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide step-3 slide-17" data-notes="If prices did the work, which one would be bigger, units or revenue? Let them reason it out. Revenue would outrun units. Here it's the other way around. Ten thousand eight hundred sixty-two items became eleven thousand nine hundred thirty-four. Somebody sharp will say the mix changed, so I checked that too. Inside every category, revenue per item moved less than 2%. Now your file. Which column haven't you touched, and what could it answer?&#10;&#10;Time: 12-15 minutes.">
+      <div class="brand">CIS360 · 12.3</div>
+      <div class="content">
+        <h2>Check: &ldquo;Did you just charge more?&rdquo;</h2>
+        <div class="s17-grid">
+          <div class="stack">
+            <figure class="run s17-run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">units_2024 = df_sales.loc[year == <span class="keyword">2024</span>, <span class="string">'units'</span>].<span class="function">sum</span>()
+units_2025 = df_sales.loc[year == <span class="keyword">2025</span>, <span class="string">'units'</span>].<span class="function">sum</span>()
+<span class="function">print</span>(<span class="string">f"Units year over year:   {units_2025 / units_2024 - 1:+.0%}"</span>)</pre>
+              <pre class="output" aria-label="Output">Units year over year:   +10%</pre>
+              <figcaption><strong>Beside it</strong> Revenue year over year: +8%</figcaption>
+            </figure>
+            <p class="lede"><strong>Units up 10%, revenue up 8%. Can higher prices explain the growth?</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">No. The retailer sold more items, and the average item brought in a little less: $35.26 in 2024, $34.64 in 2025.</div>
+            <p class="limit s17-limit"><strong>What this can't tell you:</strong> whether any single price changed. The file has no price list.</p>
+          </div>
+          <div class="s17-bars-card">
+            <span class="s17-bars-title">Year-over-year change (0% to 12%)</span>
+            <div class="pct-bars" role="img" aria-label="Two horizontal bars on a 0% to 12% scale: Units up 10% in gold, Revenue up 8% in gray." data-revealed-label="Units up 10% and Revenue up 8% on a 0% to 12% scale, with average revenue per item falling from $35.26 in 2024 to $34.64 in 2025.">
+              <div class="pct-row is-units"><span>Units</span><div class="pct-track"><div class="pct-fill" style="--w:83.33%"></div></div><span class="pct-val">+10%</span></div>
+              <div class="pct-row"><span>Revenue</span><div class="pct-track"><div class="pct-fill" style="--w:66.67%"></div></div><span class="pct-val">+8%</span></div>
+              <div class="pct-axis" aria-hidden="true"><span></span><div class="pct-ticks"><span>0%</span><span>6%</span><span>12%</span></div><span></span></div>
+            </div>
+            <div class="per-item-pair">
+              <div class="per-item-chip"><span>2024 per item</span><strong>$35.26</strong></div>
+              <div class="per-item-chip"><span>2025 per item</span><strong>$34.64</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide dark slide-18" data-notes="You'll feel the pull to make something up. Don't. One bad guess, and they start doubting the numbers you had right. But don't stop at &quot;I don't know&quot; either. Say it, name the data that would settle it, then put your weight back on what you can prove. The third part is the one people forget. In the lab and in your capstone, at least one written answer has to admit a limit like this.&#10;&#10;Time: 15-18 minutes.&#10;Visual credit: generated illustration.">
+      <div class="brand">CIS360 · 12.3</div>
+      <div class="content">
+        <h2>&ldquo;This can't tell us&rdquo; is an answer, if you finish it</h2>
+        <div class="s18-split">
+          <div class="stack">
+            <p class="s18-q">Question: &ldquo;Is the West profitable?&rdquo;</p>
+            <ol class="three-part">
+              <li class="part-say"><strong>Say it:</strong> This file can't tell us. It has revenue and no costs.</li>
+              <li class="part-need"><strong>Name what you'd need:</strong> cost per order, by region.</li>
+              <li class="part-stand"><strong>Stand on what's solid:</strong> West revenue rose 55%, and that holds.</li>
+            </ol>
+            <dl class="decision s18-decision">
+              <dt>Who decides</dt><dd>the board</dd>
+              <dt>What</dt><dd>whether to fund the West's approach elsewhere</dd>
+              <dt>Evidence still needed</dt><dd>costs by region</dd>
+            </dl>
+          </div>
+          <figure class="visual-art print-frame s18-art">
+            <img src="assets/empty-slot.png" alt="A cabinet of full document slots with one empty slot outlined in gold tape, and a hand pointing to it.">
+            <figcaption>A labeled gap is safer than a guess.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide step-3 slide-19" data-notes="Four rows, and this is the shape I want from you. Write the question the way an annoyed person would say it. Then answer in the first word. Don't make a board member read three sentences to find out if it's a yes. Evidence next, with a place they can go check. Then the limit, short. Now you've got a pattern, so go write one that's harder than this.&#10;&#10;Time: 18-20 minutes.">
+      <div class="brand">CIS360 · 12.3</div>
+      <div class="content">
+        <h2>Write the answer before anyone asks</h2>
+        <div class="record-wrap">
+          <span class="record-slip">notebook, units cell</span>
+          <dl class="record-card">
+            <div class="record-row">
+              <dt>Question, in their words:</dt>
+              <dd>Did you just charge more?</dd>
+            </div>
+            <div class="record-row">
+              <dt>Answer:</dt>
+              <dd><mark class="first-word">No.</mark> We sold about 10% more items, and revenue rose 8%.</dd>
+            </div>
+            <div class="record-row">
+              <dt>Evidence:</dt>
+              <dd>units 10,862 to 11,934. Code in the notebook.</dd>
+            </div>
+            <div class="record-row row-limit">
+              <dt>Limit:</dt>
+              <dd>We can't see price changes on single products.</dd>
+            </div>
+          </dl>
+        </div>
+        <p class="field-note">Answer in the first word. Then show why.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide dark slide-20" data-notes="Swap roles if you work in pairs. One person is the CFO, and the CFO gets to be difficult. Push people past the easy question. &quot;Is online bigger?&quot; isn't hard, the file answers it. Walk around and ask, &quot;Can your columns answer that?&quot; When the answer's no, that's a good card, as long as they name the missing data. With two minutes left, hear the hardest question in the room and its first-word answer.&#10;&#10;Time: 20-32 minutes (10 to work, 2 to share).">
+      <div class="brand">CIS360 · Try It 12.3</div>
+      <div class="content">
+        <h2>Your turn: the CFO doesn't believe you</h2>
+        <p class="lede">You're recommending that the retailer invest in online.</p>
+        <div class="s20-grid">
+          <ol class="try-steps">
+            <li class="try-step"><strong>Predict (2 min).</strong> Write the one question a skeptical CFO would ask. Make it the hardest one you can.</li>
+            <li class="try-step step-run"><strong>Run (6 min).</strong> Fill in the four rows: question, answer, evidence, limit. If the file can't answer it, name the data you'd need.</li>
+            <li class="try-step"><strong>Explain (2 min).</strong> Why does an honest limit build more trust than a confident guess?</li>
+          </ol>
+          <div class="s20-card" role="img" aria-label="A blank four-row written answer card for Question, Answer, Evidence, and Limit paired with a notebook cell prompt.">
+            <div class="s20-card-head">
+              <span>Written answer card</span>
+              <span>Blank draft</span>
+            </div>
+            <div class="s20-blank-rows">
+              <div class="s20-blank-row"><span>Question</span><div class="s20-blank-line"></div></div>
+              <div class="s20-blank-row"><span>Answer</span><div class="s20-blank-line"></div></div>
+              <div class="s20-blank-row"><span>Evidence</span><div class="s20-blank-line"></div></div>
+              <div class="s20-blank-row"><span>Limit</span><div class="s20-blank-line"></div></div>
+            </div>
+            <div class="s20-nb-strip">In [ ]: df_sales.columns.tolist()</div>
+          </div>
+        </div>
+        <div class="col-tabs-bar" aria-label="Columns you have: order_id, date, region, category, channel, units, revenue.">
+          <span class="col-tabs-label">Columns you have:</span>
+          <code class="col-tab">order_id</code>
+          <code class="col-tab">date</code>
+          <code class="col-tab">region</code>
+          <code class="col-tab">category</code>
+          <code class="col-tab">channel</code>
+          <code class="col-tab">units</code>
+          <code class="col-tab">revenue</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide step-4 slide-21" data-notes="Your name's on this packet, so you get one last pass before it's tied. Ask these one at a time. A deck can protect everyone's privacy and still mislead. It can be perfectly honest and use data people gave for something else. So you don't average them. We'll take the first two apart now, because each one has a trap that catches careful people.&#10;&#10;Time: 32-34 minutes.">
+      <div class="brand">CIS360 · 12.4</div>
+      <div class="content">
+        <h2>Three checks, and passing two isn't enough</h2>
+        <div class="gates-flow" role="group" aria-label="Three ethics review gates from left to right before tying the board packet: Privacy from Chapter 3, Honesty from Chapter 10, and Purpose from Chapter 3.">
+          <div class="gate-card">
+            <div class="gate-top">
+              <svg class="gate-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="8" y="18" width="24" height="17" rx="3" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+                <path d="M13 18 V12 A7 7 0 0 1 27 12 V18" fill="none" stroke="#5e2a1d" stroke-width="2.6"/>
+                <circle cx="20" cy="26" r="2.6" fill="#5e2a1d"/>
+              </svg>
+              <span class="gate-ch">Chapter 3</span>
+            </div>
+            <h3>Privacy</h3>
+            <p>does anything here expose a person?</p>
+          </div>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+          <div class="gate-card gate-honesty">
+            <div class="gate-top">
+              <svg class="gate-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="4" y="14" width="32" height="12" rx="3" fill="#e3ecf5" stroke="#03488f" stroke-width="2.4"/>
+                <rect x="13" y="16" width="14" height="8" rx="4" fill="#ffd573" stroke="#03488f" stroke-width="1.8"/>
+                <circle cx="20" cy="20" r="2.6" fill="#03488f"/>
+              </svg>
+              <span class="gate-ch">Chapter 10</span>
+            </div>
+            <h3>Honesty</h3>
+            <p>would a careful reader walk away with the right idea?</p>
+          </div>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+          <div class="gate-card gate-purpose">
+            <div class="gate-top">
+              <svg class="gate-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="15" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2.4"/>
+                <polygon points="20,8 24,20 20,23 16,20" fill="#a6321f"/>
+                <polygon points="20,32 24,20 20,17 16,20" fill="#03488f"/>
+                <circle cx="20" cy="20" r="2.2" fill="#ffd573"/>
+              </svg>
+              <span class="gate-ch">Chapter 3</span>
+            </div>
+            <h3>Purpose</h3>
+            <p>is this what the data was collected for?</p>
+          </div>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+          <div class="gate-tie">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M8 24 C8 15 20 15 24 24 C28 33 40 33 40 24 C40 15 28 15 24 24 C20 33 8 33 8 24 Z" fill="none" stroke="#ece6d6" stroke-width="3.2"/>
+              <circle cx="24" cy="24" r="9" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <circle cx="21" cy="24" r="1.7" fill="#5e2a1d"/>
+              <circle cx="27" cy="24" r="1.7" fill="#5e2a1d"/>
+            </svg>
+            <span>Tie string</span>
+          </div>
+        </div>
+        <p class="field-note">Record what each one found. 'It's fine' isn't a finding.</p>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide gold slide-22" data-notes="Walk the six hints down the list with them. &quot;Name&quot; catches two columns, and &quot;birth&quot; catches one. Now look at what's left. A student ID is one person, and the code lets it through. A column called &quot;notes&quot; would get through too, because the code never looks at the values. So the code goes first, and a person reads the list after. This file is made up, by the way. What you'd do about those columns is a question in your lab.&#10;&#10;Time: 34-37 minutes.">
+      <div class="brand">CIS360 · 12.4</div>
+      <div class="content">
+        <h2>Check: will this code catch the private columns?</h2>
+        <pre class="code s22-code" aria-label="Python"><span class="keyword">def</span> <span class="function">flag_private</span>(columns):
+    hints = [<span class="string">'name'</span>, <span class="string">'email'</span>, <span class="string">'phone'</span>, <span class="string">'address'</span>, <span class="string">'ssn'</span>, <span class="string">'birth'</span>]
+    <span class="keyword">return</span> [c <span class="keyword">for</span> c <span class="keyword">in</span> columns
+            <span class="keyword">if</span> <span class="function">any</span>(hint <span class="keyword">in</span> c.<span class="function">lower</span>() <span class="keyword">for</span> hint <span class="keyword">in</span> hints)]</pre>
+        <div class="col-strip-wrap" role="group" aria-label="Thirteen columns from Chapter 3's student records file in file order, waiting for review." data-revealed-label="Six columns flagged by code: first_name, last_name, email, phone, date_of_birth, ssn. One column missed by code: student_id. Six non-identifier columns remain plain.">
+          <span class="col-strip-head">Columns, from the Chapter 3 file (13 in file order)</span>
+          <ul class="col-thirteen">
+            <li class="col-pill is-missed">student_id<span class="pill-status">missed</span></li>
+            <li class="col-pill is-flagged">first_name<span class="pill-status">flagged</span></li>
+            <li class="col-pill is-flagged">last_name<span class="pill-status">flagged</span></li>
+            <li class="col-pill is-flagged">email<span class="pill-status">flagged</span></li>
+            <li class="col-pill is-flagged">phone<span class="pill-status">flagged</span></li>
+            <li class="col-pill is-flagged">date_of_birth<span class="pill-status">flagged</span></li>
+            <li class="col-pill is-flagged">ssn<span class="pill-status">flagged</span></li>
+            <li class="col-pill">program</li>
+            <li class="col-pill">gpa</li>
+            <li class="col-pill">credits_earned</li>
+            <li class="col-pill">enrollment_date</li>
+            <li class="col-pill">enrollment_status</li>
+            <li class="col-pill">state_residency</li>
+          </ul>
+        </div>
+        <p class="lede"><strong>On the sales file it found nothing. Run it on these 13. One column that points to a single student gets past it. Which one?</strong></p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><code class="code-chip">student_id</code>. The code flags six: <code class="code-chip">first_name</code>, <code class="code-chip">last_name</code>, <code class="code-chip">email</code>, <code class="code-chip">phone</code>, <code class="code-chip">date_of_birth</code>, <code class="code-chip">ssn</code>. No hint on its list matches <code class="code-chip">student_id</code>. Use it as a first pass. Then read the column list yourself.</div>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide dark slide-23" data-notes="Both charts print the right numbers. Nobody lied on the left, and the reader still walks away with the wrong idea. So the honesty check goes past &quot;is it true?&quot; Ask what someone would believe after three seconds. It's hard to catch on your own work, because you're hoping for a big result. And it isn't only the axis. Leaving the Electronics drop out of this deck would fail the same check.&#10;&#10;Time: 37-40 minutes.">
+      <div class="brand">CIS360 · 12.4</div>
+      <div class="content">
+        <h2>Two correct numbers, one misleading chart</h2>
+        <div class="s23-pair">
+          <div class="chart-card is-bad">
+            <h3>Sales are booming.</h3>
+            <span class="chart-badge">Misleading: axis starts at $380,000</span>
+            <!-- Y-axis: 380000 at y=310, 415000 at y=50 => 260px for 35000 => 0.0074286 px/$
+                 2024: 382997 - 380000 = 2997 => h=22.3, y=287.7
+                 2025: 413388 - 380000 = 33388 => h=248.0, y=62.0 -->
+            <svg viewBox="0 0 540 360" role="img" aria-label="Misleading bar chart with a broken y-axis starting at $380,000 up to $415,000. 2024 is $382,997 (tiny bar) and 2025 is $413,388 (11 times taller bar).">
+              <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                <line x1="110" y1="235.7" x2="500" y2="235.7"/>
+                <line x1="110" y1="161.4" x2="500" y2="161.4"/>
+                <line x1="110" y1="87.1" x2="500" y2="87.1"/>
+              </g>
+              <line x1="110" y1="50" x2="110" y2="288" stroke="#5e2a1d" stroke-width="2.5"/>
+              <!-- Red broken-axis zigzag near baseline -->
+              <polyline points="110,288 100,294 120,300 100,306 110,312" fill="none" stroke="#a6321f" stroke-width="3.2" stroke-linejoin="round"/>
+              <line x1="110" y1="310" x2="500" y2="310" stroke="#a6321f" stroke-width="2.8"/>
+
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#6a6152" text-anchor="end">
+                <text x="96" y="316" fill="#a6321f">$380k</text>
+                <text x="96" y="241">$390k</text>
+                <text x="96" y="167">$400k</text>
+                <text x="96" y="93">$410k</text>
+              </g>
+
+              <rect x="172" y="287.7" width="98" height="22.3" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="2"/>
+              <text x="221" y="274" font-family="SFMono-Regular, Menlo, monospace" font-size="20" font-weight="800" fill="#5e2a1d" text-anchor="middle">$382,997</text>
+
+              <rect x="336" y="62.0" width="98" height="248.0" rx="2" fill="#ffd573" stroke="#a6321f" stroke-width="2.6"/>
+              <text x="385" y="46" font-family="SFMono-Regular, Menlo, monospace" font-size="20" font-weight="850" fill="#a6321f" text-anchor="middle">$413,388</text>
+
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#5e2a1d" text-anchor="middle">
+                <text x="221" y="344">2024</text>
+                <text x="385" y="344">2025</text>
+              </g>
+            </svg>
+          </div>
+          <div class="chart-card is-good">
+            <h3>Revenue rose 8% in 2025.</h3>
+            <span class="chart-badge">Axis starts at $0</span>
+            <!-- Y-axis: 0 at y=310, 450000 at y=50 => 260px for 450000 => 0.00057778 px/$
+                 2024: 382997 => h=221.3, y=88.7
+                 2025: 413388 => h=238.8, y=71.2 -->
+            <svg viewBox="0 0 540 360" role="img" aria-label="Honest bar chart with y-axis starting at $0 up to $450,000. 2024 is $382,997 and 2025 is $413,388, showing a true 8% increase.">
+              <g stroke="#d9d1bd" stroke-width="1.2" stroke-dasharray="4 4">
+                <line x1="110" y1="223.3" x2="500" y2="223.3"/>
+                <line x1="110" y1="136.7" x2="500" y2="136.7"/>
+                <line x1="110" y1="50" x2="500" y2="50"/>
+              </g>
+              <line x1="110" y1="50" x2="110" y2="310" stroke="#5e2a1d" stroke-width="2.5"/>
+              <line x1="110" y1="310" x2="500" y2="310" stroke="#5e2a1d" stroke-width="2.5"/>
+
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="18" font-weight="700" fill="#6a6152" text-anchor="end">
+                <text x="96" y="316" fill="#2f7d54">$0</text>
+                <text x="96" y="229">$150k</text>
+                <text x="96" y="142">$300k</text>
+                <text x="96" y="56">$450k</text>
+              </g>
+
+              <rect x="172" y="88.7" width="98" height="221.3" rx="2" fill="#9f9686" stroke="#5e2a1d" stroke-width="2"/>
+              <text x="221" y="74" font-family="SFMono-Regular, Menlo, monospace" font-size="20" font-weight="800" fill="#5e2a1d" text-anchor="middle">$382,997</text>
+
+              <rect x="336" y="71.2" width="98" height="238.8" rx="2" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <text x="385" y="56" font-family="SFMono-Regular, Menlo, monospace" font-size="20" font-weight="850" fill="#5e2a1d" text-anchor="middle">$413,388</text>
+
+              <g font-family="Avenir Next, Arial, sans-serif" font-size="20" font-weight="800" fill="#5e2a1d" text-anchor="middle">
+                <text x="221" y="344">2024</text>
+                <text x="385" y="344">2025</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="field-note">Same two numbers. On the left, 2025 looks 11 times as tall.</p>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide step-4 slide-24" data-notes="Four readers, and you've met all of them this semester. Trace the thread on the slide: one number on the deck, the same number in the notebook. If somebody reruns your work and gets something else, the whole packet's in trouble. So restart the kernel, run everything, and compare before you tie the string. Keep this set when the class ends. When someone asks how you work with data, this is what you show them.&#10;&#10;Time: 40-43 minutes.">
+      <div class="brand">CIS360 · 12.4</div>
+      <div class="content">
+        <h2>What you hand the board</h2>
+        <ol class="packet-open">
+          <li class="deliverable-card">
+            <svg class="reader-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="12" r="6" fill="#7c3626"/>
+              <path d="M9 34 C9 24 31 24 31 34" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.2"/>
+            </svg>
+            <h3>The deck</h3>
+            <p>for the board member with five minutes</p>
+            <span class="traced-num">$413,388</span>
+          </li>
+          <li class="deliverable-card">
+            <svg class="reader-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="12" r="6" fill="#7c3626"/>
+              <path d="M9 34 C9 24 31 24 31 34" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+            </svg>
+            <h3>The speaker notes</h3>
+            <p>for the one who wants to hear you explain it</p>
+          </li>
+          <li class="deliverable-card">
+            <svg class="reader-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="12" r="6" fill="#7c3626"/>
+              <path d="M9 34 C9 24 31 24 31 34" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2.2"/>
+            </svg>
+            <h3>The written answers</h3>
+            <p>for the one who doubts it</p>
+          </li>
+          <li class="deliverable-card">
+            <svg class="reader-icon" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="12" r="6" fill="#03488f"/>
+              <path d="M9 34 C9 24 31 24 31 34" fill="#e3ecf5" stroke="#03488f" stroke-width="2.2"/>
+            </svg>
+            <h3>The notebook and <code class="code-chip">requirements.txt</code></h3>
+            <p>for the colleague who reruns it</p>
+            <span class="traced-num">$413,388</span>
+          </li>
+        </ol>
+        <div class="thread-bar" role="img" aria-label="A verification thread linking $413,388 on the deck to the exact same $413,388 produced when rerunning the notebook.">
+          <span>Deck: $413,388</span>
+          <span class="thread-line" aria-hidden="true"></span>
+          <span>Notebook rerun: $413,388</span>
+        </div>
+        <p class="field-note">Together, that's also a portfolio piece. It shows how you got from a question to advice you can defend.</p>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide dark slide-25" data-notes="Same ten stages, and this time you pick the data. Nobody presents in class. Your deck does the talking, so the notes and the answers count as part of the work. Start with the question. Write it, then ask if the dataset can answer it. Bring a backup dataset in case your first one fails a bar. And do the boring checks first, rows, columns, and license. It hurts a lot less to drop a dataset now than after a week of cleaning it.&#10;&#10;Time: 43-46 minutes.">
+      <div class="brand">CIS360 · Capstone</div>
+      <div class="content">
+        <h2>The capstone: your data, the same ten stages</h2>
+        <div class="stack">
+          <div class="capstone-brackets" aria-hidden="true">
+            <span class="cap-bracket">Checkpoint 1 · Plan</span>
+            <span class="cap-bracket cap-exec">Checkpoint 2 · Execute</span>
+            <span class="cap-bracket">Final</span>
+          </div>
+          <ol class="pipeline" aria-label="Course pipeline grouped into three capstone milestones: Checkpoint 1 covers Plan, Acquire, and Govern. Checkpoint 2 covers Clean, Transform, Test, Model, and Visualize. Final covers Tell and Deliver.">
+            <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li>
+            <li>Clean</li><li>Transform</li><li>Test</li><li>Model</li><li>Visualize</li>
+            <li class="cap-final-stage">Tell</li><li class="cap-final-stage">Deliver</li>
+          </ol>
+        </div>
+        <ol class="cap-cards">
+          <li class="cap-card"><strong>Checkpoint 1, Plan:</strong> write your research question, prove your dataset can answer it, and write the scope.</li>
+          <li class="cap-card"><strong>Checkpoint 2, Execute:</strong> finish the analysis notebook.</li>
+          <li class="cap-card cap-final"><strong>Final:</strong> an eight-to-ten-slide deck built for a board of directors, with the words in the speaker notes, the three hardest questions answered in writing, and the board's decision on the last slide.</li>
+        </ol>
+        <div class="five-bars-wrap">
+          <span class="five-bars-label">Your dataset has five bars to clear</span>
+          <ol class="five-bars">
+            <li class="bar-post">yours to use</li>
+            <li class="bar-post">not from this course</li>
+            <li class="bar-post">at least 500 rows and 8 columns</li>
+            <li class="bar-post">something to find</li>
+            <li class="bar-post">no direct identifiers</li>
+          </ol>
+        </div>
+        <p class="field-note">Dates and rules: the Capstone Toolkit in Canvas.</p>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide step-4 slide-26" data-notes="This is practice for the capstone on data you know well. You'll make every piece once, on the retailer, so the second time you only have to worry about your own dataset. I'm not going to tell you which finding to pick. Choose the one you'd defend to somebody who's in a bad mood. Bring your Chapter 11 notebook, because you'll build straight from it. Near the end you'll read your slide and its notes out loud to one partner, two minutes each, no grade. Your ear catches what your eye skips. If you trip on a line, rewrite the line.&#10;&#10;Time: 46-48 minutes.">
+      <div class="brand">CIS360 · Skills Lab 12A</div>
+      <div class="content">
+        <h2>Skills Lab 12A: rehearse the package on the retailer</h2>
+        <ol class="lab-sheets">
+          <li class="lab-sheet">
+            <div class="lab-sheet-num"><span>Part 1</span><span class="lab-sheet-tab">Sheet 1</span></div>
+            <p>Write the research question and the spine, and recompute the numbers under it.</p>
+            <p class="lab-why">So the argument stands before the design starts.</p>
+          </li>
+          <li class="lab-sheet">
+            <div class="lab-sheet-num"><span>Part 2</span><span class="lab-sheet-tab">Sheet 2</span></div>
+            <p>Build one slide, write its notes, and take a bad version apart.</p>
+            <p class="lab-why">So you know why yours works.</p>
+          </li>
+          <li class="lab-sheet">
+            <div class="lab-sheet-num"><span>Part 3</span><span class="lab-sheet-tab">Sheet 3</span></div>
+            <p>Answer three hard questions, run the ethics review, and make it rerun.</p>
+            <p class="lab-why">So it holds up without you.</p>
+          </li>
+        </ol>
+        <p class="field-note">We work on this one together in class. Near the end, you'll read your slide and its notes aloud to one partner. Two minutes, no grade.</p>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide dark slide-27" data-notes="Look at the strip. All ten are lit, and you've done every one of them. Read the line at the top, then the question at the bottom. It's the one you started with in Module 1, and it still works. Take the last minute and write your research question. Hand it to me on the way out. Then go find a dataset that can answer it.&#10;&#10;Time: 48-50 minutes.">
+      <div class="brand">CIS360 · Chapter 12</div>
+      <div class="content">
+        <h2>You won't be in the room. Will they act on it?</h2>
+        <div class="s27-grid">
+          <div class="stack">
+            <p class="s27-answer">They will if every claim shows its proof, states its limit, and has its answer written down.</p>
+            <div class="exit-ticket">
+              <span>Exit ticket</span>
+              <p>Write your capstone research question. Try starting with 'To what extent...?' Then name who decides something with the answer.</p>
+            </div>
+            <p class="s27-question">What can this data answer, and what can't it?</p>
+          </div>
+          <div class="tied-packet-art">
+            <svg viewBox="0 0 320 230" role="img" aria-label="A closed cloth-bound board packet with four right-edge tabs, tied shut with string around a large gold button.">
+              <!-- Drop shadow -->
+              <rect x="28" y="30" width="242" height="176" rx="10" fill="#421910" opacity=".48"/>
+              <!-- Four right-edge tabs -->
+              <path d="M262 34 H292 Q302 34 302 44 V66 Q302 76 292 76 H262 Z" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.5"/>
+              <path d="M262 78 H292 Q302 78 302 88 V110 Q302 120 292 120 H262 Z" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2.5"/>
+              <path d="M262 122 H292 Q302 122 302 132 V154 Q302 164 292 164 H262 Z" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.5"/>
+              <path d="M262 166 H292 Q302 166 302 176 V188 Q302 198 292 198 H262 Z" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.5"/>
+              <!-- Cloth cover -->
+              <rect x="20" y="22" width="246" height="184" rx="10" fill="#03488f" stroke="#002247" stroke-width="3.2"/>
+              <rect x="20" y="22" width="38" height="184" rx="8" fill="#002e5d"/>
+              <line x1="58" y1="26" x2="58" y2="202" stroke="#ffd573" stroke-width="2" opacity=".55"/>
+              <!-- Horizontal string tied across cover -->
+              <line x1="20" y1="114" x2="266" y2="114" stroke="#ece6d6" stroke-width="4.2"/>
+              <!-- Large figure-eight string loop & gold button -->
+              <path d="M114 114 C114 82 146 82 162 114 C178 146 210 146 210 114 C210 82 178 82 162 114 C146 146 114 146 114 114 Z" fill="none" stroke="#ffd573" stroke-width="4.5"/>
+              <circle cx="162" cy="114" r="24" fill="#ffd573" stroke="#5e2a1d" stroke-width="3.6"/>
+              <circle cx="162" cy="114" r="16" fill="none" stroke="#b8860b" stroke-width="1.8"/>
+              <circle cx="155" cy="114" r="3.6" fill="#5e2a1d"/>
+              <circle cx="169" cy="114" r="3.6" fill="#5e2a1d"/>
+            </svg>
+          </div>
+        </div>
+        <ol class="pipeline all-lit" aria-label="Course pipeline, all ten stages lit in gold for the capstone: Plan, Acquire, Govern, Clean, Transform, Test, Model, Visualize, Tell, Deliver.">
+          <li>Plan</li><li>Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+          <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    for (const button of document.querySelectorAll(".reveal")) {
+        const slide = button.closest(".slide");
+        const diagrams = slide.querySelectorAll("[data-revealed-label]");
+        const prompts = [...diagrams].map((d) => d.getAttribute("aria-label"));
+        const plural = button.textContent === "Reveal answers";
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+            diagrams.forEach((d, i) => {
+                d.setAttribute("aria-label", open ? d.dataset.revealedLabel : prompts[i]);
+            });
+        });
+    }
+  </script>
+</body>
+</html>
