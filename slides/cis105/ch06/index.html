@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CIS105 Chapter 6 at Phoenix College. Choose a device, protect a file and build a worksheet that recalculates.">
+    <meta name="theme-color" content="#7c3626">
+    <title>CIS105: From Touchscreens to the Cloud: Devices and Storage</title>
+    <link rel="stylesheet" href="../../shared/deck.css">
+    <link rel="stylesheet" href="../course.css">
+    <link rel="stylesheet" href="chapter.css">
+    <link rel="icon" href="assets/prints.svg">
+</head>
+<body data-deck-title="CIS105: From Touchscreens to the Cloud: Devices and Storage" data-course="cis105" data-chapter="ch06" data-palette="canyon-sand">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="dawn" viewBox="0 0 120 80">
+            <g class="pen">
+                <path fill="var(--gold)" d="M2 2H118V78H2Z"/>
+                <circle class="paper" cx="69" cy="34" r="18"/>
+                <path fill="var(--clay)" d="M2 51L33 28L61 51L88 38L118 54V78H2Z"/>
+                <path class="earth" d="M2 59Q27 50 48 61T88 59L118 47V78H2Z"/>
+                <path class="bold" d="M25 67V24M15 35V44Q15 49 25 49M35 31V38Q35 42 25 42"/>
+                <path class="shine" d="M86 66L103 60M47 69L58 72"/></g>
+        </symbol>
+        <symbol id="print" viewBox="0 0 120 100">
+            <g class="pen">
+                <rect class="paper" x="3" y="3" width="114" height="94" rx="2"/>
+                <use href="#dawn" x="10" y="9" width="100" height="67"/><path d="M47 86H73"/></g>
+        </symbol>
+        <symbol id="laptop" viewBox="0 0 160 108">
+            <g class="pen">
+                <rect x="13" y="3" width="134" height="94" rx="8" class="clay"/>
+                <path class="paper" d="M21 13H139V87H21Z"/>
+                <path class="sand" d="M2 94H158Q157 105 145 105H15Q3 105 2 94Z"/>
+                <path d="M65 95L69 99H91L95 95"/><circle cx="80" cy="8" r="1.5" class="paper plain"/></g>
+        </symbol>
+        <symbol id="mobile" viewBox="0 0 100 180">
+            <g class="pen">
+                <rect class="clay" x="5" y="2" width="90" height="176" rx="15"/>
+                <rect class="paper" x="11" y="15" width="78" height="151" rx="8"/>
+                <path class="shine" d="M42 9H58M40 172H60"/><circle class="paper plain" cx="33" cy="9" r="2"/>
+                <path d="M2 35V49M2 55V69M98 47V63"/></g>
+        </symbol>
+        <symbol id="cloud" viewBox="0 0 160 108">
+            <g class="pen">
+                <path fill="var(--blue)" d="M34 102C-6 102 -8 52 24 46C19 21 45 11 62 21C83 -13 135 8 129 44C169 47 165 102 130 102Z"/>
+                <path class="shine" d="M71 26Q82 9 102 17M23 59Q13 66 17 77"/></g>
+        </symbol>
+        <symbol id="report" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="sand" d="M19 17H78V96H19Z"/><path class="paper" d="M29 10H88V89H29Z"/>
+                <path class="paper" d="M39 3H82L99 20V82H39Z"/><path class="sun" d="M82 3V20H99Z"/>
+                <path d="M50 22H68M50 33H86M50 43H86M50 53H80M50 63H68"/></g>
+        </symbol>
+        <symbol id="signature" viewBox="0 0 120 100">
+            <g class="pen">
+                <rect class="clay" x="4" y="10" width="112" height="80" rx="9"/>
+                <rect class="paper" x="12" y="18" width="96" height="64" rx="4"/>
+                <path d="M21 68H99M24 56Q55 3 39 50T63 37Q71 27 66 44T79 46Q81 49 93 39"/></g>
+        </symbol>
+        <symbol id="barcode" viewBox="0 0 90 42">
+            <g class="pen">
+                <rect class="paper" x="2" y="2" width="86" height="38" rx="3"/>
+                <path d="M10 9V33M21 9V33M36 9V33M50 9V33M56 9V33M71 9V33M80 9V33"/>
+                <path stroke-width="6" d="M15 9V33M28 9V33M43 9V33M64 9V33"/></g>
+        </symbol>
+        <symbol id="parcel" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="sand" d="M6 27L21 6H100L114 27V93H6Z"/>
+                <path class="sun" d="M53 6H68L71 42H50Z"/><path d="M6 27H114"/>
+                <use href="#barcode" x="27" y="48" width="66" height="32"/></g>
+        </symbol>
+        <symbol id="busy" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="sand" d="M8 68L26 44Q37 37 42 49L33 63L58 41Q68 37 69 47L46 75Q38 86 19 92Z"/>
+                <path class="sand" d="M112 68L94 44Q83 37 78 49L87 63L62 41Q52 37 51 47L74 75Q82 86 101 92Z"/>
+                <path class="paper" d="M24 27L36 7H86L96 27V71H24Z"/><path class="sun" d="M54 7H67L70 41H51Z"/><path d="M24 27H96"/>
+                <path class="sand" d="M14 61L31 48Q43 46 37 59L29 67M106 61L89 48Q77 46 83 59L91 67"/></g>
+        </symbol>
+        <symbol id="keys" viewBox="0 0 120 100">
+            <g class="pen">
+                <rect x="3" y="18" width="114" height="66" rx="7" class="clay"/>
+                <g class="paper plain"><rect x="10" y="25" width="12" height="10" rx="2"/><rect x="24.5" y="25" width="12" height="10" rx="2"/><rect x="39" y="25" width="12" height="10" rx="2"/><rect x="53.5" y="25" width="12" height="10" rx="2"/><rect x="68" y="25" width="12" height="10" rx="2"/><rect x="82.5" y="25" width="12" height="10" rx="2"/><rect x="97" y="25" width="12" height="10" rx="2"/><rect x="10" y="38" width="12" height="10" rx="2"/><rect x="24.5" y="38" width="12" height="10" rx="2"/><rect x="39" y="38" width="12" height="10" rx="2"/><rect x="53.5" y="38" width="12" height="10" rx="2"/><rect x="68" y="38" width="12" height="10" rx="2"/><rect x="82.5" y="38" width="12" height="10" rx="2"/><rect x="97" y="38" width="12" height="10" rx="2"/><rect x="10" y="51" width="12" height="10" rx="2"/><rect x="24.5" y="51" width="12" height="10" rx="2"/><rect x="39" y="51" width="12" height="10" rx="2"/><rect x="53.5" y="51" width="12" height="10" rx="2"/><rect x="68" y="51" width="12" height="10" rx="2"/><rect x="82.5" y="51" width="12" height="10" rx="2"/><rect x="97" y="51" width="12" height="10" rx="2"/>
+                <rect x="28" y="65" width="64" height="11" rx="3"/></g></g>
+        </symbol>
+        <symbol id="pen" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="paper" d="M13 89L24 67L92 6Q102 0 109 16L39 79Z"/>
+                <path class="sun" d="M13 89L24 67L39 79Z"/><path d="M83 14L100 24M71 26L80 33M39 90H99"/></g>
+        </symbol>
+        <symbol id="wand" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="clay" d="M49 39L75 37L92 85Q91 95 68 97Z"/>
+                <path class="sun" d="M52 45L58 65L46 66L39 43Z"/>
+                <path class="paper" d="M19 7H77Q99 8 98 30L83 49H19Q9 31 19 7Z"/>
+                <path class="clay" d="M19 7H32V49H19Q9 31 19 7Z"/><path class="shine" d="M23 17V39"/>
+                <path d="M70 17H82M70 24H87"/></g>
+        </symbol>
+        <symbol id="voice" viewBox="0 0 120 100">
+            <g class="pen">
+                <rect class="paper" x="41" y="4" width="38" height="61" rx="19"/>
+                <path class="bold" d="M30 46A30 30 0 0 0 90 46M60 77V94M44 94H76"/>
+                <path d="M42 23H53M42 32H53M42 41H53M67 23H78M67 32H78M67 41H78M18 32V54M8 38V48M102 32V54M112 38V48"/></g>
+        </symbol>
+        <symbol id="arrival" viewBox="0 0 240 146">
+            <g class="pen">
+                <use href="#laptop" x="21" y="3" width="198" height="135"/><use href="#barcode" x="64" y="35" width="112" height="54"/></g>
+        </symbol>
+        <symbol id="scan" viewBox="0 0 240 146">
+            <g class="pen">
+                <use href="#barcode" x="5" y="79" width="115" height="54"/>
+                <path fill="var(--gold)" fill-opacity=".7" d="M137 33L14 108H111L151 56Z"/>
+                <use href="#wand" x="118" y="3" width="120" height="100"/><path class="bold" d="M13 106H113"/><path class="shine" d="M13 106H113"/></g>
+        </symbol>
+        <symbol id="record" viewBox="0 0 240 146">
+            <g class="pen">
+                <rect class="paper" x="32" y="12" width="176" height="119" rx="9"/>
+                <path class="clay" d="M32 40V21Q32 12 41 12H199Q208 12 208 21V40Z"/>
+                <path class="shine" d="M45 26H100M178 26H194"/>
+                <path class="sun" d="M32 40H208V70H32Z"/><path d="M32 100H208M90 40V131M44 55H72M103 55H186"/></g>
+        </symbol>
+        <symbol id="price" viewBox="0 0 85 60">
+            <g class="pen"><path d="M21 2L35 24"/><path class="sun" d="M19 16L38 6L82 21L69 56L25 41Z"/><circle class="paper" cx="32" cy="21" r="4"/></g>
+        </symbol>
+        <symbol id="inkjet" viewBox="0 0 180 140">
+            <g class="pen">
+                <path class="paper" d="M44 6H136V58H44Z"/>
+                <rect x="8" y="44" width="164" height="81" rx="10" class="clay"/>
+                <path class="sand" d="M8 72H172V59Q172 45 161 45H19Q8 45 8 59Z"/>
+                <circle class="sun" cx="26" cy="59" r="6"/><path d="M48 59H56M65 59H73M115 59H155"/>
+                <path class="earth" d="M28 86H152V113H28Z"/>
+                <path class="paper" d="M46 94H134L147 136H33Z"/>
+                <path class="sun" d="M53 99H127L134 128H46Z"/><path d="M48 122L72 107L92 119L107 110L132 123"/></g>
+        </symbol>
+        <symbol id="laser" viewBox="0 0 180 140">
+            <g class="pen">
+                <path class="paper" d="M44 6H136V58H44Z"/>
+                <rect x="8" y="22" width="164" height="103" rx="10" class="clay"/>
+                <path class="sand" d="M8 72H172V59Q172 45 161 45H19Q8 45 8 59Z"/>
+                <circle class="sun" cx="26" cy="59" r="6"/><path d="M48 59H56M65 59H73M115 59H155"/>
+                <path class="earth" d="M28 86H152V113H28Z"/>
+                <path class="paper" d="M46 94H134L147 136H33Z"/>
+                <path d="M56 103H102M54 111H124M52 119H115M50 127H79"/></g>
+        </symbol>
+        <symbol id="plate" viewBox="0 0 270 192">
+            <g class="pen">
+                <rect class="clay" x="4" y="5" width="262" height="182" rx="15"/>
+                <rect class="paper" x="18" y="19" width="234" height="154" rx="10"/>
+                <path class="sun" d="M81 173H128V189H81ZM137 173H207V189H137Z"/>
+                <path d="M91 178V185M101 178V185M111 178V185M119 178V185M147 178V185M157 178V185M167 178V185M177 178V185M187 178V185M197 178V185"/>
+                <circle cx="14" cy="14" r="4" class="paper"/><circle cx="14" cy="178" r="4" class="paper"/><circle cx="256" cy="14" r="4" class="paper"/><circle cx="256" cy="178" r="4" class="paper"/></g>
+        </symbol>
+        <symbol id="ssd" viewBox="0 0 270 192">
+            <g class="pen">
+                <use href="#plate" x="0" y="0" width="270" height="192"/>
+                <path class="trace-line" d="M42 67V104L67 129V155H113V173M108 57H188V85H221M87 128H147V177M83 141H149L165 123H213M83 150H161L179 135H230"/>
+                <g transform="translate(32 32)">
+                    <path stroke-dasharray="3 7" stroke-width="6" d="M6 1H47M6 55H47"/>
+                    <rect class="earth" x="1" y="5" width="53" height="46" rx="4"/>
+                    <path class="shine" d="M10 15H26"/></g><g transform="translate(99 32)">
+                    <path stroke-dasharray="3 7" stroke-width="6" d="M6 1H47M6 55H47"/>
+                    <rect class="earth" x="1" y="5" width="53" height="46" rx="4"/>
+                    <path class="shine" d="M10 15H26"/></g><g transform="translate(32 98)">
+                    <path stroke-dasharray="3 7" stroke-width="6" d="M6 1H47M6 55H47"/>
+                    <rect class="earth" x="1" y="5" width="53" height="46" rx="4"/>
+                    <path class="shine" d="M10 15H26"/></g><g transform="translate(99 98)">
+                    <path stroke-dasharray="3 7" stroke-width="6" d="M6 1H47M6 55H47"/>
+                    <rect class="earth" x="1" y="5" width="53" height="46" rx="4"/>
+                    <path class="shine" d="M10 15H26"/></g>
+                <rect class="sun" x="177" y="57" width="55" height="55" rx="5"/><path d="M185 67H222V102H185Z"/></g>
+        </symbol>
+        <symbol id="hdd" viewBox="0 0 270 192">
+            <g class="pen">
+                <use href="#plate" x="0" y="0" width="270" height="192"/>
+                <circle class="sand" cx="98" cy="96" r="72"/><circle cx="98" cy="96" r="58" class="trace-line"/>
+                <circle class="clay" cx="98" cy="96" r="23"/><circle class="paper" cx="98" cy="96" r="9"/>
+                <path class="bold" d="M64 120A43 43 0 0 1 119 59M117 46L122 61L107 65"/>
+                <path class="clay" d="M175 126Q194 95 230 108L242 155H181Z"/>
+                <path class="sun" d="M195 140L132 81L136 74L217 119Z"/>
+                <circle class="paper" cx="207" cy="130" r="16"/><circle class="clay" cx="207" cy="130" r="6"/></g>
+        </symbol>
+        <symbol id="folder" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="clay" d="M5 87V14Q5 8 11 8H45L59 21H101Q109 21 109 31V87Z"/>
+                <path class="paper" d="M14 28H100V82H14Z"/>
+                <path class="sand" d="M5 91L17 42H116L104 91Z"/>
+                <path d="M31 55H63"/></g>
+        </symbol>
+        <symbol id="sheet" viewBox="0 0 120 100">
+            <g class="pen">
+                <path class="paper" d="M22 4H81L99 22V96H22Z"/><path class="sun" d="M81 4V22H99ZM32 32H88V83H32Z"/>
+                <path d="M33 45H88M33 58H88M33 71H88M50 33V83M69 33V83"/></g>
+        </symbol>
+        <symbol id="door" viewBox="0 0 80 100">
+            <g class="pen">
+                <path class="paper" d="M10 93V7H70V93Z"/><path d="M3 93H77"/>
+                <path class="clay" d="M16 12L53 21V97L16 89Z"/><circle class="sun" cx="44" cy="60" r="4"/></g>
+        </symbol>
+        <symbol id="sensor" viewBox="0 0 120 100">
+            <g class="pen">
+                <rect class="clay" x="21" y="23" width="78" height="69" rx="10"/>
+                <circle class="paper" cx="60" cy="58" r="25"/><circle class="sun" cx="60" cy="58" r="13"/>
+                <path d="M60 4V15M29 5L38 14M91 5L82 14M8 43H21M8 59H21M8 75H21M99 43H112M99 59H112M99 75H112"/></g>
+        </symbol>
+        <symbol id="bin" viewBox="0 0 110 100">
+            <g class="pen">
+                <g opacity=".65"><use href="#print" x="21" y="1" width="68" height="57"/></g>
+                <path class="paper" d="M14 39H96L86 95H24Z"/><path class="sand" d="M10 32H100V45H10Z"/>
+                <path d="M39 56L42 83M55 56V83M71 56L68 83"/></g>
+        </symbol>
+        <symbol id="external" viewBox="0 0 160 108">
+            <g class="pen">
+                <path class="paper" d="M15 29L29 8H131L145 29V94Q145 102 137 102H23Q15 102 15 94Z"/>
+                <rect class="clay" x="15" y="25" width="130" height="77" rx="10"/>
+                <path class="shine" d="M27 88H47M27 82H47M27 76H47"/>
+                <circle class="sun" cx="134" cy="91" r="5"/></g>
+        </symbol>
+        <symbol id="whiteboard" viewBox="0 0 400 176">
+            <g class="pen">
+                <rect class="sand" x="7" y="6" width="386" height="155" rx="8"/>
+                <path class="paper" d="M15 14H385V154H15Z"/>
+                <path class="clay" d="M85 161H315V171H85Z"/>
+                <path d="M21 37H376M130 19V148M242 21V148M315 19V148"/>
+                <path stroke-width="6" d="M31 26l58 -1m55 0h48M258 26h32M333 26h19"/><path stroke-width="3" d="M31 43l61 0m52 0h57M258 43h41M333 43h26"/><path stroke-width="3" d="M31 60l64 1m49 0h66M258 60h32M333 60h33"/><path stroke-width="3" d="M31 77l67 -1m46 0h75M258 77h41M333 77h19"/><path stroke-width="3" d="M31 94l70 0m43 0h48M258 94h32M333 94h26"/><path stroke-width="3" d="M31 111l73 1m40 0h57M258 111h41M333 111h33"/><path stroke-width="3" d="M31 128l76 -1m37 0h66M258 128h32M333 128h19"/><path stroke-width="3" d="M31 145l79 0m34 0h75M258 145h41M333 145h26"/>
+                <path class="clay" d="M121 151H179V161H121Z"/><path class="sun" d="M133 151H179V161H133Z"/></g>
+        </symbol>
+        <symbol id="clean" viewBox="0 0 400 176">
+            <g class="pen">
+                <rect class="paper" x="7" y="6" width="386" height="164" rx="8"/>
+                <path class="clay" d="M7 34V14Q7 6 15 6H385Q393 6 393 14V34Z"/>
+                <path class="shine" d="M22 19H62M353 19H357M367 19H371M381 19H385"/>
+                <path class="sand" d="M22 52H218V151H22Z"/>
+                <path class="sun" d="M22 52H218V71H22ZM244 52H375V71H244Z"/>
+                <path stroke-width="2" d="M22 91H218M22 111H218M22 131H218M76 52V151M164 52V151M244 71V151H375V71M244 91H375M244 111H375M244 131H375M313 71V151"/>
+                <path d="M60 59L64 64L68 59M149 59L153 64L157 59M201 59L205 64L209 59"/></g>
+        </symbol>
+    </svg>
+    <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Last week we took the lid off and looked at the parts that think. This week we look at the edges. How does data get into a machine, how does it come back out, and where does it rest when you're done? That last one matters to everybody in this room, because everybody here has a file they'd hate to lose. Next time we also open Excel for the first time. If it's new to you, you're right on time.&#10;&#10;Time: 0-1 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">Phoenix College · CIS105</div>
+            <div class="content">
+                <p class="eyebrow">Chapter 6</p>
+                <h1>From Touchscreens <span>to the Cloud:</span> <span class="accent">Devices and Storage</span></h1>
+                <p class="lede">Where should a file live, so a dead laptop is an errand and not a disaster?</p>
+                <div class="title-art"><img src="assets/ch06-title-three-prints.webp" alt="Three homes at dusk with one room visible in each. The same framed sunrise photo hangs in all three. The nearest hangs over a closed laptop."></div>
+            </div>
+        </section>
+
+        <section class="slide rain" data-notes="A customer walks into Amir's shop, calm the way people are calm right before they aren't. Her laptop won't turn on, and her capstone project is inside. It's the only copy. Amir gets the files back this time. Then he sits her down for the talk: your files should never have one address. So how many should they have? Write down a number and keep it. We'll come back to it next time, and you'll be able to say why it's that many.&#10;&#10;Time: 1-4 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · Chapter 6</div>
+            <div class="content">
+                <h2>The laptop is dead. The only copy is inside.</h2>
+                <div class="split">
+                    <div class="stack">
+                        <p class="lede">Her capstone project had <strong>one address.</strong></p>
+                        <p class="ask">How many places should it have lived? Write a number.</p>
+                        <p class="foot"><b>This week:</b> choose the device, protect the file, build the worksheet.</p>
+                    </div>
+                    <figure class="scene"><img src="assets/ch06-one-print-rain.webp" alt="Wind and rain carry a person's only photo print toward a puddle. An open album behind them has one empty space.">
+                        <figcaption>One copy works fine until the day it doesn't.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold inputs" data-notes="Most people say three or four. Let's open it up. You know the screen, the camera, and the microphone. Now turn your phone sideways. Something felt that. It's the accelerometer. Walk into a dark room and the screen dims, because a light sensor noticed. An input device is anything that gets data into the machine, and the busiest ones never ask you to type. It's how a thermostat can log a room all day by itself.&#10;&#10;Time: 4-7 minutes.">
+            <div class="brand">CIS105 · 6.1</div>
+            <div class="content">
+                <h2>How many ways can your phone take in data?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="ask">Count its inputs from memory.<br>Write a number.</p>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                    <p class="answer" aria-live="polite">About a dozen sensors, plus the screen, the cameras, and the microphone. A sensor measures the world without any typing.</p>
+                    </div>
+                    <svg viewBox="0 0 230 360" class="on-close handset" role="img" aria-label="A phone with a sunrise on its screen."><use href="#mobile" x="15" y="0" width="200" height="360"/><use href="#dawn" x="40" y="124" width="150" height="100"/><path d="M51 86L84 53M51 108L66 93" stroke="var(--canvas)" stroke-width="8" stroke-linecap="round"/></svg>
+                    <div class="cutaway on-open">
+                        <svg preserveAspectRatio="none" viewBox="0 0 180 360" role="img" aria-label="The phone opens to show six ways it takes in data."><g class="pen">
+                            <rect class="clay" x="5" y="3" width="151" height="354" rx="24"/>
+                            <rect class="sand" x="13" y="12" width="135" height="337" rx="16"/>
+                            <path class="trace-line" d="M25 26V100L47 122V172M33 191V253L73 293V327M26 278L47 299V336"/>
+                            <circle class="sun" cx="88" cy="30" r="9"/><path d="M61 30H69M88 16V13M88 44V47M106 30H112"/>
+                            <rect class="clay" x="43" y="57" width="78" height="57" rx="11"/>
+                            <circle class="earth" cx="84" cy="86" r="20"/><circle class="paper" cx="90" cy="80" r="7"/>
+                            <path class="sun" d="M86 176Q52 144 70 130C90 108 128 134 86 176Z"/><circle class="paper" cx="86" cy="141" r="8"/>
+                            <rect class="paper" x="24" y="182" width="112" height="56" rx="5"/><circle cx="82" cy="205" r="14" class="sun"/>
+                            <path d="M77 227V205A5 5 0 0 1 87 205V217L102 220L103 238H74L64 222Q67 215 77 227" class="sand"/>
+                            <rect x="60" y="249" width="48" height="44" rx="5" class="clay"/><path class="shine" d="M84 284V257M75 267L84 257L93 267"/>
+                            <rect class="earth" x="61" y="323" width="48" height="14" rx="7"/><path class="shine" d="M69 330H101"/>
+                            <path stroke-width="2.4" d="M114 30H180"/><path stroke-width="2.4" d="M121 90H180"/><path stroke-width="2.4" d="M110 150H180"/><path stroke-width="2.4" d="M136 210H180"/><path stroke-width="2.4" d="M108 270H180"/><path stroke-width="2.4" d="M109 330H180"/>
+                        </g></svg>
+                        <dl><div><dt>Light sensor:</dt> <dd>how bright the room is</dd></div><div><dt>Camera:</dt> <dd>faces, codes, and paper</dd></div><div><dt>GPS receiver:</dt> <dd>where you are</dd></div><div><dt>Touchscreen:</dt> <dd>your fingers</dd></div><div><dt>Accelerometer:</dt> <dd>which way is up</dd></div><div><dt>Microphone:</dt> <dd>your voice</dd></div></dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold matching" data-notes="Match all four. You're looking for the one that fits the data in front of you. You could write ten pages with your thumb, and you'd be sorry. A stylus is the pen-shaped one, and it's great for a signature or a sketch. For number four, think of a nurse wearing gloves. And for a lot of people, voice is the main way into the machine. Which of these do you use the most?&#10;&#10;Time: 7-10 minutes.">
+            <div class="brand">CIS105 · 6.1</div>
+            <div class="content">
+                <h2>Match the data to its way in</h2>
+                <p class="lede">Choose: keyboard, stylus, scanner, or voice.</p>
+                <div class="match-layout">
+                    <div class="on-close"><ol class="matches">
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#report" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>1.</b> A ten-page report</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#wand" width="100%" height="100%"/></svg></span>
+                            <span class="slot"></span>
+                            <span>Scanner</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#signature" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>2.</b> A signature on a tablet</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#voice" width="100%" height="100%"/></svg></span>
+                            <span class="slot"></span>
+                            <span>Voice</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#parcel" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>3.</b> The serial number on a box</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pen" width="100%" height="100%"/></svg></span>
+                            <span class="slot"></span>
+                            <span>Stylus</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#busy" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>4.</b> Notes while your hands are busy</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#keys" width="100%" height="100%"/></svg></span>
+                            <span class="slot"></span>
+                            <span>Keyboard</span>
+                        </li>
+                    </ol></div>
+                    <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+                    <div class="answer" aria-live="polite"><ol class="matches">
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#report" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>1.</b> A ten-page report</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#keys" width="100%" height="100%"/></svg></span>
+                            <span class="slot"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#report" width="100%" height="100%"/></svg></span>
+                            <span><b>1. Keyboard:</b> long text</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#signature" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>2.</b> A signature on a tablet</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pen" width="100%" height="100%"/></svg></span>
+                            <span class="slot"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#signature" width="100%" height="100%"/></svg></span>
+                            <span><b>2. Stylus:</b> precise marks</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#parcel" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>3.</b> The serial number on a box</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#wand" width="100%" height="100%"/></svg></span>
+                            <span class="slot"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#parcel" width="100%" height="100%"/></svg></span>
+                            <span><b>3. Scanner:</b> no typing, no typos</span>
+                        </li>
+                        <li>
+                            <span class="task-photo"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#busy" width="100%" height="100%"/></svg></span>
+                            <span class="task"><b>4.</b> Notes while your hands are busy</span>
+                            <span class="tool"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#voice" width="100%" height="100%"/></svg></span>
+                            <span class="slot"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#busy" width="100%" height="100%"/></svg></span>
+                            <span><b>4. Voice:</b> hands stay free</span>
+                        </li>
+                    </ol></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide scan" data-notes="When Amir checks in a trade-in, he could type a long serial number, or he could scan it in one pass. A scan doesn't get tired and swap two digits. That's why hospitals scan wristbands. The second one is already in your pocket. OCR reads the words in a photo, so you can copy a phone number off a flyer. One caution about the square codes: a QR code is a web address you can't read ahead of time. Look at where it goes before you tap.&#10;&#10;Time: 10-12 minutes.">
+            <div class="brand">CIS105 · 6.1</div>
+            <div class="content">
+                <h2>One beep, and nobody typed a thing</h2>
+                <ol class="trace">
+                    <li><svg viewBox="0 0 240 146" aria-hidden="true"><use href="#arrival" width="100%" height="100%"/></svg><b>A trade-in arrives</b></li>
+                    <li><svg viewBox="0 0 240 146" aria-hidden="true"><use href="#scan" width="100%" height="100%"/></svg><b>Amir scans the barcode</b></li>
+                    <li><svg viewBox="0 0 240 146" aria-hidden="true"><use href="#record" width="100%" height="100%"/></svg><b>The serial number lands in his records, exactly as printed</b></li>
+                </ol>
+                <div class="ocr foot">
+                    <svg viewBox="0 0 420 115" role="img" aria-label="A phone reads a paper flyer and copies a line into a text box."><g class="pen"><use href="#report" x="0" y="5" width="108" height="102"/>
+                        <path d="M110 57H152M141 47L152 57L141 67M250 57H292M281 47L292 57L281 67"/>
+                        <use href="#mobile" x="168" y="1" width="62" height="112"/><use href="#report" x="175" y="34" width="48" height="43"/>
+                        <rect class="paper" x="307" y="25" width="108" height="64" rx="6"/>
+                        <path class="sun" d="M318 42H395V71H318Z"/><path d="M325 56H346M355 56H386M400 38V76"/>
+                    </g></svg>
+                    <p>Words in a photo? <strong>Optical character recognition (OCR)</strong> turns them into text you can copy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide display" data-notes="This line was the only one we couldn't read last week. Now we can. A screen is a grid of tiny dots called pixels, and resolution counts them, across and then down. More dots means a sharper picture. Refresh rate counts how many times a second the picture gets redrawn. Sixty is fine for papers and email. Gamers pay for more because motion looks smoother. It's the same rule as last week. What will you do on this screen all day? Buy for that.&#10;&#10;Time: 12-14 minutes.">
+            <div class="brand">CIS105 · 6.2</div>
+            <div class="content">
+                <h2>Two numbers describe every screen</h2>
+                <p class="listing"><strong>From Amir's listing:</strong> <span class="nowrap">15-inch</span> display, 1920 x 1200</p>
+                <div class="trade">
+                    <div>
+                        <div class="wide-art" role="group" aria-label="Screen resolution" tabindex="0" style="--drawing-width: 27rem"><svg viewBox="0 0 560 282" role="img" aria-label="The screen has 1920 dots across and 1200 down. One corner opens into a grid of colored squares."><g class="pen">
+                            <rect class="clay" x="98" y="37" width="340" height="224" rx="12"/>
+                            <path class="paper" d="M108 49H428V249H108Z"/>
+                            <svg x="108" y="49" width="320" height="200" viewBox="0 0 320 200"><use href="#dawn" x="-13" y="-16" width="346" height="231"/></svg><path d="M108 49H428V249H108Z"/>
+                            <path class="sand" d="M75 260H461Q460 277 438 277H98Q76 277 75 260Z"/>
+                            <path d="M243 261L250 267H288L295 261M108 29V16H181M354 16H428V29M84 49H73V108M73 186V249H84"/>
+                            <path class="sun" d="M344 88H366V110H344Z"/>
+                            <path d="M366 88L389 36M366 110L389 156"/>
+                            <g stroke-width="1.8"><rect x="389" y="36" width="24" height="24" fill="var(--sand-100)"/><rect x="413" y="36" width="24" height="24" fill="var(--sand-100)"/><rect x="437" y="36" width="24" height="24" fill="var(--sand-100)"/><rect x="461" y="36" width="24" height="24" fill="var(--sand-100)"/><rect x="485" y="36" width="24" height="24" fill="var(--sand-100)"/><rect x="389" y="60" width="24" height="24" fill="var(--clay)"/><rect x="413" y="60" width="24" height="24" fill="var(--sand-100)"/><rect x="437" y="60" width="24" height="24" fill="var(--sand-100)"/><rect x="461" y="60" width="24" height="24" fill="var(--sand-100)"/><rect x="485" y="60" width="24" height="24" fill="var(--sand-100)"/><rect x="389" y="84" width="24" height="24" fill="var(--clay)"/><rect x="413" y="84" width="24" height="24" fill="var(--clay)"/><rect x="437" y="84" width="24" height="24" fill="var(--gold)"/><rect x="461" y="84" width="24" height="24" fill="var(--sand-100)"/><rect x="485" y="84" width="24" height="24" fill="var(--sand-100)"/><rect x="389" y="108" width="24" height="24" fill="var(--clay)"/><rect x="413" y="108" width="24" height="24" fill="var(--clay)"/><rect x="437" y="108" width="24" height="24" fill="var(--clay)"/><rect x="461" y="108" width="24" height="24" fill="var(--sand-100)"/><rect x="485" y="108" width="24" height="24" fill="var(--sand-100)"/><rect x="389" y="132" width="24" height="24" fill="var(--clay)"/><rect x="413" y="132" width="24" height="24" fill="var(--clay)"/><rect x="437" y="132" width="24" height="24" fill="var(--clay)"/><rect x="461" y="132" width="24" height="24" fill="var(--clay)"/><rect x="485" y="132" width="24" height="24" fill="var(--sand-100)"/></g>
+                            <path d="M401 208H497V145L459 109" stroke="white" stroke-width="7"/>
+                            <path d="M401 208H497V145L459 109"/>
+                            <rect class="paper" x="251" y="183" width="224" height="49" rx="7"/>
+                        </g>
+                        <text x="268" y="24">1920 across</text><text x="52" y="141">1200</text><text x="52" y="169">down</text>
+                        <text x="363" y="216">One dot of color</text></svg></div>
+                        <p><b>Resolution:</b> how many dots, across by down.</p>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 480 282" role="img" aria-label="The same picture redraws 60 times in one second."><g class="pen"><g transform="translate(182 5)"><path class="paper" d="M0 0H250V167H0Z"/><use href="#dawn" x="12" y="8" width="226" height="151"/></g><g transform="translate(147 21)"><path class="paper" d="M0 0H250V167H0Z"/><use href="#dawn" x="12" y="8" width="226" height="151"/></g><g transform="translate(112 37)"><path class="paper" d="M0 0H250V167H0Z"/><use href="#dawn" x="12" y="8" width="226" height="151"/></g><g transform="translate(77 53)"><path class="paper" d="M0 0H250V167H0Z"/><use href="#dawn" x="12" y="8" width="226" height="151"/></g><g transform="translate(42 69)"><path class="paper" d="M0 0H250V167H0Z"/><use href="#dawn" x="12" y="8" width="226" height="151"/></g></g><text x="240" y="270">60 redraws each second</text></svg>
+                        <p><b>Refresh rate (Hz):</b> how many redraws each second. 60 is fine for documents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold pages" data-notes="Pick A or B. An inkjet sprays liquid ink. It's cheap on the shelf, it does nice photos, and the cartridges cost you for as long as you own it. A laser printer melts powder onto the page. It costs more on day one and less on every page after that. So count your pages per month before you look at prices. And the cheapest page is the one you don't print. Print to PDF is in every print menu, and you've been turning in PDFs since Lab 1A.&#10;&#10;Time: 14-17 minutes.">
+            <div class="brand">CIS105 · 6.2</div>
+            <div class="content">
+                <h2>The inkjet costs less to buy. <span class="line">Is it the cheaper printer?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <ol class="choices"><li><b>A.</b><span>Yes, the price tag says so</span></li><li><b>B.</b><span>It depends on how many pages you print</span></li></ol>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                    <p class="answer" aria-live="polite">B. The price tag is the smallest part of what a printer costs. Count pages per month first.</p>
+                    </div>
+                    <div class="trade">
+                        <div>
+                            <svg viewBox="0 0 340 155" aria-hidden="true"><g class="pen">
+                        <path d="M4 143H336"/><use href="#inkjet" x="36" y="3" width="180" height="140"/>
+                        <g class="tag"><use href="#price" x="24" y="57" width="95" height="70"/></g>
+                        <path class="paper " d="M210 142h88v-9h-88Z"/><path class="paper " d="M214 133h88v-9h-88Z"/><path class="paper on-open" d="M218 124h88v-9h-88Z"/><path class="paper on-open" d="M222 115h88v-9h-88Z"/><path class="paper on-open" d="M226 106h88v-9h-88Z"/><path class="paper on-open" d="M230 97h88v-9h-88Z"/><path class="paper on-open" d="M234 88h88v-9h-88Z"/><path class="paper on-open" d="M238 79h88v-9h-88Z"/>
+                    </g></svg>
+                            <h3 class="on-open">Higher cost per page</h3>
+                            <p class="on-open"><b>Inkjet:</b> less up front, more per page. Good for photos.</p>
+                        </div>
+                        <div>
+                            <svg viewBox="0 0 340 155" aria-hidden="true"><g class="pen">
+                        <path d="M4 143H336"/><use href="#laser" x="36" y="3" width="180" height="140"/>
+                        <g class="tag"><use href="#price" x="24" y="57" width="95" height="70"/></g>
+                        <path class="paper " d="M210 142h88v-9h-88Z"/><path class="paper " d="M214 133h88v-9h-88Z"/><path class="paper on-open" d="M218 124h88v-9h-88Z"/><path class="paper on-open" d="M222 115h88v-9h-88Z"/><path class="paper on-open" d="M226 106h88v-9h-88Z"/><path class="paper on-open" d="M230 97h88v-9h-88Z"/><path class="paper on-open" d="M234 88h88v-9h-88Z"/><path class="paper on-open" d="M238 79h88v-9h-88Z"/>
+                    </g></svg>
+                            <h3 class="on-open">Lower cost per page</h3>
+                            <p class="on-open"><b>Laser:</b> more up front, less per page. Good for lots of text.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide desk" data-notes="Your body is part of the setup. Aches build slowly, one comfortable-feeling hour at a time. So here are five checks. Start at your eyes and work down. A laptop on a bare desk always fails the first one, because the screen is too low. A stack of textbooks fixes that, if you have a separate keyboard. The last one is called 20-20-20. Your eyes need to look at something far away. If one of these doesn't fit your body, change the setup until it does.&#10;&#10;Time: 17-19 minutes.">
+            <div class="brand">CIS105 · 6.2</div>
+            <div class="content">
+                <h2>Fit the desk to your body, not your body to the desk</h2>
+                <div class="set-up">
+                    <div class="stack">
+                        <h3>Ergonomics: five checks, top to bottom</h3>
+                        <ol class="markers"><li><b>1</b><span>Screen top at or just below eye level, an arm's length away</span></li><li><b>2</b><span>Elbows near 90 degrees, wrists straight</span></li><li><b>3</b><span>Feet flat, back supported</span></li><li><b>4</b><span>Light from the side</span></li><li><b>5</b><span>Every 20 minutes: look 20 feet away for 20 seconds</span></li></ol>
+                    </div>
+                    <div class="pair"><svg viewBox="0 0 430 346" class="posture" role="img" aria-label="The screen is slightly below eye level. A straight wrist, supported back and flat feet line up under a side window. Look beyond the screen toward the tree."><g class="pen">
+                        <path class="paper" d="M170 14H408V147H170Z"/>
+                        <path class="sand" d="M178 22H400V139H178Z"/>
+                        <path d="M234 21V138M178 98H400M356 126V67"/>
+                        <path class="clay" d="M338 106Q313 100 327 82Q318 62 342 56Q353 29 368 52Q393 47 389 79Q409 99 374 110Z"/>
+                        <path d="M356 138V76M356 108L369 94M356 97L344 84"/>
+                        <path class="sun" d="M179 40L234 71V130L179 99Z" opacity=".45"/>
+                        <path d="M12 330H417M378 178V330H394V178"/>
+                        <path class="clay" d="M209 165H408V180H209Z"/>
+                        <path class="paper" d="M294 88H316V144H294ZM304 144V158M280 163H328M215 163L222 155H268L277 163Z"/>
+                        <path class="paper" d="M34 128Q54 116 63 141L73 216H177Q200 225 182 236H56Q29 215 34 128Z"/>
+                        <path class="clay" d="M104 236H122V308H104Z"/><path class="bold" d="M58 315L113 305L162 315"/>
+                        <circle class="earth" cx="55" cy="322" r="7"/><circle class="earth" cx="164" cy="322" r="7"/>
+                        <path class="clay" d="M72 183L114 178L198 187Q220 188 220 207V303H191L185 220H93Q63 220 72 183Z"/>
+                        <path class="paper" d="M191 302H220L231 311L253 315Q263 317 261 326H191Z"/>
+                        <path class="sand" d="M77 100V83L61 75L68 36L112 37Q127 39 124 66L132 76L124 80Q124 99 113 99H103V113Z"/>
+                        <path class="earth" d="M80 89Q60 87 55 60Q50 29 78 27Q111 14 126 39L123 52Q112 55 92 47L88 63Q74 53 73 68Q71 77 81 79Z"/>
+                        <circle class="earth" cx="51" cy="43" r="16"/>
+                        <path d="M113 63H116"/>
+                        <path class="sun" d="M60 129Q61 106 78 94L107 104Q126 109 123 148L115 187H64Z"/>
+                        <path class="sand" d="M104 136L127 136V143L206 144Q225 142 237 153L233 159L206 157H114Q104 157 104 149Z"/>
+                        <path class="sun" d="M95 128Q95 106 114 108Q131 110 129 140H96Z"/>
+                        <path d="M136 126V136H147M165 247V260H178"/>
+                        
+                        <path d="M136 64H349" stroke-dasharray="2 8"/>
+                        <path d="M133 68L285 88" stroke-width="2"/>
+                        <g transform="translate(154 94)"><circle r="16" class="sun"/><text y="8" class="plain">1</text></g><g transform="translate(298 80)"><circle r="16" class="sun"/><text y="8" class="plain">1</text></g><g transform="translate(133 177)"><circle r="16" class="sun"/><text y="8" class="plain">2</text></g><g transform="translate(209 127)"><circle r="16" class="sun"/><text y="8" class="plain">2</text></g><g transform="translate(45 165)"><circle r="16" class="sun"/><text y="8" class="plain">3</text></g><g transform="translate(275 302)"><circle r="16" class="sun"/><text y="8" class="plain">3</text></g><g transform="translate(198 36)"><circle r="16" class="sun"/><text y="8" class="plain">4</text></g><g transform="translate(374 55)"><circle r="16" class="sun"/><text y="8" class="plain">5</text></g>
+                    </g></svg><svg viewBox="0 0 430 346" class="posture" role="img" aria-label="The same five checks for a wheelchair user. The chair supports the back, and both feet rest on a footplate."><g class="pen">
+                        <path class="paper" d="M170 14H408V147H170Z"/>
+                        <path class="sand" d="M178 22H400V139H178Z"/>
+                        <path d="M234 21V138M178 98H400M356 126V67"/>
+                        <path class="clay" d="M338 106Q313 100 327 82Q318 62 342 56Q353 29 368 52Q393 47 389 79Q409 99 374 110Z"/>
+                        <path d="M356 138V76M356 108L369 94M356 97L344 84"/>
+                        <path class="sun" d="M179 40L234 71V130L179 99Z" opacity=".45"/>
+                        <path d="M12 330H417M378 178V330H394V178"/>
+                        <path class="clay" d="M209 165H408V180H209Z"/>
+                        <path class="paper" d="M294 88H316V144H294ZM304 144V158M280 163H328M215 163L222 155H268L277 163Z"/>
+                        <path class="clay" d="M30 132H56L70 224H189V236H54Z"/><path class="bold" d="M54 214L159 300H197L221 327H275M49 186L29 105H14"/>
+                        <circle class="paper" cx="182" cy="314" r="15"/>
+                        <path class="clay" d="M72 183L114 178L198 187Q220 188 220 207V303H191L185 220H93Q63 220 72 183Z"/>
+                        <path class="paper" d="M191 302H220L231 311L253 315Q263 317 261 326H191Z"/>
+                        <path class="sand" d="M77 100V83L61 75L68 36L112 37Q127 39 124 66L132 76L124 80Q124 99 113 99H103V113Z"/>
+                        <path class="earth" d="M80 89Q60 87 55 60Q50 29 78 27Q111 14 126 39L123 52Q112 55 92 47L88 63Q74 53 73 68Q71 77 81 79Z"/>
+                        
+                        <path d="M113 63H116"/>
+                        <path class="sun" d="M60 129Q61 106 78 94L107 104Q126 109 123 148L115 187H64Z"/>
+                        <path class="sand" d="M104 136L127 136V143L206 144Q225 142 237 153L233 159L206 157H114Q104 157 104 149Z"/>
+                        <path class="sun" d="M95 128Q95 106 114 108Q131 110 129 140H96Z"/>
+                        <path d="M136 126V136H147M165 247V260H178"/>
+                        <circle cx="83" cy="256" r="72" class="paper"/><circle cx="83" cy="256" r="60" class="sand"/>
+                        <path d="M23 256H143M83 196V316M41 214L125 298M41 298L125 214"/><circle class="clay" cx="83" cy="256" r="12"/>
+                        <path d="M136 64H349" stroke-dasharray="2 8"/>
+                        <path d="M133 68L285 88" stroke-width="2"/>
+                        <g transform="translate(154 94)"><circle r="16" class="sun"/><text y="8" class="plain">1</text></g><g transform="translate(298 80)"><circle r="16" class="sun"/><text y="8" class="plain">1</text></g><g transform="translate(133 177)"><circle r="16" class="sun"/><text y="8" class="plain">2</text></g><g transform="translate(209 127)"><circle r="16" class="sun"/><text y="8" class="plain">2</text></g><g transform="translate(45 165)"><circle r="16" class="sun"/><text y="8" class="plain">3</text></g><g transform="translate(275 302)"><circle r="16" class="sun"/><text y="8" class="plain">3</text></g><g transform="translate(198 36)"><circle r="16" class="sun"/><text y="8" class="plain">4</text></g><g transform="translate(374 55)"><circle r="16" class="sun"/><text y="8" class="plain">5</text></g>
+                    </g></svg></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold seat" data-notes="Freeze right where you are. No fixing yet. Mark five guesses, pass or fail. Now go down the list and check for real. Raise the chair, tilt the screen, move the keyboard closer. If you'd like a second pair of eyes, ask your neighbor, and only comment on someone's setup if they ask you to. Fix the two easiest things first. Then tell me what it cost. For most of us, the answer is nothing but paying attention. Try the same check tonight where you do homework.&#10;&#10;Time: 19-27 minutes.">
+            <div class="brand">CIS105 · 6.2</div>
+            <div class="content">
+                <h2>Your turn: check the seat you're in</h2>
+                <div class="your-turn">
+                    <div class="stack">
+                        <ol class="steps"><li><div><b>Predict (1 min).</b> Don't move. Pass or fail for each of the five?</div></li>
+                        <li><div><b>Run (5 min).</b> Check each one. Fix the two easiest.</div></li>
+                        <li><div><b>Explain (2 min).</b> What failed, and what did the fix cost?</div></li></ol>
+                        <p class="timer">8 minutes</p>
+                    </div>
+                    <table class="audit-seat" aria-label="Compare your prediction to each check.">
+                        <thead><tr><td></td><th scope="col">Guess</th><th scope="col">Checked</th></tr></thead>
+                        <tbody><tr><th scope="row">Screen</th><td></td><td></td></tr>
+                        <tr><th scope="row">Elbows</th><td></td><td></td></tr>
+                        <tr><th scope="row">Feet and back</th><td></td><td></td></tr>
+                        <tr><th scope="row">Light</th><td></td><td></td></tr>
+                        <tr><th scope="row">Eyes</th><td></td><td></td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark drives" data-notes="Last week, storage was the filing cabinet. Here are the two kinds you can buy. On the right, a disk spins and an arm swings across it to find your file. On the left, nothing moves, so it's quick and it doesn't mind a bump. Every current laptop uses the left one. So why does the right one still exist? It's a cheap way to store a lot. Ten years of videos don't need to be fast. And either kind can fail without warning, so hold that thought.&#10;&#10;Time: 27-30 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>One drive has moving parts. One doesn't.</h2>
+                <div class="trade">
+                    <div>
+                        <h3>Solid-state drive (SSD)</h3>
+                        <div class="disk"><svg viewBox="0 0 270 192" role="img" aria-label="A solid-state drive stores files in fixed chips."><use href="#ssd" width="100%" height="100%"/></svg><b>No moving parts</b></div>
+                        <p>Fast, silent, survives a drop</p>
+                        <p class="cost"><strong>Run your computer from this</strong></p>
+                    </div>
+                    <div>
+                        <h3>Hard disk drive (HDD)</h3>
+                        <div class="disk">
+                            <svg viewBox="0 0 400 192" role="img" aria-label="An arm moves over a spinning disk to find a file."><use href="#hdd" x="0" y="0" width="270" height="192"/><path class="pen" d="M141 44H282M226 130H282"/><path class="shine" fill="none" stroke-width="2.8" d="M141 42H282M226 128H282"/></svg>
+                            <b>Spinning platter</b><b>Moving arm</b>
+                        </div>
+                        <p>Slower, and cheaper for lots of space</p>
+                        <p class="cost"><strong>Keep old projects on this</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold capacity" data-notes="Choose one, then check the computer in front of you. Open Settings, then System, then Storage. Does it show a nice round number? Probably not, and nothing's wrong. The operating system moved in before you did. On top of that, the people who make drives and the people who make computers count a gigabyte a little differently. So when you shop, plan on less than the box says. You can save a friend a trip back to the store with that.&#10;&#10;Time: 30-33 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>The box said 512 GB. <span class="line">Why does the computer show less?</span></h2>
+                <figure class="storage">
+                    <div class="bar-label">512 GB on the box</div>
+                    <div class="meter" aria-live="polite"><div class="on-open">Operating system</div><div class="on-open">Recovery files and counting</div><div class="on-open">Yours to use</div></div>
+                    <figcaption class="on-open">The split is different on every machine.</figcaption>
+                </figure>
+                <div class="question">
+                    <ol class="choices"><li><b>A.</b><span>The drive is broken</span></li><li><b>B.</b><span>The store sold you the wrong one</span></li><li><b>C.</b><span>Some of it's already in use, and the counting differs</span></li></ol>
+                    <div class="stack">
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                    <p class="answer" aria-live="polite">C. The operating system and its recovery files take space. Makers and computers also count gigabytes differently.</p>
+                        <p><b>Check yours:</b> Settings &gt; System &gt; Storage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide folders" data-notes="If you've mostly used a phone, nobody ever showed you this, so let's do it now. A file is one thing, like a paper or a photo. A folder holds files, and folders can sit inside other folders. The path is the directions, read left to right. Walk it with me: cis105, then assets, then code, then chapter-06. That's the file we use this week. When you download something, it goes to Downloads. When Word saves something, it goes to Documents or OneDrive. Files don't vanish. They land somewhere.&#10;&#10;Time: 33-38 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>A missing file is usually in a folder you didn't expect</h2>
+                <p class="lede">A <b>file</b> is one thing you made. A <b>folder</b> holds files. A <b>path</b> is the address.</p>
+                <ol class="pathway" aria-label="Follow these folders to the workbook">
+                    <li><svg viewBox="0 0 140 110" aria-hidden="true"><use href="#folder" x="2" y="8" width="120" height="100"/><use href="#folder" x="66" y="4" width="70" height="58"/></svg><span>cis105 &gt;</span></li>
+                    <li><svg viewBox="0 0 140 110" aria-hidden="true"><use href="#folder" x="2" y="8" width="120" height="100"/><use href="#folder" x="66" y="4" width="70" height="58"/></svg><span>assets &gt;</span></li>
+                    <li><svg viewBox="0 0 140 110" aria-hidden="true"><use href="#folder" x="2" y="8" width="120" height="100"/><use href="#folder" x="66" y="4" width="70" height="58"/></svg><span>code &gt;</span></li>
+                    <li><svg viewBox="0 0 140 110" aria-hidden="true"><use href="#folder" x="2" y="8" width="120" height="100"/><use href="#sheet" x="66" y="4" width="70" height="58"/></svg><span>chapter-06 &gt;</span></li>
+                    <li><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#sheet" width="100%" height="100%"/></svg><span>device-comparison.xlsx</span></li>
+                </ol>
+                <div class="doors">
+                    <p><svg viewBox="0 0 80 100" aria-hidden="true"><use href="#door" width="100%" height="100%"/></svg><span><b>Downloads:</b> from the browser</span></p>
+                    <p><svg viewBox="0 0 80 100" aria-hidden="true"><use href="#door" width="100%" height="100%"/></svg><span><b>Documents or OneDrive:</b> from Word and Excel</span></p>
+                    <p><svg viewBox="0 0 80 100" aria-hidden="true"><use href="#door" width="100%" height="100%"/></svg><span><b>Desktop:</b> a folder you can see</span></p>
+                </div>
+                <p class="takeaway"><b>Lost one?</b> Search its name from the Start menu. Then look at which folder it was in.</p>
+            </div>
+        </section>
+
+        <section class="slide dark homes" data-notes="Think of one file. A paper, a portfolio, pictures of somebody you love. Now go look. Is it in the cloud? Is it on a drive in a drawer? Two copies on the same laptop count as one place, because one spilled coffee gets both. Write down your number. Nobody has to share it. If it's one, you're in the same spot as Amir's customer, and so are a lot of people. We fix it next time, and it's easier than you'd think.&#10;&#10;Time: 38-42 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>Count the homes of your most important file</h2>
+                <p class="lede">Pick one file you'd hate to lose. <strong>How many separate places is it in right now?</strong></p>
+                <div class="album">
+                    <span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Your file</b></span>
+                    <div class="empty"><span></span><b>This computer</b></div>
+                    <div class="empty"><span></span><b><svg viewBox="0 0 160 108" aria-hidden="true"><use href="#cloud" width="100%" height="100%"/></svg> The cloud</b></div>
+                    <div class="empty"><span></span><b>Somewhere else</b></div>
+                </div>
+                <p>A cloud copy counts. A second copy on the same computer doesn't.</p>
+                <p class="takeaway"><strong>Bring your number next class.</strong></p>
+            </div>
+        </section>
+
+        <section class="slide gold recall" data-notes="Four questions, no notes. Write what you've got. If number four took you a second, that's fine, because you'll use it in about ten minutes. Check your answers. Now find the number you wrote last time, the one about your most important file. How many homes does it have? Keep that number where you can see it. The next three slides are about raising it, and one of them will surprise some of you.&#10;&#10;Time: 0-3 minutes.">
+            <div class="brand">CIS105 · 6.1 to 6.3</div>
+            <div class="content">
+                <h2>From memory: in, out, and at rest</h2>
+                <div class="flip-set">
+                    <ol class="prompts"><li><b>1.</b> What measures the world while nobody types?</li><li><b>2.</b> Which printer wins for lots of text?</li><li><b>3.</b> Which drive has no moving parts?</li><li><b>4.</b> Where do browser downloads land?</li></ol>
+                    <div class="on-close backs" aria-hidden="true"><div><b>1</b></div><div><b>2</b></div><div><b>3</b></div><div><b>4</b></div></div>
+                    <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+                    <ol class="answer fronts" aria-live="polite"><li><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#sensor" width="100%" height="100%"/></svg><b>A sensor.</b></li><li><svg viewBox="0 0 180 140" aria-hidden="true"><use href="#laser" width="100%" height="100%"/></svg><b>A laser printer.</b></li><li><svg viewBox="0 0 270 192" aria-hidden="true"><use href="#ssd" width="100%" height="100%"/></svg><b>An SSD.</b></li><li><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#folder" width="100%" height="100%"/></svg><b>The Downloads folder.</b></li></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold sync" data-notes="Vote with a letter. This one gets people who are careful. Cloud storage is space you rent on somebody else's computers, and sync keeps your folder matched everywhere. Save on the laptop, and it shows up on the phone. It feels like magic. But matched means matched. Delete it here and it's deleted there. Save over the good version and every device gets the bad one. The recycle bin can help for a while. Don't build your whole plan on it.&#10;&#10;Time: 3-6 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>You delete a file on your laptop. <span class="line">What's on your phone?</span></h2>
+                <p class="lede">Both devices sync to the same cloud folder.</p>
+                <div class="wide-art" role="group" aria-label="The three synced copies" tabindex="0" style="--drawing-width: 48rem"><svg viewBox="0 0 1210 272" class="sync-art" role="img" data-open-label="The deletion goes from the laptop to the cloud, then to the phone. All three prints are gone." aria-label="The laptop, the cloud and the phone each have a copy of the same capstone file.">
+                        <use href="#laptop" x="1" y="15" width="370" height="249"/><g transform="translate(186 129)" class="pen">
+                            <rect class="paper" x="-83" y="-58" width="166" height="116" rx="4"/>
+                            <g class="on-close"><use href="#dawn" x="-58" y="-54" width="116" height="77"/><text y="47" class="plain">Capstone</text></g>
+                            <g class="on-open"><path d="M-74 -48H74V48H-74Z" class="sand" stroke-dasharray="8 7"/><text y="9" class="plain">Gone</text></g>
+                        </g>
+                        <g class="pen on-open" transform="translate(380 132)">
+                            <path stroke-width="6" d="M0 0H105M86 -14L105 0L86 14"/><g transform="translate(48 -30)"><circle r="16" class="sun"/><text y="8" class="plain">1</text></g>
+                        </g>
+                        <use href="#cloud" x="487" y="21" width="360" height="243"/><g transform="translate(667 152)" class="pen">
+                            <rect class="paper" x="-83" y="-58" width="166" height="116" rx="4"/>
+                            <g class="on-close"><use href="#dawn" x="-58" y="-54" width="116" height="77"/><text y="47" class="plain">Capstone</text></g>
+                            <g class="on-open"><path d="M-74 -48H74V48H-74Z" class="sand" stroke-dasharray="8 7"/><text y="9" class="plain">Gone</text></g>
+                        </g>
+                        <g class="pen on-open" transform="translate(856 132)">
+                            <path stroke-width="6" d="M0 0H105M86 -14L105 0L86 14"/><g transform="translate(48 -30)"><circle r="16" class="sun"/><text y="8" class="plain">2</text></g>
+                        </g>
+                        <g class="pen">
+                            <rect class="clay" x="984" y="4" width="212" height="264" rx="23"/>
+                            <rect class="sand" x="996" y="29" width="188" height="214" rx="12"/>
+                            <path class="shine bold" d="M1075 16H1105M1070 255H1110"/>
+                        </g><g transform="translate(1090 135)" class="pen">
+                            <rect class="paper" x="-83" y="-58" width="166" height="116" rx="4"/>
+                            <g class="on-close"><use href="#dawn" x="-58" y="-54" width="116" height="77"/><text y="47" class="plain">Capstone</text></g>
+                            <g class="on-open"><path d="M-74 -48H74V48H-74Z" class="sand" stroke-dasharray="8 7"/><text y="9" class="plain">Gone</text></g>
+                        </g></svg></div>
+                <div class="reply">
+                    <div class="stack">
+                        <ol class="choices"><li><b>A.</b><span>The file is safe on the phone</span></li><li><b>B.</b><span>The file is gone there too</span></li></ol>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                        <p class="answer" aria-live="polite">B. Sync keeps every copy the same, so it copies your mistakes too. A recycle bin may hold the file for a while.</p>
+                    </div>
+                    <div class="on-open bin"><svg viewBox="0 0 110 100" role="img" aria-label="A faded copy in the recycle bin."><use href="#bin" width="100%" height="100%"/></svg><strong>For a while</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide mirror" data-notes="Stand in front of a mirror and smile. It smiles. Get a bad haircut, and the mirror has one too, right away. That's sync. It shows the same thing everywhere, right now, and that's handy, so use it. Now think of a printed photo from last summer. Your haircut can't change it. That's a backup, a separate copy that doesn't change just because you made a mistake today. You want both, because they do different jobs. So how many prints, and where do they go? There's a rule.&#10;&#10;Time: 6-8 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>Sync is a mirror. A backup is a print.</h2>
+                <div class="split">
+                    <figure class="scene"><img src="assets/ch06-mirror-and-print.webp" alt="A person with an uneven haircut looks in a mirror that shows the same haircut. A framed photo beside it still shows the old one."><figcaption>The mirror shows right now. The print remembers.</figcaption></figure>
+                    <div class="trade">
+                        <div>
+                            <svg viewBox="0 0 120 100" aria-hidden="true"><g class="pen"><rect class="paper" x="19" y="3" width="82" height="94" rx="36"/><rect class="sand" x="27" y="11" width="66" height="78" rx="32"/><path class="bold shine" d="M38 56L66 28M48 67L81 34M69 68L80 57"/></g></svg>
+                            <h3>Sync</h3><p>The same files on every device, now</p>
+                        </div>
+                        <div>
+                            <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#print" width="100%" height="100%"/></svg>
+                            <h3>Backup</h3><p>A separate copy that stays put when you slip up</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark backup" data-notes="Say it with me. Three copies, two kinds, one somewhere else. Now test it. The laptop dies, and you've still got two. Somebody takes your bag with the laptop and the drive in it, and the cloud has one. You delete the wrong file and sync copies the mistake, and the drive still has it, as long as it ran before you slipped. Your computer has a tool that fills the drive for you. Look at your number from last time. What's missing?&#10;&#10;Time: 8-11 minutes.">
+            <div class="brand">CIS105 · 6.3</div>
+            <div class="content">
+                <h2>Three copies, two kinds, one somewhere else</h2>
+                <div class="copies" role="img" aria-label="Three capstone copies. A dead laptop takes only the laptop copy. Fire or theft can take both local copies. A synced deletion takes the laptop and cloud copies but leaves the external drive.">
+                    <b class="rule-name">The 3-2-1 rule</b>
+                    <strong class="brace all">3 copies.</strong>
+                    <strong class="brace local">2 kinds of storage.</strong>
+                    <strong class="brace away">1 somewhere else.</strong>
+                    <div class="home home-laptop"><div><svg viewBox="0 0 160 108" aria-hidden="true"><use href="#laptop" width="100%" height="100%"/></svg><span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Capstone</b></span></div><b>Your laptop</b></div>
+                    <div class="home home-external"><div><svg viewBox="0 0 160 108" aria-hidden="true"><use href="#external" width="100%" height="100%"/></svg><span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Capstone</b></span></div><b>An external drive</b></div>
+                    <div class="home home-cloud"><div><svg viewBox="0 0 160 108" aria-hidden="true"><use href="#cloud" width="100%" height="100%"/></svg><span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Capstone</b></span></div><b>The cloud</b></div>
+                    <b class="event">Dead laptop</b><span class="effect"><b>↑ Gone</b></span><span class="effect"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#print" width="100%" height="100%"/></svg></span><span class="effect"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#print" width="100%" height="100%"/></svg></span>
+                    <b class="event">Fire or stolen bag</b><span class="effect"><b>↑ Gone</b></span><span class="effect"><b>↑ Gone</b></span><span class="effect"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#print" width="100%" height="100%"/></svg></span>
+                    <b class="event">Bad delete</b><span class="effect"><b>↑ Gone</b></span><span class="effect"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#print" width="100%" height="100%"/></svg></span><span class="effect"><b>↑ Gone</b></span>
+                </div>
+                <p><b>File History</b> (Windows) or <b>Time Machine</b> (Mac) can fill the drive for you.</p>
+            </div>
+        </section>
+
+        <section class="slide addresses" data-notes="Amir tracked 54 devices on a whiteboard until he ran out of board. This is what replaced it. It's a grid. Letters go across, numbers go down, and every box has an address, like a seat in a theater. This box is H2. Type a number in a box and you've left a note. Type an equals sign first and you've built a tiny machine. This one says, go to H2, go to H3, add what you find. What happens if H2 changes? Let's find out.&#10;&#10;Time: 11-14 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Every box has an address, so a formula can find it</h2>
+                <div class="split">
+                    <div class="screen"><div class="bar">Excel</div><div class="formula-bar"><b>I2</b><i>fx</i><code class="formula">=H2+H3</code></div>
+                        <div class="wide-art" role="group" aria-label="Columns G through I, rows 1 through 4" tabindex="0" style="--drawing-width: 28rem"><svg viewBox="0 0 680 314" class="grid-demo" role="img" aria-label="Column H and row 2 meet at H2. The formula in I2 points to both H2 and H3."><g stroke="var(--ink)" stroke-width="1.5">
+                        <path class="paper" d="M1 1H679V313H1Z"/>
+                        <path class="sand" d="M1 1H679V58H67V313H1Z"/>
+                        <path class="sun" d="M219 1H375V58H219ZM1 122H67V185H1Z"/>
+                        <path fill="var(--navy-100)" d="M219 122H375V248H219Z"/>
+                        <path d="M219 58V313M375 58V313M1 122H679M1 185H679M1 248H679" fill="none"/>
+                        <path d="M219 122H375V185H219Z" stroke="var(--blue)" fill="none" stroke-width="5"/>
+                        <path d="M297 58V151H67" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 6" fill="none"/>
+                        <path d="M474 154H394M406 144L394 154L406 164M475 170L421 215H393M405 205L393 215L405 225" fill="none" stroke="var(--blue)" stroke-width="4"/>
+                    </g>
+                    <text x="143" y="39">G</text><text x="297" y="39">H</text><text x="527" y="39">I</text>
+                    <text x="34" y="100">1</text><text x="34" y="163">2</text><text x="34" y="226">3</text><text x="34" y="289">4</text>
+                    <text class="fx" x="565" y="164">=H2+H3</text></svg></div>
+                        <div class="tabbar"><b>DeviceInventory</b></div></div>
+                    <div class="stack">
+                        <p class="lede"><b>Cell:</b> one box. Its address is the column letter, then the row number.</p>
+                        <p class="lede"><b>Formula:</b> starts with <code class="formula">=</code>. It does the math and keeps doing it.</p>
+                        <div class="examples foot"><p><code class="formula">=2+2</code> shows 4.</p><p><code class="formula">=H2+H3</code> adds whatever is in H2 and H3.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold experiment" data-notes="Write both predictions before you touch the keyboard. Then open Excel and pick Blank workbook. Click a box, type, and press Enter. If A3 shows the words instead of an answer, check that your equals sign comes first, with nothing in front of it. Can't find your place? Click the box and look at the top left corner, where Excel tells you its address. Finished early? Put any number you like in A2 and watch A3. Help a neighbor with words, not with their mouse.&#10;&#10;Time: 14-24 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Your turn: break the link</h2>
+                <div class="your-turn">
+                    <div class="stack">
+                        <ol class="steps"><li><div><b>Predict (2 min).</b> You'll change A1 to 50. What will A3 show? What if A3 were a typed 30?</div></li>
+                        <li><div><b>Run (5 min).</b> <p>Open Excel. Choose Blank workbook.</p>
+                            <p>A1: 10. A2: 20. A3: <code class="formula">=A1+A2</code></p>
+                            <p>Change A1 to 50. Write down A3.</p>
+                            <p>Put A1 back to 10. Type 30 over A3. Change A1 to 50 again.</p></div></li>
+                        <li><div><b>Explain (3 min).</b> Why did the two versions of A3 act differently?</div></li></ol>
+                        <p class="timer">10 minutes</p>
+                    </div>
+                    <div class="screen"><div class="bar">Excel</div><table class="grid starter" aria-label="Start with 10 in A1, 20 in A2 and the addition formula in A3.">
+                        <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th></tr></thead>
+                        <tbody><tr><th scope="row">1</th><td>10</td><td></td></tr>
+                        <tr><th scope="row">2</th><td>20</td><td></td></tr>
+                        <tr><th scope="row">3</th><td><code class="formula">=A1+A2</code></td><td></td></tr>
+                        <tr><th scope="row">4</th><td></td><td></td></tr></tbody>
+                    </table></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide totals" data-notes="The left one says 70, because it went back and looked. The right one says 30 and it'll say 30 forever. Here's the scary part. The right one doesn't turn red. It doesn't warn you. It looks as sure of itself as the left one. Now picture that at the bottom of a budget with your name on it. So if Excel can work out a number, let Excel work it out. That's the biggest habit in this chapter, and you learned it with three boxes.&#10;&#10;Time: 24-26 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>One A3 kept up. The other got left behind.</h2>
+                <div class="trade">
+                    <div>
+                        <h3>A3 is <code class="formula">=A1+A2</code></h3>
+                        <div class="mini-sheet">
+                            <table class="grid linked" aria-label="The formula looks up 50 and 20, so A3 now shows 70.">
+                        <thead><tr><td></td><th scope="col">A</th></tr></thead>
+                        <tbody><tr><th scope="row">1</th><td>50</td></tr>
+                        <tr><th scope="row">2</th><td>20</td></tr>
+                        <tr><th scope="row">3</th><td>70</td></tr></tbody>
+                    </table>
+                            <svg viewBox="0 0 300 180" class="precedents" role="img" aria-label="Two blue lines connect the formula in A3 to the numbers in A1 and A2."><g fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M201 150H66V30H199M189 20L199 30L189 40"/>
+                            <path d="M170 150H123V90H199M189 80L199 90L189 100"/>
+                            <circle cx="201" cy="150" r="4" fill="var(--blue)"/>
+                        </g></svg>
+                        </div>
+                        <p class="takeaway">Shows 70</p>
+                    </div>
+                    <div>
+                        <h3>A3 is a typed 30</h3>
+                        <div class="mini-sheet"><table class="grid stale" aria-label="The typed total stays at 30 after A1 changes to 50.">
+                        <thead><tr><td></td><th scope="col">A</th></tr></thead>
+                        <tbody><tr><th scope="row">1</th><td>50</td></tr>
+                        <tr><th scope="row">2</th><td>20</td></tr>
+                        <tr><th scope="row">3</th><td><span>Out of date</span>30</td></tr></tbody>
+                    </table></div>
+                        <p class="takeaway">Still shows 30</p>
+                    </div>
+                </div>
+                <p class="takeaway foot">Don't type a number a formula should work out.</p>
+            </div>
+        </section>
+
+        <section class="slide grammar" data-notes="Would you type H2 plus H3 plus H4, all the way down 54 rows? Me neither. A function does it in one go. Read it out loud: equals, sum, H2 through H55. The colon means “through,” and the whole stretch is called a range. Change the first word and you've got a new question. Average. Min. Max. Counta is the odd one. It counts every box that has anything in it, and count only counts numbers. You don't need to memorize these. Start from the question.&#10;&#10;Time: 26-29 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Say what you want, then say where to look</h2>
+                <div class="syntax" aria-label="Read the formula from left to right">
+                    <code class="formula"><span>=</span><span>SUM</span><span>(H2:H55)</span></code>
+                    <div class="keys"><span><b>Equals:</b> do this</span><span><b>Function:</b> what to do</span><span><b>Range:</b> where to look</span></div>
+                </div>
+                <div class="look-up">
+                    <dl><div><dt>Add it all up:</dt><dd><b>SUM</b></dd></div><div><dt>What's typical?</dt><dd><b>AVERAGE</b></dd></div><div><dt>Lowest and highest:</dt><dd><b>MIN</b>, <b>MAX</b></dd></div><div><dt>How many?</dt><dd><b>COUNTA</b> for anything, <b>COUNT</b> for numbers</dd></div></dl>
+                    <div class="range">
+                        <div class="column" aria-hidden="true"><b>H2</b><i></i><i></i><i></i><span>⋮</span><i></i><b>H55</b></div>
+                        <span><b>H2:H55,</b> every box from 2 to 55</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold mean" data-notes="Lock in a letter. If you said 10, you divided by three, and that's a fair thing to expect. Excel didn't. An empty box isn't a zero, so it got skipped. Nothing on the screen tells you, either. Sometimes skipping is the right thing. Sometimes it hides a problem. So when you see an average, ask how many boxes went into it. You'll need that question before the week is over.&#10;&#10;Time: 29-31 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Boxes hold 10, 20, and nothing. <span class='line'>What's the average?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <ol class="choices"><li><b>A.</b><span>10</span></li><li><b>B.</b><span>15</span></li><li><b>C.</b><span>An error</span></li></ol>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                    <p class="answer" aria-live="polite">B. Excel skipped the empty box and divided 30 by 2, not by 3. Know your blanks before you trust an average.</p>
+                    </div>
+                    <div class="screen"><div class="bar">Excel</div><div class="formula-bar"><b>B4</b><i>fx</i><code class="formula">=AVERAGE(B1:B3)</code></div>
+                        <table class="grid average" aria-label="Average of cells B1 to B3.">
+                        <thead><tr><td></td><th scope="col">B</th></tr></thead>
+                        <tbody><tr><th scope="row">1</th><td>10</td></tr>
+                        <tr><th scope="row">2</th><td>20</td></tr>
+                        <tr><th scope="row">3</th><td><span class="on-open">Skipped</span></td></tr>
+                        <tr><th scope="row">4</th><td><span class="on-close">?</span><span class="on-open">15</span></td></tr></tbody>
+                    </table></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide check" data-notes="Before you run a total, make a rough guess. Say you collect dues for a club. Twenty people at around 15 dollars is around 300. If Excel tells you 120, you know something's off before anybody else does. The usual cause is the range. The AutoSum button on the Home tab guesses for you, and it stops at the first empty box. So look before you press Enter. And if you see pound signs, you didn't break it. The column is too skinny to show the number. Drag it wider.&#10;&#10;Time: 31-34 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Guess first, so you'll catch a wrong answer</h2>
+                <p class="lede">20 club members, about $15 in dues each. Expect about $300.</p>
+                <div class="verify">
+                    <div class="estimate">
+                        <div class="people" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <p>20 × about $15</p>
+                        <p class="ask">→ about $300</p>
+                    </div>
+                    <div class="sum-stop" role="img" aria-label="AutoSum selects the cells just above the total. The blank cell stops the selection, leaving the top of the column out.">
+                        <div class="column"><i></i><i></i><i></i><i class="gap"></i><div class="selected"><i></i><i></i><i></i><i></i></div><i class="total"></i></div>
+                        <b>AutoSum stopped here</b>
+                    </div>
+                    <div class="stack">
+                        <ul class="check-it"><li><span>Is the answer near my guess?</span></li><li><span>Did AutoSum pick the whole range?</span></li></ul>
+                        <div class="errors">
+                            <p><span><code>####</code>:</span> widen the column</p>
+                            <p><span><code>#NAME?</code>:</span> check the spelling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide filter" data-notes="This is where a grid beats a whiteboard. Click anywhere in the data, choose Format as Table, and every header gets a little arrow. Sort puts the rows in a new order, and each row travels together, so no device loses its price. Filter hides what you didn't ask for. Show me laptops, and 22 of Amir's 54 are left. Where did the other 32 go? Nowhere. They're hidden. Clear the filter and they're back. Click around in there. A filter never changes your data.&#10;&#10;Time: 34-37 minutes.">
+            <div class="brand">CIS105 · 6.4</div>
+            <div class="content">
+                <h2>Hide the rows you don't need. <span class='line'>They all come back.</span></h2>
+                <div class="split">
+                    <div class="screen"><div class="bar">Excel</div><ol>
+                        <li><span>Click any box in your data.</span></li>
+                        <li><span>Home &gt; Format as Table. Check “My table has headers.”</span></li>
+                        <li><span>Click a header arrow. Sort, or filter to Laptop.</span></li>
+                        <li><span>Same arrow &gt; Clear Filter. Every row returns.</span></li>
+                    </ol></div>
+                    <div class="views">
+                        <div class="category">
+                    <b>54 rows</b>
+                    <table aria-label="Example category rows before the filter">
+                        <thead><tr><th scope="col">Category<span class="dropdown" aria-hidden="true">▾</span></th></tr></thead>
+                        <tbody><tr><td>Laptop</td></tr><tr><td>Desktop</td></tr><tr><td>Phone</td></tr><tr><td>Laptop</td></tr><tr><td>Tablet</td></tr><tr><td>Laptop</td></tr></tbody>
+                    </table>
+                </div>
+                        <div class="return" role="img" aria-label="Step 4 brings every row back."><b class="point">4</b><span>←</span></div>
+                        <div class="category">
+                    <b>Laptops: 22 of 54</b>
+                    <table aria-label="Example category rows after the filter">
+                        <thead><tr><th scope="col">Category<span class="dropdown" aria-hidden="true">▾</span><b class="point">3</b></th></tr></thead>
+                        <tbody><tr><td>Laptop</td></tr><tr class="hidden-row"><td><span>Hidden</span></td></tr><tr class="hidden-row"><td><span>Hidden</span></td></tr><tr><td>Laptop</td></tr><tr class="hidden-row"><td><span>Hidden</span></td></tr><tr><td>Laptop</td></tr></tbody>
+                    </table>
+                </div>
+                    </div>
+                </div>
+                <p class="takeaway foot"><b>Sort</b> changes the order. <b>Filter</b> changes what you see.</p>
+            </div>
+        </section>
+
+        <section class="slide lab" data-notes="You've practiced every move in this lab already. Open the file from the chapter-06 folder, the one we walked to last time, and save your own copy with your last name before you change anything. Then go slowly. Guess before each formula. Maya Reyes needs help choosing a device, and your filters will narrow the list. The reason you give her is the part that counts. The last sheet has two questions, and they carry real weight. Stuck on step one? Come find me early.&#10;&#10;Time: 37-40 minutes.">
+            <div class="brand">CIS105 · Lab 6A</div>
+            <div class="content">
+                <h2>Skills Lab 6A: give Amir a workbook he can trust</h2>
+                <p class="lede">54 devices ran off the edge of a whiteboard. Build the workbook that replaces it.</p>
+                <div class="replace">
+                    <svg viewBox="0 0 400 176" role="img" aria-label="A whiteboard filled to the bottom with handwritten rows."><use href="#whiteboard" width="100%" height="100%"/></svg>
+                    <span class="arrow" aria-hidden="true">→</span>
+                    <svg viewBox="0 0 400 176" role="img" aria-label="A workbook with a table at left and a blank summary on the right."><use href="#clean" width="100%" height="100%"/></svg>
+                </div>
+                <ol class="parts"><li><b>Part 1.</b> Save your own copy, then make it a table</li><li><b>Part 2.</b> Build a summary with formulas</li><li><b>Part 3.</b> Use filters to help a customer choose, then make a second copy</li></ol>
+                <p class="takeaway"><b>Turn in:</b> skills-lab-6a-lastname.xlsx</p>
+            </div>
+        </section>
+
+        <section class="slide dark ending" data-notes="Same customer, same dead laptop. In the top row she's in Amir's shop hoping for a rescue. In the bottom row she's annoyed, she buys a laptop, and she's back at work that night. The laptop was never the thing that mattered. So here's your way out the door. Write down where your next copy will live and the day you'll make it. Pick a real day this week. Amir says your files should never have one address, and now you can say why.&#10;&#10;Time: 40-42 minutes.">
+            <div class="brand">CIS105 · Chapter 6</div>
+            <div class="content">
+                <h2>The laptop dies. This time it's an errand.</h2>
+                <div class="outcomes">
+                    <div>
+                        <p>One copy: <strong>a disaster.</strong></p>
+                        <span class="photo lost"><span>Gone</span><b>Capstone</b></span>
+                    </div>
+                    <div>
+                        <p>Three copies, two kinds, one somewhere else: <strong class="accent">an errand.</strong></p>
+                        <span class="photo lost"><span>Gone</span><b>Capstone</b></span><span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Capstone</b></span><span class="photo"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#dawn" width="100%" height="100%"/></svg><b>Capstone</b></span>
+                    </div>
+                </div>
+                <p class="takeaway">Where will your next copy live, and when will you make it?</p>
+                <p><strong class="accent">Chapter 7:</strong> the roads your files travel.</p>
+            </div>
+        </section>
+    </main>
+    <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+        <h2>Presenter notes</h2>
+        <p id="notes-content"></p>
+    </div>
+    <nav class="nav" aria-label="Presentation controls">
+        <button type="button" id="previous" aria-label="Previous slide">←</button>
+        <button type="button" id="toggle-notes" aria-label="Show presenter notes" aria-controls="notes" aria-pressed="false">N</button>
+        <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+    <script src="../../shared/deck.js"></script>
+    <script>
+        // The next slide starts at the top, even after a long exercise on a phone.
+        const change = new MutationObserver(() => window.scrollTo(0, 0));
+        for (const slide of document.querySelectorAll(".slide")) {
+            change.observe(slide, { attributeFilter: ["class"] });
+        }
+
+        // Let a focused, scrollable diagram keep its horizontal arrow keys.
+        for (const panel of document.querySelectorAll(".wide-art")) {
+            panel.addEventListener("keydown", (event) => {
+                if (panel.scrollWidth <= panel.clientWidth) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                    event.stopPropagation();
+                }
+            });
+        }
+
+        // The shared runtime owns the toggle. Reflect its state in the drawing.
+        for (const button of document.querySelectorAll(".reveal")) {
+            const figure = button.closest(".slide").querySelector("[data-open-label]");
+            const closed = figure?.getAttribute("aria-label");
+            const plural = button.textContent === "Reveal answers";
+            button.addEventListener("click", () => {
+                const open = button.getAttribute("aria-expanded") === "true";
+                if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+                if (figure) figure.setAttribute("aria-label", open ? figure.dataset.openLabel : closed);
+            });
+        }
+    </script>
+</body>
+</html>
