@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 3 classroom presentation: Data Governance and Quality Assurance.">
+  <meta name="theme-color" content="#7C3626">
+  <title>CIS360: Data Governance and Quality Assurance</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 11C11 7 6 12 10 19L17 22' fill='none' stroke='%237c3626' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M18 19L36 15L56 35L36 55L16 35Z' fill='%23ffd573' stroke='%237c3626' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='28' r='4.5' fill='%23f4e7e1' stroke='%237c3626' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Data Governance and Quality Assurance" data-course="cis360"
+  data-chapter="ch03" data-palette="canyon-sand">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="Welcome in. Two weeks ago you scoped a project. Last week you went and got the data. This week somebody sends you a file, and it holds more than you asked for. Today is about whether you're allowed to use it. Next meeting is about whether you should trust it. Keep the question on the screen in your head, because we come back to it at the end. Image generated for this course.&#10;&#10;Meeting 1 · Time: 0-2 minutes.&#10;Visual: Inline editorial vector illustration created for this deck.">
+      <div class="title-art">
+        <svg viewBox="0 0 540 560" role="img" aria-label="An opened parcel on a counter spills sealed personal envelopes and house keys around the one thin folder someone was reaching for.">
+          <!-- Deep canyon intake room backdrop -->
+          <rect width="540" height="560" rx="10" fill="#5e2a1d"/>
+          <!-- Rows of closed evidence lockers fading into the dark -->
+          <g fill="#6b3022" stroke="#ffd573" stroke-opacity=".22" stroke-width="2">
+            <rect x="26" y="26" width="110" height="132" rx="3"/>
+            <rect x="148" y="26" width="110" height="132" rx="3"/>
+            <rect x="270" y="26" width="110" height="132" rx="3"/>
+            <rect x="392" y="26" width="110" height="132" rx="3"/>
+            <rect x="26" y="170" width="110" height="132" rx="3"/>
+            <rect x="148" y="170" width="110" height="132" rx="3"/>
+            <rect x="270" y="170" width="110" height="132" rx="3"/>
+            <rect x="392" y="170" width="110" height="132" rx="3"/>
+          </g>
+          <!-- Locker louver slots and pulls -->
+          <g stroke="#ece6d6" stroke-opacity=".25" stroke-width="2" stroke-linecap="round">
+            <path d="M46 48h52M46 58h52M168 48h52M168 58h52M290 48h52M290 58h52M412 48h52M412 58h52"/>
+            <path d="M46 192h52M46 202h52M168 192h52M168 202h52M290 192h52M290 202h52M412 192h52M412 202h52"/>
+            <path d="M120 82v22M242 82v22M364 82v22M486 82v22M120 226v22M242 226v22M364 226v22M486 226v22" stroke="#ffd573" stroke-opacity=".35"/>
+          </g>
+          <!-- Soft desert light wash from upper right -->
+          <polygon points="540,0 240,0 80,336 540,336" fill="#ffd573" fill-opacity=".08"/>
+          <!-- Intake counter top and front -->
+          <rect x="0" y="336" width="540" height="164" fill="#ece6d6"/>
+          <line x1="0" y1="336" x2="540" y2="336" stroke="#5e2a1d" stroke-width="3.5"/>
+          <line x1="0" y1="500" x2="540" y2="500" stroke="#5e2a1d" stroke-width="4"/>
+          <rect x="0" y="502" width="540" height="58" fill="#7c3626"/>
+          <!-- Opened plain parcel box on the counter -->
+          <g transform="translate(30, 232)">
+            <ellipse cx="152" cy="166" rx="134" ry="18" fill="#5e2a1d" fill-opacity=".2"/>
+            <!-- Back flap -->
+            <polygon points="40,36 224,22 252,72 68,86" fill="#d9c6b0" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Box interior -->
+            <polygon points="40,68 224,54 252,94 68,108" fill="#5e2a1d"/>
+            <!-- Box front and side -->
+            <polygon points="40,68 68,108 68,186 40,146" fill="#b8987e" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="68,108 252,94 252,172 68,186" fill="#d9c6b0" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Open front flap falling down -->
+            <polygon points="68,108 252,94 270,134 86,148" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- The one thin blue folder requested -->
+            <g transform="rotate(-10 150 76)">
+              <path d="M104 14h56l12 14h58v78H104z" fill="#03488f" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M114 34h104v62H114z" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="1.8"/>
+              <path d="M126 50h80M126 64h64M126 78h70" stroke="#03488f" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Requester's hand reaching from top right for the thin folder -->
+          <g transform="translate(262, 134)">
+            <path d="M278,0 L114,96 C98,106 82,110 70,114 C60,118 64,132 78,132 L114,126 L90,146 C82,152 88,164 100,158 L138,138 L278,64 Z" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M222,28 L278,0 L278,64 L232,88 Z" fill="#03488f" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+          </g>
+          <!-- Spill of sealed personal envelopes tumbling out across the counter -->
+          <g transform="translate(244, 336) rotate(12)">
+            <rect x="0" y="0" width="122" height="74" rx="4" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2.5"/>
+            <polyline points="2,2 61,42 120,2" fill="none" stroke="#5e2a1d" stroke-width="2.4"/>
+            <circle cx="61" cy="42" r="10" fill="#a6321f" stroke="#5e2a1d" stroke-width="2"/>
+          </g>
+          <g transform="translate(342, 356) rotate(-8)">
+            <rect x="0" y="0" width="126" height="76" rx="4" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.5"/>
+            <polyline points="2,2 63,44 124,2" fill="none" stroke="#5e2a1d" stroke-width="2.4"/>
+            <circle cx="63" cy="44" r="10" fill="#a6321f" stroke="#5e2a1d" stroke-width="2"/>
+          </g>
+          <g transform="translate(174, 396) rotate(-5)">
+            <rect x="0" y="0" width="120" height="72" rx="4" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.5"/>
+            <polyline points="2,2 60,40 118,2" fill="none" stroke="#5e2a1d" stroke-width="2.4"/>
+            <circle cx="60" cy="40" r="9.5" fill="#7c3626" stroke="#5e2a1d" stroke-width="2"/>
+          </g>
+          <!-- Ring of house keys resting clearly on the counter beside the envelopes -->
+          <g transform="translate(352, 424)">
+            <circle cx="22" cy="22" r="16" fill="none" stroke="#7c3626" stroke-width="5"/>
+            <circle cx="22" cy="22" r="16" fill="none" stroke="#ffd573" stroke-width="2"/>
+            <!-- Key 1 -->
+            <g transform="translate(32, 18) rotate(14)">
+              <circle cx="13" cy="0" r="10" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4"/>
+              <circle cx="13" cy="0" r="3" fill="#5e2a1d"/>
+              <path d="M23,-3 H68 V4 H59 V9 H51 V4 H43 V8 H36 V4 H23 Z" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+            </g>
+            <!-- Key 2 -->
+            <g transform="translate(26, 30) rotate(48)">
+              <circle cx="12" cy="0" r="9" fill="#03488f" stroke="#5e2a1d" stroke-width="2.4"/>
+              <circle cx="12" cy="0" r="2.8" fill="#ece6d6"/>
+              <path d="M21,-3 H62 V4 H53 V8 H45 V4 H37 V7 H30 V4 H21 Z" fill="#03488f" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 3</div>
+        <h1>Data Governance and Quality Assurance</h1>
+        <p class="lede">The file is open. What do you do first?</p>
+        <ol class="pipeline" aria-label="Ten stages. You are at stage three, Govern.">
+          <li class="done">Plan</li>
+          <li class="done">Acquire</li>
+          <li aria-current="step">Govern</li>
+          <li>Clean</li>
+          <li>Transform</li>
+          <li>Test</li>
+          <li>Model</li>
+          <li>Visualize</li>
+          <li>Tell</li>
+          <li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide gold" data-notes="Take thirty seconds on your own, then hands up for A, B, or C. If you picked B, you're careful, and it's what a good coder does. It also hides the problem. The original sits in your downloads, the export still runs every night, and the person who can fix it never finds out. Once you saved that attachment, you were part of its chain of custody. So it's C. Say the four verbs with me: stop, report, quarantine, document.&#10;&#10;Meeting 1 · Time: 2-6 minutes.">
+      <div class="brand">CIS360 · 3.1</div>
+      <div class="content">
+        <h2>You asked for enrollment data. This came too.</h2>
+        <div class="mail-win" role="region" aria-label="Email message with student_records.csv attachment">
+          <div class="mail-bar">
+            <span class="mail-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mail-subject">Subject: Here's the student data you asked for.</span>
+            <span class="attach-chip">student_records.csv · 360 rows · 13 columns</span>
+          </div>
+          <div class="mail-rows">
+            <div class="mail-row">
+              <span class="row-k">You asked for:</span>
+              <span>program, status, enrollment date</span>
+              <span></span>
+            </div>
+            <div class="mail-row">
+              <span class="row-k">You also got:</span>
+              <span>full names, birth dates, phone numbers</span>
+              <span class="redact-group" aria-label="Personal values redacted">
+                <i class="redact" style="width:4.4rem"></i>
+                <i class="redact" style="width:3.2rem"></i>
+                <i class="redact" style="width:3.8rem"></i>
+              </span>
+            </div>
+            <div class="mail-row restricted">
+              <span class="row-k">And this:</span>
+              <span>Social Security numbers, every row filled in</span>
+              <span class="redact-group">
+                <i class="redact" style="width:5.4rem" aria-label="Redacted SSN"></i>
+                <span class="badge-danger">Restricted</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-bar">
+          <p>What's your first move? Pick one.</p>
+          <span class="small-note">Every person in this file is made up.</span>
+        </div>
+
+        <div class="tag-choices" role="group" aria-label="First move choices">
+          <button type="button" class="tag-choice" aria-pressed="false"><b>A.</b><span>Forward it to a teammate and ask what they think.</span></button>
+          <button type="button" class="tag-choice" aria-pressed="false"><b>B.</b><span>Delete the SSN column and get to work.</span></button>
+          <button type="button" class="tag-choice" aria-pressed="false"><b>C.</b><span>Stop. Tell the data owner. Lock the file down. Write down what happened.</span></button>
+        </div>
+
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><strong>C.</strong> Forwarding makes a second incident. Deleting the column fixes your copy, and the same export still runs tonight.</div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-notes="Here's the whole week on one slide. Today, may you use it? Thursday, should you trust it? Plenty of files pass one and fail the other. A clean file can be off limits, and a file you're free to use can be full of junk. The lab needs both answers, and it ends with a memo to the person who owns the data.&#10;&#10;Meeting 1 · Time: 6-7 minutes.">
+      <div class="brand">CIS360 · Chapter 3</div>
+      <div class="content">
+        <h2>Two questions decide every dataset</h2>
+        <div class="lanes-flow" role="img" aria-label="Two horizontal lanes lead into Skills Lab 3A on the right. Lane one asks May you use it, Tuesday 3.1 and 3.2: name the laws that apply and judge if a legal use is a fair one. Lane two asks Should you trust it, Thursday 3.3 and 3.4: measure the quality with pandas and write it up so someone acts.">
+          <div class="lanes-stack">
+            <div class="lane">
+              <div class="lane-head">
+                <h3>May you use it?</h3>
+                <span class="lane-when">Tuesday · 3.1 and 3.2</span>
+              </div>
+              <p>Name the laws that apply. Judge if a legal use is a fair one.</p>
+            </div>
+            <div class="lane lane-blue">
+              <div class="lane-head">
+                <h3>Should you trust it?</h3>
+                <span class="lane-when">Thursday · 3.3 and 3.4</span>
+              </div>
+              <p>Measure the quality with pandas. Write it up so someone acts.</p>
+            </div>
+          </div>
+          <svg class="lanes-merge" viewBox="0 0 80 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 55 H36 C54 55 48 110 76 110" fill="none" stroke="#7c3626" stroke-width="5"/>
+            <path d="M0 165 H36 C54 165 48 110 76 110" fill="none" stroke="#03488f" stroke-width="5"/>
+            <polygon points="66,101 80,110 66,119" fill="#5e2a1d"/>
+          </svg>
+          <div class="lab-tag">Skills Lab 3A</div>
+        </div>
+        <p class="field-note">You'll leave with: a data dictionary, a lineage record, and a one-page memo.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide dark" data-notes="Learn these by the verb. Owners approve, stewards define, custodians secure. You'll almost never hold one of these titles, and you'll work with all three. When the SSN column shows up, the owner hears first, because the owner is the one who can stop the export. Then the steward fixes what the extract should contain, and the custodian deals with the copies. So who at this college owns student records? The registrar's office is a good guess.&#10;&#10;Meeting 1 · Time: 7-9 minutes.">
+      <div class="brand">CIS360 · 3.1</div>
+      <div class="content">
+        <h2>Know who to call before something looks wrong</h2>
+        <div class="relay" role="img" aria-label="Escalation order: from the analyst who found an SSN column, a gold arrow runs first to the Owner, who approves and is accountable. From the Owner, two arrows run to the Steward to fix the definition of this extract, and to the Custodian to lock down the copies.">
+          <div class="analyst-tag">You found an SSN column.</div>
+          <span class="relay-arrow" aria-hidden="true">→</span>
+          <div class="role-card owner">
+            <h3><strong>Owner</strong> approves.</h3>
+            <p>Accountable for the dataset, usually a senior leader.</p>
+          </div>
+          <svg class="relay-split-svg" viewBox="0 0 60 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 110 H24 V52 H56" fill="none" stroke="#ffd573" stroke-width="3.5"/>
+            <path d="M24 110 V168 H56" fill="none" stroke="#ffd573" stroke-width="3.5"/>
+            <polygon points="48,44 60,52 48,60" fill="#ffd573"/>
+            <polygon points="48,160 60,168 48,176" fill="#ffd573"/>
+          </svg>
+          <div class="relay-branches">
+            <div class="branch-item">
+              <span class="branch-edge">Fix the definition of this extract</span>
+              <div class="role-card">
+                <h3><strong>Steward</strong> defines.</h3>
+                <p>Runs it day to day: meanings, rules, value lists.</p>
+              </div>
+            </div>
+            <div class="branch-item">
+              <span class="branch-edge">Lock down the copies</span>
+              <div class="role-card">
+                <h3><strong>Custodian</strong> secures.</h3>
+                <p>Keeps the systems it lives on, usually IT.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Who hears about it first? The owner.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-notes="Run this before you run info(). It only finds names you thought to write down. That's the limit, and it's a big one. See the two tags with a question mark? Nobody calls program or state private. Hold that thought for ten minutes. Now look at the six gold tags. Some point at a person alone, and some need company. You'll sort them in the lab.&#10;&#10;Meeting 1 · Time: 9-12 minutes.">
+      <div class="brand">CIS360 · 3.1</div>
+      <div class="content">
+        <h2>List the columns that point at a person</h2>
+        <div class="pii-grid">
+          <div class="stack">
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">PII_COLUMNS = {<span class="string">'ssn'</span>, <span class="string">'first_name'</span>, <span class="string">'last_name'</span>,
+               <span class="string">'email'</span>, <span class="string">'phone'</span>, <span class="string">'date_of_birth'</span>}
+found = <span class="function">sorted</span>(PII_COLUMNS &amp; <span class="function">set</span>(df_students.columns))
+<span class="function">print</span>(<span class="function">len</span>(found), <span class="string">'of'</span>, <span class="function">len</span>(df_students.columns))</pre>
+              <pre class="output" aria-label="Output">6 of 13</pre>
+              <figcaption><strong>So</strong> Almost half of these columns are about who, not how many.</figcaption>
+            </figure>
+            <div class="defs-pair">
+              <p class="def-box"><strong>Direct identifier:</strong> points at one person by itself.</p>
+              <p class="def-box quasi"><strong>Quasi-identifier:</strong> points at one person when you combine it.</p>
+            </div>
+            <p class="limit"><strong>What this can't tell you:</strong> whether a column you didn't list is PII too.</p>
+          </div>
+          <div class="col-rack" role="img" aria-label="Thirteen columns in file order. Six are highlighted gold as listed PII: first_name, last_name, email, phone, date_of_birth, ssn. Seven are outlined, with program and state_residency marked with a question mark.">
+            <span class="col-rack-title">13 columns in file order</span>
+            <div class="col-tags">
+              <span class="col-tag">student_id</span>
+              <span class="col-tag pii">first_name</span>
+              <span class="col-tag pii">last_name</span>
+              <span class="col-tag pii">email</span>
+              <span class="col-tag pii">phone</span>
+              <span class="col-tag pii">date_of_birth</span>
+              <span class="col-tag pii">ssn</span>
+              <span class="col-tag mystery">program <i class="qmark" aria-hidden="true">?</i></span>
+              <span class="col-tag">gpa</span>
+              <span class="col-tag">credits_earned</span>
+              <span class="col-tag">enrollment_date</span>
+              <span class="col-tag">enrollment_status</span>
+              <span class="col-tag mystery">state_residency <i class="qmark" aria-hidden="true">?</i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide gold laws-slide" data-notes="You don't need to memorize six laws. Read the two questions on top: what's the data about, and where are the people? Now try the app. Heart rate sounds medical, so HIPAA is tempting. Look at the second half of that row: held by providers and insurers. The other common miss is asking where the company sits. GDPR and PIPEDA care about the people in the data. Phoenix matches none of these six, and six laws isn't every law. When you're unsure, ask the privacy office.&#10;&#10;Meeting 1 · Time: 12-17 minutes.">
+      <div class="brand">CIS360 · 3.1</div>
+      <div class="content">
+        <h2>Read past your first match</h2>
+        <div class="law-racks" role="img" aria-label="Six privacy laws sorted into two groups: What is the data about (FERPA, HIPAA, CIPA) and Where are the people (GDPR, CCPA, PIPEDA)." data-revealed-label="PIPEDA applies to Toronto and GDPR applies to Madrid. HIPAA is marked Read who holds it because a fitness app is not a provider or insurer.">
+          <div class="law-rack">
+            <h3>What is the data about?</h3>
+            <div class="law-tag"><b>FERPA</b><span>education records</span><span class="law-note"></span></div>
+            <div class="law-tag trap-law"><b>HIPAA</b><span>health information held by providers and insurers</span><span class="law-note">Read who holds it</span></div>
+            <div class="law-tag"><b>CIPA</b><span>minors online at schools and libraries</span><span class="law-note"></span></div>
+          </div>
+          <div class="law-rack">
+            <h3>Where are the people?</h3>
+            <div class="law-tag match-law"><b>GDPR</b><span>people in the EU</span><span class="law-note">Madrid</span></div>
+            <div class="law-tag"><b>CCPA</b><span>California residents, if the company meets the thresholds</span><span class="law-note"></span></div>
+            <div class="law-tag match-law"><b>PIPEDA</b><span>Canada, in commercial activity</span><span class="law-note">Toronto</span></div>
+          </div>
+        </div>
+        <div class="laws-prompt">
+          <p>A fitness app stores heart rates for subscribers in Phoenix, Toronto, and Madrid. Which of the six apply?</p>
+          <div class="city-pins" aria-label="Three subscriber cities: Phoenix, Toronto, Madrid">
+            <span class="city-pin">Phoenix</span>
+            <span class="city-pin matched">Toronto</span>
+            <span class="city-pin matched">Madrid</span>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">PIPEDA for Toronto and GDPR for Madrid. Not HIPAA: the app isn't a provider or an insurer.</div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-notes="Laws come from outside. Classification is the inside version, and it's the one you'll use on an ordinary Wednesday. Find the tier, follow the handling rule. Our file sits at Confidential, and one column belongs a door over. So when you flag this, you aren't being difficult. You're following the policy. Notice that nobody hacked anything. Security keeps the wrong people out. Privacy limits what the right people may do, and that's the part that failed on Tuesday.&#10;&#10;Meeting 1 · Time: 17-20 minutes.">
+      <div class="brand">CIS360 · 3.1</div>
+      <div class="content">
+        <h2>The building has rules before any law shows up</h2>
+        <div class="locker-row" role="img" aria-label="Four data classification locker doors from lightest to heaviest: Public for course catalog, Internal for budgets and dashboards, Confidential for student records holding the student_records.csv file tag, and Restricted for SSNs and health records where the ssn column tag is pulled across with a Wrong door red warning.">
+          <div class="locker tier-1">
+            <div class="locker-top">
+              <h3>Public</h3>
+              <svg class="locker-hw" viewBox="0 0 46 28" aria-hidden="true">
+                <rect x="4" y="4" width="38" height="20" rx="2" fill="none" stroke="#5e2a1d" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <p>Course catalog. Share freely.</p>
+            <div class="locker-tag-slot"></div>
+          </div>
+          <div class="locker tier-2">
+            <div class="locker-top">
+              <h3>Internal</h3>
+              <svg class="locker-hw" viewBox="0 0 46 28" aria-hidden="true">
+                <rect x="4" y="4" width="38" height="20" rx="2" fill="none" stroke="#5e2a1d" stroke-width="2.6"/>
+                <line x1="34" y1="10" x2="34" y2="18" stroke="#5e2a1d" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Budgets, dashboards. Stays in the building.</p>
+            <div class="locker-tag-slot"></div>
+          </div>
+          <div class="locker tier-3">
+            <div class="locker-top">
+              <h3>Confidential</h3>
+              <svg class="locker-hw" viewBox="0 0 46 28" aria-hidden="true">
+                <rect x="4" y="4" width="38" height="20" rx="2" fill="none" stroke="#03488f" stroke-width="2.8"/>
+                <line x1="4" y1="14" x2="42" y2="14" stroke="#03488f" stroke-width="3.2"/>
+              </svg>
+            </div>
+            <p>Student records. Named people, logged.</p>
+            <div class="locker-tag-slot">
+              <span class="file-hang">student_records.csv</span>
+            </div>
+          </div>
+          <div class="locker tier-4">
+            <div class="locker-top">
+              <h3>Restricted</h3>
+              <svg class="locker-hw" viewBox="0 0 46 28" aria-hidden="true">
+                <rect x="4" y="4" width="38" height="20" rx="2" fill="none" stroke="#5e2a1d" stroke-width="3"/>
+                <line x1="4" y1="10" x2="42" y2="10" stroke="#5e2a1d" stroke-width="2.6"/>
+                <line x1="4" y1="18" x2="42" y2="18" stroke="#5e2a1d" stroke-width="2.6"/>
+                <circle cx="23" cy="14" r="6" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.2"/>
+                <circle cx="23" cy="14" r="2" fill="#5e2a1d"/>
+              </svg>
+            </div>
+            <p>SSNs, health records. Encrypted, audited.</p>
+            <div class="locker-tag-slot">
+              <div class="ssn-breach">
+                <code>ssn</code>
+                <span class="badge-danger">Wrong door</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">One Restricted column rode along in a Confidential file. That breaks policy before anyone opens a law book.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide dark floor-slide" data-notes="Nobody breaks a law here. Nobody means any harm. Someone filters out the blank phone numbers so the list looks tidy, and about one student in five quietly loses a shot at money for school. That's what people mean when they say legal is the minimum. Every dataset has a shadow like this. So who does an email survey miss? Who does the campus wifi log miss? Give me two answers before we move on. Image generated for this course.&#10;&#10;Meeting 1 · Time: 20-23 minutes.&#10;Visual: Inline editorial vector illustration created for this deck.">
+      <div class="brand">CIS360 · 3.2</div>
+      <div class="content">
+        <h2>Legal is the floor, not the goal</h2>
+        <div class="visual-split">
+          <div class="floor-points">
+            <p class="lede">The plan: call every student in the file about a new scholarship.</p>
+            <p class="floor-qa"><strong>Can we?</strong> Yes. The college is contacting its own students.</p>
+            <p class="floor-qa"><strong>Should we, this way?</strong> <span class="gold-num">79 of the 360</span> rows have no phone number.</p>
+            <p>The students behind those rows never get the call, and nothing in the report says so.</p>
+          </div>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Ten houses on a street. Phone lines reach eight with lit windows. Two with no line stay dark while someone waits at each door.">
+              <!-- Warm desert dusk sky -->
+              <rect width="640" height="400" fill="#f4e7e1"/>
+              <rect width="640" height="236" fill="#ece6d6"/>
+              <!-- Distant desert mesas -->
+              <path d="M0 198 L72 172 L138 172 L176 196 L282 196 L336 164 L436 164 L478 194 L574 180 L640 194 L640 248 L0 248 Z" fill="#d9c6b4"/>
+              <!-- Quiet desert street and sidewalk -->
+              <rect x="0" y="246" width="640" height="154" fill="#d8c8b8"/>
+              <rect x="0" y="340" width="640" height="60" fill="#7c3626" fill-opacity=".22"/>
+              <line x1="0" y1="340" x2="640" y2="340" stroke="#7c3626" stroke-width="2" stroke-opacity=".4"/>
+              <!-- Utility pole at left carrying phone lines -->
+              <rect x="34" y="62" width="11" height="284" fill="#5e2a1d"/>
+              <rect x="14" y="84" width="52" height="8" rx="2" fill="#5e2a1d"/>
+              <rect x="18" y="106" width="44" height="7" rx="2" fill="#5e2a1d"/>
+              <circle cx="24" cy="82" r="3.5" fill="#03488f"/>
+              <circle cx="56" cy="82" r="3.5" fill="#03488f"/>
+              <!-- Back row of 5 desert houses (houses 1-5; house 4 is dark, no wire) -->
+              <!-- House 1 (lit) -->
+              <g transform="translate(86, 174)">
+                <rect x="0" y="18" width="84" height="58" fill="#9a4a36" stroke="#5e2a1d" stroke-width="2.2"/>
+                <polygon points="-4,18 42,-4 88,18" fill="#7c3626" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="14" y="34" width="20" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="48" y="36" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 2 (lit) -->
+              <g transform="translate(194, 174)">
+                <rect x="0" y="14" width="84" height="62" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+                <rect x="-3" y="10" width="90" height="8" fill="#7c3626" stroke="#5e2a1d" stroke-width="2"/>
+                <rect x="14" y="32" width="22" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="50" y="36" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 3 (lit) -->
+              <g transform="translate(302, 174)">
+                <rect x="0" y="18" width="84" height="58" fill="#9a4a36" stroke="#5e2a1d" stroke-width="2.2"/>
+                <polygon points="-4,18 42,-4 88,18" fill="#7c3626" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="14" y="34" width="20" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="48" y="36" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 4 (DARK, no line, person waiting at doorway) -->
+              <g transform="translate(410, 174)">
+                <rect x="0" y="14" width="84" height="62" fill="#03488f" stroke="#001a36" stroke-width="2.4"/>
+                <rect x="-3" y="10" width="90" height="8" fill="#001a36"/>
+                <rect x="14" y="32" width="22" height="18" fill="#001a36" stroke="#86a8d1" stroke-width="1.5"/>
+                <rect x="48" y="34" width="20" height="42" fill="#001a36"/>
+                <!-- Person waiting at the dark doorway -->
+                <circle cx="58" cy="48" r="5" fill="#ece6d6"/>
+                <path d="M51 76V58c0-3 3-5 7-5s7 2 7 5v18z" fill="#ece6d6"/>
+              </g>
+              <!-- House 5 (lit) -->
+              <g transform="translate(518, 174)">
+                <rect x="0" y="18" width="84" height="58" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+                <polygon points="-4,18 42,-4 88,18" fill="#7c3626" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="14" y="34" width="20" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="48" y="36" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+
+              <!-- Front row of 5 desert houses (houses 6-10; house 7 is dark, no wire) -->
+              <!-- House 6 (lit) -->
+              <g transform="translate(86, 266)">
+                <rect x="0" y="14" width="84" height="60" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+                <rect x="-3" y="10" width="90" height="8" fill="#7c3626" stroke="#5e2a1d" stroke-width="2"/>
+                <rect x="14" y="30" width="22" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="50" y="34" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 7 (DARK, no line, person waiting at doorway) -->
+              <g transform="translate(194, 266)">
+                <rect x="0" y="18" width="84" height="56" fill="#03488f" stroke="#001a36" stroke-width="2.4"/>
+                <polygon points="-4,18 42,-4 88,18" fill="#001a36"/>
+                <rect x="14" y="34" width="20" height="18" fill="#001a36" stroke="#86a8d1" stroke-width="1.5"/>
+                <rect x="48" y="34" width="20" height="40" fill="#001a36"/>
+                <!-- Person waiting at the dark doorway -->
+                <circle cx="58" cy="48" r="5" fill="#ece6d6"/>
+                <path d="M51 74V57c0-3 3-5 7-5s7 2 7 5v17z" fill="#ece6d6"/>
+              </g>
+              <!-- House 8 (lit) -->
+              <g transform="translate(302, 266)">
+                <rect x="0" y="14" width="84" height="60" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+                <rect x="-3" y="10" width="90" height="8" fill="#7c3626" stroke="#5e2a1d" stroke-width="2"/>
+                <rect x="14" y="30" width="22" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="50" y="34" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 9 (lit) -->
+              <g transform="translate(410, 266)">
+                <rect x="0" y="18" width="84" height="56" fill="#9a4a36" stroke="#5e2a1d" stroke-width="2.2"/>
+                <polygon points="-4,18 42,-4 88,18" fill="#7c3626" stroke="#5e2a1d" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="14" y="34" width="20" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="48" y="34" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+              <!-- House 10 (lit) -->
+              <g transform="translate(518, 266)">
+                <rect x="0" y="14" width="84" height="60" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.2"/>
+                <rect x="-3" y="10" width="90" height="8" fill="#7c3626" stroke="#5e2a1d" stroke-width="2"/>
+                <rect x="14" y="30" width="22" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.8"/>
+                <rect x="50" y="34" width="18" height="40" fill="#5e2a1d"/>
+              </g>
+
+              <!-- Overhead phone lines from the utility pole to ONLY the 8 lit houses -->
+              <g fill="none" stroke="#5e2a1d" stroke-width="2">
+                <!-- Top trunk line -->
+                <path d="M56 84 Q 200 112 344 102 Q 460 94 560 170"/>
+                <!-- Drops to houses 1, 2, 3, 5 (skipping dark house 4) -->
+                <path d="M56 84 Q 90 144 128 170"/>
+                <path d="M168 102 Q 204 148 236 184"/>
+                <path d="M294 104 Q 324 142 344 170"/>
+                <!-- Lower trunk line to front row houses 6, 8, 9, 10 (skipping dark house 7) -->
+                <path d="M56 108 Q 92 222 128 276"/>
+                <path d="M56 108 Q 212 198 344 276"/>
+                <path d="M344 276 Q 400 242 452 262"/>
+                <path d="M452 262 Q 506 244 560 276"/>
+              </g>
+              <!-- Warm gold glow dots at the 8 connected roof attachments -->
+              <g fill="#ffd573" stroke="#5e2a1d" stroke-width="1.6">
+                <circle cx="128" cy="170" r="4"/>
+                <circle cx="236" cy="184" r="4"/>
+                <circle cx="344" cy="170" r="4"/>
+                <circle cx="560" cy="170" r="4"/>
+                <circle cx="128" cy="276" r="4"/>
+                <circle cx="344" cy="276" r="4"/>
+                <circle cx="452" cy="262" r="4"/>
+                <circle cx="560" cy="276" r="4"/>
+              </g>
+            </svg>
+            <figcaption>Say who your data missed. Your reader can't see the gap.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide gold min-slide" data-notes="Look at how the question is built. It isn't yes or no. It names what we measure, for whom, over what years, and it leads to a decision. &quot;To what extent&quot; is a handy way to start, and you don't have to use it. Now the payoff: a question that sharp tells you which columns to request. If yours needs all thirteen, it isn't a question yet. The four tags are the chapter's checklist: purpose, minimum, who's missed, and when the data gets deleted.&#10;&#10;Meeting 1 · Time: 23-27 minutes.">
+      <div class="brand">CIS360 · 3.2</div>
+      <div class="content">
+        <h2>A sharp question needs fewer columns</h2>
+        <dl class="decision">
+          <dt>Who decides</dt><dd>The dean of instruction.</dd>
+          <dt>Decision</dt><dd>Which programs get more sections next year.</dd>
+          <dt>Evidence</dt><dd>To what extent did new enrollment change in each program from 2022 to 2024?</dd>
+        </dl>
+
+        <div class="min-rack" role="img" aria-label="Thirteen columns in file order. Predict how many columns this enrollment question needs." data-revealed-label="Three columns are kept: student_id, program, and enrollment_date. Ten columns drop into the Never ask for these tray. Minimum is highlighted.">
+          <div class="min-rack-head">
+            <p>13 columns arrived. How many does this question need?</p>
+            <span class="tray-label">Never ask for these: 10 dropped</span>
+          </div>
+          <div class="col-tags">
+            <span class="col-tag keep-col">student_id</span>
+            <span class="col-tag drop-col">first_name</span>
+            <span class="col-tag drop-col">last_name</span>
+            <span class="col-tag drop-col">email</span>
+            <span class="col-tag drop-col">phone</span>
+            <span class="col-tag drop-col">date_of_birth</span>
+            <span class="col-tag drop-col">ssn</span>
+            <span class="col-tag keep-col">program</span>
+            <span class="col-tag drop-col">gpa</span>
+            <span class="col-tag drop-col">credits_earned</span>
+            <span class="col-tag keep-col">enrollment_date</span>
+            <span class="col-tag drop-col">enrollment_status</span>
+            <span class="col-tag drop-col">state_residency</span>
+          </div>
+        </div>
+
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">Three. <code>program</code>, <code>enrollment_date</code>, and <code>student_id</code>, so nobody gets counted twice. The other ten are risk with no return.</div>
+
+        <div class="four-tags" aria-label="Four ethical review tags: Purpose, Minimum, Blind spots, Exit">
+          <span class="check-tag">Purpose</span>
+          <span class="check-tag lit-min">Minimum</span>
+          <span class="check-tag">Blind spots</span>
+          <span class="check-tag">Exit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide gold reid-slide" data-notes="Write a number down before you look. Most people guess low, because each column alone looks harmless. Only five states show up in the file, so state alone isolates nobody. Birth date does most of the work, and state finishes it. The second list could be a club roster or a leaked class list. Why drop_duplicates()? Extra copies would make some people look like pairs. One limit: alone in this file isn't alone in the state. Plenty of people in Arizona share a full birth date.&#10;&#10;Meeting 1 · Time: 27-31 minutes.">
+      <div class="brand">CIS360 · 3.2</div>
+      <div class="content">
+        <h2>Take the names off. Who's still in the file?</h2>
+        <div class="reid-grid">
+          <div class="stack">
+            <p class="lede">We removed names, emails, phones, SSNs, and IDs. Birth date and state are still there.</p>
+            <p><strong>348 students. How many are the only one with their birth date and state?</strong></p>
+            <div class="choice-pills" role="group" aria-label="Prediction choices">
+              <button type="button" class="choice-pill" aria-pressed="false">About 35</button>
+              <button type="button" class="choice-pill" aria-pressed="false">About 175</button>
+              <button type="button" class="choice-pill" aria-pressed="false">Almost all of them</button>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <figure class="run">
+                <span class="run-label">Run</span>
+                <pre class="code" aria-label="Python">df_people = df_students.<span class="function">drop_duplicates</span>()
+pair = [<span class="string">'date_of_birth'</span>, <span class="string">'state_residency'</span>]
+sizes = df_people.<span class="function">groupby</span>(pair).<span class="function">size</span>()
+<span class="function">print</span>((sizes == <span class="keyword">1</span>).<span class="function">sum</span>(), <span class="string">'of'</span>, <span class="function">len</span>(df_people))</pre>
+                <pre class="output" aria-label="Output">346 of 348</pre>
+                <figcaption><strong>So</strong> Someone with a second list of these students, with names, birth dates, and states, can put the names back.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="dot-card" role="img" aria-label="A grid of 348 neutral dots representing 348 unique students, 29 wide by 12 tall." data-revealed-label="348 students: 346 stand alone in gold on birth date and state, leaving only 2 side by side in blue as the only pair.">
+            <svg id="reid-dots" viewBox="0 0 464 196" aria-hidden="true"></svg>
+            <div class="dot-legend">
+              <span class="pre-only">348 students</span>
+              <span class="revealed-only"><i class="swatch gold"></i>346 stand alone</span>
+              <span class="revealed-only"><i class="swatch blue"></i>the only pair (2)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide" data-notes="Read the bars from the top. Swap birth date for birth year and you go from 346 people exposed to 76. Better, and I still wouldn't post it. Go to decades and &quot;Arizona or not&quot; and you're at two. Those two have strange birth years, and we'll meet one on Thursday. Every step costs you detail you might need. So who chooses the stopping point? Not you alone. Releasing row-level data goes to the data owner and the privacy office. Source: the chapter's file, 348 unique students.&#10;&#10;Meeting 1 · Time: 31-34 minutes.">
+      <div class="brand">CIS360 · 3.2</div>
+      <div class="content">
+        <h2>Blur the details and people blend in</h2>
+        <div class="blur-chart">
+          <p class="lede"><strong>Less detail, fewer people standing alone</strong></p>
+          <div class="bars" role="img" aria-label="Horizontal bar chart on a 0 to 348 scale of students who stand alone. Birth date plus state leaves 346, birth year plus state leaves 76, and birth decade plus Arizona or not leaves 2. Generalizing lowers risk at each step, yet birth year still leaves 76 students exposed.">
+            <div><span>Birth date + state</span><i style="--bar:99.43%"></i><strong>346</strong></div>
+            <div class="focus"><span>Birth year + state</span><i style="--bar:21.84%"></i><strong>76</strong></div>
+            <div class="tiny-bar"><span>Birth decade + Arizona or not</span><i style="--bar:0.57%"></i><strong>2</strong></div>
+            <div class="axis" aria-hidden="true"><span></span><span><b>0</b><b>174</b><b>348 students</b></span><span></span></div>
+          </div>
+          <div class="code-strip">
+            <pre class="code" aria-label="Python">birth_year // <span class="keyword">10</span> * <span class="keyword">10</span></pre>
+          </div>
+        </div>
+        <p>Birth year and state still leaves 76 students alone. Blurring is a dial, and somebody has to choose where to stop.</p>
+        <p class="limit"><strong>What this can't tell you:</strong> what other lists someone else is holding.</p>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide dark" data-notes="Eleven minutes, notebooks open, work in pairs. If your number looks odd, check that you dropped the duplicates. When we come back, give me the rule before the number. A new column can split a group, and it can never merge two. So the count of people standing alone holds or climbs. The share can dip, say when a group of four splits into two pairs. Then read me your &quot;only if&quot;. Slide 9 will help. You'll report the figure in the lab.&#10;&#10;Meeting 1 · Time: 34-45 minutes.">
+      <div class="brand">CIS360 · Try It Yourself 3.2</div>
+      <div class="content">
+        <h2>Your turn: add one more column</h2>
+        <div class="tiy-layout">
+          <ol class="step-rail">
+            <li>
+              <div class="step-head"><strong>Predict</strong><span class="step-min">2 min</span></div>
+              <p>Add <code>program</code> to birth date and state. Does the share of one-person combinations go up or down? Can it go down?</p>
+            </li>
+            <li>
+              <div class="step-head"><strong>Run</strong><span class="step-min">5 min</span></div>
+              <p>Load <code>assets/code/chapter-03/student_records.csv</code>, start from the code on the last two slides, and add the third column.</p>
+            </li>
+            <li>
+              <div class="step-head"><strong>Explain</strong><span class="step-min">4 min</span></div>
+              <p>Tell a neighbor the rule you see about adding columns. Then finish this: a shared extract should include a column only if...</p>
+            </li>
+          </ol>
+          <div class="nb-wrap">
+            <div class="nb-cell" role="img" aria-label="Empty Jupyter notebook code cell ready for your three-column check">
+              <div class="nb-gutter">[ ]:</div>
+              <div class="nb-editor"><span class="caret" aria-hidden="true"></span></div>
+            </div>
+            <p class="stuck-note"><strong>Stuck?</strong> Check that you dropped duplicates first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-notes="&quot;Seven Nursing students from Nevada&quot; is a statistic to you. To those seven it's a description. Pair it with one more fact, like a withdrawal, and classmates know who it is. So we publish the group and hide the small cells. Look at what the reader loses: almost nothing. Arizona still leads. One warning. If only one cell is hidden and you print the total, a reader can subtract. Here two are hidden, so the subtraction doesn't land on either one.&#10;&#10;Meeting 1 · Time: 45-48 minutes.">
+      <div class="brand">CIS360 · 3.2</div>
+      <div class="content">
+        <h2>Small groups point at people too</h2>
+        <p class="lede"><strong>Publish groups, and hide the small ones</strong></p>
+        <div class="before-after" role="img" aria-label="Before and after comparison of Nursing students by state on a zero to 40 scale with a dashed floor line at 10. What you counted shows AZ 34, CA 13, NM 13, TX 8, and NV 7. What you publish keeps AZ 34, CA 13, and NM 13 while replacing TX and NV with hatched fewer than 10 tags, preserving that Arizona leads while dropping re-identification risk.">
+          <div class="suppress-card">
+            <span class="ba-label">What you counted · Nursing by state</span>
+            <div class="sup-bars">
+              <div><span>AZ</span><span class="sup-track"><i class="sup-fill lead" style="--bar:85%"></i></span><span class="sup-val">34</span></div>
+              <div><span>CA</span><span class="sup-track"><i class="sup-fill" style="--bar:32.5%"></i></span><span class="sup-val">13</span></div>
+              <div><span>NM</span><span class="sup-track"><i class="sup-fill" style="--bar:32.5%"></i></span><span class="sup-val">13</span></div>
+              <div><span>TX</span><span class="sup-track"><i class="sup-fill" style="--bar:20%"></i></span><span class="sup-val">8</span></div>
+              <div><span>NV</span><span class="sup-track"><i class="sup-fill" style="--bar:17.5%"></i></span><span class="sup-val">7</span></div>
+              <div class="sup-axis" aria-hidden="true"><span></span><span class="sup-axis-ticks"><b>0</b><b>10</b><b>20</b><b>30</b><b>40</b></span><span></span></div>
+            </div>
+          </div>
+          <div class="suppress-card">
+            <span class="ba-label">What you publish · Floor of 10</span>
+            <div class="sup-bars">
+              <div><span>AZ</span><span class="sup-track"><i class="sup-fill lead" style="--bar:85%"></i></span><span class="sup-val">34</span></div>
+              <div><span>CA</span><span class="sup-track"><i class="sup-fill" style="--bar:32.5%"></i></span><span class="sup-val">13</span></div>
+              <div><span>NM</span><span class="sup-track"><i class="sup-fill" style="--bar:32.5%"></i></span><span class="sup-val">13</span></div>
+              <div><span>TX</span><span class="sup-track"><i class="sup-fill hatch"></i></span><span class="sup-val sup-hide">fewer than 10</span></div>
+              <div><span>NV</span><span class="sup-track"><i class="sup-fill hatch"></i></span><span class="sup-val sup-hide">fewer than 10</span></div>
+              <div class="sup-axis" aria-hidden="true"><span></span><span class="sup-axis-ticks"><b>0</b><b>10</b><b>20</b><b>30</b><b>40</b></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Ten is a common floor in education reports.</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide" data-notes="Last two minutes. Two sentences on paper or in your notebook, and you keep it. I'm listening for the idea that columns combine. You saw 346 students out of 348 standing alone on two columns nobody would call private. Thursday we flip to the other side. Say the owner sends a corrected extract and you're cleared to work. Is the data any good? Read 3.3 before you come in, and bring a laptop or plan on a lab machine.&#10;&#10;Meeting 1 · Time: 48-50 minutes.">
+      <div class="brand">CIS360 · Exit</div>
+      <div class="content">
+        <h2>Before you go: one rule, in your own words</h2>
+        <div class="exit-tag" role="group" aria-label="Evidence tag writing prompt with two ruled lines">
+          <p class="exit-quote">A teammate says, "We took the names off, so it's anonymous."</p>
+          <p class="lede">Answer them in two sentences. Use the word <em>quasi-identifier</em>.</p>
+          <div class="ruled-lines" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <p class="field-note">Thursday: you're allowed to use the file. Should you believe it?</p>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide gold retrieval-slide" data-notes="Phones down, two minutes on your own. Check with a neighbor, then we reveal. If the third one is shaky, spend your extra minute there, because it comes back in the memo. Now for today. Say the owner did their job and you're cleared to work with the file. Being allowed to use data and being able to trust it are two different things, and today is the second one.&#10;&#10;Meeting 2 · Time: 0-4 minutes.">
+      <div class="brand">CIS360 · Chapter 3</div>
+      <div class="content">
+        <h2>Tuesday in three tags</h2>
+        <div class="tri-tags">
+          <div class="ev-tag">
+            <p>No notes. Match each verb to a role: approves, defines, secures.</p>
+          </div>
+          <div class="ev-tag">
+            <p>Name the law for college grades. Name the one for people in Madrid.</p>
+          </div>
+          <div class="ev-tag">
+            <p>What goes wrong when you delete the SSN column and say nothing?</p>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer">
+          <div><strong>Tag 1</strong>Owner, steward, custodian.</div>
+          <div><strong>Tag 2</strong>FERPA, GDPR.</div>
+          <div><strong>Tag 3</strong>The export still runs, and the owner never finds out.</div>
+        </div>
+        <ol class="pipeline" aria-label="Ten stages. You are at stage three, Govern.">
+          <li class="done">Plan</li>
+          <li class="done">Acquire</li>
+          <li aria-current="step">Govern</li>
+          <li>Clean</li>
+          <li>Transform</li>
+          <li>Test</li>
+          <li>Model</li>
+          <li>Visualize</li>
+          <li>Tell</li>
+          <li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide" data-notes="You've used info() and isnull() since CIS215. The tools don't change. The questions get sharper. Four of these you can check with nothing but the file. The last two you can't, no matter how good your code is, because truth and freshness live somewhere else. Now look away from the screen and say all six back to me. Then we take them one at a time on our file.&#10;&#10;Meeting 2 · Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>Quality is six questions, and code can answer four</h2>
+        <div class="dims-stage" role="img" aria-label="Six data quality dimensions sorted by position. Inside the file outline in blue: Completeness (Is it there?), Uniqueness (Is it there once?), Validity (Does it follow the rule?), and Consistency (Is it written one way?). Outside the file in gold: Accuracy (Is it true?) tied to a window, and Timeliness (Is it recent enough?) tied to a calendar.">
+          <div class="file-box">
+            <div class="file-box-head">
+              <span>The file can answer these</span>
+              <span>Inside the file</span>
+            </div>
+            <div class="dims-inside">
+              <div class="dim-tag"><strong>Completeness</strong><span>Is it there?</span></div>
+              <div class="dim-tag"><strong>Uniqueness</strong><span>Is it there once?</span></div>
+              <div class="dim-tag"><strong>Validity</strong><span>Does it follow the rule?</span></div>
+              <div class="dim-tag"><strong>Consistency</strong><span>Is it written one way?</span></div>
+            </div>
+          </div>
+          <div class="outside-box">
+            <div class="outside-head">You need something outside the file</div>
+            <div class="dim-outside">
+              <div><strong>Accuracy</strong><span>Is it true?</span></div>
+              <svg class="dim-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="8" width="36" height="32" rx="3" fill="#edf5fa" stroke="#5e2a1d" stroke-width="2.4"/>
+                <line x1="24" y1="8" x2="24" y2="40" stroke="#5e2a1d" stroke-width="2"/>
+                <line x1="6" y1="24" x2="42" y2="24" stroke="#5e2a1d" stroke-width="2"/>
+                <circle cx="33" cy="16" r="3.5" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="dim-outside">
+              <div><strong>Timeliness</strong><span>Is it recent enough?</span></div>
+              <svg class="dim-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="7" y="10" width="34" height="30" rx="3" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.4"/>
+                <rect x="7" y="10" width="34" height="9" rx="2" fill="#7c3626"/>
+                <line x1="16" y1="6" x2="16" y2="14" stroke="#5e2a1d" stroke-width="3" stroke-linecap="round"/>
+                <line x1="32" y1="6" x2="32" y2="14" stroke="#5e2a1d" stroke-width="3" stroke-linecap="round"/>
+                <rect x="14" y="24" width="6" height="6" rx="1" fill="#03488f"/>
+                <rect x="22" y="24" width="6" height="6" rx="1" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.4"/>
+                <rect x="30" y="24" width="6" height="6" rx="1" fill="#ece6d6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">A column can pass one and fail the next. Test them one at a time.</p>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide" data-notes="Three lines, and you know whether you can count anything. Rows is 360. Students is 348. The gap is twelve, and duplicated() says those twelve are exact copies. Do this before any average, because a copied student votes twice. It's only about 3% here. The size isn't the point. If you skip this and someone else finds it, they'll wonder what else you skipped.&#10;&#10;Meeting 2 · Time: 7-9 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>Count rows, then count people</h2>
+        <div class="uniq-grid">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python"><span class="function">print</span>(<span class="function">len</span>(df_students))
+<span class="function">print</span>(df_students[<span class="string">'student_id'</span>].<span class="function">nunique</span>())
+<span class="function">print</span>(df_students.<span class="function">duplicated</span>().<span class="function">sum</span>())</pre>
+            <pre class="output" aria-label="Output">360
+348
+12</pre>
+            <figcaption><strong>So</strong> Twelve rows are copies, so any count or average you take from this file can be off.</figcaption>
+          </figure>
+          <div class="uniq-card" role="img" aria-label="Stacked bar of 360 total rows: 348 unique people in blue and 12 exact duplicate copies hatched in gold at the right end.">
+            <div class="uniq-labels">
+              <strong>360 rows in file</strong>
+              <span class="uniq-callout">12 copies</span>
+            </div>
+            <div class="uniq-bar" aria-hidden="true">
+              <span class="uniq-main">348 unique people</span>
+              <span class="uniq-dup"></span>
+            </div>
+            <div class="gap-scale" aria-hidden="true">
+              <span>0</span><span>180</span><span>360</span>
+            </div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> how the copies got in.</p>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide" data-notes="The bigger number isn't always the bigger problem. If you're building a call list, phone is your emergency and GPA doesn't matter. If you're reporting average GPA by program, flip it. So never write &quot;6% missing&quot; and stop. Write what it threatens. You'll run this for every column in the lab and chart it. Give me one more: what would a missing email threaten?&#10;&#10;Meeting 2 · Time: 9-12 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>A gap only matters next to a use</h2>
+        <p class="lede"><strong>Same file, two gaps, two different problems</strong></p>
+        <div class="gap-pairs" role="img" aria-label="Two 0 to 100 percent missingness tracks pointing to their uses. phone is 21.9 percent missing in blue, threatening who gets a call. gpa is 6.1 percent missing in gold, threatening every GPA average you report. A smaller gap can still be the bigger problem depending on the decision.">
+          <div class="gap-row">
+            <div class="gap-track-wrap">
+              <div class="gap-meta"><span><code>phone</code> is missing</span><strong>21.9%</strong></div>
+              <div class="gap-track"><i class="gap-fill" style="--bar:21.9%"></i></div>
+              <div class="gap-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+            </div>
+            <span class="gap-arrow" aria-hidden="true">→</span>
+            <div class="use-card">
+              <svg class="use-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M12 7h6l3 8-4 3c2 4 5 7 9 9l3-4 8 3v6c0 2-2 3-4 3C18 35 5 22 5 11c0-2 1-4 3-4z" fill="#03488f" stroke="#5e2a1d" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <p><strong>Threatens:</strong> who gets a call.</p>
+            </div>
+          </div>
+          <div class="gap-row">
+            <div class="gap-track-wrap">
+              <div class="gap-meta"><span><code>gpa</code> is missing</span><strong>6.1%</strong></div>
+              <div class="gap-track"><i class="gap-fill gpa-fill" style="--bar:6.1%"></i></div>
+              <div class="gap-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+            </div>
+            <span class="gap-arrow" aria-hidden="true">→</span>
+            <div class="use-card gpa-use">
+              <svg class="use-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="4" y="6" width="32" height="28" rx="3" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.2"/>
+                <rect x="9" y="22" width="5" height="8" fill="#03488f"/>
+                <rect x="17" y="16" width="5" height="14" fill="#03488f"/>
+                <rect x="25" y="12" width="5" height="18" fill="#ffd573" stroke="#5e2a1d" stroke-width="1.5"/>
+              </svg>
+              <p><strong>Threatens:</strong> every GPA average you report.</p>
+            </div>
+          </div>
+        </div>
+        <div class="code-strip">
+          <pre class="code" aria-label="Python">(df_students.<span class="function">isna</span>().<span class="function">mean</span>() * <span class="keyword">100</span>).<span class="function">round</span>(<span class="keyword">1</span>)</pre>
+        </div>
+        <p class="field-note">Which gap is worse? Ask what you're about to do.</p>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide" data-notes="pandas has no opinion about 7.98. It's a fine float. It's wrong because we said GPA stops at 4.00. So the rule comes first, and you write it down where others can see it. Your hands will itch to fix it. Don't. Was it a 100-point score? A slipped decimal? We don't know, and guessing is how files get worse. Today we count. Chapter 4 decides. Remember this value, because we follow it into next week.&#10;&#10;Meeting 2 · Time: 12-15 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>No rule, no violation</h2>
+        <div class="rule-pill">Rule: GPA runs from 0.00 to 4.00</div>
+        <div class="val-grid">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">gpa = df_students[<span class="string">'gpa'</span>]
+bad_gpa = (gpa &gt; <span class="keyword">4.0</span>) | (gpa &lt; <span class="keyword">0</span>)
+<span class="function">print</span>(bad_gpa.<span class="function">sum</span>())
+<span class="function">print</span>(df_students.loc[<span class="keyword">34</span>, <span class="string">'gpa'</span>])</pre>
+            <pre class="output" aria-label="Output">4
+7.98</pre>
+            <figcaption><strong>So</strong> Four values break the rule. Count them, write the rule down, and leave them alone for now.</figcaption>
+          </figure>
+          <div class="numline-card" role="img" aria-label="Number line from 0 to 10. Zero to 4 is shaded green and labeled Allowed. A red marker sits at 7.98 labeled Row 34, breaks the rule.">
+            <div class="numline-band">
+              <span class="allowed-zone">Allowed</span>
+              <span class="bad-pin" aria-hidden="true"></span>
+            </div>
+            <div class="numline-ticks" aria-hidden="true">
+              <span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span>
+            </div>
+            <div class="bad-callout">Row 34, breaks the rule: 7.98</div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> what the GPA should have been.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide gold cons-slide" data-notes="Vote before I click. If you'd send it, I get it. The code ran. This is the one that costs people their credibility. Missing data leaves a hole you can see. This leaves a number that looks finished. Lowercasing fixes Nursing in one line. It can't fix CS, because no string function knows what CS stands for. That's a question for the steward. These are record counts with the copies still in. In the lab you'll show how many programs the file holds, with evidence.&#10;&#10;Meeting 2 · Time: 15-19 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>Nothing crashed. Is the number right?</h2>
+        <div class="cons-grid">
+          <div class="stack">
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">df_students[<span class="string">'program'</span>].<span class="function">value_counts</span>()[<span class="string">'Nursing'</span>]</pre>
+              <pre class="output" aria-label="Output">36</pre>
+            </figure>
+            <p><strong>You're about to report 36 Nursing records. No blanks, no errors. Do you send it?</strong></p>
+            <div class="choice-pills" role="group" aria-label="Prediction choices">
+              <button type="button" class="choice-pill" aria-pressed="false">Send it</button>
+              <button type="button" class="choice-pill" aria-pressed="false">It's a little low</button>
+              <button type="button" class="choice-pill" aria-pressed="false">It's less than half</button>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>Less than half.</strong> 41 more records say <code>NURSING</code>. That's 77 in all.</p>
+              <p style="margin-top:.45rem">Lowercase and strip takes 12 program spellings to 8. The rest of the gap takes someone who knows that <code>CS</code> means Computer Science.</p>
+            </div>
+          </div>
+          <div class="stack-chart" role="img" aria-label="Horizontal bar on a zero to 80 records scale showing Nursing with 36 records." data-revealed-label="Stacked horizontal bar on a zero to 80 records scale: Nursing has 36 records in blue plus NURSING with 41 records in gold, totaling 77 Nursing records.">
+            <span class="stack-chart-title">Records counted (0 to 80)</span>
+            <div class="stack-track">
+              <span class="seg-nursing">Nursing · 36</span>
+              <span class="seg-upper">NURSING · 41</span>
+            </div>
+            <div class="numline-ticks" aria-hidden="true">
+              <span>0</span><span>20</span><span>40</span><span>60</span><span>80</span>
+            </div>
+            <span class="stack-total">77 Nursing records in all</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide dark" data-notes="Here's one of the two strange birth years from Tuesday. It isn't blank. It parses as a date. Every check we've written so far waves it through. You're the one who knows a student born in 1902 would be about 124 in the year of this extract. So you bring a rule from outside, and it's a claim. Where do you draw the line? Eighty? A hundred? In the lab you pick the range and defend it. Timeliness works the same way. The file can't tell you it's stale.&#10;&#10;Meeting 2 · Time: 19-22 minutes.">
+      <div class="brand">CIS360 · 3.3</div>
+      <div class="content">
+        <h2>Born in 1902, and perfectly valid</h2>
+        <div class="gates-flow" role="img" aria-label="Tag marked birth year 1902 passes through three gates in order. Gate 1 asks Is it there: Yes, open with green check. Gate 2 asks Is it a date: Yes, open with green check. Gate 3 asks Could a current student be 124: No, shut in red and labeled Not plausible, with a pinned note reading My rule: a plausible age range for students.">
+          <div class="traced-tag">birth year<br>1902</div>
+          <div class="gate-door">
+            <div class="gate-head">
+              <span class="gate-num">Gate 1</span>
+              <span class="badge-good">✓ Open</span>
+            </div>
+            <p class="gate-q">Is it there?</p>
+            <p class="gate-a">Yes.</p>
+          </div>
+          <div class="gate-door">
+            <div class="gate-head">
+              <span class="gate-num">Gate 2</span>
+              <span class="badge-good">✓ Open</span>
+            </div>
+            <p class="gate-q">Is it a date?</p>
+            <p class="gate-a">Yes.</p>
+          </div>
+          <div class="gate-door shut">
+            <div class="gate-head">
+              <span class="gate-num">Gate 3</span>
+              <span class="badge-danger">Not plausible</span>
+            </div>
+            <p class="gate-q">Could a current student be 124?</p>
+            <p class="gate-a">No.</p>
+            <p class="pinned-note">My rule: a plausible age range for students</p>
+          </div>
+        </div>
+        <p class="lede">The first two checks came from the file. The third came from you.</p>
+        <p class="field-note">Write your outside rule down, so someone can argue with it.</p>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide" data-notes="Read the first version and ask whether 4.00 passes. Nobody can say. Read the second and all three questions answer themselves. That's the job of a data dictionary. It takes positions. The word &quot;inclusive&quot; does more work than the whole first row. Hang on to the blank rule too, because next week one student's empty GPA turns out to be correct. You'll write a row for every column, including any column that shouldn't be there.&#10;&#10;Meeting 2 · Time: 22-25 minutes.">
+      <div class="brand">CIS360 · 3.4</div>
+      <div class="content">
+        <h2>A dictionary turns arguments into tests</h2>
+        <div class="dict-stack">
+          <div class="dict-row vague">
+            <span class="dict-label">Vague</span>
+            <code>gpa</code>: the student's GPA, should be reasonable
+          </div>
+          <div class="dict-row committed">
+            <span class="dict-label">Committed</span>
+            <code>gpa</code> | <code>float</code> | Cumulative grade point average | 0.00-4.00 <strong class="dict-mark">inclusive</strong>, <strong class="dict-mark">blank if no completed credits</strong>
+          </div>
+        </div>
+        <div class="dict-tests" role="list" aria-label="Three questions settled by the committed dictionary row">
+          <div class="dict-test" role="listitem">
+            <span>Is 4.00 allowed?</span>
+            <span class="ans-yes">Yes.</span>
+          </div>
+          <div class="dict-test" role="listitem">
+            <span>Is 7.98?</span>
+            <span class="ans-no">No.</span>
+          </div>
+          <div class="dict-test" role="listitem">
+            <span>Is a blank an error?</span>
+            <span class="ans-cond">Not for a student with zero credits.</span>
+          </div>
+        </div>
+        <p class="field-note">If two people could read it two ways, it isn't a rule yet.</p>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide dark" data-notes="In Chapter 2 you logged where data came from. Lineage keeps going: every step, every change, every hand. Four lines is enough. Read it right to left when somebody challenges a number. Read it left to right when a source system admits it had a bug. Here's the catch. You write it as you go or you don't have it. Six months from now nobody remembers which export that was. In the lab you'll add your own line to the end.&#10;&#10;Meeting 2 · Time: 25-28 minutes.">
+      <div class="brand">CIS360 · 3.4</div>
+      <div class="content">
+        <h2>Every hand that touched the file signs for it</h2>
+        <div class="lineage-stage" role="img" aria-label="Four custody stops in order from left to right: registrar_sis system of record, nightly export job 2026-07-03, data/raw/student_records.csv 13 columns 360 rows PII present, and analyst notebook profiling only no distribution. A gold backward arrow above runs right to left asking: This number looks off. Where did it come from? A blue forward arrow below runs left to right asking: The source had a bug in March. Which reports did it touch?">
+          <div class="lineage-dir back">
+            <span class="dir-arrow" aria-hidden="true">← Trace back</span>
+            <span>This number looks off. Where did it come from?</span>
+          </div>
+          <ol class="chain-stops">
+            <li class="stop-tag">
+              <strong>registrar_sis</strong>
+              <span>system of record</span>
+            </li>
+            <li class="stop-tag">
+              <strong>nightly export job</strong>
+              <span>2026-07-03</span>
+            </li>
+            <li class="stop-tag">
+              <strong>data/raw/student_records.csv</strong>
+              <span>13 columns, 360 rows, PII present</span>
+            </li>
+            <li class="stop-tag">
+              <strong>analyst notebook</strong>
+              <span>profiling only, no distribution</span>
+            </li>
+          </ol>
+          <div class="lineage-dir fwd">
+            <span>The source had a bug in March. Which reports did it touch?</span>
+            <span class="dir-arrow" aria-hidden="true">Trace forward →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide dark" data-notes="Eleven minutes, pairs again. The code is two lines, so spend most of your time on Explain. Stuck? Think about one student who gets entered twice with two different GPAs. The rows aren't copies anymore, and the ID still repeats. That's the worse one, because you can't tell which row to keep. And look at what you did here. You wrote a check once, and every future extract gets it for free.&#10;&#10;Meeting 2 · Time: 28-39 minutes.">
+      <div class="brand">CIS360 · Try It Yourself 3.4</div>
+      <div class="content">
+        <h2>Your turn: teach the auditor a new check</h2>
+        <div class="tiy-layout">
+          <ol class="step-rail">
+            <li>
+              <div class="step-head"><strong>Predict</strong><span class="step-min">2 min</span></div>
+              <p><code>profile_quality()</code> counts copied rows. You want it to count repeated student IDs too. What will it return for this file?</p>
+            </li>
+            <li>
+              <div class="step-head"><strong>Run</strong><span class="step-min">5 min</span></div>
+              <p>Copy the function from Section 3.4. Add this line to <code>checks</code> and run it.</p>
+            </li>
+            <li>
+              <div class="step-head"><strong>Explain</strong><span class="step-min">4 min</span></div>
+              <p>Describe a data-entry mistake that would make the two counts disagree. Which one should worry the registrar more?</p>
+            </li>
+          </ol>
+          <div class="nb-wrap">
+            <span class="nb-tab">profile_quality()</span>
+            <div class="nb-cell">
+              <div class="nb-gutter">In [ ]:</div>
+              <div class="nb-editor">
+                <pre class="code" aria-label="Python"><span class="string">'duplicated_ids'</span>: <span class="function">int</span>(
+    df[<span class="string">'student_id'</span>].<span class="function">duplicated</span>().<span class="function">sum</span>()),</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide" data-notes="Both sentences are true, and they describe the same twelve rows. The first one makes a budget person relax. The second one makes them pick up the phone. Your reader owns money and processes, and they've never seen pandas. So leave the code out and put the consequence in. Try it with the GPA gap: 22 rows have no GPA, so what? Who can finish that sentence? I need two of you. That's the sentence your memo needs, several times over.&#10;&#10;Meeting 2 · Time: 39-42 minutes.">
+      <div class="brand">CIS360 · 3.4</div>
+      <div class="content">
+        <h2>Same defect, two sentences. Which one gets a meeting?</h2>
+        <div class="memo-pair">
+          <div class="memo-strip weak">
+            <p class="memo-quote">"Uniqueness is 96.7%."</p>
+            <span class="memo-verdict">Sounds like an A.</span>
+          </div>
+          <div class="memo-strip strong">
+            <p class="memo-quote">"<span class="tok-count">12</span> <span class="tok-defect">duplicate rows</span> inflate <span class="tok-decision">every enrollment count</span>."</p>
+            <span class="memo-verdict">Sounds like a problem.</span>
+          </div>
+        </div>
+        <p class="formula-bar">
+          <span class="tok-count">[Count]</span> + <span class="tok-defect">[defect]</span> + <span class="tok-decision">[the decision it bends]</span>
+        </p>
+        <dl class="decision">
+          <dt>Who decides</dt><dd>The data owner.</dd>
+          <dt>Decision</dt><dd>What to fix upstream, and who does it.</dd>
+          <dt>Evidence</dt><dd>Each defect, next to the use it threatens.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide" data-notes="Same file you've seen all week, and now you run the whole audit. Parts 1 and 2 feed Part 3, so keep your counts where you can find them. The memo is the core of this lab. No pandas in it. Rank by risk and be ready to say what harm your first pick prevents. The two questions at the end carry weight, so leave time for them. Five minutes now: open the lab, read Part 1, and ask me anything.&#10;&#10;Meeting 2 · Time: 42-47 minutes.">
+      <div class="brand">CIS360 · Lab 3A</div>
+      <div class="content">
+        <h2>Skills Lab 3A: audit the file, then write the memo</h2>
+        <p class="lede">Someone upstream can fix this file for good. They need one page from you.</p>
+        <div class="lab-lockers" role="list" aria-label="Three lab parts moving left to right from screening to measuring to the one-page memo">
+          <div class="lab-part" role="listitem">
+            <div class="lab-part-head">
+              <h3>Part 1: Screen it.</h3>
+              <svg class="lab-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="7" y="5" width="26" height="30" rx="3" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2.2"/>
+                <path d="M13 13h14M13 20h14M13 27h9" stroke="#7c3626" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>PII, the laws that apply, what's missing, what's repeated.</p>
+          </div>
+          <div class="lab-part part-2" role="listitem">
+            <div class="lab-part-head">
+              <h3>Part 2: Measure it.</h3>
+              <svg class="lab-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="6" y="6" width="28" height="28" rx="3" fill="#edf5fa" stroke="#03488f" stroke-width="2.2"/>
+                <path d="M12 26V18M19 26V13M26 26V20" stroke="#03488f" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Rules broken, spellings, dates, and how easily it gives people away.</p>
+          </div>
+          <div class="lab-part part-3" role="listitem">
+            <div class="lab-part-head">
+              <h3>Part 3: Write it up.</h3>
+              <svg class="lab-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M9 5h16l7 7v23H9z" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M25 5v7h7" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2"/>
+                <path d="M14 18h13M14 24h13M14 29h8" stroke="#5e2a1d" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Dictionary, lineage record, and a one-page memo to the data owner.</p>
+          </div>
+        </div>
+        <p class="memo-order"><strong>Memo order:</strong> Findings by risk. Exposure and what happens now. Defects and the uses they threaten. One upstream fix, with its owner.</p>
+        <div class="lab-foot">
+          <p><strong>Save as</strong> <code>skills_lab_3a_lastname.ipynb</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide dark close-slide" data-notes="Same question as Tuesday. Back then some of you wanted to delete the column and get going. Say the four verbs with me: stop, report, quarantine, document. Each one is something you practiced this week. Next week the owner writes back and says go ahead, clean it up. You've got a 7.98, two spellings of Nursing, and a pile of blanks. Come in ready to argue about which one you'd fix first, because the order changes the answer. Image generated for this course.&#10;&#10;Meeting 2 · Time: 47-50 minutes.&#10;Visual: Inline editorial vector illustration created for this deck.">
+      <div class="brand">CIS360 · Close</div>
+      <div class="content">
+        <h2>Now you know what to do first</h2>
+        <div class="visual-split">
+          <div class="stack">
+            <p class="lede">The file is open. What do you do first?</p>
+            <ol class="verbs-list">
+              <li><strong>Stop.</strong> Screen for people before you analyze.</li>
+              <li><strong>Report.</strong> The owner can fix the source. You can't.</li>
+              <li><strong>Quarantine.</strong> Lock down the copies you have.</li>
+              <li><strong>Document.</strong> Write it so someone can act on it.</li>
+            </ol>
+            <p class="field-note">Chapter 4 gives you permission to fix that 7.98. Which step comes first?</p>
+          </div>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 500 460" role="img" aria-label="A tidy counter holds one tagged folder. Personal envelopes are locked away behind it as one person hands another a single page.">
+              <!-- Deep canyon room backdrop -->
+              <rect width="500" height="460" fill="#5e2a1d"/>
+              <!-- Barred secure locker on the back left holding the personal envelopes -->
+              <g transform="translate(28, 30)">
+                <rect x="0" y="0" width="214" height="218" rx="4" fill="#7c3626" stroke="#ece6d6" stroke-width="3"/>
+                <rect x="14" y="14" width="186" height="190" fill="#3f1b13"/>
+                <!-- Sealed personal envelopes stacked neatly inside the locker -->
+                <rect x="34" y="142" width="146" height="46" rx="3" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="2"/>
+                <circle cx="107" cy="164" r="7" fill="#a6321f"/>
+                <rect x="38" y="92" width="138" height="46" rx="3" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2"/>
+                <circle cx="107" cy="114" r="7" fill="#a6321f"/>
+                <rect x="44" y="42" width="126" height="46" rx="3" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <circle cx="107" cy="64" r="7" fill="#7c3626"/>
+                <!-- Heavy locker bars across the front -->
+                <g stroke="#ece6d6" stroke-width="5" stroke-linecap="round">
+                  <line x1="46" y1="14" x2="46" y2="204"/>
+                  <line x1="86" y1="14" x2="86" y2="204"/>
+                  <line x1="126" y1="14" x2="126" y2="204"/>
+                  <line x1="166" y1="14" x2="166" y2="204"/>
+                </g>
+                <line x1="14" y1="108" x2="200" y2="108" stroke="#ffd573" stroke-width="5"/>
+                <!-- Padlock on the locker -->
+                <rect x="172" y="102" width="24" height="24" rx="3" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.2"/>
+                <path d="M178 102v-8a6 6 0 0 1 12 0v8" fill="none" stroke="#ffd573" stroke-width="3"/>
+              </g>
+              <!-- Two people exchanging a single one-page memo on the right -->
+              <g transform="translate(262, 68)">
+                <!-- Analyst (left figure) -->
+                <circle cx="42" cy="44" r="22" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.5"/>
+                <path d="M8 176V102c0-20 15-34 34-34s34 14 34 34v74z" fill="#03488f" stroke="#5e2a1d" stroke-width="2.5"/>
+                <!-- Data owner (right figure) -->
+                <circle cx="176" cy="44" r="22" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2.5"/>
+                <path d="M142 176V102c0-20 15-34 34-34s34 14 34 34v74z" fill="#7c3626" stroke="#ece6d6" stroke-width="2.5"/>
+                <!-- Single crisp sheet of paper handed across -->
+                <path d="M62 118 L100 108 L100 132 L64 138 Z" fill="#ffd573" stroke="#5e2a1d" stroke-width="2"/>
+                <path d="M156 118 L118 108 L118 132 L154 138 Z" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2"/>
+                <g transform="translate(88, 76) rotate(-5)">
+                  <rect x="0" y="0" width="46" height="62" rx="3" fill="#ffffff" stroke="#5e2a1d" stroke-width="2.5"/>
+                  <rect x="0" y="0" width="46" height="10" rx="2" fill="#ffd573"/>
+                  <path d="M9 22h28M9 32h28M9 42h20M9 52h24" stroke="#03488f" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+              </g>
+              <!-- Tidy intake counter foreground -->
+              <rect x="0" y="276" width="500" height="106" fill="#ece6d6"/>
+              <line x1="0" y1="276" x2="500" y2="276" stroke="#5e2a1d" stroke-width="3.5"/>
+              <line x1="0" y1="382" x2="500" y2="382" stroke="#5e2a1d" stroke-width="4"/>
+              <rect x="0" y="384" width="500" height="76" fill="#7c3626"/>
+              <!-- One tidy thin folder sitting alone on the counter with a gold string tag -->
+              <g transform="translate(104, 294)">
+                <ellipse cx="110" cy="68" rx="108" ry="12" fill="#5e2a1d" fill-opacity=".18"/>
+                <path d="M16 14h62l12 10h116v42H16z" fill="#03488f" stroke="#5e2a1d" stroke-width="2.6" stroke-linejoin="round"/>
+                <rect x="26" y="28" width="170" height="32" fill="#f4e7e1" stroke="#5e2a1d" stroke-width="1.8"/>
+                <!-- String leading to gold evidence tag -->
+                <path d="M196 42 C226 38 238 48 256 42" fill="none" stroke="#5e2a1d" stroke-width="2.4" stroke-linecap="round"/>
+                <polygon points="254,30 272,24 316,24 316,58 272,58 254,52" fill="#ffd573" stroke="#5e2a1d" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="268" cy="41" r="4.2" fill="#ece6d6" stroke="#5e2a1d" stroke-width="2"/>
+                <path d="M280 37h26M280 46h18" stroke="#5e2a1d" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </figure>
+        </div>
+        <ol class="pipeline" aria-label="Ten stages. Govern complete. Next stage: Clean, stage four.">
+          <li class="done">Plan</li>
+          <li class="done">Acquire</li>
+          <li class="done">Govern</li>
+          <li class="next"><small>Next</small>Clean</li>
+          <li>Transform</li>
+          <li>Test</li>
+          <li>Model</li>
+          <li>Visualize</li>
+          <li>Tell</li>
+          <li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    // Populate Slide 10's 348-student grid (29 x 12): 346 unique + 2 forming the only pair.
+    (() => {
+      const svg = document.getElementById("reid-dots");
+      if (!svg) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 348; i += 1) {
+        const col = i % 29;
+        const row = Math.floor(i / 29);
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", String(8 + col * 16));
+        dot.setAttribute("cy", String(10 + row * 16));
+        dot.setAttribute("r", "5.1");
+        dot.setAttribute("class", i < 346 ? "dot-solo" : "dot-pair");
+        frag.append(dot);
+      }
+      svg.append(frag);
+    })();
+
+    // A long phone slide ends at the controls. Start the next one at its title.
+    const onSlideChange = new MutationObserver(() => {
+      if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+      onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    // Choice buttons let students commit without giving away the answer.
+    for (const btn of document.querySelectorAll(".tag-choice, .choice-pill")) {
+      btn.addEventListener("click", () => {
+        const group = btn.parentElement;
+        for (const sibling of group.querySelectorAll("button")) {
+          sibling.setAttribute("aria-pressed", String(sibling === btn));
+        }
+      });
+    }
+
+    // Keep accessible diagram labels synchronized with reveal buttons.
+    for (const button of document.querySelectorAll(".reveal")) {
+      const slide = button.closest(".slide");
+      const diagram = slide?.querySelector("[data-revealed-label]");
+      const promptLabel = diagram?.getAttribute("aria-label");
+      const plural = button.textContent === "Reveal answers";
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+        if (diagram) {
+          diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : promptLabel);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
