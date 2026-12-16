@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03488f">
+    <meta name="description" content="CIS105 Chapter 4 at Phoenix College. Follow one update notice at an event hall's front desk and learn what the operating system does for every app.">
+    <title>CIS105: What Makes Your Device Run: Operating Systems and Utilities</title>
+    <link rel="icon" href="assets/keys.svg">
+    <link rel="stylesheet" href="../../shared/deck.css">
+    <link rel="stylesheet" href="../course.css">
+    <link rel="stylesheet" href="chapter.css">
+</head>
+<body data-deck-title="CIS105: What Makes Your Device Run" data-course="cis105" data-chapter="ch04" data-palette="twilight-data">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="key" viewBox="0 0 132 288">
+            <g transform="translate(60 46)">
+            <g class="pen" stroke-width="5" style="fill:var(--metal,var(--gold))">
+                <path d="M-10 60H10V222Q10 234 0 234T-10 222Z"/>
+                <path d="M10 146H52V170H34V184H52V214H10Z"/>
+                <path d="M-18 70H18V86H-18Z"/>
+                <path fill-rule="evenodd" d="M0 -36A50 50 0 1 1 0 64A50 50 0 1 1 0 -36ZM0 -10A24 24 0 1 0 0 38A24 24 0 1 0 0 -10Z"/>
+            </g>
+            <path d="M22 -19Q38 -6 38 14M3 100V216" class="shine"/>
+            </g>
+        </symbol>
+        <symbol id="master" viewBox="0 0 132 288">
+            <g transform="translate(60 46)">
+            <g class="pen" stroke-width="5" style="fill:var(--metal,var(--gold))">
+                <path d="M-10 60H10V222Q10 234 0 234T-10 222Z"/>
+                <path d="M10 138H54V156H36V168H54V186H36V198H54V216H10ZM-10 176H-34V204H-10Z"/>
+                <path d="M-18 70H18V86H-18Z"/>
+                <path fill-rule="evenodd" d="M-34 -36H34Q48 -36 48 -22V50Q48 64 34 64H-34Q-48 64 -48 50V-22Q-48 -36 -34 -36ZM-16 -10Q-24 -10 -24 -2V30Q-24 38 -16 38H16Q24 38 24 30V-2Q24 -10 16 -10Z"/>
+            </g>
+            <path d="M34 -23H35Q36 -23 36 -20V40M3 100V216" class="shine"/>
+            </g>
+        </symbol>
+        <symbol id="door" viewBox="0 0 180 226">
+            <g class="pen" stroke-width="5">
+                <path d="M20 218V10H160V218Z" class="w"/>
+                <path d="M34 218V24H146V218Z" style="fill:var(--light,var(--gold-300))"/>
+                <path d="M146 24L96 44V202L146 218Z" style="fill:var(--leaf,var(--blue))"/>
+                <path d="M135 46L109 56V112L135 108ZM135 128L109 130V188L135 196Z" class="thin" style="stroke:var(--panel,var(--navy-300))"/>
+                <circle cx="104" cy="126" r="5" class="g" stroke-width="3"/>
+                <path d="M8 218H172"/>
+            </g>
+        </symbol>
+        <symbol id="gone" viewBox="0 0 180 226">
+            <g class="dash" stroke-width="5">
+                <path d="M20 216V10H160V216Z"/>
+                <path d="M36 216V26H144V216"/>
+            </g>
+        </symbol>
+        <symbol id="mini" viewBox="0 0 22 50">
+            <g class="pen" stroke-width="3"><path d="M11 18V46M11 35H19M11 44H19" stroke-width="5"/><circle cx="11" cy="11" r="7.5" class="w"/></g>
+        </symbol>
+        <symbol id="clerk" viewBox="0 0 160 190">
+            <g class="pen" stroke-width="5">
+                <path d="M6 190V158Q6 118 48 110H112Q154 118 154 158V190Z" class="g"/>
+                <path d="M58 108L80 150L102 108Z" class="w"/>
+                <path d="M62 84V112Q80 126 98 112V84Z" class="skin"/>
+                <path d="M44 48V66Q46 100 80 100T116 66V48Z" class="skin"/>
+                <path d="M43 60V44H117V60L110 52H50Z" class="k"/>
+                <path d="M40 46Q38 14 80 14T120 46Q80 36 40 46Z" class="g"/>
+                <path d="M44 46Q80 36 116 46L112 56Q80 46 48 56Z" class="k" stroke-width="3"/>
+                <path d="M80 136L66 128V146ZM80 136L94 128V146Z" class="d" stroke-width="3.5"/>
+                <path d="M40 190V160M120 190V160"/>
+                <circle cx="80" cy="164" r="3.5" class="k"/><circle cx="80" cy="180" r="3.5" class="k"/>
+            </g>
+        </symbol>
+        <symbol id="desk" viewBox="0 0 420 372">
+            <g class="pen" stroke-width="5">
+                <rect x="36" y="8" width="348" height="210" rx="12" class="gl"/>
+                <path d="M54 34H366" stroke-width="7"/>
+                <path d="M74 34V50M122 34V50M298 34V50M346 34V50"/>
+            </g>
+            <use href="#mini" x="60" y="46" width="28" height="64"/><use href="#mini" x="108" y="46" width="28" height="64"/><use href="#mini" x="284" y="46" width="28" height="64"/><use href="#mini" x="332" y="46" width="28" height="64"/>
+            <use href="#clerk" x="122" y="18" width="176" height="209"/>
+            <g class="pen" stroke-width="5">
+                <path d="M28 236H392V352Q392 364 380 364H40Q28 364 28 352Z" class="g"/>
+                <rect x="8" y="212" width="404" height="32" rx="10" class="w"/>
+                <path d="M318 212Q318 182 346 182T374 212Z" class="gl"/><path d="M346 182V174M338 173H354M310 212H382"/>
+                <rect x="62" y="264" width="296" height="80" rx="8" class="gl"/>
+            </g>
+            <g transform="translate(290 268) rotate(90)"><use href="#master" width="74" height="162"/></g>
+        </symbol>
+        <symbol id="win" viewBox="0 0 150 122">
+            <g class="pen" stroke-width="5">
+                <rect x="4" y="4" width="142" height="114" rx="10" class="w"/>
+                <path d="M4 32V14Q4 4 14 4H136Q146 4 146 14V32Z" class="b"/>
+            </g>
+            <path d="M108 18H108.1M120 18H120.1M132 18H132.1" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="app-word" viewBox="0 0 150 122">
+            <use href="#win"/>
+            <path d="M26 50H82" class="bl" stroke-width="8"/><path d="M26 68H124M26 82H124M26 96H92" class="pen thin"/>
+        </symbol>
+        <symbol id="app-web" viewBox="0 0 150 122">
+            <use href="#win"/>
+            <g class="pen" stroke-width="4"><circle cx="75" cy="75" r="31" class="p"/><path d="M44 75H106M75 44Q54 75 75 106M75 44Q96 75 75 106M50 59H100M50 91H100" stroke-width="3.5"/></g>
+        </symbol>
+        <symbol id="app-reg" viewBox="0 0 150 122">
+            <use href="#win"/>
+            <g class="pen" stroke-width="4">
+                <path d="M22 46H76V106L67 99L58 106L49 99L40 106L31 99L22 106Z" class="p"/>
+                <path d="M32 58H66M32 70H66M32 82H54" class="thin"/>
+                <rect x="92" y="46" width="36" height="16" rx="4" class="bf"/><rect x="92" y="68" width="36" height="16" rx="4" class="m"/><rect x="92" y="90" width="36" height="16" rx="4" class="m"/>
+            </g>
+        </symbol>
+        <symbol id="flag" viewBox="0 0 72 84">
+            <path class="pen" stroke-width="4" style="fill:var(--paper,var(--gold))" fill-rule="evenodd" d="M4 4H68V68L60 78L52 68L44 78L36 68L28 78L20 68L12 78L4 68ZM36 18L41 30L53 35L41 40L36 52L31 40L19 35L31 30Z"/>
+        </symbol>
+        <symbol id="hw-store" viewBox="0 0 170 122">
+            <g class="pen" stroke-width="5">
+                <rect x="10" y="8" width="150" height="106" rx="10" class="d"/>
+                <circle cx="70" cy="61" r="40" class="m"/><circle cx="70" cy="61" r="10" class="w"/>
+                <path d="M134 94L88 66" stroke="white" stroke-width="9"/><circle cx="134" cy="94" r="9" class="w" stroke-width="4"/>
+            </g>
+            <path d="M42 48Q50 33 66 31" class="shine"/>
+        </symbol>
+        <symbol id="hw-mem" viewBox="0 0 200 122">
+            <g class="pen" stroke-width="5">
+                <path d="M6 22H194V92H112V82H98V92H6Z" class="d"/>
+                <path d="M22 34H56V70H22ZM66 34H100V70H66ZM110 34H144V70H110ZM154 34H182V70H154Z" class="m" stroke-width="4"/>
+                <path d="M18 92V106M32 92V106M46 92V106M60 92V106M74 92V106M88 92V106M122 92V106M136 92V106M150 92V106M164 92V106M178 92V106" stroke-width="6"/>
+            </g>
+        </symbol>
+        <symbol id="hw-print" viewBox="0 0 180 142">
+            <g class="pen" stroke-width="5">
+                <path d="M46 52V8H118L134 24V52Z" class="w"/>
+                <path d="M62 24H100M62 38H118" class="thin"/>
+                <path d="M16 48H164Q174 48 174 58V108H6V58Q6 48 16 48Z" class="d"/>
+                <path d="M38 88H142V134H38Z" class="w"/><path d="M56 104H124M56 118H104" class="thin"/>
+                <path d="M30 88H150" stroke-width="7"/>
+                <circle cx="152" cy="66" r="6" class="g" stroke-width="3"/>
+            </g>
+        </symbol>
+        <symbol id="hw-net" viewBox="0 0 180 142">
+            <g class="pen" stroke-width="5">
+                <path d="M40 92V40M140 92V40"/>
+                <rect x="10" y="84" width="160" height="48" rx="12" class="d"/>
+                <path d="M62 56Q90 30 118 56M76 70Q90 57 104 70" style="stroke:var(--blue)" stroke-width="7"/>
+                <path d="M34 108H80" stroke="white"/><circle cx="118" cy="108" r="5.5" class="g" stroke-width="3"/><circle cx="140" cy="108" r="5.5" class="g" stroke-width="3"/>
+            </g>
+        </symbol>
+        <symbol id="hw-keys" viewBox="0 0 200 122">
+            <g class="pen" stroke-width="5">
+                <rect x="6" y="20" width="188" height="86" rx="10" class="d"/>
+                <g class="m" stroke-width="3"><rect x="20" y="34" width="20" height="15" rx="3"/><rect x="48" y="34" width="20" height="15" rx="3"/><rect x="76" y="34" width="20" height="15" rx="3"/><rect x="104" y="34" width="20" height="15" rx="3"/><rect x="132" y="34" width="20" height="15" rx="3"/><rect x="160" y="34" width="20" height="15" rx="3"/><rect x="20" y="56" width="28" height="15" rx="3"/><rect x="56" y="56" width="20" height="15" rx="3"/><rect x="84" y="56" width="20" height="15" rx="3"/><rect x="112" y="56" width="20" height="15" rx="3"/><rect x="140" y="56" width="40" height="15" rx="3"/><rect x="20" y="78" width="20" height="15" rx="3"/><rect x="48" y="78" width="104" height="15" rx="3"/><rect x="160" y="78" width="20" height="15" rx="3"/></g>
+            </g>
+        </symbol>
+        <symbol id="hw-screen" viewBox="0 0 180 142">
+            <g class="pen" stroke-width="5">
+                <path d="M74 106H106L112 132H68Z" class="m"/><path d="M50 134H130" stroke-width="7"/>
+                <rect x="10" y="8" width="160" height="100" rx="10" class="d"/><rect x="24" y="22" width="132" height="72" rx="4" class="w"/>
+                <path d="M24 82L62 50L88 72L112 54L156 84V94H24Z" class="m" stroke-width="3.5"/><circle cx="128" cy="40" r="8" class="gl" stroke-width="3.5"/>
+            </g>
+        </symbol>
+        <symbol id="hw-badge" viewBox="0 0 180 142">
+            <g class="pen" stroke-width="5">
+                <path d="M16 12H164Q174 12 174 22V74H6V22Q6 12 16 12Z" class="d"/>
+                <path d="M34 66H146" stroke-width="8"/><circle cx="150" cy="34" r="6" class="g" stroke-width="3"/><path d="M28 34H76" stroke="white"/>
+                <path d="M50 66H130V134H50Z" class="w"/><circle cx="72" cy="92" r="9" class="m" stroke-width="3.5"/><path d="M56 122Q56 106 72 106T88 122Z" class="m" stroke-width="3.5"/><path d="M100 90H118M100 104H118M100 118H112" class="thin"/>
+            </g>
+        </symbol>
+        <symbol id="tab" viewBox="0 0 36 50">
+            <rect x="1.5" y="1.5" width="33" height="47" rx="5" class="pen w" stroke-width="3"/><path d="M3 5H33V17H3Z" class="b"/><path d="M8 27H28M8 37H22" class="pen" stroke-width="2.5"/>
+        </symbol>
+        <symbol id="turn" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="36" class="pen g" stroke-width="5"/><path d="M58 40A18 18 0 1 1 51 26M52 14V27H39" class="pen" stroke-width="6"/>
+        </symbol>
+        <symbol id="chip" viewBox="0 0 180 136">
+            <g class="pen" stroke-width="5">
+                <path d="M62 22V8M90 22V8M118 22V8M62 114V128M90 114V128M118 114V128M44 42H28M44 68H28M44 94H28M136 42H152M136 68H152M136 94H152" style="stroke:var(--wire,var(--ink))"/>
+                <rect x="44" y="22" width="92" height="92" rx="10" class="w"/><rect x="58" y="36" width="64" height="64" rx="8" class="m"/>
+                <path d="M78 54A20 20 0 1 0 102 54M90 46V66" stroke-width="6.5"/>
+            </g>
+        </symbol>
+        <symbol id="parts" viewBox="0 0 180 136">
+            <use href="#hw-mem" x="4" y="4" width="112" height="68"/><use href="#hw-keys" x="4" y="72" width="112" height="68"/>
+            <g class="pen" stroke-width="4.5"><circle cx="148" cy="36" r="21" class="g"/><path d="M138 37L146 45L159 28"/><circle cx="148" cy="103" r="21" class="g"/><path d="M138 104L146 112L159 95"/></g>
+        </symbol>
+        <symbol id="load" viewBox="0 0 180 136">
+            <use href="#hw-store" x="10" y="54" width="160" height="80" preserveAspectRatio="none"/>
+            <g class="pen" stroke-width="4.5"><rect x="62" y="2" width="76" height="50" rx="7" class="g"/></g>
+            <g transform="translate(128 10) rotate(90)"><use href="#master" width="33" height="56"/></g>
+        </symbol>
+        <symbol id="signin" viewBox="0 0 180 136">
+            <g class="pen" stroke-width="5">
+                <path d="M76 102H104L110 126H70Z" class="m"/><path d="M54 128H126" stroke-width="7"/>
+                <rect x="10" y="5" width="160" height="98" rx="10" class="w"/><circle cx="90" cy="32" r="12" class="m" stroke-width="4"/><path d="M68 64Q68 47 90 47T112 64Z" class="m" stroke-width="4"/>
+                <rect x="48" y="74" width="84" height="19" rx="9" class="p" stroke-width="4"/><path d="M62 83.5H62.1M74 83.5H74.1M86 83.5H86.1M98 83.5H98.1" stroke-width="7"/>
+            </g>
+        </symbol>
+        <symbol id="desktop" viewBox="0 0 180 136">
+            <g class="pen" stroke-width="5">
+                <path d="M76 102H104L110 126H70Z" class="m"/><path d="M54 128H126" stroke-width="7"/>
+                <rect x="10" y="5" width="160" height="98" rx="10" class="gl"/>
+                <g stroke-width="3.5"><rect x="24" y="17" width="20" height="17" rx="4" class="b"/><rect x="24" y="42" width="20" height="17" rx="4" class="w"/><rect x="66" y="20" width="88" height="48" rx="5" class="w"/><path d="M66 33H154"/></g>
+                <path d="M12 84H168V94Q168 101 160 101H20Q12 101 12 94Z" class="d" stroke-width="3.5"/><path d="M64 92.5H64.1M80 92.5H80.1M96 92.5H96.1M112 92.5H112.1" stroke="white" stroke-width="8"/>
+            </g>
+        </symbol>
+        <symbol id="lap" viewBox="0 0 170 112">
+            <g class="pen" stroke-width="5"><rect x="24" y="5" width="122" height="80" rx="8" style="fill:var(--shell,var(--navy))"/><rect x="34" y="15" width="102" height="60" rx="3" class="w" stroke-width="3"/><path d="M4 90H166Q164 106 152 106H18Q6 106 4 90Z" style="fill:var(--deck,white)"/></g>
+            <g class="pen" stroke-width="3"><rect x="62" y="26" width="62" height="36" rx="3" class="m"/><path d="M42 27H52M42 38H52M42 49H52" stroke-width="5"/></g>
+        </symbol>
+        <symbol id="ph" viewBox="0 0 66 112">
+            <g class="pen" stroke-width="5"><rect x="4" y="4" width="58" height="104" rx="12" style="fill:var(--shell,var(--navy))"/><rect x="12" y="14" width="42" height="80" rx="4" class="w" stroke-width="3"/></g>
+            <path d="M20 28H24M32 28H36M43 28H47M20 44H24M32 44H36M43 44H47" class="bl" stroke-width="8"/><path d="M27 101H39" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="rack" viewBox="0 0 150 250">
+            <g class="pen" stroke-width="5"><path d="M20 240V248M130 240V248" stroke-width="10"/><rect x="5" y="5" width="140" height="236" rx="10" class="d"/>
+            <g class="m" stroke-width="4"><rect x="20" y="22" width="110" height="42" rx="5"/><rect x="20" y="76" width="110" height="42" rx="5"/><rect x="20" y="130" width="110" height="42" rx="5"/><rect x="20" y="184" width="110" height="42" rx="5"/></g>
+            <path d="M34 43H70M34 97H70M34 151H70M34 205H70" stroke-width="6"/></g>
+            <path d="M96 43H96.1M114 43H114.1M96 97H96.1M114 97H114.1M96 151H96.1M114 151H114.1M96 205H96.1M114 205H114.1" class="pen" stroke-width="13"/><path d="M96 43H96.1M114 97H114.1M96 151H96.1M114 205H114.1" stroke="var(--gold)" stroke-width="8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="nonet" viewBox="0 0 80 66">
+            <path d="M8 26Q40 -4 72 26M20 40Q40 22 60 40" class="pen" stroke-width="6.5"/><circle cx="40" cy="54" r="5" class="k"/><path d="M14 60L66 6" class="pen" style="stroke:var(--paper,var(--canvas))" stroke-width="15"/><path d="M14 60L66 6" class="pen" stroke-width="6.5"/>
+        </symbol>
+    </svg>
+    <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Last week was about the apps you choose. This week we go underneath, to software you never open. You can use a computer for years and not think about it once. Then one morning a notice covers your screen, and you say the line up there. You've probably said it this month. Today and next time, we'll find out whether it's a good idea.">
+            <div class="brand">Phoenix College · CIS105</div>
+            <div class="content">
+                <div class="eyebrow">Chapter 4</div>
+                <h1>What Makes Your Device Run: <span>Operating Systems and Utilities</span></h1>
+                <p class="lede">“Can I just make these go away forever?”</p>
+            </div>
+            <figure class="title-art"><img src="assets/ch04-title-keys.svg" width="1600" height="900" alt="A gold-lit ring of keys hangs beside a front desk in a dark lobby. Down the hall, the first of many doors is opening."></figure>
+        </section>
+
+        <section class="slide notice long" data-notes="Darnell Brooks manages Saguaro Hall, an event venue downtown. It's the morning of a quinceañera with 200 guests. A client's on the phone, and the calendar is hiding behind an update notice. Show me a hand for now, for later, for never. Remember your vote. To give Darnell a good answer, you need to know who's sending that notice, and what it's guarding.">
+            <div class="brand">CIS105 · Chapter 4</div>
+            <div class="content">
+                <h2>The update picked the worst possible morning</h2>
+                <div class="front-desk">
+                    <div class="stack">
+                        <p class="facts"><span>200 guests today.</span> <span>A client on the phone.</span> <span>The calendar's under there.</span></p>
+                        <p class="takeaway">What would you tell Darnell? <span class="line">Now, later, or never?</span></p>
+                        <p class="hold"><svg viewBox="0 0 132 288" aria-hidden="true"><use href="#key"/></svg><span>Hold your vote. You'll need it next meeting.</span></p>
+                    </div>
+                    <svg viewBox="0 -60 1000 708" role="img" aria-label="A front-desk monitor shows a booking calendar. An update notice covers most of it and offers three matching buttons: Now, Later, Never. Beside it, a caller waits on the desk phone.">
+                        <path class="pen" stroke-width="4" d="M0 10Q480 96 1000 8" transform="translate(0 -58)"/>
+                        <g transform="translate(0 -58)">
+                            <use href="#flag" x="28" y="15" width="62" height="72"/><use href="#flag" x="142" y="30" width="62" height="72" class="p1"/><use href="#flag" x="256" y="41" width="62" height="72" class="p2"/><use href="#flag" x="700" y="40" width="62" height="72" class="p1"/><use href="#flag" x="814" y="27" width="62" height="72"/><use href="#flag" x="920" y="11" width="62" height="72" class="p2"/>
+                        </g>
+                        <g class="pen" stroke-width="6">
+                            <path d="M0 596H1000V646H0Z" class="m" stroke="none"/><path d="M4 596H996" stroke-width="9"/>
+                            <path d="M398 500H512L526 580H384Z" class="m"/><path d="M330 588H580" stroke-width="14"/>
+                            <rect x="130" y="66" width="650" height="440" rx="20" class="d"/><rect x="152" y="88" width="606" height="396" rx="6" class="w" stroke-width="4"/>
+                        </g>
+                        <path d="M154 90H756V142H154Z" class="b"/><path d="M178 116H300" stroke="white" stroke-width="12" stroke-linecap="round"/><path d="M696 106L686 116L696 126M722 106L732 116L722 126" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g class="cal"><path d="M238.6 142V482M325.2 142V482M411.8 142V482M498.4 142V482M585 142V482M671.6 142V482M154 207H756M154 272.4H756M154 337.6H756M154 402.8H756M154 468H756" class="lines"/><rect x="161" y="166" width="68" height="28" rx="5" class="m"/><path d="M163 154H176" class="day"/><rect x="248" y="166" width="68" height="28" rx="5" class="m"/><path d="M250 154H263" class="day"/><rect x="334" y="166" width="68" height="28" rx="5" class="b"/><path d="M336 154H349" class="day"/><path d="M423 154H436" class="day"/><rect x="507" y="166" width="68" height="28" rx="5" class="gl"/><path d="M509 154H522" class="day"/><rect x="594" y="166" width="68" height="28" rx="5" class="gl"/><path d="M596 154H609" class="day"/><rect x="681" y="166" width="68" height="28" rx="5" class="m"/><path d="M683 154H696" class="day"/><rect x="161" y="231" width="68" height="28" rx="5" class="b"/><path d="M163 219H176" class="day"/><rect x="248" y="231" width="68" height="28" rx="5" class="b"/><path d="M250 219H263" class="day"/><rect x="334" y="231" width="68" height="28" rx="5" class="b"/><path d="M336 219H349" class="day"/><rect x="421" y="231" width="68" height="28" rx="5" class="gl"/><path d="M423 219H436" class="day"/><rect x="507" y="231" width="68" height="28" rx="5" class="d"/><path d="M509 219H522" class="day"/><rect x="594" y="231" width="68" height="28" rx="5" class="m"/><path d="M596 219H609" class="day"/><path d="M683 219H696" class="day"/><path d="M163 284H176" class="day"/><rect x="248" y="296" width="68" height="28" rx="5" class="b"/><path d="M250 284H263" class="day"/><rect x="334" y="296" width="68" height="28" rx="5" class="m"/><path d="M336 284H349" class="day"/><rect x="421" y="296" width="68" height="28" rx="5" class="d"/><path d="M423 284H436" class="day"/><rect x="507" y="296" width="68" height="28" rx="5" class="d"/><path d="M509 284H522" class="day"/><rect x="594" y="296" width="68" height="28" rx="5" class="m"/><path d="M596 284H609" class="day"/><rect x="681" y="296" width="68" height="28" rx="5" class="m"/><path d="M683 284H696" class="day"/><path d="M163 350H176" class="day"/><rect x="248" y="362" width="68" height="28" rx="5" class="m"/><path d="M250 350H263" class="day"/><path d="M336 350H349" class="day"/><rect x="421" y="362" width="68" height="28" rx="5" class="b"/><path d="M423 350H436" class="day"/><rect x="507" y="362" width="68" height="28" rx="5" class="m"/><path d="M509 350H522" class="day"/><rect x="594" y="362" width="68" height="28" rx="5" class="m"/><path d="M596 350H609" class="day"/><rect x="681" y="362" width="68" height="28" rx="5" class="b"/><path d="M683 350H696" class="day"/><path d="M163 415H176" class="day"/><path d="M250 415H263" class="day"/><path d="M336 415H349" class="day"/><rect x="421" y="427" width="68" height="28" rx="5" class="m"/><path d="M423 415H436" class="day"/><path d="M509 415H522" class="day"/><rect x="594" y="427" width="68" height="28" rx="5" class="m"/><path d="M596 415H609" class="day"/><rect x="681" y="427" width="68" height="28" rx="5" class="m"/><path d="M683 415H696" class="day"/></g>
+                        <rect x="236" y="176" width="460" height="276" rx="18" class="shadow"/>
+                        <g class="pen" stroke-width="6"><rect x="224" y="162" width="460" height="276" rx="18" class="w"/></g>
+                        <use href="#turn" x="250" y="188" width="76" height="76"/>
+                        <path d="M350 210H560" class="pen" stroke-width="14"/><path d="M350 244H636M254 290H646M254 316H560" class="pen soft-line" stroke-width="8"/>
+                        <g class="pen buttons" stroke-width="5"><rect x="246" y="350" width="130" height="62" rx="12"/><rect x="389" y="350" width="130" height="62" rx="12"/><rect x="532" y="350" width="130" height="62" rx="12"/></g>
+                        <g class="label" text-anchor="middle"><text x="311" y="392">Now</text><text x="454" y="392">Later</text><text x="597" y="392">Never</text></g>
+                        <g class="pen" stroke-width="6">
+                            <path d="M812 590L832 500H948L968 590Z" class="b"/><path d="M852 522H928V572H852Z" class="w" stroke-width="4"/><path d="M866 535H866.1M890 535H890.1M914 535H914.1M866 559H866.1M890 559H890.1M914 559H914.1" stroke-width="9"/>
+                            <path d="M822 472Q820 436 846 434H934Q960 436 958 472Q958 484 944 484H926Q914 484 914 472V466H866V472Q866 484 854 484H836Q822 484 822 472Z" class="b"/>
+                            <path d="M804 300H972Q988 300 988 316V376Q988 392 972 392H914L884 420L882 392H804Q788 392 788 376V316Q788 300 804 300Z" class="w"/><path d="M846 346H846.1M888 346H888.1M930 346H930.1" stroke-width="17"/>
+                            <path d="M22 590H114M30 584Q32 528 68 526T106 584ZM68 526V514M56 512H80" class="gl"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide layers long" data-notes="People say I have a Windows, the way they'd say I have a Toyota. Windows is software that lives on the machine. You could wipe this laptop tonight and start it with Linux tomorrow, and it'd be the same laptop. Keep these three layers in your head: hardware on the bottom, operating system in the middle, apps on top. We'll say OS for short.">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>“I have a Windows” mixes up two different things</h2>
+                <div class="opened" role="group" aria-label="A laptop opened into three layers: your apps on top, the operating system in the middle, hardware at the bottom. A second operating system layer waits beside the first.">
+                    <div class="case" aria-hidden="true"></div>
+                    <div class="floor apps">
+                        <b>Your apps</b>
+                        <div><figure><svg viewBox="0 0 150 122" aria-hidden="true"><use href="#app-word"/></svg>Word</figure><figure><svg viewBox="0 0 150 122" aria-hidden="true"><use href="#app-web"/></svg>Browser</figure><figure><svg viewBox="0 0 150 122" aria-hidden="true"><use href="#app-reg"/></svg>Register app</figure></div>
+                    </div>
+                    <p class="says os-says">The <strong>operating system</strong> is software that runs on it.</p>
+                    <div class="floor os">
+                        <b>Operating system</b>
+                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#desk" width="420" height="372"/></svg>
+                        <span class="tag">Windows today</span>
+                    </div>
+                    <div class="floor os spare">
+                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#desk" width="420" height="372"/></svg>
+                        <span class="tag">Linux tomorrow</span>
+                    </div>
+                    <p class="says hw-says">The machine is the hardware.</p>
+                    <div class="floor hw">
+                        <b>Hardware</b>
+                        <div><figure><svg viewBox="0 0 170 122" aria-hidden="true"><use href="#hw-store"/></svg>Storage</figure><figure><svg viewBox="0 0 200 122" aria-hidden="true"><use href="#hw-mem"/></svg>Memory</figure><figure><svg viewBox="0 0 180 142" aria-hidden="true"><use href="#hw-print"/></svg>Printer</figure></div>
+                    </div>
+                </div>
+                <p class="takeaway">You can change one and keep the other.</p>
+            </div>
+        </section>
+
+        <section class="slide dark relay" data-notes="Here's a puzzle. The OS is stored on a drive, and a program on a drive just sits there. So who wakes it up? A tiny program on a chip, called firmware. It checks that the parts answer, finds the OS, and hands over the key. Now you can say something useful when a computer breaks. If the power's on but you never reach sign-in, the trouble is somewhere in this relay.">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>What happens between the <span class="line">power button and your desktop?</span></h2>
+                <div class="terms">
+                    <p><strong>Firmware:</strong> a small program stored on a chip. It wakes first.</p>
+                    <p><strong>Boot:</strong> the relay from power to desktop.</p>
+                </div>
+                <div class="run">
+                    <p class="band fw">Firmware</p><p class="band osb">OS</p>
+                    <ol class="trace">
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#chip"/></svg><p>Power arrives. Firmware wakes.</p></li>
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#parts"/></svg><p>Firmware checks the hardware.</p></li>
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#load"/></svg><p>Firmware finds the OS on the drive and loads it.</p></li>
+                        <li><svg viewBox="0 0 420 372" aria-hidden="true"><use href="#desk"/></svg><p>The OS takes over and starts its helpers.</p></li>
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#signin"/></svg><p>The sign-in screen appears.</p></li>
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#desktop"/></svg><p>You sign in. Your desktop opens.</p></li>
+                    </ol>
+                    <svg class="handoff" viewBox="0 0 288 132" role="img" aria-label="Firmware hands the key to the operating system between stops 3 and 4."><g transform="translate(288) rotate(90)"><use href="#master" width="132" height="288"/></g></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide crowded" data-notes="Pick one. Most of us say A, because that's what it feels like. It's B. Your computer has one small pool of fast memory, and every tab takes a slice. When it fills up, the OS has to keep walking things to a slower shelf and back. Restart, and all of that memory comes back. That's why everybody tells you to turn it off and on again. Age was never the problem here.">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>It's two years old and it crawls. <span class="line">What's wrong with it?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">A two-year-old laptop. Forty browser tabs. Everything drags.</p>
+                        <ul class="choices">
+                            <li><b>A.</b> <span>It's getting old</span></li>
+                            <li class="right"><b>B.</b> <span>It's too full</span></li>
+                            <li><b>C.</b> <span>It needs a paid cleaner app</span></li>
+                        </ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>B.</b> Every tab holds a slice of memory. When memory runs low, the OS parks things on the slower drive. A restart gives the memory back.</div>
+                    </div>
+                    <div>
+                        <svg class="on-close" viewBox="0 0 760 500" role="img" aria-label="A laptop with a long row of browser tabs shows a page that's still loading.">
+                            <g class="pen" stroke-width="6"><rect x="88" y="14" width="584" height="392" rx="22" class="d"/><rect x="112" y="42" width="536" height="340" class="w" stroke-width="4"/></g>
+                            <path d="M114 44H646V80H114Z" class="d"/><g class="pen" stroke-width="2"><path d="M112.0 80V56Q112.0 48 115.0 48H122.4Q125.4 48 125.4 56V80Z" class="m"/><path d="M125.4 80V56Q125.4 48 128.4 48H135.8Q138.8 48 138.8 56V80Z" class="m"/><path d="M138.8 80V56Q138.8 48 141.8 48H149.2Q152.2 48 152.2 56V80Z" class="m"/><path d="M152.2 80V56Q152.2 48 155.2 48H162.6Q165.6 48 165.6 56V80Z" class="m"/><path d="M165.6 80V56Q165.6 48 168.6 48H176.0Q179.0 48 179.0 56V80Z" class="m"/><path d="M179.0 80V56Q179.0 48 182.0 48H189.4Q192.4 48 192.4 56V80Z" class="m"/><path d="M192.4 80V56Q192.4 48 195.4 48H202.8Q205.8 48 205.8 56V80Z" class="m"/><path d="M205.8 80V56Q205.8 48 208.8 48H216.2Q219.2 48 219.2 56V80Z" class="m"/><path d="M219.2 80V56Q219.2 48 222.2 48H229.6Q232.6 48 232.6 56V80Z" class="m"/><path d="M232.6 80V56Q232.6 48 235.6 48H243.0Q246.0 48 246.0 56V80Z" class="m"/><path d="M246.0 80V56Q246.0 48 249.0 48H256.4Q259.4 48 259.4 56V80Z" class="m"/><path d="M259.4 80V56Q259.4 48 262.4 48H269.8Q272.8 48 272.8 56V80Z" class="m"/><path d="M272.8 80V56Q272.8 48 275.8 48H283.2Q286.2 48 286.2 56V80Z" class="m"/><path d="M286.2 80V56Q286.2 48 289.2 48H296.6Q299.6 48 299.6 56V80Z" class="m"/><path d="M299.6 80V56Q299.6 48 302.6 48H310.0Q313.0 48 313.0 56V80Z" class="m"/><path d="M313.0 80V56Q313.0 48 316.0 48H323.4Q326.4 48 326.4 56V80Z" class="m"/><path d="M326.4 80V56Q326.4 48 329.4 48H336.8Q339.8 48 339.8 56V80Z" class="m"/><path d="M339.8 80V56Q339.8 48 342.8 48H350.2Q353.2 48 353.2 56V80Z" class="m"/><path d="M353.2 80V56Q353.2 48 356.2 48H363.6Q366.6 48 366.6 56V80Z" class="m"/><path d="M366.6 80V56Q366.6 48 369.6 48H377.0Q380.0 48 380.0 56V80Z" class="m"/><path d="M380.0 80V56Q380.0 48 383.0 48H390.4Q393.4 48 393.4 56V80Z" class="m"/><path d="M393.4 80V56Q393.4 48 396.4 48H403.8Q406.8 48 406.8 56V80Z" class="m"/><path d="M406.8 80V56Q406.8 48 409.8 48H417.2Q420.2 48 420.2 56V80Z" class="m"/><path d="M420.2 80V56Q420.2 48 423.2 48H430.6Q433.6 48 433.6 56V80Z" class="m"/><path d="M433.6 80V56Q433.6 48 436.6 48H444.0Q447.0 48 447.0 56V80Z" class="m"/><path d="M447.0 80V56Q447.0 48 450.0 48H457.4Q460.4 48 460.4 56V80Z" class="m"/><path d="M460.4 80V56Q460.4 48 463.4 48H470.8Q473.8 48 473.8 56V80Z" class="m"/><path d="M473.8 80V56Q473.8 48 476.8 48H484.2Q487.2 48 487.2 56V80Z" class="w"/><path d="M487.2 80V56Q487.2 48 490.2 48H497.6Q500.6 48 500.6 56V80Z" class="m"/><path d="M500.6 80V56Q500.6 48 503.6 48H511.0Q514.0 48 514.0 56V80Z" class="m"/><path d="M514.0 80V56Q514.0 48 517.0 48H524.4Q527.4 48 527.4 56V80Z" class="m"/><path d="M527.4 80V56Q527.4 48 530.4 48H537.8Q540.8 48 540.8 56V80Z" class="m"/><path d="M540.8 80V56Q540.8 48 543.8 48H551.2Q554.2 48 554.2 56V80Z" class="m"/><path d="M554.2 80V56Q554.2 48 557.2 48H564.6Q567.6 48 567.6 56V80Z" class="m"/><path d="M567.6 80V56Q567.6 48 570.6 48H578.0Q581.0 48 581.0 56V80Z" class="m"/><path d="M581.0 80V56Q581.0 48 584.0 48H591.4Q594.4 48 594.4 56V80Z" class="m"/><path d="M594.4 80V56Q594.4 48 597.4 48H604.8Q607.8 48 607.8 56V80Z" class="m"/><path d="M607.8 80V56Q607.8 48 610.8 48H618.2Q621.2 48 621.2 56V80Z" class="m"/><path d="M621.2 80V56Q621.2 48 624.2 48H631.6Q634.6 48 634.6 56V80Z" class="m"/><path d="M634.6 80V56Q634.6 48 637.6 48H645.0Q648.0 48 648.0 56V80Z" class="m"/></g>
+                            <path d="M114 80H646V122H114Z" class="p"/><path d="M114 122H646" class="pen" stroke-width="3"/><rect x="190" y="88" width="430" height="26" rx="13" class="pen w" stroke-width="3"/><path d="M138 101H166M138 101L148 92M138 101L148 110" class="pen" stroke-width="4"/>
+                            <path d="M150 340H420M150 362H330" class="pen soft-line" stroke-width="9"/>
+                            <circle cx="380" cy="230" r="56" class="pen" style="stroke:var(--mist)" stroke-width="17"/><path d="M380 174A56 56 0 0 1 436 230" class="pen wait" stroke-width="17" style="stroke:var(--gold-600)"/>
+                            <g class="pen" stroke-width="6"><path d="M22 424H738Q734 470 700 470H60Q26 470 22 424Z" class="w"/><path d="M308 424H452L442 444H318Z" class="m"/></g>
+                        </svg>
+                        <svg class="on-open" viewBox="0 0 900 640" role="img" aria-label="Memory is packed with tab tiles. The operating system wheels a few of them to the slower storage drive. After a restart, memory is clear.">
+                            <g class="label"><text x="20" y="38">Memory: fast, small</text><text x="880" y="38" text-anchor="end">Storage drive: slower</text></g>
+                            <g class="pen" stroke-width="6"><path d="M46 320H434V420H46Z" class="d"/><path d="M10 420H890" stroke-width="7"/><rect x="20" y="62" width="440" height="252" rx="12" class="p"/><path d="M8 314H472" stroke-width="14"/></g>
+                            <use href="#tab" x="36" y="76" width="36" height="50"/><use href="#tab" x="77" y="76" width="36" height="50"/><use href="#tab" x="118" y="76" width="36" height="50"/><use href="#tab" x="159" y="76" width="36" height="50"/><use href="#tab" x="200" y="76" width="36" height="50"/><use href="#tab" x="241" y="76" width="36" height="50"/><use href="#tab" x="282" y="76" width="36" height="50"/><use href="#tab" x="323" y="76" width="36" height="50"/><use href="#tab" x="364" y="76" width="36" height="50"/><use href="#tab" x="405" y="76" width="36" height="50"/><use href="#tab" x="36" y="131" width="36" height="50"/><use href="#tab" x="77" y="131" width="36" height="50"/><use href="#tab" x="118" y="131" width="36" height="50"/><use href="#tab" x="159" y="131" width="36" height="50"/><use href="#tab" x="200" y="131" width="36" height="50"/><use href="#tab" x="241" y="131" width="36" height="50"/><use href="#tab" x="282" y="131" width="36" height="50"/><use href="#tab" x="323" y="131" width="36" height="50"/><use href="#tab" x="364" y="131" width="36" height="50"/><use href="#tab" x="405" y="131" width="36" height="50"/><use href="#tab" x="36" y="186" width="36" height="50"/><use href="#tab" x="77" y="186" width="36" height="50"/><use href="#tab" x="118" y="186" width="36" height="50"/><use href="#tab" x="159" y="186" width="36" height="50"/><use href="#tab" x="200" y="186" width="36" height="50"/><use href="#tab" x="241" y="186" width="36" height="50"/><use href="#tab" x="282" y="186" width="36" height="50"/><use href="#tab" x="323" y="186" width="36" height="50"/><use href="#tab" x="364" y="186" width="36" height="50"/><use href="#tab" x="405" y="186" width="36" height="50"/><use href="#tab" x="36" y="241" width="36" height="50"/><use href="#tab" x="77" y="241" width="36" height="50"/><use href="#tab" x="118" y="241" width="36" height="50"/><use href="#tab" x="159" y="241" width="36" height="50"/><use href="#tab" x="200" y="241" width="36" height="50"/><use href="#tab" x="241" y="241" width="36" height="50"/><rect x="282" y="241" width="36" height="50" rx="4" class="empty"/><rect x="323" y="241" width="36" height="50" rx="4" class="empty"/><rect x="364" y="241" width="36" height="50" rx="4" class="empty"/><rect x="405" y="241" width="36" height="50" rx="4" class="empty"/>
+                            <g transform="translate(548 416)">
+                                <path d="M2 -112L-14 -64L-44 -16" class="lo"/><path d="M2 -112L-14 -64L-44 -16" class="li d-line"/>
+                                <path d="M2 -112L26 -64L24 -8" class="lo"/><path d="M2 -112L26 -64L24 -8" class="li d-line"/>
+                                <g class="pen" stroke-width="5"><path d="M-58 -16L-38 -26L-28 -8Q-34 2 -50 0Z" class="k"/><path d="M12 -14H36Q54 -12 52 0H12Z" class="k"/>
+                                <path d="M-24 -104Q-30 -166 -8 -190Q18 -202 36 -186Q40 -140 28 -102Z" class="g"/><path d="M6 -206L30 -204L28 -186Q14 -178 4 -188Z" class="skin"/>
+                                <path d="M-4 -234Q0 -256 24 -254Q44 -250 44 -234L50 -224L43 -221Q42 -204 26 -204Q-2 -204 -4 -234Z" class="skin"/><path d="M-6 -236Q-8 -218 2 -208L10 -226V-240Z" class="k"/><path d="M-10 -240Q-8 -274 24 -272Q50 -268 48 -246Z" class="g"/><path d="M-10 -240L66 -240Q62 -250 48 -250L-8 -250Z" class="k" stroke-width="3"/></g>
+                                <g class="pen" stroke-width="7"><path d="M84 -24V-146Q84 -182 116 -182H156Q188 -182 188 -146V-24" style="stroke:var(--gold-600)"/><path d="M72 -24H202" stroke-width="13"/><circle cx="96" cy="-8" r="10" class="w"/><circle cx="178" cy="-8" r="10" class="w"/></g>
+                                <use href="#tab" x="98" y="-82" width="38" height="52"/><use href="#tab" x="140" y="-82" width="38" height="52"/><use href="#tab" x="118" y="-138" width="38" height="52"/>
+                                <path d="M14 -172L38 -134L84 -140" class="lo" style="--t:27px"/><path d="M14 -172L38 -134L84 -140" class="li g-line" style="--t:18px"/><circle cx="86" cy="-141" r="10" class="pen skin" stroke-width="4"/>
+                            </g>
+                            <g class="pen" stroke-width="6"><path d="M762 62H882V418H762Z" class="d"/><path d="M776 78H868V170H776ZM776 184H868V276H776ZM776 290H868V404H776Z" class="m" stroke-width="4"/></g>
+                            <use href="#tab" x="786" y="116" width="38" height="52"/>
+                            <g class="pen" stroke-width="5"><rect x="20" y="462" width="860" height="140" rx="16" class="w"/></g>
+                            <use href="#turn" x="46" y="492" width="80" height="80"/><g class="label"><text x="150" y="544">After a restart</text></g>
+                            <rect x="404" y="482" width="18" height="46" rx="3" class="empty"/><rect x="427" y="482" width="18" height="46" rx="3" class="empty"/><rect x="450" y="482" width="18" height="46" rx="3" class="empty"/><rect x="473" y="482" width="18" height="46" rx="3" class="empty"/><rect x="496" y="482" width="18" height="46" rx="3" class="empty"/><rect x="519" y="482" width="18" height="46" rx="3" class="empty"/><rect x="542" y="482" width="18" height="46" rx="3" class="empty"/><rect x="565" y="482" width="18" height="46" rx="3" class="empty"/><rect x="588" y="482" width="18" height="46" rx="3" class="empty"/><rect x="611" y="482" width="18" height="46" rx="3" class="empty"/><rect x="634" y="482" width="18" height="46" rx="3" class="empty"/><rect x="657" y="482" width="18" height="46" rx="3" class="empty"/><rect x="680" y="482" width="18" height="46" rx="3" class="empty"/><rect x="703" y="482" width="18" height="46" rx="3" class="empty"/><rect x="726" y="482" width="18" height="46" rx="3" class="empty"/><rect x="749" y="482" width="18" height="46" rx="3" class="empty"/><rect x="772" y="482" width="18" height="46" rx="3" class="empty"/><rect x="795" y="482" width="18" height="46" rx="3" class="empty"/><rect x="818" y="482" width="18" height="46" rx="3" class="empty"/><rect x="841" y="482" width="18" height="46" rx="3" class="empty"/><rect x="404" y="534" width="18" height="46" rx="3" class="empty"/><rect x="427" y="534" width="18" height="46" rx="3" class="empty"/><rect x="450" y="534" width="18" height="46" rx="3" class="empty"/><rect x="473" y="534" width="18" height="46" rx="3" class="empty"/><rect x="496" y="534" width="18" height="46" rx="3" class="empty"/><rect x="519" y="534" width="18" height="46" rx="3" class="empty"/><rect x="542" y="534" width="18" height="46" rx="3" class="empty"/><rect x="565" y="534" width="18" height="46" rx="3" class="empty"/><rect x="588" y="534" width="18" height="46" rx="3" class="empty"/><rect x="611" y="534" width="18" height="46" rx="3" class="empty"/><rect x="634" y="534" width="18" height="46" rx="3" class="empty"/><rect x="657" y="534" width="18" height="46" rx="3" class="empty"/><rect x="680" y="534" width="18" height="46" rx="3" class="empty"/><rect x="703" y="534" width="18" height="46" rx="3" class="empty"/><rect x="726" y="534" width="18" height="46" rx="3" class="empty"/><rect x="749" y="534" width="18" height="46" rx="3" class="empty"/><rect x="772" y="534" width="18" height="46" rx="3" class="empty"/><rect x="795" y="534" width="18" height="46" rx="3" class="empty"/><rect x="818" y="534" width="18" height="46" rx="3" class="empty"/><rect x="841" y="534" width="18" height="46" rx="3" class="empty"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide asks" data-notes="The register app at the Desert Bloom coffee shop wants to print a receipt. It doesn't talk to the printer. It asks the OS, like a tenant asking the landlord. The landlord says yes and passes it along. Word asks to save. Your browser asks for a page. All day, thousands of requests, and the OS switches between them so fast you never notice. Keep one word in mind: ask. It means the OS can also say no.">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>Your apps never touch the printer. They ask.</h2>
+                <div class="terms">
+                    <p>Every save, print, and page is a request.</p>
+                    <p><strong>Multitasking:</strong> the OS switches between programs so fast it feels like they all run at once.</p>
+                </div>
+                <div class="wide-art" tabindex="0" role="group" aria-label="A receipt request travels from the register app, through the operating system, to the printer.">
+                    <svg viewBox="0 0 1600 580" role="img" aria-label="The register app asks to print a receipt. The operating system checks if it's allowed. The printer prints it. Word and the browser ask at the same desk to reach the drive and the network.">
+                        <g class="quiet"><path d="M436 300H592M436 486H500Q520 486 520 466V344Q520 324 540 324H592M1008 300H1216M1008 324H1060Q1080 324 1080 344V466Q1080 486 1100 486H1216"/></g>
+                        <path d="M436 94H500Q520 94 520 114V246Q520 266 540 266H640" class="route-edge"/><path d="M436 94H500Q520 94 520 114V246Q520 266 540 266H640" class="route"/>
+                        <path d="M960 266H1060Q1080 266 1080 246V114Q1080 94 1100 94H1216" class="route-edge"/><path d="M960 266H1060Q1080 266 1080 246V114Q1080 94 1100 94H1216" class="route"/>
+                        <g class="pen" stroke-width="6"><rect x="4" y="6" width="432" height="176" rx="18" class="w"/></g><g class="pen faint" stroke-width="3"><rect x="4" y="202" width="432" height="176" rx="18" class="w"/><rect x="4" y="398" width="432" height="176" rx="18" class="w"/></g>
+                        <use href="#door" x="16" y="16" width="126" height="158"/><use href="#door" x="16" y="212" width="126" height="158"/><use href="#door" x="16" y="408" width="126" height="158"/>
+                        <use href="#app-reg" x="158" y="20" width="92" height="75"/><use href="#app-word" x="158" y="216" width="92" height="75"/><use href="#app-web" x="158" y="412" width="92" height="75"/>
+                        <g class="label"><text x="158" y="128">Register app:</text><text x="158" y="324">Word:</text><text x="158" y="520">Browser:</text></g>
+                        <g class="label plain"><text x="158" y="163">print a receipt</text><text x="158" y="359">save a file</text><text x="158" y="555">get a page</text></g>
+                        <g class="pen" stroke-width="6"><rect x="1216" y="6" width="380" height="176" rx="18" class="w"/></g><g class="pen faint" stroke-width="3"><rect x="1216" y="202" width="380" height="176" rx="18" class="w"/><rect x="1216" y="398" width="380" height="176" rx="18" class="w"/></g>
+                        <g style="--leaf:var(--navy)"><use href="#door" x="1228" y="16" width="126" height="158"/><use href="#door" x="1228" y="212" width="126" height="158"/><use href="#door" x="1228" y="408" width="126" height="158"/></g>
+                        <use href="#hw-print" x="1372" y="20" width="114" height="90"/><use href="#hw-store" x="1372" y="218" width="114" height="82"/><use href="#hw-net" x="1372" y="408" width="114" height="90"/>
+                        <g class="label"><text x="1372" y="152">Printer</text><text x="1372" y="346">Drive</text><text x="1372" y="540">Network</text></g>
+                        <use href="#desk" x="588" y="84" width="424" height="376"/>
+                        <g class="label big" text-anchor="middle"><text x="800" y="514">Operating system</text></g>
+                        <g class="pen pills" stroke-width="5"><rect x="466" y="150" width="108" height="56" rx="28"/><rect x="704" y="10" width="192" height="60" rx="30"/><rect x="1000" y="150" width="160" height="56" rx="28"/></g>
+                        <g class="label" text-anchor="middle"><text x="520" y="189">Ask</text><text x="800" y="51">Allowed?</text><text x="1080" y="189">Printed</text></g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide entries" data-notes="The screen, the mouse, and the icons are one way in. Not everybody can use that door. Some people need a different one for life, and some need it for six weeks with a broken arm. So every major system ships more doors. Because they're built into the OS, they work in all your apps at once. You may want one yourself. Try captions with the sound low, on the bus or next to somebody who's asleep.">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>One building, more than one way in</h2>
+                <div class="split pictured">
+                    <ul class="ways">
+                        <li><svg viewBox="0 0 120 100" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="6" y="14" width="62" height="72" rx="8" class="w"/><path d="M20 34H54M20 50H54M20 66H42" stroke-width="4"/><path d="M82 38Q92 50 82 62M96 26Q114 50 96 74" class="bl" stroke-width="6"/></g></svg><p><strong>Screen reader:</strong> speaks the screen aloud</p></li>
+                        <li><svg viewBox="0 0 120 100" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M8 38V62M22 26V74M36 40V60" class="bl" stroke-width="7"/><rect x="50" y="18" width="64" height="64" rx="8" class="d"/><path d="M60 58H104M60 70H90" stroke="white" stroke-width="6"/></g></svg><p><b>Live captions:</b> sound becomes text</p></li>
+                        <li><svg viewBox="0 0 120 100" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="42" y="6" width="34" height="54" rx="17" class="g"/><path d="M28 44Q28 74 59 74T90 44M59 74V92M40 93H78"/><path d="M48 26H60M48 38H60" stroke-width="4"/></g></svg><p><b>Voice control:</b> run it by speaking</p></li>
+                        <li class="takeaway">They're already on your device, in Settings.</li>
+                    </ul>
+                    <figure class="scene"><img src="assets/ch04-many-doors.svg" width="1200" height="900" alt="A building with steps, a ramp, and a wide automatic door. People enter all three ways and meet in the same lobby."><figcaption>Built into the OS, so it works in every app.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide rings" data-notes="Saguaro Hall has two part-time staff at the desk. They check guests in, look up bookings, and print contracts. None of that takes the power to install software. So they get standard accounts, and Darnell keeps the one master key. You can trust people and still do this. If somebody clicks a bad link on a busy Saturday, the bad software is stuck with that person's keys. What kind of account do you use at home?">
+            <div class="brand">CIS105 · 4.1</div>
+            <div class="content">
+                <h2>Only one person at the front desk <span class="line">needs the master key</span></h2>
+                <div class="holders">
+                    <div>
+                        <p class="def"><strong>User account:</strong> your files, your settings, your sign-in</p>
+                        <div class="owner"><svg viewBox="0 0 170 290" role="img" aria-label="A ring with one key."><g class="pen"><circle cx="85" cy="64" r="54" stroke-width="15"/><circle cx="85" cy="64" r="54" stroke-width="7" style="stroke:var(--mist)"/></g><g style="--metal:white"><use href="#key" x="43" y="92" width="88" height="192"/></g><path d="M56 110A54 54 0 0 0 85 118" class="pen" stroke-width="15"/><path d="M55 109A54 54 0 0 0 85 118" class="pen" stroke-width="7" style="stroke:var(--mist)"/></svg><h3>Standard account: <span>front-desk staff</span></h3></div>
+                        <ul class="opens">
+                            <li><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg>Check guests in</li>
+                            <li><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg>See bookings</li>
+                            <li><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg>Print contracts</li>
+                            <li class="closed"><div><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#gone"/></svg><b>Closed</b></div>Install software</li>
+                            <li class="stops">A bad click stops here, too.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="def"><strong>Administrator account:</strong> can install software and change the system</p>
+                        <div class="owner"><svg viewBox="0 0 220 290" role="img" aria-label="A ring with two keys."><g class="pen"><circle cx="110" cy="64" r="54" stroke-width="15"/><circle cx="110" cy="64" r="54" stroke-width="7" style="stroke:var(--mist)"/></g><g style="--metal:white" transform="rotate(16 90 112)"><use href="#key" x="44" y="88" width="88" height="192"/></g><g transform="rotate(-14 134 112)"><use href="#master" x="94" y="88" width="88" height="192"/></g><path d="M66 95A54 54 0 0 0 88 114M112 118A54 54 0 0 0 136 111" class="pen" stroke-width="15" stroke-linecap="butt"/><path d="M65 94A54 54 0 0 0 89 114.500M111 118A54 54 0 0 0 137 110.500" class="pen" stroke-width="7" style="stroke:var(--mist)"/></svg><h3>Administrator: <span>Darnell</span></h3></div>
+                        <ul class="opens gold-doors">
+                            <li><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg>Approve updates</li>
+                            <li><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg>Install software</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="takeaway">A bad click gets only the power your account has.</p>
+            </div>
+        </section>
+
+        <section class="slide gold gauge" data-notes="Write your number first. No peeking. Now open the gauge. On Windows it's called Task Manager, and on a Mac it's Activity Monitor. You're only looking, so don't end anything on a lab computer. Was your guess too low? Almost everybody's is. Most of that list is the OS keeping things going for you. Next time your computer drags, come here first. The top of the list usually names one greedy app, and closing it is free.">
+            <div class="brand">CIS105 · Try It 4.1</div>
+            <div class="content">
+                <h2>Your turn: how many programs <span class="line">are running right now?</span></h2>
+                <p class="predict">Predict: how many? Which app uses the most memory?</p>
+                <div class="bench">
+                    <ol class="steps-card">
+                        <li><span>Windows: <b>Ctrl + Shift + Esc</b>. <span class="line">Mac: <b>Applications&nbsp;&gt; Utilities&nbsp;&gt; Activity&nbsp;Monitor</b>.</span></span></li>
+                        <li><span>Click <b>Memory</b> to sort.</span></li>
+                        <li><span>Read the top. Count the list.</span></li>
+                    </ol>
+                    <div class="instrument">
+                        <div class="caps" aria-hidden="true"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>Esc</kbd></div>
+                        <div class="screen" role="img" aria-label="A blank gauge window with three columns, Name, CPU, and Memory. Rows are sorted by Memory, longest bar first.">
+                            <div class="bar"></div>
+                            <div class="rows"><b>Name</b><b>CPU</b><b class="sorted">Memory</b>
+                                <i style="--w:70%"></i><i style="--w:46%"></i><i class="mem" style="--w:96%"></i>
+                                <i style="--w:52%"></i><i style="--w:22%"></i><i class="mem" style="--w:62%"></i>
+                                <i style="--w:84%"></i><i style="--w:30%"></i><i class="mem" style="--w:44%"></i>
+                                <i style="--w:60%"></i><i style="--w:14%"></i><i class="mem" style="--w:30%"></i>
+                                <i style="--w:74%"></i><i style="--w:18%"></i><i class="mem" style="--w:20%"></i>
+                                <i style="--w:48%"></i><i style="--w:10%"></i><i class="mem" style="--w:12%"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="finish"><p class="timer">You have 9 minutes</p><p>Write one sentence: why is so much running that you never opened?</p></div>
+            </div>
+        </section>
+
+        <section class="slide platforms" data-notes="This looks like a lot of names, but it's one trade, twice. Windows and Android run on machines from lots of companies, at every price. macOS and iOS run only on Apple's. More choice on one side, a tighter fit on the other. Neither side wins. Find your own phone on this chart, then your laptop if you have one. And look at the strip. Most websites you used today came to you from Linux.">
+            <div class="brand">CIS105 · 4.2</div>
+            <div class="content">
+                <h2>Pick one maker, or pick from many</h2>
+                <div class="terms">
+                    <p><strong>Platform:</strong> an OS plus the hardware it runs on</p>
+                    <p>Apps are built for a platform, not for “computers.”</p>
+                </div>
+                <div class="makers">
+                    <h3 class="many">Many makers</h3><h3 class="one">One maker</h3>
+                    <b class="desk-row">On your desk</b>
+                    <div class="cell"><strong>Windows</strong><svg viewBox="0 0 420 112" role="img" aria-label="Three different computers from three makers."><g style="--shell:var(--mist)"><use href="#lap" x="0" y="26" width="130" height="86"/></g><g style="--shell:var(--ink);--deck:var(--navy-300)"><use href="#lap" x="136" y="0" width="170" height="112"/></g><g style="--shell:var(--gold)"><use href="#lap" x="314" y="42" width="106" height="70"/></g></svg></div>
+                    <div class="cell"><strong>macOS</strong><svg viewBox="0 0 420 112" role="img" aria-label="Two matching computers from one maker."><use href="#lap" x="30" y="0" width="170" height="112"/><use href="#lap" x="220" y="0" width="170" height="112"/></svg></div>
+                    <b class="hand-row">In your pocket</b>
+                    <div class="cell"><strong>Android</strong><svg viewBox="0 0 420 112" role="img" aria-label="Four different phones from several makers."><g style="--shell:var(--mist)"><use href="#ph" x="36" y="30" width="48" height="82"/></g><g style="--shell:var(--ink)"><use href="#ph" x="132" y="0" width="66" height="112"/></g><g style="--shell:var(--gold)"><use href="#ph" x="242" y="20" width="54" height="92"/></g><g style="--shell:var(--blue)"><use href="#ph" x="332" y="10" width="60" height="102"/></g></svg></div>
+                    <div class="cell"><strong>iOS</strong><svg viewBox="0 0 420 112" role="img" aria-label="Two matching phones from one maker."><use href="#ph" x="84" y="0" width="66" height="112"/><use href="#ph" x="272" y="0" width="66" height="112"/></svg></div>
+                    <p class="gain many">You get choice and every price. Phone updates come through each maker.</p>
+                    <p class="gain">You get parts that fit together. <span class="line">You get fewer choices.</span></p>
+                </div>
+                <div class="strip">
+                    <p><svg viewBox="0 0 170 112" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="24" y="5" width="122" height="80" rx="8" class="d"/><path d="M4 90H166Q164 106 152 106H18Q6 106 4 90Z" class="w"/></g><use href="#app-web" x="36" y="11" width="98" height="69" preserveAspectRatio="none"/></svg><span><b>ChromeOS:</b> a laptop that's mostly a browser</span></p>
+                    <p><svg viewBox="0 0 150 250" aria-hidden="true"><use href="#rack"/></svg><span><b>Linux:</b> free, and it runs most of the Internet's servers</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide where" data-notes="Two ideas that sound alike. On the left, your own computer runs a second, pretend computer in a window. A student can break that one on purpose and throw it away. On the right, the desktop lives in a data center, and your screen only shows it. If somebody steals the laptop, the files aren't on it. But if the Internet drops, so does your computer. To keep them straight, ask one question: where is it running?">
+            <div class="brand">CIS105 · 4.2</div>
+            <div class="content">
+                <h2>A computer made of software, <span class="line">and a desktop that isn't here</span></h2>
+                <div class="set">
+                    <div class="trade">
+                        <div>
+                            <p><strong>Virtual machine:</strong> a pretend computer running inside yours</p>
+                            <svg viewBox="0 0 640 330" role="img" aria-label="One laptop. A window on its screen holds a second, smaller desktop.">
+                                <g class="pen" stroke-width="6"><rect x="126" y="6" width="388" height="262" rx="18" class="d"/><rect x="146" y="26" width="348" height="222" rx="4" class="m" stroke-width="4"/><path d="M60 280H580Q576 322 540 322H100Q64 322 60 280Z" class="w"/><path d="M262 282H378L370 298H270Z" class="m" stroke-width="4"/></g>
+                                <g class="pen" stroke-width="4"><rect x="158" y="42" width="26" height="22" rx="4" class="b"/><rect x="158" y="76" width="26" height="22" rx="4" class="w"/><rect x="158" y="110" width="26" height="22" rx="4" class="w"/></g>
+                                <g class="pen" stroke-width="5"><rect x="204" y="44" width="270" height="186" rx="10" class="gl"/><path d="M204 76V54Q204 44 214 44H464Q474 44 474 54V76Z" class="b"/></g><path d="M432 60H432.1M446 60H446.1M460 60H460.1" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                                <g class="pen" stroke-width="4"><rect x="218" y="90" width="24" height="20" rx="4" class="b"/><rect x="218" y="120" width="24" height="20" rx="4" class="w"/><rect x="262" y="92" width="190" height="92" rx="6" class="w"/><path d="M262 110H452M282 132H400M282 154H360"/><path d="M206 204H472V220Q472 228 464 228H214Q206 228 206 220Z" class="g"/></g>
+                                <path d="M300 216H300.1M326 216H326.1M352 216H352.1M378 216H378.1" class="pen" stroke-width="9"/>
+                            </svg>
+                            <h3>Runs here</h3>
+                            <p class="drops">It keeps running</p>
+                        </div>
+                        <div>
+                            <p><strong>Cloud desktop:</strong> a whole computer streamed from a data center</p>
+                            <svg viewBox="0 0 640 330" role="img" aria-label="A thin laptop on the left. A dotted line joins it to a server rack that holds the desktop.">
+                                <g class="pen" stroke-width="6"><rect x="46" y="102" width="222" height="154" rx="12" class="w"/><rect x="62" y="118" width="190" height="122" rx="3" class="p" stroke-width="4"/><path d="M12 270H302Q300 286 284 286H30Q14 286 12 270Z" class="w"/></g>
+                                <g class="pen ghost" stroke-width="4"><rect x="74" y="130" width="22" height="18" rx="4"/><rect x="74" y="158" width="22" height="18" rx="4"/><rect x="114" y="132" width="122" height="64" rx="5"/><path d="M114 148H236M66 214H248"/></g>
+                                <path d="M274 178H404" class="wire" style="stroke:var(--blue);stroke-width:12;stroke-dasharray:1 21"/>
+                                <use href="#rack" x="432" y="6" width="188" height="314" preserveAspectRatio="none"/>
+                                <g class="pen" stroke-width="5"><rect x="412" y="92" width="194" height="140" rx="10" class="gl"/></g>
+                                <g class="pen" stroke-width="4"><rect x="426" y="108" width="22" height="18" rx="4" class="b"/><rect x="426" y="136" width="22" height="18" rx="4" class="w"/><rect x="466" y="108" width="122" height="70" rx="5" class="w"/><path d="M466 124H588M482 144H556"/><path d="M414 204H604V222Q604 230 596 230H422Q414 230 414 222Z" class="g"/></g>
+                            </svg>
+                            <h3>Runs there</h3>
+                            <p class="drops">No computer until it's back</p>
+                        </div>
+                    </div>
+                    <p class="row-name"><svg viewBox="0 0 80 66" aria-hidden="true"><use href="#nonet"/></svg>If the Internet drops</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark closing" data-notes="Darnell needs a computer for the front desk, and three things have to work on it. Which one makes the decision? Let's close some doors. The booking system runs in a browser, so nothing closes. Installed Word and PowerPoint close ChromeOS. The card reader only works with Windows, and we're done. Notice we never asked which one is best. Most choices at work end like this. One app decides.">
+            <div class="brand">CIS105 · 4.2</div>
+            <div class="content">
+                <h2>Three things the front desk needs. <span class="line">Which one picks the computer?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <ul class="choices">
+                            <li><b>A.</b> <span>The booking system. It runs in a browser.</span></li>
+                            <li><b>B.</b> <span>Word and PowerPoint, installed.</span></li>
+                            <li class="right"><b>C.</b> <span>The card reader's software. It's made for Windows only.</span></li>
+                        </ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>C.</b> It only runs on Windows, so every other door closes. A and B leave you a choice.</div>
+                    </div>
+                    <div>
+                        <ul class="doorway on-close">
+                            <li><b>Windows</b><div><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg></div><ul class="needs"><li>A</li><li>B</li><li>C</li></ul></li>
+                            <li><b>macOS</b><div><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg></div><ul class="needs"><li>A</li><li>B</li><li>C</li></ul></li>
+                            <li><b>ChromeOS</b><div><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#door"/></svg></div><ul class="needs"><li>A</li><li>B</li><li>C</li></ul></li>
+                        </ul>
+                        <ul class="doorway on-open shown">
+                            <li class="stands"><b>Windows</b><div><svg viewBox="0 0 180 226" role="img" aria-label="Still open after A, B, and C."><use href="#door"/></svg></div><ul class="needs"><li class="ok late" style="--when:0">A</li><li class="ok late" style="--when:1">B</li><li class="ok late" style="--when:2">C</li></ul></li>
+                            <li><b>macOS</b><div class="late" style="--when:2"><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#gone"/></svg><b>Closed <span>by C</span></b></div><ul class="needs"><li class="ok late" style="--when:0">A</li><li class="ok late" style="--when:1">B</li><li>C</li></ul></li>
+                            <li><b>ChromeOS</b><div class="late" style="--when:1"><svg viewBox="0 0 180 226" aria-hidden="true"><use href="#gone"/></svg><b>Closed <span>by B</span></b></div><ul class="needs"><li class="ok late" style="--when:0">A</li><li>B</li><li>C</li></ul></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide cafe" data-notes="A friend tells the café owner to buy Windows, because everything runs on Windows. Is that the right advice? Run the steps. What can't the café work without? Two tools, and both open in a browser. So the cheap laptop does the job. Then look at that empty tile. If next year's register needs to be installed, the answer flips. Buying a laptop for school? Start with your program's requirements page.">
+            <div class="brand">CIS105 · 4.2</div>
+            <div class="content">
+                <h2>The café wants a cheap laptop. <span class="line">Will a Chromebook do?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <ol class="check-it">
+                            <li><span>1. List the apps you can't work without.</span></li>
+                            <li><span>2. Read each app's requirements page.</span></li>
+                            <li><span>3. Then weigh price and everything else.</span></li>
+                        </ol>
+                        <p>The café needs: a browser register, a browser schedule. Yes or no?</p>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>Yes.</b> Both run in the browser. The answer changes the day one tool has to be installed.</div>
+                    </div>
+                    <svg viewBox="0 0 900 640" role="img" aria-label="A café counter with one laptop. Two app tiles point to it: Register, browser, and Schedule, browser. A third tile is empty and asks: Next year?">
+                        <path d="M152 226V268Q152 288 172 288H380Q400 288 400 306V326M450 226V326" class="wire"/><path d="M748 226V268Q748 288 728 288H520Q500 288 500 306V326" class="wire" style="stroke-dasharray:4 16"/>
+                        <g class="pen" stroke-width="6"><rect x="16" y="10" width="272" height="216" rx="18" class="w"/><path d="M16 58V28Q16 10 34 10H270Q288 10 288 28V58Z" class="b"/><rect x="314" y="10" width="272" height="216" rx="18" class="w"/><path d="M314 58V28Q314 10 332 10H568Q586 10 586 28V58Z" class="b"/></g>
+                        <path d="M226 34H226.1M246 34H246.1M266 34H266.1M524 34H524.1M544 34H544.1M564 34H564.1" stroke="white" stroke-width="10" stroke-linecap="round"/>
+                        <rect x="612" y="10" width="272" height="216" rx="18" class="dash" stroke-width="6"/>
+                        <g class="pen" stroke-width="5"><path d="M124 78H180V142L166 132L152 142L138 132L124 142Z" class="m"/><path d="M138 94H166M138 110H158" stroke-width="4"/><rect x="414" y="80" width="72" height="62" rx="6" class="m"/><path d="M414 98H486M432 72V86M468 72V86M430 114H440M450 114H460M430 128H440"/></g>
+                        <g class="label" text-anchor="middle"><text x="152" y="178">Register:</text><text x="152" y="210">browser</text><text x="450" y="178">Schedule:</text><text x="450" y="210">browser</text><text x="748" y="128">Next year?</text></g>
+                        <g class="on-open pen" stroke-width="5"><circle cx="276" cy="216" r="27" class="g"/><path d="M263 217L273 227L290 205" stroke-width="7"/><circle cx="574" cy="216" r="27" class="g"/><path d="M561 217L571 227L588 205" stroke-width="7"/></g>
+                        <g class="pen" stroke-width="6">
+                            <rect x="322" y="326" width="256" height="174" rx="14" class="d"/><rect x="340" y="344" width="220" height="138" rx="4" class="w" stroke-width="4"/><path d="M340 368H560" stroke-width="4"/><path d="M342 346H558V368H342Z" class="m" stroke="none"/><rect x="362" y="386" width="80" height="76" rx="6" class="p" stroke-width="4"/><rect x="458" y="386" width="80" height="76" rx="6" class="p" stroke-width="4"/>
+                            <path d="M284 506H616Q614 528 594 528H306Q286 528 284 506Z" class="w"/>
+                            <path d="M34 528V352Q34 338 48 338H222Q236 338 236 352V400H204V496H236V528Z" class="b"/><rect x="50" y="356" width="168" height="32" rx="6" class="m" stroke-width="4"/><path d="M96 400H162V424H96ZM110 424V440M148 424V440" class="m" stroke-width="5"/><path d="M162 412H196" stroke-width="10"/><path d="M106 462H152V480Q152 496 136 496H122Q106 496 106 480ZM152 468H164V484H150" class="w" stroke-width="5"/><path d="M60 504H204" stroke-width="5"/><path d="M72 338V322H112V338M128 338V322H168V338" class="w" stroke-width="5"/>
+                            <path d="M676 500Q676 398 766 398T856 500Z" class="p"/><path d="M766 398V384M754 382H778" stroke-width="8"/><path d="M694 498Q700 462 734 466Q748 448 770 462Q800 450 812 474Q834 476 838 498Z" class="g" stroke-width="5"/><path d="M730 470L738 496M768 464L766 496M806 474L798 496" stroke-width="4"/><path d="M660 506H872M766 508V526M724 528H808" stroke-width="10"/>
+                            <path d="M8 532H892V566H8Z" class="w"/><path d="M30 566H870V632H30Z" class="m"/><path d="M170 566V632M310 566V632M450 566V632M590 566V632M730 566V632" stroke-width="4"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide lanterns long" data-notes="Two phones, same price. One gets updates for three more years, and the other gets seven. You're paying for years, so the second one is the better deal, and nothing on the box says so. Every maker stops sending fixes at some point. The phone still takes photos, but nobody's repairing it anymore. Before next time, find the update screen on your own phone. Then we'll find out why that date matters so much, and what to tell Darnell.">
+            <div class="brand">CIS105 · 4.2</div>
+            <div class="content">
+                <h2>The box won't tell you when the updates end</h2>
+                <div class="split pictured">
+                    <div class="support">
+                        <p class="fact">One phone gets three more years of updates. The other gets seven.</p>
+                        <div class="years"><svg viewBox="0 0 760 196" role="img" aria-label="Three filled blocks for the first phone. Seven filled blocks for the second."><use href="#ph" x="4" y="2" width="52" height="88"/><use href="#ph" x="4" y="106" width="52" height="88"/><g class="pen" stroke-width="5"><rect x="82" y="16" width="86" height="60" rx="8" class="g"/><rect x="179" y="16" width="86" height="60" rx="8" class="g"/><rect x="276" y="16" width="86" height="60" rx="8" class="g"/><rect x="373" y="16" width="86" height="60" rx="8" class="none"/><rect x="470" y="16" width="86" height="60" rx="8" class="none"/><rect x="567" y="16" width="86" height="60" rx="8" class="none"/><rect x="664" y="16" width="86" height="60" rx="8" class="none"/><rect x="82" y="120" width="86" height="60" rx="8" class="g"/><rect x="179" y="120" width="86" height="60" rx="8" class="g"/><rect x="276" y="120" width="86" height="60" rx="8" class="g"/><rect x="373" y="120" width="86" height="60" rx="8" class="g"/><rect x="470" y="120" width="86" height="60" rx="8" class="g"/><rect x="567" y="120" width="86" height="60" rx="8" class="g"/><rect x="664" y="120" width="86" height="60" rx="8" class="g"/></g></svg></div>
+                        <p><strong>End of support:</strong> the date its maker stops sending fixes</p>
+                        <div class="check-it"><p>Before you buy, ask: how long will this be supported?</p></div>
+                    </div>
+                    <figure class="scene"><img src="assets/ch04-two-lanterns.svg" width="1200" height="900" alt="Two matching lanterns glow equally bright. Inside, one has a short candle stub and the other has a tall candle."><figcaption>They look alike today.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark recall" data-notes="Close your notes. Trying to remember is what makes it stick, even if you miss one. Take a minute and write three short answers. Now check yourself. If number two gave you trouble, think of the crowded counter. All week things piled up, and the shutdown cleared it. Today we meet the small programs that keep the OS healthy. Then you'll use what you know about headings to build slides.">
+            <div class="brand">CIS105 · 4.1 and 4.2</div>
+            <div class="content">
+                <h2>Three things from last time, no notes</h2>
+                <p class="lede">Write three short answers.</p>
+                <ol class="tags">
+                    <li><svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 0V46Q40 68 56 68T72 50" class="pen" style="stroke:var(--mist)" stroke-width="10"/><circle cx="53" cy="80" r="15" class="pen" style="stroke:var(--gold)" stroke-width="7"/></svg><p class="asked"><b>1.</b> What wakes up before the OS does?</p><div class="tag-fill" aria-hidden="true"><span class="on-close"></span><span class="on-open">Firmware.</span></div></li>
+                    <li><svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 0V46Q40 68 56 68T72 50" class="pen" style="stroke:var(--mist)" stroke-width="10"/><circle cx="53" cy="80" r="15" class="pen" style="stroke:var(--gold)" stroke-width="7"/></svg><p class="asked"><b>2.</b> A laptop crawls on Friday. It's shut down all weekend. Monday, it's fine. Why?</p><div class="tag-fill" aria-hidden="true"><span class="on-close"></span><span class="on-open">Memory filled up all week, and shutting down cleared it.</span></div></li>
+                    <li><svg viewBox="0 0 80 100" aria-hidden="true"><path d="M40 0V46Q40 68 56 68T72 50" class="pen" style="stroke:var(--mist)" stroke-width="10"/><circle cx="53" cy="80" r="15" class="pen" style="stroke:var(--gold)" stroke-width="7"/></svg><p class="asked"><b>3.</b> What picks the platform?</p><div class="tag-fill" aria-hidden="true"><span class="on-close"></span><span class="on-open">The app you can't work without.</span></div></li>
+                </ol>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answers</button>
+                <div class="answer heard">1. Firmware. 2. Memory filled up all week, and shutting down cleared it. 3. The app you can't work without.</div>
+            </div>
+        </section>
+
+        <section class="slide suspect long" data-notes="The badge printer at Saguaro Hall quits. Everything else is fine. Who do you suspect? Each piece of hardware speaks its own language, so each one has a translator, called a driver. If one device goes quiet while the rest keep talking, look at its translator. Unplug it and plug it back in. If that doesn't do it, reinstall the driver. That takes minutes. Restarting everything in the building could take an hour.">
+            <div class="brand">CIS105 · 4.3</div>
+            <div class="content">
+                <h2>Only the badge printer quit. Who's the suspect?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">The Tuesday after an update, the badge printer stops. Wi-Fi works. Bookings work.</p>
+                        <ul class="choices">
+                            <li><b>A.</b> <span>The whole computer</span></li>
+                            <li><b>B.</b> <span>The Wi-Fi</span></li>
+                            <li class="right"><b>C.</b> <span>The printer's translator</span></li>
+                        </ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>C.</b> A <strong>device driver</strong> helps the OS talk to one piece of hardware. One device down, everything else fine: check its driver.</div>
+                    </div>
+                    <div>
+                        <svg class="on-close" viewBox="0 0 910 640" role="img" aria-label="The operating system desk is joined to Wi-Fi, a keyboard, a screen, and a badge printer. Only the badge printer has gone quiet."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#desk" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
+                        <svg class="on-open" viewBox="0 0 910 640" role="img" aria-label="Every line from the operating system passes through a driver tile. Three work. The badge printer's driver is marked Stopped."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><path d="M292 334H352Q370 334 370 352V525Q370 543 388 543H404" class="wire"/><g class="tile"><rect x="404" y="42" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="88" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="197" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="243" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="352" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="398" text-anchor="middle">Driver</text></g><g class="tile"><rect x="398" y="489" width="166" height="108" rx="12" class="pen red" stroke-width="5"/><text x="481" y="535" text-anchor="middle" class="white">Driver</text><text x="481" y="575" text-anchor="middle" class="white">Stopped</text></g><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#desk" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide patch" data-notes="This one surprises people. Vote A or B. It feels like the danger should go down once a fix exists, and it does, for everybody who installs it. But the fix is public. Attackers read it too, and it shows them right where to look. So now they go hunting for the computers that skipped it. Skip the update, and you've got an open door that everyone's heard about.">
+            <div class="brand">CIS105 · 4.3</div>
+            <div class="content">
+                <h2>When is a computer with no patch <span class="line">in the most danger?</span></h2>
+                <div class="asked-row">
+                    <div>
+                        <p class="def"><strong>Patch:</strong> an update that fixes a security hole</p>
+                        <ul class="choices">
+                            <li><b>A.</b> <span>The day before the fix comes out</span></li>
+                            <li class="right"><b>B.</b> <span>The day after the fix comes out</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>B.</b> The fix tells everyone where the hole is. Attackers go looking for machines that skipped it.</div>
+                    </div>
+                </div>
+                <ol class="days">
+                    <li><h3>Before</h3><svg viewBox="0 0 520 160" role="img" aria-label="A row of closed doors. One has a small hole in it."><g transform="translate(14 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(98 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(182 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><path d="M24 92L38 87L44 93L55 91L54 103L59 112L49 117L46 126L34 121L22 124L23 112L17 104L26 101Z" class="pen k" stroke-width="3"/></g><g transform="translate(266 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(350 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(434 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g></svg><p>Few people know</p></li>
+                    <li><h3>Patch day</h3><svg viewBox="0 0 520 160" role="img" aria-label="A notice goes up beside the same row of doors."><g transform="translate(14 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(98 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(182 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><path d="M24 92L38 87L44 93L55 91L54 103L59 112L49 117L46 126L34 121L22 124L23 112L17 104L26 101Z" class="pen k" stroke-width="3"/></g><g transform="translate(266 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g transform="translate(350 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/></g><g class="pen" stroke-width="5"><rect x="438" y="22" width="76" height="100" rx="6" class="g"/><path d="M452 44H500M452 62H500M452 80H484" stroke-width="5"/><path d="M476 122V152"/></g></svg></li>
+                    <li><h3>After</h3><svg class="on-close" viewBox="0 0 520 160" role="img" aria-label="Not shown yet."><rect x="8" y="5" width="504" height="148" rx="14" class="dash" stroke-width="5"/><text x="260" y="112" text-anchor="middle" class="huge">?</text></svg><svg class="on-open" viewBox="0 0 520 160" role="img" aria-label="Most doors are repaired. One still has the hole, outlined in red."><g transform="translate(14 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><rect x="19" y="90" width="38" height="36" rx="4" class="pen g" stroke-width="4"/><path d="M29 108L36 115L48 101" class="pen" stroke-width="4.5"/></g><g transform="translate(98 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><rect x="19" y="90" width="38" height="36" rx="4" class="pen g" stroke-width="4"/><path d="M29 108L36 115L48 101" class="pen" stroke-width="4.5"/></g><g transform="translate(182 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><path d="M4 150V4H72V150Z" class="pen" stroke-width="9" style="stroke:var(--danger)"/><path d="M24 92L38 87L44 93L55 91L54 103L59 112L49 117L46 126L34 121L22 124L23 112L17 104L26 101Z" class="pen red" stroke-width="5" style="stroke:white"/></g><g transform="translate(266 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><rect x="19" y="90" width="38" height="36" rx="4" class="pen g" stroke-width="4"/><path d="M29 108L36 115L48 101" class="pen" stroke-width="4.5"/></g><g transform="translate(350 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><rect x="19" y="90" width="38" height="36" rx="4" class="pen g" stroke-width="4"/><path d="M29 108L36 115L48 101" class="pen" stroke-width="4.5"/></g><g transform="translate(434 0)"><g class="pen" stroke-width="4.5"><path d="M4 150V4H72V150Z" class="w"/><rect x="12" y="13" width="52" height="137" class="b"/><path d="M21 24H55V66H21ZM21 80H55V138H21Z" stroke-width="3" style="stroke:var(--navy-300)"/></g><circle cx="56" cy="74" r="4.5" class="g"/><rect x="19" y="90" width="38" height="36" rx="4" class="pen g" stroke-width="4"/><path d="M29 108L36 115L48 101" class="pen" stroke-width="4.5"/></g></svg><p class="on-open alarm">Open hole, and now it's public</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide scare" data-notes="I just told you to say yes to updates, and so do the people who make fake ones. So here's the other half. A website can't count the errors on your computer. That 437 is bait. Close it, open Settings yourself, and see what's there. The same goes for apps that promise to clean or boost your machine. Your OS already comes with tools that clean up storage and watch for bad software. They're the utilities in this chapter's title, and you already have them.">
+            <div class="brand">CIS105 · 4.3</div>
+            <div class="content">
+                <h2>A real update waits in Settings. <span class="line">A fake one jumps at you.</span></h2>
+                <div class="pair">
+                    <div class="settings">
+                        <p><b>Real:</b> Settings, or your app store</p>
+                        <div class="screen">
+                            <div class="bar">Settings</div>
+                            <div class="pane"><div class="side" aria-hidden="true"><i style="width:80%"></i><i class="here"></i><i style="width:64%"></i><i style="width:88%"></i><i style="width:52%"></i></div><div class="ready"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#turn"/></svg>Update ready <span>Schedule</span></div></div>
+                        </div>
+                        <p class="from">Comes from your device</p>
+                    </div>
+                    <div class="loud">
+                        <p><b>Fake:</b> a pop-up, an email, a website in a hurry</p>
+                        <div class="screen">
+                            <div class="bar" aria-hidden="true"></div>
+                            <div class="fake"><b>437 critical errors!</b><div class="count"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M45 6L86 74H4Z" class="pen g" stroke-width="6"/><path d="M45 30V50M45 62V62.1" class="pen" stroke-width="8"/></svg><span role="img" aria-label="A countdown clock">00:59</span></div><i aria-hidden="true"></i></div>
+                            <div class="sample">Example</div>
+                        </div>
+                        <p class="from">Fake: comes from a website</p>
+                    </div>
+                </div>
+                <div class="last">
+                    <p class="takeaway">Close it. Open Settings yourself.</p>
+                    <p><strong>Utilities:</strong> the cleaning and safety tools your OS came with</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide watch" data-notes="The newest helper is an AI that can look at your screen. It has to ask the OS first, and the OS asks you. So ask back. What does it need to see, and where does that go? Captions hear the sound and forget it. A history search keeps a copy of everything: your chats, your bank, maybe a patient's record if you work in a clinic. Both can stay on your device, and they're still different. Your answer can be different from mine.">
+            <div class="brand">CIS105 · 4.3</div>
+            <div class="content">
+                <h2>Two AI features want to watch. <span class="line">Ask them both two questions.</span></h2>
+                <div class="ask-both">
+                    <div class="head one-side"><svg viewBox="0 0 300 150" role="img" aria-label="A screen playing sound, with a caption strip along the bottom."><g class="pen" stroke-width="5"><path d="M134 126H166L172 142H128Z" class="m"/><path d="M106 144H194" stroke-width="7"/><rect x="60" y="5" width="180" height="120" rx="12" class="d"/><rect x="72" y="17" width="156" height="96" rx="4" class="w" stroke-width="4"/></g><path d="M110 50V60M125 38V72M140 46V64M155 30V80M170 42V68M185 50V60" class="bl" stroke-width="7"/><rect x="84" y="86" width="132" height="20" rx="4" class="k"/><path d="M94 96H150M162 96H204" stroke="white" stroke-width="6" stroke-linecap="round"/></svg><h3>Live captions</h3></div>
+                    <div class="head two-side"><svg viewBox="0 0 300 150" role="img" aria-label="A long stack of saved screens with a magnifying glass over it."><g class="pen" stroke-width="4.500"><rect x="112" y="5" width="142" height="92" rx="8" class="m"/><rect x="94" y="17" width="142" height="92" rx="8" class="p"/><rect x="76" y="29" width="142" height="92" rx="8" class="m"/><rect x="58" y="41" width="142" height="92" rx="8" class="p"/><rect x="40" y="53" width="142" height="92" rx="8" class="w"/><path d="M40 73V62Q40 53 49 53H173Q182 53 182 62V73Z" class="b"/><path d="M56 94H104M56 112H92"/><circle cx="206" cy="92" r="30" style="fill:var(--gold-300)" stroke-width="7"/><path d="M228 115L252 140" stroke-width="13"/></g></svg><h3>Screen history search</h3></div>
+                    <p class="q q1">1. What does it need to see?</p><p class="one-side row1">The sound playing now</p><p class="two-side row1">Everything you ever display</p>
+                    <p class="q q2">2. Where does that data go?</p><p class="one-side row2">Stays on the device. <span class="line">Nothing kept.</span></p><p class="two-side row2">Stays on the device, <span class="line">and it's saved.</span></p>
+                    <p class="takeaway">You can say yes to one and no to the other.</p>
+                    <ul class="kept"><li><svg viewBox="0 0 80 60" aria-hidden="true"><g class="pen" stroke-width="4"><path d="M6 6H50V32H22L12 42V32H6Z" class="m"/><path d="M34 22H74V46H68V56L58 46H34Z" class="w"/></g></svg>Group chat</li><li><svg viewBox="0 0 80 60" aria-hidden="true"><g class="pen" stroke-width="4"><path d="M8 22L40 5L72 22Z" class="m"/><path d="M18 26V46M33 26V46M47 26V46M62 26V46" stroke-width="6"/><path d="M8 54H72" stroke-width="7"/></g></svg>Bank statement</li><li><svg viewBox="0 0 80 60" aria-hidden="true"><g class="pen" stroke-width="4"><path d="M8 12H32L38 20H72V54H8Z" class="m"/><path d="M22 34H58M22 44H46"/></g></svg>Work records</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide divided" data-notes="Now Darnell has a new job. He gets five minutes in front of a room to pitch Saguaro Hall. Here's his first try at a bullet. If that's on the screen, you'll read it and stop hearing him. So split it. The slide keeps what you should remember. Darnell says the rest. You've watched me do that all term. Most of what I'm telling you right now isn't up there.">
+            <div class="brand">CIS105 · 4.4</div>
+            <div class="content">
+                <h2>Your audience can read or listen. Not both.</h2>
+                <div class="split-talk">
+                    <blockquote>Our main hall seats two hundred guests and can be arranged in banquet, theater, or classroom layouts by our staff.</blockquote>
+                    <svg class="forks" viewBox="0 0 1600 90" aria-hidden="true"><path d="M700 2V22Q700 40 680 40H420Q400 40 400 58V70" class="pen" stroke-width="9"/><path d="M376 62L400 86L424 62Z" class="pen k" stroke-width="5"/><path d="M900 2V22Q900 40 920 40H1180Q1200 40 1200 58V70" class="pen" stroke-width="9"/><path d="M1176 62L1200 86L1224 62Z" class="pen k" stroke-width="5"/></svg>
+                    <div class="half"><h3>What they see</h3><div class="on-wall">200 seats, four layouts, <span class="line">staff does the moving</span></div><p>If you'd say it as a sentence, it goes in the notes.</p></div>
+                    <div class="half"><h3>What you say</h3><div class="pane-notes"><svg viewBox="0 0 320 50" aria-hidden="true"><g class="pen" stroke-width="2.500"><rect x="122" y="5" width="76" height="41" rx="3" class="d"/><path d="M123 7H129V44H123Z" class="g" stroke="none"/></g><path d="M138 21H182M138 30H170" stroke="white" stroke-width="4" stroke-linecap="round"/></svg><p>Banquet, theater, classroom, open floor: our staff rearranges it for you, same-day.</p></div><p><strong>Speaker notes:</strong> your script, under the slide. Only you see it.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold cut" data-notes="The Desert Bloom coffee shop brings an espresso cart to events, and this is their first draft. Six words or fewer go on the slide. Pick them on paper before you open anything. Can't find the notes pane? Click Notes at the bottom of the window. When you're done, trade with a neighbor. If you two kept different words, that's good. Tell each other what you want the audience to remember. There's more than one good answer here.">
+            <div class="brand">CIS105 · Try It 4.8</div>
+            <div class="content">
+                <h2>Your turn: cut 32 words down to six</h2>
+                <div class="bench">
+                    <div class="stack">
+                        <blockquote>Our espresso cart can serve up to eighty guests per hour and includes a barista, all supplies, and setup and cleanup, with a discount when booked alongside any Saguaro Hall event package.</blockquote>
+                        <p class="predict">On paper: which six words stay?</p>
+                        <ol class="plain-steps">
+                            <li><span>PowerPoint: <b>Home&nbsp;&gt; New&nbsp;Slide&nbsp;&gt; Title&nbsp;and&nbsp;Content</b>.</span></li>
+                            <li><span>Six words or fewer on the slide.</span></li>
+                            <li><span>Full sentence in the notes.</span></li>
+                            <li><span><b>Slide&nbsp;Show&nbsp;&gt; From&nbsp;Beginning</b>.</span></li>
+                        </ol>
+                    </div>
+                    <div class="screen" role="img" aria-label="A PowerPoint window. The slide is empty, and the pane under it is labeled Notes.">
+                        <div class="bar">PowerPoint</div>
+                        <div class="ribbon"><b>Home</b><span>Slide Show</span></div>
+                        <div class="stage"><div class="blank"><i></i><i></i></div></div>
+                        <div class="under"><b>Notes</b><i></i><i></i></div>
+                    </div>
+                </div>
+                <div class="finish"><p class="timer">You have 9 minutes</p><p>Be ready to defend your six words.</p></div>
+            </div>
+        </section>
+
+        <section class="slide dark beats" data-notes="Put yourself in the audience. First you want to know why you should care. Then, what's in it for me? Then, says who? And last, okay, what do I do now? If I ask you to sign up before you believe me, I've lost you. Price works the same way. Say a number before I know what it buys, and it only sounds like a lot. You pitch more than you think. Asking a boss for a schedule change is a pitch.">
+            <div class="brand">CIS105 · 4.4</div>
+            <div class="content">
+                <h2>A pitch answers four questions, in this order</h2>
+                <p class="lede"><strong>Pitch deck:</strong> a short presentation that sells an idea</p>
+                <ol class="trace">
+                    <li><svg viewBox="0 0 260 226" role="img" aria-label="An open door. The next door shows through it."><g class="pen" stroke-width="5"><path d="M30 216V10H152V216Z" class="w"/><path d="M44 216V24H138V216Z" style="fill:var(--gold-300)"/><path d="M44 216L60 190H138V216Z" class="g" stroke="none"/></g><svg x="0" y="0" width="138" height="216" viewBox="0 0 138 216"><g transform="translate(58 101) scale(.42)"><use href="#door" width="180" height="226"/></g></svg><g class="pen" stroke-width="5"><path d="M44 216V24M138 24V216"/><path d="M138 24L214 8V222L138 216Z" class="m"/><path d="M154 46L198 38V106L154 106ZM154 124L198 126V196L154 190Z" stroke-width="4" style="stroke:var(--navy-400)"/><path d="M14 216H248"/></g><circle cx="203" cy="116" r="6" class="pen g" stroke-width="3"/></svg><p><b>Problem:</b> why should I care?</p></li>
+                    <li><svg viewBox="0 0 260 226" role="img" aria-label="An open door with a gold price tag hanging inside. The next door shows through it."><g class="pen" stroke-width="5"><path d="M30 216V10H152V216Z" class="w"/><path d="M44 216V24H138V216Z" style="fill:var(--gold-300)"/><path d="M44 216L60 190H138V216Z" class="g" stroke="none"/></g><svg x="0" y="0" width="138" height="216" viewBox="0 0 138 216"><g transform="translate(64 127) scale(.3)"><use href="#door" width="180" height="226"/></g></svg><g class="pen" stroke-width="4"><path d="M82 30V46" /><path d="M82 46L112 70V112Q112 118 106 118H58Q52 118 52 112V70Z" class="g"/><circle cx="82" cy="64" r="4.5" class="w"/></g><path d="M91 80Q82 74 75 80Q71 88 82 91Q94 94 89 103Q82 109 73 103M82 72V111" class="pen" stroke-width="4"/><g class="pen" stroke-width="5"><path d="M44 216V24M138 24V216"/><path d="M138 24L214 8V222L138 216Z" class="m"/><path d="M154 46L198 38V106L154 106ZM154 124L198 126V196L154 190Z" stroke-width="4" style="stroke:var(--navy-400)"/><path d="M14 216H248"/></g><circle cx="203" cy="116" r="6" class="pen g" stroke-width="3"/></svg><p><b>Offer:</b> what do I get?</p></li>
+                    <li><svg viewBox="0 0 260 226" role="img" aria-label="An open door. The last door shows through it."><g class="pen" stroke-width="5"><path d="M30 216V10H152V216Z" class="w"/><path d="M44 216V24H138V216Z" style="fill:var(--gold-300)"/><path d="M44 216L60 190H138V216Z" class="g" stroke="none"/></g><svg x="0" y="0" width="138" height="216" viewBox="0 0 138 216"><g transform="translate(58 101) scale(.42)"><use href="#door" width="180" height="226"/></g></svg><g class="pen" stroke-width="5"><path d="M44 216V24M138 24V216"/><path d="M138 24L214 8V222L138 216Z" class="m"/><path d="M154 46L198 38V106L154 106ZM154 124L198 126V196L154 190Z" stroke-width="4" style="stroke:var(--navy-400)"/><path d="M14 216H248"/></g><circle cx="203" cy="116" r="6" class="pen g" stroke-width="3"/></svg><p><b>Proof:</b> why believe you?</p></li>
+                    <li><svg viewBox="0 0 260 226" role="img" aria-label="An open door with an arrow leading through it."><g class="pen" stroke-width="5"><path d="M30 216V10H152V216Z" class="w"/><path d="M44 216V24H138V216Z" style="fill:var(--gold-300)"/><path d="M44 216L60 190H138V216Z" class="g" stroke="none"/></g><svg x="0" y="0" width="138" height="216" viewBox="0 0 138 216"><path d="M74 158H122M106 138L126 158L106 178" class="pen" stroke-width="9"/></svg><g class="pen" stroke-width="5"><path d="M44 216V24M138 24V216"/><path d="M138 24L214 8V222L138 216Z" class="m"/><path d="M154 46L198 38V106L154 106ZM154 124L198 126V196L154 190Z" stroke-width="4" style="stroke:var(--navy-400)"/><path d="M14 216H248"/></g><circle cx="203" cy="116" r="6" class="pen g" stroke-width="3"/></svg><p><b>Ask:</b> what should I do next?</p></li>
+                </ol>
+                <p class="takeaway">Price goes inside the offer, after what it buys.</p>
+            </div>
+        </section>
+
+        <section class="slide labels" data-notes="Remember last week's headings? Word read them and built a contents page. PowerPoint reads the same labels. Watch. Each Heading 1 turns into a slide, and each Heading 2 turns into a bullet. I didn't copy anything. Two tips will save you some pain. Close the outline in Word first, or the import gets blocked. And on a Mac, use the file that ends in rtf. The import gives you structure. It can't tell you if the structure's any good.">
+            <div class="brand">CIS105 · 4.4</div>
+            <div class="content">
+                <h2>You labeled the headings. <span class="line">Now PowerPoint can read them.</span></h2>
+                <p class="lede">Heading 1 becomes a slide. Heading 2 becomes a bullet.</p>
+                <div class="wide-art" tabindex="0" role="group" aria-label="A Word outline becomes two slides.">
+                    <svg viewBox="0 0 1600 424" role="img" aria-label="In the Word outline, each Heading 1 runs to a slide title: Problem and Offer. Each Heading 2 runs to a bullet: Why should I care? and What do I get?">
+                        <rect x="4" y="4" width="684" height="414" rx="10" class="pen w" stroke-width="6"/><path d="M480 65H780Q810 65 830 63T880 62H1010" class="pen" stroke-width="13"/><path d="M480 65H780Q810 65 830 63T880 62H1010" class="pen" style="stroke:var(--gold)" stroke-width="6"/><circle cx="1010" cy="62" r="11" class="pen g" stroke-width="4"/><path d="M612 157H780Q810 157 830 144T880 132H1010" class="pen" stroke-width="11"/><path d="M612 157H780Q810 157 830 144T880 132H1010" class="pen" style="stroke:var(--mist)" stroke-width="5"/><circle cx="1010" cy="132" r="11" class="pen m" stroke-width="4"/><path d="M420 267H780Q810 267 830 273T880 280H1010" class="pen" stroke-width="13"/><path d="M420 267H780Q810 267 830 273T880 280H1010" class="pen" style="stroke:var(--gold)" stroke-width="6"/><circle cx="1010" cy="280" r="11" class="pen g" stroke-width="4"/><path d="M556 359H780Q810 359 830 354T880 350H1010" class="pen" stroke-width="11"/><path d="M556 359H780Q810 359 830 354T880 350H1010" class="pen" style="stroke:var(--mist)" stroke-width="5"/><circle cx="1010" cy="350" r="11" class="pen m" stroke-width="4"/><rect x="40" y="34" width="196" height="62" rx="10" class="pen g" stroke-width="4"/><text x="138" y="76" text-anchor="middle">Heading 1:</text><text x="256" y="78" style="font-size:44px;font-weight:800">Problem</text><rect x="74" y="126" width="196" height="62" rx="10" class="pen m" stroke-width="4"/><text x="172" y="168" text-anchor="middle">Heading 2:</text><text x="290" y="168" style="font-size:33px;font-weight:500">Why should I care?</text><rect x="40" y="236" width="196" height="62" rx="10" class="pen g" stroke-width="4"/><text x="138" y="278" text-anchor="middle">Heading 1:</text><text x="256" y="280" style="font-size:44px;font-weight:800">Offer</text><rect x="74" y="328" width="196" height="62" rx="10" class="pen m" stroke-width="4"/><text x="172" y="370" text-anchor="middle">Heading 2:</text><text x="290" y="370" style="font-size:33px;font-weight:500">What do I get?</text><rect x="1010" y="4" width="560" height="196" rx="14" class="pen w" stroke-width="6"/><path d="M1013 18Q1013 7 1024 7H1032V197H1024Q1013 197 1013 186Z" class="b"/><text x="1062" y="80" style="font-size:50px;font-weight:800">Problem</text><circle cx="1072" cy="132" r="8" class="k"/><text x="1096" y="143" style="font-size:35px;font-weight:500">Why should I care?</text><rect x="1010" y="222" width="560" height="196" rx="14" class="pen w" stroke-width="6"/><path d="M1013 236Q1013 225 1024 225H1032V415H1024Q1013 415 1013 404Z" class="b"/><text x="1062" y="298" style="font-size:50px;font-weight:800">Offer</text><circle cx="1072" cy="350" r="8" class="k"/><text x="1096" y="361" style="font-size:35px;font-weight:500">What do I get?</text>
+                    </svg>
+                </div>
+                <div class="menus"><p><b>Windows:</b> Home&nbsp;&gt; arrow under New&nbsp;Slide&nbsp;&gt; Slides&nbsp;from&nbsp;Outline</p><p><b>Mac:</b> Home&nbsp;&gt; arrow next to New&nbsp;Slide&nbsp;&gt; Outline</p></div>
+            </div>
+        </section>
+
+        <section class="slide switch" data-notes="I've got three slides and one theme. I'm about to click a different one. What won't change? Commit first. Watch all three. The fonts, colors, and backgrounds all moved together, and the words never did. So don't color your titles by hand, one by one. Pick a theme. And give your first slide the Title Slide layout, from Home, then Layout. If your version has Designer, treat it like any AI draft. Keep only what helps.">
+            <div class="brand">CIS105 · Try It 4.7</div>
+            <div class="content">
+                <h2>You switch the theme. What stays the same?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <ul class="choices">
+                            <li><b>A.</b> <span>The fonts</span></li>
+                            <li><b>B.</b> <span>The colors</span></li>
+                            <li class="right"><b>C.</b> <span>Your words</span></li>
+                        </ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>C.</b> A <strong>theme</strong> sets fonts, colors, and backgrounds for the whole deck. A <strong>slide layout</strong> sets what goes where on one slide. Your words stay yours.</div>
+                    </div>
+                    <div>
+                        <svg class="on-close" viewBox="0 0 900 510" role="img" aria-label="Three matching slides titled One, Two, and Three. Space for the next version waits below."><g transform="translate(10 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">One</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><circle cx="218" cy="116" r="32" class="m"/></g><g transform="translate(310 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">Two</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><rect x="186" y="84" width="64" height="64" rx="4" class="m"/></g><g transform="translate(610 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">Three</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><path d="M218 82L254 148H182Z" class="m"/></g><g class="dash" stroke-width="5"><rect x="10" y="324" width="280" height="176" rx="10"/><rect x="310" y="324" width="280" height="176" rx="10"/><rect x="610" y="324" width="280" height="176" rx="10"/></g><g text-anchor="middle"><text x="150" y="440" class="big-q">?</text><text x="450" y="440" class="big-q">?</text><text x="750" y="440" class="big-q">?</text></g></svg>
+                        <svg class="on-open" viewBox="0 0 900 510" role="img" aria-label="The same three titles now share a new font, new colors, and a dark background. One click on the Design tab changed them all."><g transform="translate(10 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">One</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><circle cx="218" cy="116" r="32" class="m"/></g><g transform="translate(310 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">Two</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><rect x="186" y="84" width="64" height="64" rx="4" class="m"/></g><g transform="translate(610 8)"><rect width="280" height="176" rx="10" class="pen w" stroke-width="5"/><path d="M3 12Q3 3 12 3H268Q277 3 277 12V24H3Z" class="b"/><text x="24" y="74" style="font-size:40px;font-weight:800">Three</text><path d="M26 104H150M26 128H128M26 152H140" class="pen soft-line" stroke-width="8"/><path d="M218 82L254 148H182Z" class="m"/></g><path d="M150 190V316M750 190V316M450 190V316" class="pen" stroke-width="5" stroke-dasharray="3 12"/><rect x="206" y="219" width="488" height="72" rx="36" class="pen g" stroke-width="5"/><path d="M240 234L240 270L249 262L256 277L265 273L258 258L270 257Z" class="pen w" stroke-width="4"/><text x="290" y="267">Design tab: one click</text><g transform="translate(10 324)"><rect width="280" height="176" rx="10" class="pen d" stroke-width="5"/><path d="M3 12Q3 3 12 3H20V173H12Q3 173 3 164Z" class="g"/><text x="40" y="74" class="serif">One</text><path d="M42 104H158M42 128H138M42 152H150" class="pen" style="stroke:var(--mist)" stroke-width="8"/><circle cx="218" cy="116" r="32" class="g"/></g><g transform="translate(310 324)"><rect width="280" height="176" rx="10" class="pen d" stroke-width="5"/><path d="M3 12Q3 3 12 3H20V173H12Q3 173 3 164Z" class="g"/><text x="40" y="74" class="serif">Two</text><path d="M42 104H158M42 128H138M42 152H150" class="pen" style="stroke:var(--mist)" stroke-width="8"/><rect x="186" y="84" width="64" height="64" rx="4" class="g"/></g><g transform="translate(610 324)"><rect width="280" height="176" rx="10" class="pen d" stroke-width="5"/><path d="M3 12Q3 3 12 3H20V173H12Q3 173 3 164Z" class="g"/><text x="40" y="74" class="serif">Three</text><path d="M42 104H158M42 128H138M42 152H150" class="pen" style="stroke:var(--mist)" stroke-width="8"/><path d="M218 82L254 148H182Z" class="g"/></g></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold lab" data-notes="The words come from Darnell, and they're already approved. The outline has three problems in it, on purpose. Finding them is part of the job, so read it all before you import. Use PowerPoint on a computer, since the browser version can't import an outline. And practice out loud one time. You'll hear things you can't see. If you get a strange pile of slides, close everything and import again. Come see me if it's still strange.">
+            <div class="brand">CIS105 · Skills Lab 4A</div>
+            <div class="content">
+                <h2>Lab 4A: turn Darnell's outline <span class="line">into a deck they'd remember</span></h2>
+                <div class="terms"><p><b>Darnell gets five minutes to win a room. You build the deck.</b></p><p>The words are approved. Structure, theme, and notes are yours.</p></div>
+                <ol class="trace">
+                    <li><svg viewBox="0 0 260 210" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M22 60H96L110 78H238V200H22Z" class="b"/><path d="M62 10H170L198 38V170H62Z" class="w"/><path d="M170 10V38H198" class="m"/><path d="M80 56H130" stroke-width="9"/><path d="M96 78H176M96 96H160" stroke-width="5"/><path d="M80 122H140" stroke-width="9"/><path d="M96 144H170" stroke-width="5"/><path d="M14 104H246L234 200H26Z" class="d"/><path d="M46 178H110" stroke="white" stroke-width="7"/></g></svg><p>Outline, from the data pack</p></li>
+                    <li><svg viewBox="0 0 260 210" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="10" y="10" width="240" height="190" rx="12" class="w"/><path d="M10 40V22Q10 10 22 10H238Q250 10 250 22V40Z" class="b"/><rect x="22" y="54" width="36" height="24" rx="3" class="m" stroke-width="3.5"/><rect x="22" y="88" width="36" height="24" rx="3" class="m" stroke-width="3.5"/><rect x="22" y="122" width="36" height="24" rx="3" class="m" stroke-width="3.500"/><rect x="74" y="54" width="162" height="92" rx="5" class="d"/><path d="M92 82H160" stroke="white" stroke-width="10"/><path d="M92 106H140" stroke="white" stroke-width="6"/><circle cx="202" cy="108" r="18" class="g" stroke-width="4"/><path d="M12 158H248V188Q248 198 238 198H22Q12 198 12 188Z" class="p"/><path d="M28 172H190M28 186H140" stroke-width="5"/></g></svg><p>Your deck, with notes</p></li>
+                    <li><div class="both"><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="52" y="5" width="196" height="132" rx="10" class="d"/><rect x="64" y="17" width="172" height="108" rx="3" class="w" stroke-width="4"/><rect x="74" y="28" width="70" height="42" rx="3" class="d" stroke-width="3.5"/><path d="M156 34H224M156 50H224M156 66H210M76 86H224M76 102H206" stroke-width="5.500"/><path d="M22 144H278Q276 168 254 168H46Q24 168 22 144Z" class="w"/></g></svg><figcaption>You see your notes</figcaption></figure><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M24 8H276" stroke-width="10"/><rect x="38" y="12" width="224" height="126" class="d"/><path d="M62 54H160" stroke="white" stroke-width="15"/><path d="M62 84H128" stroke="white" stroke-width="8"/><circle cx="212" cy="86" r="26" class="g" stroke-width="4"/><path d="M42 176Q42 154 64 154T86 176ZM128 176Q128 154 150 154T172 176ZM214 176Q214 154 236 154T258 176Z" class="b"/><circle cx="64" cy="140" r="14" class="skin"/><circle cx="150" cy="140" r="14" style="fill:#7d4f35"/><circle cx="236" cy="140" r="14" style="fill:#e3b48c"/></g></svg><figcaption>They see the slide</figcaption></figure></div><p>Said out loud, start to finish</p></li>
+                </ol>
+                <div class="finish"><p><b>Turn in:</b> your PowerPoint file and a PDF</p><p>Due this week, in Module 4</p></div>
+            </div>
+        </section>
+
+        <section class="slide dark resolved long" data-notes="Here's that notice again. Who voted never? What would you say now? The notice is the OS asking to fix a lock. Darnell can't skip it, but nobody has to do it with 200 guests coming. Set it for closing time, and it stops showing up at nine in the morning. Tonight, do the same on your own phone. Check for an update, and pick a time. Next week we open the case and see the parts the OS has been managing.">
+            <div class="brand">CIS105 · Chapter 4</div>
+            <div class="content">
+                <h2>So, can Darnell make them go away forever?</h2>
+                <div class="split pictured">
+                    <div class="stack">
+                        <p class="verdict">No. But Darnell can pick the time.</p>
+                        <ul class="keep">
+                            <li><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#turn"/></svg><p>Leave updates on.</p></li>
+                            <li><svg viewBox="0 0 80 80" aria-hidden="true"><g class="pen" stroke-width="5"><circle cx="40" cy="40" r="36" class="w"/><path d="M40 18V42L56 52" stroke-width="7"/></g></svg><p>Schedule the restart for closing.</p></li>
+                            <li><svg viewBox="0 0 80 80" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="7" y="13" width="66" height="60" rx="8" class="w"/><path d="M7 31V21Q7 13 15 13H65Q73 13 73 21V31Z" class="g"/><path d="M24 6V18M56 6V18" stroke-width="7"/><path d="M31 44L49 62M49 44L31 62" stroke-width="7"/></g></svg><p>Know when support ends.</p></li>
+                        </ul>
+                        <p class="takeaway">“Later today” is a fine answer. “Never” is an open door.</p>
+                    </div>
+                    <figure class="scene"><img src="assets/ch04-closing-time.svg" width="1200" height="900" alt="An event hall after closing. The manager heads out the door while the front-desk computer runs its update."><figcaption>Same update. Better hour.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+        <h2>Presenter notes</h2>
+        <p id="notes-content"></p>
+    </div>
+    <nav class="nav" aria-label="Presentation controls">
+        <button type="button" id="previous" aria-label="Previous slide">←</button>
+        <button type="button" id="toggle-notes" aria-label="Show presenter notes" aria-controls="notes" aria-pressed="false">N</button>
+        <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+    <script src="../../shared/deck.js"></script>
+    <script>
+        // Return to the top after leaving a long phone slide.
+        const change = new MutationObserver(() => window.scrollTo(0, 0));
+        for (const slide of document.querySelectorAll(".slide")) {
+            change.observe(slide, { attributeFilter: ["class"] });
+        }
+        // One slide reveals three answers, so its button says so.
+        for (const button of document.querySelectorAll(".reveal")) {
+            if (button.textContent !== "Reveal answers") continue;
+            button.addEventListener("click", () => {
+                const open = button.getAttribute("aria-expanded") === "true";
+                button.textContent = open ? "Hide answers" : "Reveal answers";
+            });
+        }
+    </script>
+</body>
+</html>
