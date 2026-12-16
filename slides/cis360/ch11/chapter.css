@@ -1,0 +1,2228 @@
+/* Chapter 11 | The station board: many people read one board, each picks their line. */
+
+.slide {
+    /* Semantic color roles (midnight-gold palette) */
+    --picked: #ffd573;          /* gold: what somebody picked (fill with navy text) */
+    --picked-border: #b8860b;   /* border accent only, never small text on light */
+    --redraw: #1d5ea3;          /* blue: what redraws (Output, trend line, trend graph) */
+    --redraw-tint: #dbe8f6;
+    --compare: #465c75;         /* gray-slate: comparison (high contrast on light) */
+    --compare-fill: #7d92aa;
+    --compare-tint: #edf2f7;
+    --danger-ink: #a6321f;      /* danger red: Electronics falling & running terminal */
+    --danger-tint: #fdebe7;
+    --hinge: rgba(0, 26, 54, .18);
+
+    /* Station-board motif: faint flap grid & hinge rules (background layers only) */
+    --board-glow: radial-gradient(ellipse 72% 54% at 88% 12%, rgba(255, 255, 255, .52), transparent 68%);
+    --flap-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 32'%3E%3Cg fill='none' stroke='%23001a36' stroke-opacity='.11' stroke-width='1.2'%3E%3Crect x='8' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='8' y1='16' x2='48' y2='16'/%3E%3Crect x='56' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='56' y1='16' x2='96' y2='16'/%3E%3Crect x='104' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='104' y1='16' x2='144' y2='16'/%3E%3Crect x='152' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='152' y1='16' x2='192' y2='16'/%3E%3Crect x='200' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='200' y1='16' x2='240' y2='16'/%3E%3Crect x='248' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='248' y1='16' x2='288' y2='16'/%3E%3Crect x='296' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='296' y1='16' x2='336' y2='16'/%3E%3C/g%3E%3C/svg%3E");
+    --flap-grid: none;
+    --brand-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='26' height='24' rx='4' fill='%23001a36' stroke='%23001a36' stroke-width='2'/%3E%3Crect x='5' y='6' width='22' height='9.5' rx='2' fill='%23ffd573'/%3E%3Crect x='5' y='17' width='22' height='9' rx='2' fill='%231d5ea3'/%3E%3Cline x1='3' y1='16' x2='29' y2='16' stroke='%23001a36' stroke-width='2.4'/%3E%3C/svg%3E");
+
+    --space: clamp(.7rem, 1.35vw, 1.5rem);
+    --tight: clamp(.46rem, .86vw, .98rem);
+    --type: clamp(1rem, 1.4vw, 1.52rem);
+    color: var(--ink);
+    isolation: isolate;
+}
+
+.slide.dark {
+    --redraw: #bcd0e6;
+    --redraw-tint: rgba(188, 208, 230, .14);
+    --compare: #9bb4cf;
+    --compare-fill: #6c87a4;
+    --compare-tint: rgba(188, 208, 230, .1);
+    --danger-ink: #ff9c8a;
+    --danger-tint: rgba(166, 50, 31, .34);
+    --hinge: rgba(255, 255, 255, .14);
+
+    --board-glow: radial-gradient(ellipse 68% 54% at 88% 12%, rgba(29, 94, 163, .22), transparent 68%);
+    --flap-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 32'%3E%3Cg fill='none' stroke='%23bcd0e6' stroke-opacity='.14' stroke-width='1.2'%3E%3Crect x='8' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='8' y1='16' x2='48' y2='16'/%3E%3Crect x='56' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='56' y1='16' x2='96' y2='16'/%3E%3Crect x='104' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='104' y1='16' x2='144' y2='16'/%3E%3Crect x='152' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='152' y1='16' x2='192' y2='16'/%3E%3Crect x='200' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='200' y1='16' x2='240' y2='16'/%3E%3Crect x='248' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='248' y1='16' x2='288' y2='16'/%3E%3Crect x='296' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='296' y1='16' x2='336' y2='16'/%3E%3C/g%3E%3C/svg%3E");
+    --flap-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56' viewBox='0 0 96 56'%3E%3Cg fill='none' stroke='%23bcd0e6' stroke-opacity='.055' stroke-width='1'%3E%3Crect x='4' y='4' width='88' height='48' rx='4'/%3E%3Cline x1='4' y1='28' x2='92' y2='28'/%3E%3C/g%3E%3C/svg%3E");
+    --brand-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='26' height='24' rx='4' fill='%23001024' stroke='%23ffd573' stroke-width='2'/%3E%3Crect x='5' y='6' width='22' height='9.5' rx='2' fill='%23ffd573'/%3E%3Crect x='5' y='17' width='22' height='9' rx='2' fill='%231d5ea3'/%3E%3Cline x1='3' y1='16' x2='29' y2='16' stroke='%23001024' stroke-width='2.4'/%3E%3C/svg%3E");
+    color: var(--white);
+}
+
+.slide.gold {
+    --redraw: #001a36;
+    --compare: #001a36;
+    --board-glow: radial-gradient(ellipse 68% 54% at 86% 12%, rgba(255, 255, 255, .36), transparent 65%);
+    --flap-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 32'%3E%3Cg fill='none' stroke='%23001a36' stroke-opacity='.14' stroke-width='1.2'%3E%3Crect x='8' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='8' y1='16' x2='48' y2='16'/%3E%3Crect x='56' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='56' y1='16' x2='96' y2='16'/%3E%3Crect x='104' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='104' y1='16' x2='144' y2='16'/%3E%3Crect x='152' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='152' y1='16' x2='192' y2='16'/%3E%3Crect x='200' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='200' y1='16' x2='240' y2='16'/%3E%3Crect x='248' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='248' y1='16' x2='288' y2='16'/%3E%3Crect x='296' y='5' width='40' height='22' rx='3'/%3E%3Cline x1='296' y1='16' x2='336' y2='16'/%3E%3C/g%3E%3C/svg%3E");
+    --flap-grid: none;
+    --brand-flap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='26' height='24' rx='4' fill='%23001a36' stroke='%23001a36' stroke-width='2'/%3E%3Crect x='5' y='6' width='22' height='9.5' rx='2' fill='%23ffffff'/%3E%3Crect x='5' y='17' width='22' height='9' rx='2' fill='%231d5ea3'/%3E%3Cline x1='3' y1='16' x2='29' y2='16' stroke='%23001a36' stroke-width='2.4'/%3E%3C/svg%3E");
+    color: var(--navy);
+}
+
+.slide, .slide.gold {
+    background-image: var(--board-glow), var(--flap-top);
+    background-size: 100% 100%, 24vw auto;
+    background-repeat: no-repeat, no-repeat;
+    background-position: 0 0, right top;
+}
+
+.slide.dark {
+    background-image: var(--board-glow), var(--flap-top), var(--flap-grid);
+    background-size: 100% 100%, 24vw auto, 96px 56px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: 0 0, right top, 0 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .52rem;
+    right: auto;
+    left: clamp(1.4rem, 4vw, 5rem);
+    font: 750 clamp(.78rem, 1.05vw, 1.05rem)/1.2 var(--code);
+    letter-spacing: .06em;
+}
+
+.brand::before {
+    content: "";
+    display: block;
+    width: 1.55em;
+    height: 1.55em;
+    background: var(--brand-flap) center / contain no-repeat;
+}
+
+.content {
+    width: min(100%, 96rem);
+    gap: var(--space);
+}
+
+.slide h2 {
+    letter-spacing: -.04em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.slide :is(.lede, .field-note) {
+    max-width: none;
+    text-wrap: pretty;
+}
+
+figure, blockquote, dl, dd { margin: 0; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+
+.stack {
+    display: grid;
+    gap: var(--tight);
+}
+
+.keep { white-space: nowrap; }
+
+.field-note {
+    font-weight: 700;
+    line-height: 1.28;
+    padding-left: .78em;
+    border-left: .25em solid var(--blue);
+    font-size: clamp(1.04rem, 1.5vw, 1.66rem);
+}
+
+.dark .field-note {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.gold .field-note {
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.small-note {
+    font-size: clamp(.92rem, 1.15vw, 1.18rem);
+    line-height: 1.32;
+    color: var(--compare);
+}
+
+.dark .small-note {
+    color: var(--mist);
+}
+
+/* Inline code chips */
+.code-chip {
+    display: inline-block;
+    padding: .08em .38em;
+    border-radius: .2rem;
+    font-family: var(--code);
+    font-size: .88em;
+    font-weight: 700;
+    background: var(--white);
+    color: var(--navy);
+    border: .08rem solid color-mix(in srgb, var(--navy) 28%, transparent);
+}
+
+.dark .code-chip {
+    background: rgba(255, 255, 255, .14);
+    color: var(--white);
+    border-color: rgba(188, 208, 230, .4);
+}
+
+/* Code chip inside a white card on a dark slide needs navy text */
+.dark .white-card .code-chip,
+.dark .answer .code-chip,
+.dark .decision .code-chip,
+.dark .run .code-chip,
+.dark .nb-sheet .code-chip {
+    background: var(--canvas);
+    color: var(--navy);
+    border-color: var(--edge);
+}
+
+.gold .code-chip {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+/* Semantic chips */
+.chip-picked {
+    display: inline-block;
+    padding: .08em .42em;
+    border-radius: .2rem;
+    background: var(--picked);
+    color: var(--navy);
+    font-weight: 800;
+    border: .08rem solid var(--navy);
+}
+
+.chip-redraw {
+    display: inline-block;
+    padding: .08em .42em;
+    border-radius: .2rem;
+    background: var(--redraw-tint);
+    color: var(--navy);
+    font-weight: 800;
+    border: .08rem solid var(--blue);
+}
+
+.dark .chip-redraw {
+    background: rgba(188, 208, 230, .18);
+    color: var(--white);
+    border-color: #bcd0e6;
+}
+
+.chip-danger {
+    display: inline-block;
+    padding: .1em .45em;
+    border-radius: .2rem;
+    background: var(--danger);
+    color: var(--white);
+    font-weight: 800;
+}
+
+/* Reveal controls */
+.slide .reveal {
+    justify-self: start;
+}
+
+.slide .answer {
+    padding: .62em .9em;
+    border-left: .34rem solid var(--good);
+}
+
+/* Station-board hinge panel */
+.flap-panel {
+    position: relative;
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+    background-image: linear-gradient(var(--hinge), var(--hinge)), linear-gradient(var(--hinge), var(--hinge));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+}
+
+.chart-frame {
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .32rem;
+    padding: clamp(.45rem, .9vw, .95rem);
+    box-shadow: var(--lift);
+}
+
+.chart-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Pipeline Deliver stage flap hinge */
+.pipeline [aria-current="step"] {
+    background-image: none;
+}
+
+/* ---- Slide 1: Title ---- */
+.slide.title-slide {
+    background-image: var(--board-glow), var(--flap-grid);
+    background-size: 100% 100%, 96px 56px;
+    background-repeat: no-repeat, repeat;
+}
+
+.title-slide .title-art {
+    width: 52%;
+    inset: 4% 1% 16% auto;
+    mix-blend-mode: lighten;
+    mask-image: none;
+}
+
+.title-slide .title-art img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1120 / 760;
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent),
+        linear-gradient(transparent, #000 14%, #000 84%, transparent);
+    mask-composite: intersect;
+}
+
+.title-slide .content {
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.slide.title-slide .content h1 {
+    max-width: 55%;
+    letter-spacing: -.048em;
+    line-height: 1.02;
+}
+
+.title-slide .content .lede {
+    max-width: 47%;
+    text-wrap: balance;
+}
+
+.title-slide .eyebrow { margin-top: auto; }
+.title-slide .pipeline { margin-top: auto; }
+.title-slide .pipeline li:not([aria-current]):not(.done) { background-color: var(--navy); }
+
+/* ---- Slide 2: Three lanes (Decide, Build, Serve both) ---- */
+.lanes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.9rem, 1.8vw, 1.9rem);
+    align-items: stretch;
+}
+
+.lane-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .85rem;
+    padding: clamp(.95rem, 1.55vw, 1.6rem);
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-top: .42rem solid var(--navy);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+}
+
+.lane-card.lane-build {
+    border-top-color: var(--blue);
+}
+
+.lane-card.lane-serve {
+    border-top-color: var(--compare);
+}
+
+.lane-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    padding-bottom: .5rem;
+    border-bottom: .09rem solid var(--hinge);
+}
+
+.lane-head strong {
+    font-size: clamp(1.3rem, 1.95vw, 2.05rem);
+    letter-spacing: -.02em;
+}
+
+.obj-tag {
+    padding: .16em .52em;
+    border-radius: .2rem;
+    background: var(--canvas);
+    color: var(--navy);
+    border: .08rem solid var(--edge);
+    font: 750 var(--tag)/1.2 var(--code);
+}
+
+.lane-card p {
+    font-size: var(--reading);
+    line-height: 1.34;
+}
+
+.meeting-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    padding-top: .5rem;
+    border-top: .08rem dashed var(--hinge);
+}
+
+.meeting-tag {
+    display: inline-block;
+    padding: .18em .62em;
+    border-radius: .2rem;
+    font: 750 var(--tag)/1.2 var(--code);
+    letter-spacing: .02em;
+}
+
+.meeting-tag.is-today {
+    background: var(--picked);
+    color: var(--navy);
+    border: .09rem solid var(--navy);
+}
+
+.meeting-tag.is-next {
+    background: var(--redraw-tint);
+    color: var(--navy);
+    border: .09rem solid var(--blue);
+}
+
+.dark .meeting-tag.is-next {
+    background: rgba(188, 208, 230, .2);
+    color: var(--white);
+    border-color: #bcd0e6;
+}
+
+/* ---- Slide 3: Story vs Dashboard CSS scenes ---- */
+.s03-scenes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.4vw, 2.6rem);
+    align-items: stretch;
+}
+
+.scene-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .85rem;
+    padding: clamp(.95rem, 1.55vw, 1.55rem);
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-top: .38rem solid var(--compare);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+}
+
+.scene-card.scene-dash {
+    border-top-color: var(--blue);
+}
+
+.scene-label {
+    font: 800 clamp(1.25rem, 1.85vw, 1.95rem)/1.15 var(--display);
+    color: var(--navy);
+}
+
+.scene-line {
+    font-size: var(--reading);
+    line-height: 1.32;
+    font-weight: 600;
+}
+
+.scene-stage {
+    display: grid;
+    align-items: center;
+    padding: clamp(.75rem, 1.3vw, 1.2rem);
+    background: var(--canvas);
+    border: .09rem solid var(--edge);
+    border-radius: .26rem;
+    min-height: 13.5rem;
+}
+
+/* Left: Story flow (You -> 1 chart -> 3 readers) */
+.story-flow {
+    display: grid;
+    grid-template-columns: auto 1.4rem minmax(0, 1fr) 1.6rem auto;
+    align-items: center;
+    gap: .55rem;
+}
+
+.actor-pill {
+    padding: .35rem .72rem;
+    border-radius: .24rem;
+    background: var(--navy);
+    color: var(--white);
+    font: 750 var(--tag)/1.2 var(--code);
+    text-align: center;
+}
+
+.flow-arrow {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--navy);
+}
+
+.mini-chart-card {
+    background: var(--white);
+    border: .1rem solid var(--navy);
+    border-radius: .24rem;
+    padding: .55rem .7rem;
+    display: grid;
+    gap: .35rem;
+}
+
+.mini-chart-card svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mini-chart-cap {
+    font: 750 clamp(.78rem, .96vw, .96rem)/1.2 var(--code);
+    color: var(--compare);
+    text-align: center;
+}
+
+.reader-col {
+    display: grid;
+    gap: .75rem;
+    justify-items: center;
+}
+
+.reader-dot {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font: 800 .92rem/1 var(--code);
+}
+
+/* Right: Dashboard flow (3 readers -> gold dropdown board -> 3 different charts) */
+.dash-flow {
+    display: grid;
+    grid-template-columns: auto 1.5rem minmax(0, 1fr) 1.5rem auto;
+    align-items: center;
+    gap: .5rem;
+}
+
+.dash-arrows {
+    display: grid;
+    gap: .75rem;
+    justify-items: center;
+    font-weight: 800;
+    font-size: 1.18rem;
+    color: var(--blue);
+}
+
+.dash-arrows.is-in {
+    color: var(--navy);
+}
+
+.mini-board {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: .28rem;
+    padding: .75rem .7rem;
+    display: grid;
+    gap: .55rem;
+    border: .1rem solid var(--navy);
+}
+
+.mini-dropdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .3rem .55rem;
+    border-radius: .2rem;
+    background: var(--picked);
+    color: var(--navy);
+    font: 800 clamp(.8rem, 1vw, 1rem)/1.2 var(--code);
+}
+
+.mini-board-slots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .35rem;
+}
+
+.mini-slot {
+    height: 1.8rem;
+    border-radius: .16rem;
+    background: rgba(188, 208, 230, .2);
+    border: .08rem solid rgba(188, 208, 230, .42);
+    background-image: linear-gradient(180deg, transparent calc(50% - .5px), rgba(0, 26, 54, .45) calc(50% - .5px), rgba(0, 26, 54, .45) calc(50% + .5px), transparent calc(50% + .5px));
+}
+
+.mini-results {
+    display: grid;
+    gap: .45rem;
+}
+
+.mini-spark {
+    background: var(--white);
+    border: .1rem solid var(--blue);
+    border-radius: .2rem;
+    padding: .25rem .4rem;
+    width: 4.8rem;
+}
+
+.mini-spark svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---- Slide 4: Three-row flap board (Three-situation test) ---- */
+.trial-board {
+    display: grid;
+    gap: clamp(.65rem, 1.2vw, 1.15rem);
+    background: #001024;
+    border: .14rem solid #4d80ba;
+    border-top: .34rem solid var(--picked);
+    border-radius: .38rem;
+    padding: clamp(.85rem, 1.5vw, 1.5rem);
+    box-shadow: var(--lift);
+}
+
+.trial-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr) auto;
+    gap: clamp(.8rem, 1.6vw, 1.6rem);
+    align-items: center;
+    padding: clamp(.75rem, 1.25vw, 1.2rem) clamp(.9rem, 1.5vw, 1.5rem);
+    background: #092444;
+    border: .09rem solid rgba(188, 208, 230, .28);
+    border-radius: .28rem;
+    background-image: linear-gradient(rgba(0, 16, 36, .48), rgba(0, 16, 36, .48)), linear-gradient(rgba(0, 16, 36, .48), rgba(0, 16, 36, .48));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+    animation: flapIn .42s ease-out both;
+}
+
+.trial-row:nth-child(2) { animation-delay: .12s; }
+.trial-row:nth-child(3) { animation-delay: .24s; }
+
+@keyframes flapIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trial-row { animation: none; }
+}
+
+.trial-test {
+    font-size: clamp(1.08rem, 1.55vw, 1.65rem);
+    line-height: 1.28;
+    color: var(--white);
+}
+
+.trial-test strong {
+    color: var(--picked);
+}
+
+.trial-evidence {
+    font-family: var(--code);
+    font-size: clamp(.92rem, 1.22vw, 1.28rem);
+    font-weight: 650;
+    color: #bcd0e6;
+    padding: .35rem .7rem;
+    border-left: .18rem solid #4d80ba;
+    background: rgba(0, 16, 36, .45);
+    border-radius: 0 .2rem .2rem 0;
+}
+
+.status-flap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .32rem;
+    min-width: 5.4rem;
+    padding: .42rem .75rem;
+    border-radius: .24rem;
+    background: var(--picked);
+    color: var(--navy);
+    font: 850 clamp(.95rem, 1.28vw, 1.34rem)/1.1 var(--code);
+    border: .1rem solid var(--navy);
+    background-image: none;
+}
+
+/* ---- Slide 5: Request tickets check ---- */
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.95rem, 2vw, 2rem);
+}
+
+.ticket-card {
+    background: var(--white);
+    color: var(--navy);
+    border: .14rem solid var(--navy);
+    border-top: .4rem solid var(--navy);
+    border-radius: .32rem;
+    padding: clamp(.9rem, 1.45vw, 1.45rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .8rem;
+}
+
+.ticket-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: .45rem;
+    border-bottom: .09rem dashed var(--hinge);
+}
+
+.ticket-badge {
+    padding: .18em .6em;
+    border-radius: .2rem;
+    background: var(--navy);
+    color: var(--white);
+    font: 800 var(--tag)/1.2 var(--code);
+}
+
+.ticket-verdict {
+    display: none;
+    padding: .18em .6em;
+    border-radius: .2rem;
+    font: 800 var(--tag)/1.2 var(--code);
+}
+
+.slide-05:has(.answer.show) .ticket-a .ticket-verdict {
+    display: inline-block;
+    background: var(--compare-tint);
+    color: var(--navy);
+    border: .09rem solid var(--compare);
+}
+
+.slide-05:has(.answer.show) .ticket-b .ticket-verdict {
+    display: inline-block;
+    background: var(--good);
+    color: var(--white);
+}
+
+.ticket-quote {
+    font-size: clamp(1.06rem, 1.48vw, 1.56rem);
+    line-height: 1.32;
+    font-weight: 650;
+}
+
+.check-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.check-box {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .42rem .55rem;
+    border: .1rem solid var(--navy);
+    border-radius: .22rem;
+    background: var(--canvas);
+    font: 700 clamp(.86rem, 1.08vw, 1.12rem)/1.2 var(--code);
+}
+
+.box-slot {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+    border: .11rem solid var(--navy);
+    border-radius: .16rem;
+    background: var(--white);
+    font-weight: 900;
+    color: var(--navy);
+}
+
+.box-slot .mark-revealed { display: none; }
+
+.slide-05:has(.answer.show) .ticket-b .box-yes .box-slot {
+    background: var(--good);
+    border-color: var(--good);
+    color: var(--white);
+}
+
+.slide-05:has(.answer.show) .ticket-b .box-maybe .box-slot {
+    background: var(--picked);
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.slide-05:has(.answer.show) .box-slot .mark-revealed {
+    display: inline;
+}
+
+/* ---- Slide 6: Run card ---- */
+.s06-run > .code {
+    font-size: clamp(.98rem, 1.38vw, 1.52rem);
+    line-height: 1.48;
+}
+
+.s06-run > .output {
+    font-size: clamp(1.12rem, 1.65vw, 1.86rem);
+}
+
+.s06-meaning {
+    font-size: clamp(1.38rem, 2.2vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--navy);
+    letter-spacing: -.02em;
+}
+
+/* ---- Slide 7: Decision card + crossed-out flap ---- */
+.s07-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr);
+    gap: clamp(1rem, 2.4vw, 2.6rem);
+    align-items: center;
+}
+
+.orphan-flap {
+    position: relative;
+    background: #142b47;
+    color: #d6e4f2;
+    border: .14rem dashed #8da6c2;
+    border-radius: .34rem;
+    padding: clamp(1rem, 1.6vw, 1.6rem);
+    display: grid;
+    gap: .65rem;
+    transform: rotate(1.6deg);
+    background-image: linear-gradient(rgba(0, 16, 36, .6), rgba(0, 16, 36, .6)), linear-gradient(rgba(0, 16, 36, .6), rgba(0, 16, 36, .6));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+}
+
+.orphan-tag {
+    justify-self: start;
+    padding: .16em .58em;
+    border-radius: .2rem;
+    background: #001024;
+    color: #bcd0e6;
+    border: .09rem solid #8da6c2;
+    font: 750 var(--tag)/1.2 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.orphan-metric {
+    font-size: clamp(1.2rem, 1.75vw, 1.9rem);
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: line-through;
+    text-decoration-color: #ff9c8a;
+    text-decoration-thickness: .14em;
+    font-variant-numeric: tabular-nums;
+}
+
+.orphan-note {
+    font-size: clamp(1rem, 1.35vw, 1.42rem);
+    color: #e3ecf5;
+    line-height: 1.3;
+}
+
+/* ---- Slide 8: 24-month trend line ---- */
+.s08-claim {
+    font-size: clamp(1.12rem, 1.62vw, 1.75rem);
+    font-weight: 750;
+    color: var(--navy);
+}
+
+.s08-chart svg {
+    max-height: 46vh;
+}
+
+.s08-code {
+    max-width: none;
+    font-size: clamp(.94rem, 1.28vw, 1.42rem);
+    padding: .68rem 1.05rem;
+    line-height: 1.38;
+}
+
+/* ---- Slide 9: Check Dec vs Nov ---- */
+.s09-chart svg {
+    max-height: 39vh;
+}
+
+.s09-check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+}
+
+.s09-check .reveal { margin-top: 0; }
+
+.s09-chart .bars-2024,
+.s09-chart .yoy-bracket {
+    display: none;
+}
+
+.slide-09:has(.answer.show) .s09-chart .bars-2024,
+.slide-09:has(.answer.show) .s09-chart .yoy-bracket {
+    display: inline;
+}
+
+/* ---- Slide 10: Tree (+8% splits into three questions) ---- */
+.tree-root {
+    align-self: center;
+    justify-self: center;
+    padding: .5rem 1.8rem;
+    border-radius: .3rem;
+    background: var(--picked);
+    color: var(--navy);
+    border: .14rem solid var(--navy);
+    font: 900 clamp(2rem, 3.6vw, 3.8rem)/1 var(--code);
+    font-variant-numeric: tabular-nums;
+    background-image: linear-gradient(rgba(0, 26, 54, .22), rgba(0, 26, 54, .22)), linear-gradient(rgba(0, 26, 54, .22), rgba(0, 26, 54, .22));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+}
+
+.tree-stems {
+    display: block;
+    width: 100%;
+    height: 2.2rem;
+}
+
+.tree-branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.85rem, 1.6vw, 1.6rem);
+}
+
+.branch-card {
+    background: #092444;
+    color: var(--white);
+    border: .12rem solid #4d80ba;
+    border-top: .34rem solid #bcd0e6;
+    border-radius: .3rem;
+    padding: clamp(.8rem, 1.3vw, 1.3rem);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: .65rem;
+}
+
+.branch-card.is-west { border-top-color: var(--picked); }
+.branch-card.is-elec { border-top-color: #ff9c8a; }
+.branch-card.is-online { border-top-color: #bcd0e6; }
+
+.branch-q {
+    font-size: clamp(1.06rem, 1.48vw, 1.56rem);
+    font-weight: 800;
+    line-height: 1.24;
+    color: var(--white);
+}
+
+.branch-ev {
+    font-family: var(--code);
+    font-size: clamp(.94rem, 1.22vw, 1.28rem);
+    font-weight: 750;
+    padding: .35rem .58rem;
+    border-radius: .2rem;
+    line-height: 1.3;
+}
+
+.is-west .branch-ev {
+    background: var(--picked);
+    color: var(--navy);
+}
+
+.is-elec .branch-ev {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.is-online .branch-ev {
+    background: rgba(188, 208, 230, .2);
+    color: var(--white);
+    border: .08rem solid #bcd0e6;
+}
+
+.panel-wireframe {
+    height: 2.8rem;
+    border: .1rem dashed rgba(188, 208, 230, .55);
+    border-radius: .22rem;
+    display: grid;
+    place-items: center;
+    font: 700 clamp(.78rem, .96vw, .96rem)/1.2 var(--code);
+    color: #bcd0e6;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.s10-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .75rem 1.5rem;
+}
+
+.helper-chip {
+    padding: .28rem .72rem;
+    border-radius: .22rem;
+    background: rgba(188, 208, 230, .15);
+    border: .09rem solid rgba(188, 208, 230, .4);
+    color: var(--white);
+    font-size: clamp(.94rem, 1.22vw, 1.28rem);
+    font-weight: 650;
+}
+
+/* ---- Slide 11: Paired region bars ---- */
+.s11-chart svg {
+    max-height: 47vh;
+}
+
+/* ---- Slide 12: Two-part machine (Layout vs Callback with gap) ---- */
+.machine-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(3.2rem, .34fr) minmax(0, .92fr);
+    gap: clamp(.65rem, 1.3vw, 1.3rem);
+    align-items: center;
+}
+
+.machine-box {
+    background: #092444;
+    color: var(--white);
+    border: .14rem solid #bcd0e6;
+    border-radius: .36rem;
+    padding: clamp(.95rem, 1.5vw, 1.55rem);
+    display: grid;
+    gap: .8rem;
+}
+
+.machine-box.is-callback {
+    border-style: dashed;
+    border-color: rgba(188, 208, 230, .6);
+    background: rgba(9, 36, 68, .55);
+}
+
+.machine-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+}
+
+.machine-head strong {
+    font-size: clamp(1.2rem, 1.75vw, 1.85rem);
+}
+
+.machine-desc {
+    font-size: clamp(1rem, 1.38vw, 1.45rem);
+    line-height: 1.32;
+    color: #e3ecf5;
+}
+
+.page-sketch {
+    background: var(--white);
+    color: var(--navy);
+    border-radius: .26rem;
+    padding: .75rem;
+    display: grid;
+    gap: .5rem;
+    border: .1rem solid var(--navy);
+}
+
+.sketch-titlebar {
+    height: 1.35rem;
+    border-radius: .16rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0 .55rem;
+    display: flex;
+    align-items: center;
+    font: 700 .8rem/1 var(--code);
+}
+
+.sketch-drop {
+    padding: .35rem .6rem;
+    border-radius: .18rem;
+    background: var(--picked);
+    color: var(--navy);
+    border: .09rem solid var(--navy);
+    font: 800 .88rem/1.2 var(--code);
+    display: flex;
+    justify-content: space-between;
+}
+
+.sketch-panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .5rem;
+}
+
+.sketch-frame {
+    height: 3.4rem;
+    border: .1rem solid var(--blue);
+    border-radius: .2rem;
+    background: var(--canvas);
+    display: grid;
+    place-items: center;
+    font: 700 .82rem/1.2 var(--code);
+    color: var(--navy);
+}
+
+.fn-sketch {
+    border: .12rem dashed #bcd0e6;
+    border-radius: .26rem;
+    padding: 1rem .85rem;
+    display: grid;
+    gap: .45rem;
+    font-family: var(--code);
+    font-size: clamp(.9rem, 1.15vw, 1.18rem);
+    color: #bcd0e6;
+}
+
+.wire-gap {
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+}
+
+.wire-gap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gap-caption {
+    font: 800 clamp(.78rem, .98vw, .98rem)/1.2 var(--code);
+    color: var(--picked);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: center;
+}
+
+/* ---- Slide 13: Layout code beside browser mockup ---- */
+.s13-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+    gap: clamp(.9rem, 1.8vw, 1.9rem);
+    align-items: stretch;
+}
+
+.code-panel {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: .45rem;
+}
+
+.code-caption {
+    font: 750 var(--tag)/1.2 var(--code);
+    color: var(--compare);
+}
+
+.s13-code {
+    margin: 0;
+    max-width: none;
+    font-size: clamp(.86rem, 1.14vw, 1.26rem);
+    line-height: 1.56;
+    padding: .85rem 1.05rem;
+}
+
+.browser-mock {
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .34rem;
+    box-shadow: var(--lift);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+}
+
+.browser-chrome {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .75rem;
+    background: var(--navy);
+    color: var(--white);
+    font: 700 clamp(.78rem, .95vw, .96rem)/1.2 var(--code);
+}
+
+.chrome-dot {
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: #4d80ba;
+}
+
+.browser-body {
+    padding: .75rem .9rem;
+    display: grid;
+    gap: .55rem;
+    align-content: start;
+}
+
+.mock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+.mock-h2 {
+    font-size: clamp(1.05rem, 1.38vw, 1.45rem);
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.mock-drop {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .32rem .65rem;
+    border-radius: .2rem;
+    background: var(--picked);
+    color: var(--navy);
+    border: .1rem solid var(--navy);
+    font: 800 clamp(.86rem, 1.08vw, 1.12rem)/1.2 var(--code);
+}
+
+.id-tag {
+    flex: none;
+    padding: .14em .48em;
+    border-radius: .18rem;
+    background: var(--navy);
+    color: var(--picked);
+    font: 750 clamp(.76rem, .95vw, .98rem)/1.2 var(--code);
+}
+
+.mock-chart-box {
+    border: .1rem solid var(--edge);
+    border-left: .28rem solid var(--blue);
+    border-radius: .22rem;
+    padding: .42rem .58rem;
+    background: var(--canvas);
+    display: grid;
+    gap: .28rem;
+}
+
+.mock-chart-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s13-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.4rem;
+    align-items: center;
+    font-size: clamp(.98rem, 1.32vw, 1.4rem);
+    font-weight: 650;
+}
+
+/* ---- Slide 14: Layout cell check ---- */
+.s14-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(.95rem, 2vw, 2rem);
+    align-items: stretch;
+}
+
+.nb-cell-card {
+    background: var(--white);
+    color: var(--navy);
+    border: .14rem solid var(--navy);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.nb-in-row {
+    display: grid;
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    background: var(--navy);
+    color: var(--white);
+    padding: .75rem .95rem;
+    gap: .65rem;
+    align-items: baseline;
+    font-family: var(--code);
+    font-size: clamp(.92rem, 1.24vw, 1.3rem);
+}
+
+.nb-count {
+    color: var(--picked);
+    font-weight: 800;
+}
+
+.s14-after,
+.slide-14:has(.answer.show) .s14-before { display: none; }
+
+.slide-14:has(.answer.show) .s14-after { display: inline; }
+
+.keep { white-space: nowrap; }
+
+.nb-out-empty {
+    padding: 1.1rem 1rem;
+    display: grid;
+    place-items: center;
+    min-height: 5.5rem;
+    color: var(--compare);
+    font: 700 var(--tag)/1.3 var(--code);
+    border-top: .08rem solid var(--edge);
+}
+
+.choices-list {
+    display: grid;
+    gap: .55rem;
+}
+
+.choices-list li {
+    display: flex;
+    align-items: baseline;
+    gap: .65rem;
+    padding: .58rem .85rem;
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .26rem;
+    font-size: clamp(1rem, 1.38vw, 1.46rem);
+    font-weight: 650;
+}
+
+.choice-letter {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    border-radius: .2rem;
+    background: var(--navy);
+    color: var(--white);
+    font: 800 .95rem/1 var(--code);
+}
+
+.slide-14:has(.answer.show) .choices-list li.is-correct {
+    background: var(--status-success-tint);
+    border-color: var(--good);
+    border-width: .18rem;
+}
+
+.slide-14:has(.answer.show) .choices-list li.is-correct .choice-letter {
+    background: var(--good);
+}
+
+.plan-vs-board {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding: .65rem;
+    background: var(--canvas);
+    border-top: .09rem solid var(--edge);
+}
+
+.slide-14:has(.answer.show) .plan-vs-board {
+    display: grid;
+}
+
+.plan-chip, .off-board-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .48rem .65rem;
+    border-radius: .22rem;
+    font: 750 var(--tag)/1.2 var(--code);
+}
+
+.plan-chip {
+    background: var(--white);
+    color: var(--navy);
+    border: .1rem solid var(--navy);
+}
+
+.off-board-chip {
+    background: var(--navy);
+    color: #bcd0e6;
+    border: .1rem solid var(--navy);
+}
+
+/* ---- Slides 15 & 23: Try It notebook page ---- */
+.nb-sheet {
+    background: var(--white);
+    color: var(--navy);
+    border: .14rem solid var(--navy);
+    border-top: .42rem solid var(--picked);
+    border-radius: .34rem;
+    box-shadow: var(--lift);
+    padding: clamp(.9rem, 1.5vw, 1.5rem);
+    display: grid;
+    gap: .85rem;
+}
+
+.nb-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.8rem, 1.4vw, 1.4rem);
+}
+
+.nb-step {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: .55rem;
+    padding: clamp(.8rem, 1.25vw, 1.25rem);
+    border: .1rem solid var(--edge);
+    border-left: .3rem solid var(--navy);
+    border-radius: .24rem;
+    background: var(--canvas);
+}
+
+.nb-step.is-gold {
+    border-left-color: var(--picked-border);
+    background: #fff8e6;
+    box-shadow: inset 0 0 0 .12rem var(--picked);
+}
+
+.nb-step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+.nb-step-head strong {
+    font-size: clamp(1.12rem, 1.55vw, 1.62rem);
+}
+
+.min-pill {
+    padding: .16em .52em;
+    border-radius: .2rem;
+    background: var(--navy);
+    color: var(--picked);
+    font: 800 var(--tag)/1.2 var(--code);
+}
+
+.timer-bar {
+    height: .38rem;
+    border-radius: .2rem;
+    background: rgba(0, 26, 54, .14);
+    overflow: hidden;
+}
+
+.timer-bar > i {
+    display: block;
+    height: 100%;
+    width: var(--t, 20%);
+    background: var(--blue);
+}
+
+.nb-step.is-gold .timer-bar > i {
+    background: var(--navy);
+}
+
+.nb-step p {
+    font-size: clamp(.98rem, 1.32vw, 1.38rem);
+    line-height: 1.34;
+}
+
+.nb-bonus {
+    padding: .68rem .95rem;
+    border-radius: .24rem;
+    background: var(--navy);
+    color: var(--white);
+    border-left: .34rem solid var(--picked);
+    font-size: clamp(.98rem, 1.3vw, 1.36rem);
+    line-height: 1.32;
+}
+
+.nb-bonus strong { color: var(--picked); }
+.nb-bonus .code-chip { background: rgba(255, 255, 255, .14); color: var(--white); border-color: rgba(188, 208, 230, .4); }
+
+/* ---- Slide 16: Retrieval flap tiles ---- */
+.recall-flaps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.85rem, 1.6vw, 1.6rem);
+}
+
+.recall-tile {
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+}
+
+.recall-q {
+    padding: clamp(.85rem, 1.35vw, 1.35rem);
+    font-size: clamp(1.04rem, 1.4vw, 1.48rem);
+    font-weight: 700;
+    line-height: 1.3;
+    border-bottom: .12rem solid var(--navy);
+}
+
+.recall-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    margin-right: .45rem;
+    border-radius: .2rem;
+    background: var(--navy);
+    color: var(--picked);
+    font: 800 .95rem/1 var(--code);
+}
+
+.recall-a {
+    padding: .75rem clamp(.85rem, 1.35vw, 1.35rem);
+    background: #001a36;
+    color: #bcd0e6;
+    font: 700 clamp(.94rem, 1.24vw, 1.3rem)/1.3 var(--code);
+    min-height: 4.6rem;
+    display: grid;
+    align-items: center;
+}
+
+.recall-a .face-down { opacity: .88; }
+.recall-a .face-up { display: none; }
+
+.slide-16:has(.answer.show) .recall-a {
+    background: var(--picked);
+    color: var(--navy);
+}
+
+.slide-16:has(.answer.show) .recall-a .face-down { display: none; }
+.slide-16:has(.answer.show) .recall-a .face-up { display: block; }
+
+/* Keep screen-reader text in .answer on slide 16 without visual duplication */
+.slide-16 .answer.show {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* ---- Slide 17: Signature 5-stop callback rail ---- */
+.rail-wrap {
+    background: #001024;
+    border: .12rem solid #4d80ba;
+    border-radius: .36rem;
+    padding: clamp(.65rem, 1.1vw, 1.15rem);
+    box-shadow: var(--lift);
+}
+
+.rail-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 54vh;
+}
+
+/* ---- Slide 18: Decorator anatomy ---- */
+.dec-code {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.02rem, 1.46vw, 1.62rem);
+    line-height: 1.65;
+    padding: clamp(.95rem, 1.5vw, 1.55rem);
+}
+
+.hl-output {
+    display: inline-block;
+    padding: .04em .32em;
+    border-radius: .2rem;
+    background: #1d5ea3;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.hl-input {
+    display: inline-block;
+    padding: .04em .32em;
+    border-radius: .2rem;
+    background: #ffd573;
+    color: #001a36;
+    font-weight: 800;
+}
+
+.hl-param {
+    border-bottom: .18em solid #ffd573;
+    padding-bottom: .04em;
+    color: #ffd573;
+    font-weight: 800;
+}
+
+.dec-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 1.4vw, 1.4rem);
+}
+
+.dec-item {
+    background: var(--white);
+    color: var(--navy);
+    border: .1rem solid var(--navy);
+    border-left: .34rem solid var(--navy);
+    border-radius: .26rem;
+    padding: .75rem .95rem;
+    box-shadow: var(--lift);
+    display: grid;
+    justify-items: start;
+    gap: .4rem;
+    font-size: clamp(.98rem, 1.32vw, 1.38rem);
+    line-height: 1.3;
+}
+
+.dec-item.is-in { border-left-color: var(--picked-border); background: #fff9e8; }
+.dec-item.is-out { border-left-color: var(--blue); background: var(--redraw-tint); }
+
+.dec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem 1.2rem;
+}
+
+/* ---- Slide 19: if/else ladder beside code ---- */
+.s19-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: clamp(.9rem, 1.8vw, 1.9rem);
+    align-items: stretch;
+}
+
+.s19-code {
+    margin: 0;
+    max-width: none;
+    font-size: clamp(.86rem, 1.12vw, 1.24rem);
+    line-height: 1.5;
+    padding: .85rem 1rem;
+}
+
+.s19-mini-run {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    padding: .62rem .95rem;
+    background: #001024;
+    border: .1rem solid #4d80ba;
+    border-left: .3rem solid var(--picked);
+    border-radius: .26rem;
+    font-family: var(--code);
+    font-size: clamp(.88rem, 1.14vw, 1.22rem);
+    color: var(--white);
+}
+
+.s19-mini-out {
+    padding: .16em .55em;
+    border-radius: .2rem;
+    background: var(--picked);
+    color: var(--navy);
+    font-weight: 850;
+}
+
+.ladder-frame {
+    background: #092444;
+    border: .12rem solid #4d80ba;
+    border-radius: .32rem;
+    padding: .75rem;
+    display: grid;
+    align-items: center;
+}
+
+.ladder-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---- Slide 20: Callback figure check ---- */
+.s20-run > .code {
+    font-size: clamp(.95rem, 1.32vw, 1.44rem);
+    line-height: 1.48;
+}
+
+.s20-flaps {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+}
+
+.slide-20:has(.answer.show) .s20-flaps {
+    display: grid;
+}
+
+.total-flap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .75rem 1.05rem;
+    border-radius: .28rem;
+    border: .12rem solid var(--navy);
+    font-variant-numeric: tabular-nums;
+    background-image: linear-gradient(rgba(0, 26, 54, .2), rgba(0, 26, 54, .2)), linear-gradient(rgba(0, 26, 54, .2), rgba(0, 26, 54, .2));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+}
+
+.total-flap.is-west {
+    background-color: var(--white);
+    border-left: .4rem solid var(--navy);
+    color: var(--navy);
+}
+
+.total-flap.is-midwest {
+    background-color: var(--compare-tint);
+    border-left: .4rem solid var(--compare);
+    color: var(--navy);
+}
+
+.total-flap strong {
+    font: 850 clamp(1.2rem, 1.7vw, 1.8rem)/1.1 var(--code);
+}
+
+.s20-check-line {
+    display: none;
+    font: 750 var(--tag)/1.25 var(--code);
+    color: var(--navy);
+}
+
+.slide-20:has(.answer.show) .s20-check-line {
+    display: block;
+}
+
+/* ---- Slide 21: Linked views check ---- */
+.s21-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(.95rem, 2vw, 2rem);
+    align-items: center;
+}
+
+.s21-diagram {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .32rem;
+    padding: .75rem;
+    box-shadow: var(--lift);
+}
+
+.s21-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.s21-diagram .reveal-only { display: none; }
+.s21-diagram .pre-only { display: inline; }
+
+.slide-21:has(.answer.show) .s21-diagram .reveal-only { display: inline; }
+.slide-21:has(.answer.show) .s21-diagram .pre-only { display: none; }
+
+/* ---- Slide 22: Server switch (three windows) ---- */
+.s22-code {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(.92rem, 1.24vw, 1.36rem);
+    line-height: 1.45;
+    padding: .75rem 1.05rem;
+}
+
+.win-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.8rem, 1.5vw, 1.5rem);
+    align-items: stretch;
+}
+
+.win-card {
+    background: var(--white);
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-radius: .32rem;
+    box-shadow: var(--lift);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+}
+
+.win-card.is-term {
+    border-color: var(--danger);
+}
+
+.win-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .42rem .75rem;
+    background: var(--navy);
+    color: var(--white);
+    font: 750 clamp(.78rem, .96vw, .98rem)/1.2 var(--code);
+}
+
+.win-card.is-term .win-bar {
+    background: #1a1f29;
+}
+
+.win-body {
+    padding: .75rem;
+    background: var(--canvas);
+    display: grid;
+    gap: .5rem;
+    align-content: start;
+}
+
+.win-card.is-term .win-body {
+    background: #0c131d;
+    color: #e3ecf5;
+    font-family: var(--code);
+    font-size: clamp(.82rem, 1vw, 1rem);
+}
+
+.win-cell-line {
+    padding: .35rem .55rem;
+    border-radius: .18rem;
+    background: var(--white);
+    border-left: .24rem solid var(--blue);
+    font: 700 clamp(.8rem, .96vw, .98rem)/1.25 var(--code);
+    color: var(--navy);
+}
+
+.win-empty {
+    padding: .85rem .5rem;
+    text-align: center;
+    font: 700 clamp(.8rem, .95vw, .96rem)/1.2 var(--code);
+    color: var(--compare);
+    border: .08rem dashed var(--compare);
+    border-radius: .2rem;
+}
+
+.mini-live-dash {
+    background: var(--white);
+    border: .09rem solid var(--blue);
+    border-radius: .22rem;
+    padding: .45rem .55rem;
+    display: grid;
+    gap: .35rem;
+}
+
+.mini-live-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 800 .78rem/1 var(--code);
+}
+
+.mini-live-pill {
+    padding: .15rem .42rem;
+    border-radius: .15rem;
+    background: var(--picked);
+    color: var(--navy);
+}
+
+.term-status {
+    justify-self: start;
+    padding: .22rem .6rem;
+    border-radius: .2rem;
+    background: var(--danger);
+    color: var(--white);
+    font: 800 clamp(.8rem, 1vw, 1rem)/1.2 var(--code);
+}
+
+.win-desc {
+    padding: .7rem .85rem;
+    font-size: clamp(.94rem, 1.2vw, 1.24rem);
+    line-height: 1.3;
+    background: var(--white);
+    color: var(--navy);
+    border-top: .08rem solid var(--edge);
+}
+
+/* ---- Slide 24: Report code + table beside printed timetable ---- */
+.s24-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, .66fr);
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: center;
+}
+
+.s24-code {
+    margin: 0;
+    max-width: none;
+    font-size: clamp(.86rem, 1.12vw, 1.24rem);
+    line-height: 1.48;
+    padding: .78rem 1rem;
+}
+
+.s24-table th, .s24-table td {
+    white-space: nowrap;
+}
+
+.s24-art img {
+    max-height: 54vh;
+}
+
+/* ---- Slide 25: Grouped category bars (dark slide) ---- */
+.s25-chart svg {
+    max-height: 49vh;
+}
+
+/* ---- Slide 26: Three readers -> board or sheet <- one database ---- */
+.s26-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+}
+
+.s26-svg-box {
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .34rem;
+    padding: .65rem;
+    box-shadow: var(--lift);
+}
+
+.s26-svg-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 44vh;
+}
+
+.s26-svg-box .wire-revealed {
+    display: none;
+}
+
+.slide-26:has(.answer.show) .s26-svg-box .wire-revealed {
+    display: inline;
+}
+
+/* ---- Slide 27: Laptop vs Deployed beside board-after-hours ---- */
+.s27-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: center;
+}
+
+.deploy-rows {
+    display: grid;
+    gap: .85rem;
+}
+
+.deploy-row {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: .85rem;
+    align-items: center;
+    padding: clamp(.85rem, 1.3vw, 1.3rem);
+    border-radius: .3rem;
+    background: #092444;
+    border: .12rem solid #4d80ba;
+    color: var(--white);
+}
+
+.deploy-row.is-host {
+    border-color: var(--picked);
+}
+
+.deploy-icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: .26rem;
+    background: #001024;
+    border: .09rem solid rgba(188, 208, 230, .4);
+}
+
+.deploy-row p {
+    font-size: clamp(1rem, 1.38vw, 1.45rem);
+    line-height: 1.32;
+}
+
+.deploy-row strong {
+    color: var(--picked);
+}
+
+.s27-art img {
+    max-height: 50vh;
+}
+
+/* ---- Slide 28: Closing lab handoff + torn exit ticket ---- */
+.s28-answer {
+    font-size: clamp(1.06rem, 1.48vw, 1.56rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--navy);
+}
+
+.s28-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr);
+    gap: clamp(.95rem, 2vw, 2rem);
+    align-items: stretch;
+}
+
+.lab-board {
+    background: #001a36;
+    color: var(--white);
+    border: .14rem solid var(--navy);
+    border-top: .34rem solid var(--picked);
+    border-radius: .34rem;
+    padding: clamp(.8rem, 1.3vw, 1.3rem);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .6rem;
+}
+
+.lab-board-title {
+    font-size: clamp(1.06rem, 1.42vw, 1.48rem);
+    font-weight: 800;
+    color: var(--picked);
+}
+
+.lab-rows {
+    display: grid;
+    gap: .5rem;
+}
+
+.lab-rows li {
+    padding: .58rem .82rem;
+    border-radius: .24rem;
+    background: #092444;
+    border-left: .28rem solid var(--picked);
+    font-size: clamp(.95rem, 1.24vw, 1.3rem);
+    line-height: 1.3;
+    background-image: linear-gradient(rgba(0, 16, 36, .45), rgba(0, 16, 36, .45)), linear-gradient(rgba(0, 16, 36, .45), rgba(0, 16, 36, .45));
+    background-position: left center, right center;
+    background-size: .5rem .12rem;
+    background-repeat: no-repeat;
+}
+
+.lab-rows em {
+    color: #bcd0e6;
+    font-style: italic;
+}
+
+.exit-ticket {
+    background: #fff9e8;
+    color: var(--navy);
+    border: .12rem solid var(--navy);
+    border-right: .22rem dashed var(--navy);
+    border-radius: .28rem;
+    padding: clamp(.85rem, 1.3vw, 1.3rem);
+    box-shadow: var(--lift);
+    display: grid;
+    align-content: space-between;
+    gap: .7rem;
+}
+
+.exit-tag {
+    justify-self: start;
+    padding: .16em .56em;
+    border-radius: .18rem;
+    background: var(--navy);
+    color: var(--picked);
+    font: 800 var(--tag)/1.2 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.exit-ticket p {
+    font-size: clamp(.98rem, 1.28vw, 1.34rem);
+    line-height: 1.34;
+    font-weight: 650;
+}
+
+.submit-guard {
+    padding: .5rem .72rem;
+    border-radius: .22rem;
+    background: var(--white);
+    border: .1rem solid var(--navy);
+    font-size: clamp(.9rem, 1.12vw, 1.18rem);
+    font-weight: 700;
+}
+
+.slide-28 .pipeline {
+    margin-top: .25rem;
+}
+
+/* ---- Compact laptop height (1280x720) ---- */
+@media (min-width: 761px) and (max-height: 850px) {
+    .slide {
+        --space: clamp(.48rem, .88vw, .92rem);
+        --tight: clamp(.34rem, .62vw, .68rem);
+        padding-block: 3rem 4.1rem;
+    }
+    .slide h2 { font-size: clamp(1.9rem, 3.35vw, 3.3rem); }
+    .slide.title-slide .content h1 { font-size: clamp(2.4rem, 4.15vw, 4.3rem); max-width: 55%; }
+    .slide .lede { font-size: clamp(1.04rem, 1.5vw, 1.46rem); }
+    .slide p, .slide li { font-size: clamp(.92rem, 1.24vw, 1.24rem); }
+    .slide .answer { padding: .44em .72em; font-size: clamp(.9rem, 1.18vw, 1.18rem); }
+    .slide .reveal { min-height: 2.3rem; padding: .32rem .72rem; font-size: clamp(.9rem, 1.12vw, 1.14rem); }
+    .field-note { font-size: clamp(.95rem, 1.28vw, 1.32rem); }
+    .scene-stage { min-height: 10.5rem; }
+    .trial-row { padding: .55rem .95rem; }
+    .s06-run > .code { font-size: clamp(.86rem, 1.14vw, 1.2rem); }
+    .s06-run > .output { font-size: clamp(.98rem, 1.35vw, 1.42rem); }
+    .s06-meaning { font-size: clamp(1.2rem, 1.85vw, 1.95rem); }
+    .s08-chart svg { max-height: 43vh; }
+    .s08-code { font-size: clamp(.84rem, 1.08vw, 1.14rem); padding: .52rem .85rem; }
+    .s09-chart svg { max-height: 36vh; }
+    .tree-root { font-size: clamp(1.65rem, 2.8vw, 2.9rem); padding: .36rem 1.2rem; }
+    .tree-stems { height: 1.55rem; }
+    .panel-wireframe { height: 2.1rem; }
+    .s11-chart svg { max-height: 44vh; }
+    .s13-code { font-size: clamp(.78rem, 1vw, 1.06rem); line-height: 1.44; padding: .65rem .85rem; }
+    .dec-code { font-size: clamp(.88rem, 1.2vw, 1.26rem); padding: .72rem 1rem; }
+    .s19-code { font-size: clamp(.78rem, .98vw, 1.05rem); line-height: 1.42; padding: .65rem .85rem; }
+    .s20-run > .code { font-size: clamp(.84rem, 1.1vw, 1.16rem); }
+    .s22-code { font-size: clamp(.82rem, 1.05vw, 1.12rem); padding: .58rem .85rem; }
+    .s24-code { font-size: clamp(.78rem, .98vw, 1.04rem); padding: .58rem .82rem; }
+    .s24-art img { max-height: 46vh; }
+    .s25-chart svg { max-height: 43vh; }
+    .s26-svg-box svg { max-height: 37vh; }
+    .s27-art img { max-height: 44vh; }
+    .rail-wrap svg { max-height: 47vh; }
+    .lab-rows li { padding: .42rem .68rem; font-size: clamp(.88rem, 1.1vw, 1.12rem); }
+}
+
+/* ---- Phone viewport (<= 760px) ---- */
+@media (max-width: 760px) {
+    /* Fix 1: Buttons and progress bar never sit on top of text on a long slide */
+    body { position: relative; }
+    .nav, .progress { position: absolute; }
+    .slide {
+        padding-bottom: 5.5rem;
+        background-size: 100% 100%, 48vw auto;
+    }
+    .slide.dark {
+        background-size: 100% 100%, 48vw auto, 96px 56px;
+    }
+    .brand { left: 1.25rem; }
+    .slide .content { gap: 1.05rem; }
+
+    /* Fix 2: Cover art gets its own full-width row below subtitle, pipeline after it */
+    .slide.title-slide.active {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 1.1rem;
+    }
+    .title-slide .content { display: contents; }
+    .slide.title-slide .content h1,
+    .title-slide .eyebrow,
+    .title-slide .content .lede,
+    .title-slide .pipeline {
+        max-width: none;
+        margin: 0;
+    }
+    .title-slide .title-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        opacity: 1;
+        mask-image: none;
+        mix-blend-mode: normal;
+        order: 3;
+    }
+    .title-slide .title-art img {
+        mask-image: none;
+        width: 100%;
+        height: auto;
+        border-radius: .35rem;
+    }
+    .title-slide .pipeline { order: 4; }
+
+    /* Stack multi-column layouts cleanly */
+    .lanes-grid,
+    .s03-scenes,
+    .ticket-grid,
+    .s07-grid,
+    .tree-branches,
+    .machine-grid,
+    .s13-split,
+    .s14-stage,
+    .nb-steps,
+    .recall-flaps,
+    .dec-legend,
+    .s19-grid,
+    .s20-flaps,
+    .s21-grid,
+    .win-grid,
+    .s24-split,
+    .s27-split,
+    .s28-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .trial-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .6rem;
+    }
+    .status-flap { justify-self: start; }
+
+    .check-boxes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Fix 3: Arrows turning downward stay centered */
+    .story-flow, .dash-flow {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+    .flow-arrow, .dash-arrows {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+    .reader-col, .mini-results {
+        grid-auto-flow: column;
+        gap: .6rem;
+    }
+    .tree-stems { display: none; }
+    .wire-gap {
+        justify-self: center;
+        max-width: 9rem;
+    }
+
+    /* Fix 4: Keep table cells and chart labels intact without mid-word breaks */
+    .s24-table-wrap {
+        overflow-x: auto;
+    }
+    .s24-table th, .s24-table td {
+        padding: .5rem .55rem;
+        white-space: nowrap;
+    }
+    .s08-chart svg, .s09-chart svg, .s11-chart svg,
+    .rail-wrap svg, .s25-chart svg, .s26-svg-box svg,
+    .s24-art img, .s27-art img {
+        max-height: none;
+    }
+    .rail-wrap.wide-art::after { color: var(--white); }
+    .dark .s25-chart.wide-art::after { color: var(--navy); }
+
+    /* Slide 9 opens on the 2025 bars, which sit at the right end. */
+    .s09-chart { direction: rtl; }
+    .s09-chart svg { direction: ltr; }
+    .s09-chart.wide-art::after { content: "\2190  Swipe for the rest"; left: auto; right: 0; direction: ltr; }
+    .s09-check { grid-template-columns: minmax(0, 1fr); }
+    .orphan-flap { transform: none; }
+}

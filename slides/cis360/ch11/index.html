@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 11 classroom presentation: Interactive Dashboards and Reporting.">
+  <meta name="theme-color" content="#001a36">
+  <title>CIS360: Interactive Dashboards and Reporting</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='48' rx='8' fill='%23001a36' stroke='%23ffd573' stroke-width='4'/%3E%3Crect x='10' y='14' width='44' height='16' rx='3' fill='%23ffd573'/%3E%3Crect x='10' y='34' width='44' height='16' rx='3' fill='%231d5ea3'/%3E%3Cline x1='4' y1='32' x2='60' y2='32' stroke='%23001a36' stroke-width='5'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Interactive Dashboards and Reporting" data-course="cis360"
+  data-chapter="ch11" data-palette="midnight-gold">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide slide-01" data-notes="Read the question, then name the three people. The West regional manager wants one region. The merchandising lead wants to know which categories are sliding. The CFO wants last week, not last quarter. You could write all three, and next Monday you'd write them again. Take a quick show of hands: stories or a tool? Don't settle it yet.&#10;&#10;Time: 0-2 minutes.&#10;Visual credit: generated illustration.">
+      <div class="title-art">
+        <img src="assets/title-station-board.png" alt="Three travelers under one large station board, each looking at a different row of flipping tiles.">
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 11</div>
+        <h1>Interactive Dashboards and Reporting</h1>
+        <p class="lede">Monday, 8 a.m. Three people want three different charts. Do you write three stories or build one tool?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li class="done">Tell</li><li aria-current="step">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide slide-02" data-notes="The book numbers these differently. I put them in the order you'll do them. The first one is a decision, and no code helps you make it. Today we decide and lay out the page. Next meeting we make the page respond, then we take care of the people who will never open it. You already know the pandas for all of this.&#10;&#10;Time: 2-4 minutes.">
+      <div class="brand">CIS360 · Chapter 11</div>
+      <div class="content">
+        <h2>Decide, build, and serve both kinds of readers</h2>
+        <div class="lanes-grid">
+          <div class="lane-card">
+            <div class="lane-head"><strong>Decide.</strong><span class="obj-tag">Objective 11.2</span></div>
+            <p>Justify a dashboard, its layout, its KPIs, and its charts against the audience and the decision.</p>
+            <div class="meeting-row"><span class="meeting-tag is-today">Today</span></div>
+          </div>
+          <div class="lane-card lane-build">
+            <div class="lane-head"><strong>Build.</strong><span class="obj-tag">Objective 11.1</span></div>
+            <p>Wire a filter whose callbacks redraw linked charts from shared data.</p>
+            <div class="meeting-row"><span class="meeting-tag is-today">Today: draw</span><span class="meeting-tag is-next">Next meeting: wire</span></div>
+          </div>
+          <div class="lane-card lane-serve">
+            <div class="lane-head"><strong>Serve both.</strong><span class="obj-tag">Objective 11.3</span></div>
+            <p>Pair the dashboard with a report that holds still.</p>
+            <div class="meeting-row"><span class="meeting-tag is-next">Next meeting</span></div>
+          </div>
+        </div>
+        <p class="field-note">Today: decide and draw. Next meeting: wire it and ship the report.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide slide-03" data-notes="Look at which way the arrows run. In Chapter 10 you picked one finding and shaped it for one room. Here you give the controls away, and that costs you something. You can't decide what people notice first once they start clicking. Both are honest work. Ask the room: which one do you want when the news is bad and one person has to act on it today?&#10;&#10;Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>A story picks the question. A dashboard hands it over.</h2>
+        <div class="s03-scenes">
+          <div class="scene-card">
+            <span class="scene-label">Story</span>
+            <div class="scene-stage" role="img" aria-label="Story diagram: a single outward arrow runs from You through one fixed chart card to three readers, so everyone sees the same finding.">
+              <div class="story-flow" aria-hidden="true">
+                <span class="actor-pill">You</span>
+                <span class="flow-arrow">→</span>
+                <div class="mini-chart-card">
+                  <svg viewBox="0 0 160 66">
+                    <line x1="12" y1="54" x2="148" y2="54" stroke="#001a36" stroke-width="2"/>
+                    <polyline points="16,44 48,40 80,42 112,24 144,14" fill="none" stroke="#1d5ea3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="144" cy="14" r="4.5" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+                  </svg>
+                  <span class="mini-chart-cap">One chosen chart</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="reader-col">
+                  <span class="reader-dot">1</span>
+                  <span class="reader-dot">2</span>
+                  <span class="reader-dot">3</span>
+                </div>
+              </div>
+            </div>
+            <p class="scene-line">You choose the finding. They get that one.</p>
+          </div>
+          <div class="scene-card scene-dash">
+            <span class="scene-label">Dashboard</span>
+            <div class="scene-stage" role="img" aria-label="Dashboard diagram: three readers each send an arrow inward to one board with a gold dropdown, and three arrows return outward giving each reader a different chart shape.">
+              <div class="dash-flow" aria-hidden="true">
+                <div class="reader-col">
+                  <span class="reader-dot">1</span>
+                  <span class="reader-dot">2</span>
+                  <span class="reader-dot">3</span>
+                </div>
+                <div class="dash-arrows is-in"><span>→</span><span>→</span><span>→</span></div>
+                <div class="mini-board">
+                  <div class="mini-dropdown"><span>Pick slice</span><span>▾</span></div>
+                  <div class="mini-board-slots"><span class="mini-slot"></span><span class="mini-slot"></span></div>
+                </div>
+                <div class="dash-arrows"><span>→</span><span>→</span><span>→</span></div>
+                <div class="mini-results">
+                  <div class="mini-spark">
+                    <svg viewBox="0 0 72 28"><polyline points="4,22 22,19 42,12 68,6" fill="none" stroke="#1d5ea3" stroke-width="3" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="mini-spark">
+                    <svg viewBox="0 0 72 28"><polyline points="4,8 26,12 46,20 68,24" fill="none" stroke="#465c75" stroke-width="3" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="mini-spark">
+                    <svg viewBox="0 0 72 28"><polyline points="4,18 24,8 44,22 68,14" fill="none" stroke="#1d5ea3" stroke-width="3" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="scene-line">They choose. They may turn up something you never picked for them.</p>
+          </div>
+        </div>
+        <p class="field-note">A story with buttons on it is still a story.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide dark slide-04" data-notes="Read each row as a question you ask before you write any code. How many people, and do they want different slices? Will they ask again? Is the data still moving? The retailer gets three yeses, so there's a fair reason to build. A dashboard takes longer than a story and gives you less control, so make the request earn it. People will ask you for a dashboard by name. Run the test anyway.&#10;&#10;Time: 7-10 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>Put the request on trial: three boxes</h2>
+        <div class="trial-board" role="region" aria-label="Three-situation dashboard test for the retailer">
+          <div class="trial-row">
+            <p class="trial-test"><strong>Plural audience.</strong> Each person wants a different slice.</p>
+            <span class="trial-evidence">regional managers, merchandising, CFO</span>
+            <span class="status-flap"><span aria-hidden="true">✓</span> Yes</span>
+          </div>
+          <div class="trial-row">
+            <p class="trial-test"><strong>Repeating questions.</strong> They ask again next week.</p>
+            <span class="trial-evidence">every week</span>
+            <span class="status-flap"><span aria-hidden="true">✓</span> Yes</span>
+          </div>
+          <div class="trial-row">
+            <p class="trial-test"><strong>Changing data.</strong> Yesterday's chart is already wrong.</p>
+            <span class="trial-evidence">new orders every day</span>
+            <span class="status-flap"><span aria-hidden="true">✓</span> Yes</span>
+          </div>
+        </div>
+        <p class="field-note">Miss all three, and you don't need a dashboard.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide gold slide-05" data-notes="Give them thirty seconds alone with a pencil, then a neighbor. Expect an argument about B and the plural box. One VP is one person, so you'd have to ask whether the five regional managers will open it too. That's a good question to send back before you build. The answer to a request is often another question.&#10;&#10;Time: 10-13 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>Check: how many boxes does each request tick?</h2>
+        <div class="ticket-grid" role="img" aria-label="Two request tickets, A and B, each showing three empty checkboxes labeled Plural, Repeating, and Changing." data-revealed-label="Request A has zero boxes checked (0 of 3). Request B has Repeating and Changing checked, and Plural marked with a question mark (at least 2 of 3).">
+          <div class="ticket-card ticket-a">
+            <div class="ticket-head">
+              <span class="ticket-badge">Request A</span>
+              <span class="ticket-verdict">0 / 3 · Story</span>
+            </div>
+            <p class="ticket-quote">"A store manager asks once: did the loyalty launch lift order value?"</p>
+            <div class="check-boxes" aria-hidden="true">
+              <div class="check-box"><span class="box-slot"></span><span>Plural</span></div>
+              <div class="check-box"><span class="box-slot"></span><span>Repeating</span></div>
+              <div class="check-box"><span class="box-slot"></span><span>Changing</span></div>
+            </div>
+          </div>
+          <div class="ticket-card ticket-b">
+            <div class="ticket-head">
+              <span class="ticket-badge">Request B</span>
+              <span class="ticket-verdict">2+ / 3 · Dashboard</span>
+            </div>
+            <p class="ticket-quote">"A regional VP asks every week: how is each region tracking this quarter?"</p>
+            <div class="check-boxes" aria-hidden="true">
+              <div class="check-box box-maybe"><span class="box-slot"><span class="mark-revealed">?</span></span><span>Plural</span></div>
+              <div class="check-box box-yes"><span class="box-slot"><span class="mark-revealed">✓</span></span><span>Repeating</span></div>
+              <div class="check-box box-yes"><span class="box-slot"><span class="mark-revealed">✓</span></span><span>Changing</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Write a number from 0 to 3 for each. Then say what you'd build.</p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><strong>A: 0.</strong> One person, one time, a launch that already happened. Tell a story. <strong>B: at least 2.</strong> It repeats, and the quarter is still moving. Build the dashboard. Ask who else needs it before you count the third box.</div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide slide-06" data-notes="You could write this in your sleep by now. Two filters and a division. What's new is where the number goes. It sits at the top of the page, so how are we doing gets an answer before anyone touches a control. The book calls that a KPI, a key performance indicator. Next slide: how a number earns that spot.&#10;&#10;Time: 13-15 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>Three lines of output, and the room knows how you're doing</h2>
+        <figure class="run s06-run">
+          <span class="run-label">Run</span>
+          <pre class="code" aria-label="Python">year = df_sales[<span class="string">'date'</span>].dt.year
+rev_2025 = df_sales.loc[year == 2025, <span class="string">'revenue'</span>].<span class="function">sum</span>()
+rev_2024 = df_sales.loc[year == 2024, <span class="string">'revenue'</span>].<span class="function">sum</span>()
+<span class="function">print</span>(<span class="string">f"2025 revenue:     ${rev_2025:,.0f}"</span>)
+<span class="function">print</span>(<span class="string">f"Year over year:   {rev_2025 / rev_2024 - 1:+.0%}"</span>)</pre>
+          <pre class="output" aria-label="Output">2025 revenue:     $413,388
+Year over year:   +8%</pre>
+        </figure>
+        <p class="s06-meaning">Revenue was about 8% higher in 2025 than in 2024.</p>
+        <p class="small-note">store_sales.csv: 7,832 orders, 2024 and 2025</p>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide dark slide-07" data-notes="The biggest order in the file is three hundred forty-nine dollars and forty cents. I can compute that in one line, and nobody will do a thing differently because of it. Now read the card. The merchandising lead has something to decide, so the number has a job. Your lab names its own three KPIs. For each one, find the person and the decision before you style anything.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>A KPI needs an owner with a decision</h2>
+        <div class="s07-grid">
+          <dl class="decision">
+            <dt>Who decides:</dt><dd>the merchandising lead</dd>
+            <dt>What they decide:</dt><dd>which category needs attention next quarter</dd>
+            <dt>Evidence they need:</dt><dd>revenue change by category</dd>
+          </dl>
+          <div class="orphan-flap" aria-label="Crossed-out metric with no owner: Largest single order, $349.40. True. Who decides anything with it?">
+            <span class="orphan-tag">No owner</span>
+            <p class="orphan-metric">Largest single order: $349.40</p>
+            <p class="orphan-note">True. Who decides anything with it?</p>
+          </div>
+        </div>
+        <p class="field-note">Two years of orders hold hundreds of numbers. Few have an owner.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide slide-08" data-notes="This is a plain Plotly line from Chapter 9, and the title makes a claim, the habit from Chapter 10. Trace the line with your finger. Flat, flat, then it jumps every November. Once you've seen that, you read the end of the line differently. Hold that thought for the next slide.&#10;&#10;Time: 18-20 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>Revenue spikes every November and December</h2>
+        <p class="s08-claim">Both years peak in the holidays.</p>
+        <div class="chart-frame s08-chart wide-art" tabindex="0" role="group" aria-label="Scrollable 24-month revenue line chart">
+          <svg viewBox="0 0 960 356" role="img" aria-label="Line chart of monthly revenue from January 2024 to December 2025 on a zero to $60,000 axis. Revenue stays near $26,000 to $33,000 most months and spikes sharply every November and December, peaking at Dec 2024 ($49,148) and Dec 2025 ($56,223).">
+            <rect width="960" height="356" rx="6" fill="#ffffff"/>
+            <!-- Horizontal gridlines -->
+            <line x1="104" y1="210.7" x2="916" y2="210.7" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="104" y1="127.3" x2="916" y2="127.3" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="104" y1="44.0" x2="916" y2="44.0" stroke="#bcd0e6" stroke-width="1.2"/>
+            <!-- Axes -->
+            <line x1="104" y1="44" x2="104" y2="294" stroke="#001a36" stroke-width="2.2"/>
+            <line x1="104" y1="294" x2="916" y2="294" stroke="#001a36" stroke-width="2.2"/>
+            <!-- Y labels -->
+            <text x="92" y="300" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$0</text>
+            <text x="92" y="216.7" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$20k</text>
+            <text x="92" y="133.3" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$40k</text>
+            <text x="92" y="50" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$60k</text>
+            <!-- X ticks and labels -->
+            <line x1="104.0" y1="294" x2="104.0" y2="302" stroke="#001a36" stroke-width="2"/>
+            <text x="104.0" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Jan 2024</text>
+            <line x1="315.8" y1="294" x2="315.8" y2="302" stroke="#001a36" stroke-width="2"/>
+            <text x="315.8" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Jul 2024</text>
+            <line x1="527.7" y1="294" x2="527.7" y2="302" stroke="#001a36" stroke-width="2"/>
+            <text x="527.7" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Jan 2025</text>
+            <line x1="739.5" y1="294" x2="739.5" y2="302" stroke="#001a36" stroke-width="2"/>
+            <text x="739.5" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Jul 2025</text>
+            <line x1="916.0" y1="294" x2="916.0" y2="302" stroke="#001a36" stroke-width="2"/>
+            <text x="902.0" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Dec 2025</text>
+            <!-- Monthly revenue line in redraw blue -->
+            <polyline points="104.0,178.4 139.3,185.6 174.6,174.5 209.9,184.5 245.2,160.8 280.5,177.1 315.8,174.4 351.1,160.0 386.4,159.8 421.7,169.0 457.0,118.7 492.3,89.2 527.7,164.0 563.0,181.2 598.3,166.9 633.6,158.1 668.9,168.0 704.2,154.6 739.5,157.2 774.8,169.2 810.1,168.7 845.4,155.9 880.7,102.1 916.0,59.7" fill="none" stroke="#1d5ea3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Two December gold dots and callout boxes -->
+            <circle cx="492.3" cy="89.2" r="7.5" fill="#ffd573" stroke="#001a36" stroke-width="2.6"/>
+            <rect x="386" y="42" width="194" height="34" rx="5" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+            <text x="483" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">Dec 2024: $49,148</text>
+            <circle cx="916.0" cy="59.7" r="7.5" fill="#ffd573" stroke="#001a36" stroke-width="2.6"/>
+            <rect x="698" y="42" width="194" height="34" rx="5" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+            <text x="795" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">Dec 2025: $56,223</text>
+          </svg>
+        </div>
+        <pre class="code s08-code" aria-label="Python">df_sales.<span class="function">set_index</span>(<span class="string">'date'</span>).<span class="function">resample</span>(<span class="string">'ME'</span>)[<span class="string">'revenue'</span>].<span class="function">sum</span>()</pre>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide gold slide-09" data-notes="Make them commit first. Plenty of people will agree with the manager, because the jump is real. It just isn't news. The holidays come every year. When a pattern repeats on a calendar, the fair comparison is the same month a year earlier. Someone using your dashboard will make this exact mistake, so ask what your page could do to help them.&#10;&#10;Time: 20-23 minutes.">
+      <div class="brand">CIS360 · 11.1</div>
+      <div class="content">
+        <h2>Check: December beat November by 22%. Is that growth?</h2>
+        <p class="lede">Nov 2025: $46,049. Dec 2025: $56,223. Up 22%.</p>
+        <div class="chart-frame s09-chart wide-art" tabindex="0" role="group" aria-label="Scrollable November and December bar chart">
+          <svg viewBox="0 0 920 332" role="img" aria-label="Bar chart on a zero to $60,000 axis showing Nov 2025 at $46,049 and Dec 2025 at $56,223." data-revealed-label="Bar chart on a zero to $60,000 axis showing Nov 2024 ($42,062), Dec 2024 ($49,148), Nov 2025 ($46,049), and Dec 2025 ($56,223). A bracket joins the two Decembers with +14% year over year.">
+            <rect width="920" height="332" rx="6" fill="#ffffff"/>
+            <!-- Gridlines -->
+            <line x1="96" y1="220.2" x2="880" y2="220.2" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="96" y1="146.3" x2="880" y2="146.3" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="96" y1="72.5" x2="880" y2="72.5" stroke="#bcd0e6" stroke-width="1.2"/>
+            <!-- Axes -->
+            <line x1="96" y1="54" x2="96" y2="294" stroke="#001a36" stroke-width="2.2"/>
+            <line x1="96" y1="294" x2="880" y2="294" stroke="#001a36" stroke-width="2.2"/>
+            <!-- Y ticks -->
+            <text x="84" y="300" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$0</text>
+            <text x="84" y="226.2" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$20k</text>
+            <text x="84" y="152.3" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$40k</text>
+            <text x="84" y="78.5" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$60k</text>
+
+            <!-- 2024 pair (revealed on click; 2024 outlined) -->
+            <g class="bars-2024">
+              <rect x="164" y="138.7" width="110" height="155.3" rx="3" fill="#edf2f7" stroke="#465c75" stroke-width="3"/>
+              <text x="219" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">$42,062</text>
+              <text x="219" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Nov 2024</text>
+
+              <rect x="304" y="112.5" width="110" height="181.5" rx="3" fill="#fff6db" stroke="#001a36" stroke-width="3"/>
+              <text x="359" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">$49,148</text>
+              <text x="359" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Dec 2024</text>
+            </g>
+
+            <!-- 2025 pair (always visible; 2025 solid) -->
+            <rect x="524" y="124.0" width="110" height="170.0" rx="3" fill="#7d92aa" stroke="#001a36" stroke-width="2"/>
+            <text x="579" y="114" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">$46,049</text>
+            <text x="579" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Nov 2025</text>
+
+            <rect x="664" y="86.4" width="110" height="207.6" rx="3" fill="#1d5ea3" stroke="#001a36" stroke-width="2"/>
+            <text x="719" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">$56,223</text>
+            <text x="719" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Dec 2025</text>
+
+            <!-- YoY bracket joining Dec 2024 and Dec 2025 (revealed on click) -->
+            <g class="yoy-bracket">
+              <path d="M 359 80 L 359 38 L 719 38 L 719 54" fill="none" stroke="#001a36" stroke-width="2.6"/>
+              <rect x="486" y="18" width="106" height="34" rx="5" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+              <text x="539" y="41" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">+14%</text>
+            </g>
+          </svg>
+        </div>
+        <p class="field-note">A manager says the business took off in December. Agree or disagree, and name the comparison you'd run.</p>
+        <div class="s09-check">
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><strong>Disagree.</strong> December also jumped in 2024, up 17% on November. Compare December with December: $49,148 to $56,223, up 14%. That one is worth talking about.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide dark slide-10" data-notes="Tell a room that revenue grew, and somebody asks where. Somebody else asks what got worse. Those questions are your layout. Watch the last one: sixty-one percent of orders, because the code counts orders there. Write each question out before you draw. To what extent did each category's revenue change from 2024 to 2025 gives you a chart. Category stuff gives you clutter.&#10;&#10;Time: 23-26 minutes.">
+      <div class="brand">CIS360 · 11.2</div>
+      <div class="content">
+        <h2>Let the headline choose the panels</h2>
+        <div class="tree-root" aria-label="Headline KPI: plus 8 percent">+8%</div>
+        <svg class="tree-stems" viewBox="0 0 900 44" aria-hidden="true" preserveAspectRatio="none">
+          <line x1="450" y1="0" x2="450" y2="20" stroke="#ffd573" stroke-width="3"/>
+          <line x1="150" y1="20" x2="750" y2="20" stroke="#bcd0e6" stroke-width="2.5"/>
+          <line x1="150" y1="20" x2="150" y2="44" stroke="#ffd573" stroke-width="3"/>
+          <line x1="450" y1="20" x2="450" y2="44" stroke="#ff9c8a" stroke-width="3"/>
+          <line x1="750" y1="20" x2="750" y2="44" stroke="#bcd0e6" stroke-width="3"/>
+        </svg>
+        <div class="tree-branches">
+          <div class="branch-card is-west">
+            <p class="branch-q">Where did the growth come from?</p>
+            <p class="branch-ev">West: +55%. The other four together: -7%</p>
+            <div class="panel-wireframe">Panel 1 · Regions</div>
+          </div>
+          <div class="branch-card is-elec">
+            <p class="branch-q">What got worse?</p>
+            <p class="branch-ev">↓ Electronics: -31%</p>
+            <div class="panel-wireframe">Panel 2 · Categories</div>
+          </div>
+          <div class="branch-card is-online">
+            <p class="branch-q">How are people buying?</p>
+            <p class="branch-ev">Online: 61% of 2025 orders</p>
+            <div class="panel-wireframe">Panel 3 · Channels</div>
+          </div>
+        </div>
+        <div class="s10-foot">
+          <p class="field-note">Write the question first. If you can't name it, cut the panel.</p>
+          <span class="helper-chip">Stuck? Start with 'To what extent...?'</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide slide-11" data-notes="Put your hand over the 2024 bars. What can you still say? The West is big, about twice the next region. That's all. Now move your hand. Ninety-two thousand became one forty-two, and everybody else slipped. You need two years to say grew, so your panel needs two years. Then read the limit tag. Somebody will ask why the West grew, and this file won't tell them.&#10;&#10;Time: 26-28 minutes.">
+      <div class="brand">CIS360 · 11.2</div>
+      <div class="content">
+        <h2>Two years on the page: only the West grew</h2>
+        <p class="s08-claim">The West grew 55%. The other four regions all shrank.</p>
+        <div class="chart-frame s11-chart wide-art" tabindex="0" role="group" aria-label="Scrollable paired horizontal bar chart of 2024 and 2025 revenue by region">
+          <svg viewBox="0 0 960 392" role="img" aria-label="Paired horizontal bar chart of regional revenue for 2024 (outlined) and 2025 (solid) on a zero to $150,000 axis. West grew from $91,926 to $142,642 (+55%). Midwest fell from $74,928 to $69,277, Southwest from $71,670 to $68,464, Northeast from $70,911 to $67,371, and Southeast from $73,562 to $65,635.">
+            <rect width="960" height="392" rx="6" fill="#ffffff"/>
+            <!-- Legend -->
+            <rect x="616" y="14" width="22" height="14" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="646" y="27" font-size="16" font-weight="700" fill="#001a36">2024 (outlined)</text>
+            <rect x="786" y="14" width="22" height="14" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.6"/>
+            <text x="816" y="27" font-size="16" font-weight="700" fill="#001a36">2025 (solid)</text>
+
+            <!-- Vertical gridlines -->
+            <line x1="376" y1="44" x2="376" y2="338" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="596" y1="44" x2="596" y2="338" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="816" y1="44" x2="816" y2="338" stroke="#bcd0e6" stroke-width="1.2"/>
+            <!-- Axes -->
+            <line x1="156" y1="44" x2="156" y2="338" stroke="#001a36" stroke-width="2.2"/>
+            <line x1="156" y1="338" x2="840" y2="338" stroke="#001a36" stroke-width="2.2"/>
+            <!-- X axis labels -->
+            <text x="156" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">$0</text>
+            <text x="376" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">$50,000</text>
+            <text x="596" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">$100,000</text>
+            <text x="816" y="366" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">$150,000</text>
+
+            <!-- Row 1: West (Gold focus) -->
+            <text x="142" y="84" text-anchor="end" font-size="17" font-weight="800" fill="#001a36">West</text>
+            <rect x="156" y="54" width="404.5" height="20" rx="2" fill="#fff6db" stroke="#001a36" stroke-width="2.4"/>
+            <text x="572" y="70" font-size="15" font-weight="700" fill="#001a36">$91,926</text>
+            <rect x="156" y="78" width="627.6" height="22" rx="2" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+            <text x="795" y="95" font-size="16" font-weight="800" fill="#001a36">$142,642</text>
+
+            <!-- Row 2: Midwest -->
+            <text x="142" y="142" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">Midwest</text>
+            <rect x="156" y="112" width="329.7" height="20" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.2"/>
+            <text x="498" y="128" font-size="15" font-weight="700" fill="#465c75">$74,928</text>
+            <rect x="156" y="136" width="304.8" height="22" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.5"/>
+            <text x="473" y="153" font-size="15" font-weight="800" fill="#001a36">$69,277</text>
+
+            <!-- Row 3: Southwest -->
+            <text x="142" y="200" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">Southwest</text>
+            <rect x="156" y="170" width="315.3" height="20" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.2"/>
+            <text x="483" y="186" font-size="15" font-weight="700" fill="#465c75">$71,670</text>
+            <rect x="156" y="194" width="301.2" height="22" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.5"/>
+            <text x="469" y="211" font-size="15" font-weight="800" fill="#001a36">$68,464</text>
+
+            <!-- Row 4: Northeast -->
+            <text x="142" y="258" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">Northeast</text>
+            <rect x="156" y="228" width="312.0" height="20" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.2"/>
+            <text x="480" y="244" font-size="15" font-weight="700" fill="#465c75">$70,911</text>
+            <rect x="156" y="252" width="296.4" height="22" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.5"/>
+            <text x="464" y="269" font-size="15" font-weight="800" fill="#001a36">$67,371</text>
+
+            <!-- Row 5: Southeast -->
+            <text x="142" y="316" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">Southeast</text>
+            <rect x="156" y="286" width="323.7" height="20" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.2"/>
+            <text x="492" y="302" font-size="15" font-weight="700" fill="#465c75">$73,562</text>
+            <rect x="156" y="310" width="288.8" height="22" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.5"/>
+            <text x="457" y="327" font-size="15" font-weight="800" fill="#001a36">$65,635</text>
+          </svg>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> why the West grew.</p>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide dark slide-12" data-notes="Two pieces. The layout describes the page. The callback reacts to it. Today you build the left side only, and I want you to see the gap. When your dropdown opens and nothing changes, you haven't broken anything. No code is listening yet. People lose twenty minutes hunting for a bug that isn't there.&#10;&#10;Time: 28-30 minutes.">
+      <div class="brand">CIS360 · 11.2</div>
+      <div class="content">
+        <h2>A Dash app is a page plus the code that listens</h2>
+        <div class="machine-grid" role="img" aria-label="Two-part Dash app diagram: on the left is the Layout built today showing a title bar, gold dropdown, and two chart frames. On the right is the dashed Callback block for next meeting, with a wire running toward the dropdown and stopping short to leave a deliberate gap.">
+          <div class="machine-box" aria-hidden="true">
+            <div class="machine-head">
+              <strong>Layout:</strong>
+              <span class="meeting-tag is-today">today</span>
+            </div>
+            <p class="machine-desc">what the page shows, and in what order</p>
+            <div class="page-sketch">
+              <div class="sketch-titlebar">Retailer Sales</div>
+              <div class="sketch-drop"><span>Region: All</span><span>▾</span></div>
+              <div class="sketch-panels">
+                <div class="sketch-frame">Trend chart</div>
+                <div class="sketch-frame">Region bars</div>
+              </div>
+            </div>
+          </div>
+          <div class="wire-gap" aria-hidden="true">
+            <svg viewBox="0 0 120 56">
+              <circle cx="14" cy="28" r="7" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+              <line x1="21" y1="28" x2="46" y2="28" stroke="#ffd573" stroke-width="3.5"/>
+              <line x1="74" y1="28" x2="108" y2="28" stroke="#bcd0e6" stroke-width="3.5" stroke-dasharray="6 5"/>
+              <circle cx="108" cy="28" r="6" fill="#092444" stroke="#bcd0e6" stroke-width="2.5"/>
+            </svg>
+            <span class="gap-caption">Not wired yet</span>
+          </div>
+          <div class="machine-box is-callback" aria-hidden="true">
+            <div class="machine-head">
+              <strong>Callback:</strong>
+              <span class="meeting-tag is-next">next meeting</span>
+            </div>
+            <p class="machine-desc">what happens when somebody touches it</p>
+            <div class="fn-sketch">
+              <span>@app.callback(...)</span>
+              <span>def refresh_trend(region):</span>
+              <span>&nbsp;&nbsp;&nbsp;&nbsp;return fig</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Until the second piece exists, your dropdown does nothing. That's fine.</p>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide slide-13" data-notes="Cover the right side with your hand and read the code top to bottom. Title, dropdown, chart, chart. Uncover it. Same order. The choices in the dropdown come from the data, with All added in front, so nobody types region names by hand. Now the name tags. Two graphs on one page look alike to Python. Next meeting, a function has to say which graph it wants, and it'll use these names.&#10;&#10;Time: 30-35 minutes.">
+      <div class="brand">CIS360 · 11.2</div>
+      <div class="content">
+        <h2>The order you type is the order they see</h2>
+        <div class="s13-split">
+          <div class="code-panel">
+            <span class="code-caption">after <code class="code-chip">app = Dash()</code></span>
+            <pre class="code s13-code" aria-label="Python">app.layout = html.<span class="function">Div</span>([
+    html.<span class="function">H2</span>(<span class="string">'Retailer Sales'</span>),
+    dcc.<span class="function">Dropdown</span>(id=<span class="string">'region-picker'</span>,
+        options=[<span class="string">'All'</span>] + <span class="function">sorted</span>(df_sales[<span class="string">'region'</span>].<span class="function">unique</span>()),
+        value=<span class="string">'All'</span>),
+    dcc.<span class="function">Graph</span>(id=<span class="string">'trend'</span>, figure=fig_trend),
+    dcc.<span class="function">Graph</span>(id=<span class="string">'regions'</span>, figure=fig_region),
+])</pre>
+          </div>
+          <div class="browser-mock" role="img" aria-label="Browser preview matching the code top to bottom: page heading Retailer Sales, gold dropdown showing All with id region-picker, monthly trend line chart with id trend, and paired region bars with id regions.">
+            <div class="browser-chrome" aria-hidden="true">
+              <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+              <span>Dash · Layout order</span>
+            </div>
+            <div class="browser-body" aria-hidden="true">
+              <div class="mock-row">
+                <span class="mock-h2">Retailer Sales</span>
+                <span class="obj-tag">html.H2</span>
+              </div>
+              <div class="mock-row">
+                <div class="mock-drop"><span>All</span><span>▾</span></div>
+                <span class="id-tag">id='region-picker'</span>
+              </div>
+              <div class="mock-chart-box">
+                <div class="mock-row">
+                  <span class="mini-chart-cap">Monthly trend</span>
+                  <span class="id-tag">id='trend'</span>
+                </div>
+                <svg viewBox="0 0 240 42">
+                  <polyline points="8,32 48,30 88,28 118,14 148,29 188,26 218,16 232,7" fill="none" stroke="#1d5ea3" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="118" cy="14" r="3.5" fill="#ffd573" stroke="#001a36" stroke-width="1.4"/>
+                  <circle cx="232" cy="7" r="3.5" fill="#ffd573" stroke="#001a36" stroke-width="1.4"/>
+                </svg>
+              </div>
+              <div class="mock-chart-box">
+                <div class="mock-row">
+                  <span class="mini-chart-cap">Regions (2024 vs 2025)</span>
+                  <span class="id-tag">id='regions'</span>
+                </div>
+                <svg viewBox="0 0 240 46">
+                  <rect x="8" y="4" width="128" height="6" fill="#fff6db" stroke="#001a36" stroke-width="1.2"/>
+                  <rect x="8" y="11" width="196" height="7" fill="#ffd573" stroke="#001a36" stroke-width="1.2"/>
+                  <rect x="8" y="23" width="104" height="5" fill="#edf2f7" stroke="#465c75" stroke-width="1.1"/>
+                  <rect x="8" y="29" width="96" height="6" fill="#7d92aa"/>
+                  <rect x="8" y="38" width="98" height="5" fill="#7d92aa"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s13-key">
+          <span><code class="code-chip">html</code> = structure</span>
+          <span><code class="code-chip">dcc</code> = things people use or read as charts</span>
+        </div>
+        <p class="field-note">An <code class="code-chip">id</code> is the name code uses to find a part later.</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide gold slide-14" data-notes="Hands up for A, then B, then C. Most people who've built web pages pick A. The cell finishes without a sound, and that silence is good news. It means you can build and test the whole layout inside a notebook, safely, before a server ever runs. The line that serves it comes next meeting, and it needs some care.&#10;&#10;Time: 35-38 minutes.">
+      <div class="brand">CIS360 · 11.2</div>
+      <div class="content">
+        <h2>Check: you run the layout cell. What opens?</h2>
+        <p class="lede">You run every cell so far, including <code class="code-chip">app.layout = ...</code></p>
+        <div class="s14-stage">
+          <div class="nb-cell-card" role="img" aria-label="Notebook cell with execution count [7]: app.layout = html.Div([...]). Its output area is covered until the reveal." data-revealed-label="Notebook cell [7] finishes with no output: the folded paper plan is made, while the station board stays off until a server runs.">
+            <div class="nb-in-row" aria-hidden="true">
+              <span class="nb-count">[7]:</span>
+              <span>app.layout = html.Div([...])</span>
+            </div>
+            <div class="nb-out-empty" aria-hidden="true"><span class="s14-before">What shows up here?</span><span class="s14-after">(empty output area · finished with no error)</span></div>
+            <div class="plan-vs-board" aria-hidden="true">
+              <span class="plan-chip">Folded plan: made</span>
+              <span class="off-board-chip">Dark board: off</span>
+            </div>
+          </div>
+          <ol class="choices-list">
+            <li><span class="choice-letter">A</span><span>A browser tab with the dashboard</span></li>
+            <li><span class="choice-letter">B</span><span>An error, because nothing is wired</span></li>
+            <li class="is-correct"><span class="choice-letter">C</span><span>Nothing you can see</span></li>
+          </ol>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><strong>C.</strong> You've built a description of the page. Serving it is a separate line, and you haven't written it yet. No error means the description is valid.</div>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide dark slide-15" data-notes="Open the Chapter 11 notebook and sketch first, on paper. Walk the room while they work. If Dash won't import, the install line is in the Getting Started page: pip install plotly kaleido dash. Pair anyone who's stuck on that with a neighbor. At the ten-minute mark, ask two people to read their sentence on the id. Remind them nothing should open in the browser yet, and tell them to save the file.&#10;&#10;Time: 38-50 minutes (10 to work, 2 to share).">
+      <div class="brand">CIS360 · Try It 11.2</div>
+      <div class="content">
+        <h2>Your turn: read the layout before you trust it</h2>
+        <div class="nb-sheet">
+          <ol class="nb-steps">
+            <li class="nb-step">
+              <div class="nb-step-head"><strong>1. Predict</strong><span class="min-pill">2 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 20%"></i></div>
+              <p>From the code alone, sketch what a user sees, top to bottom. Circle the one thing they can change.</p>
+            </li>
+            <li class="nb-step">
+              <div class="nb-step-head"><strong>2. Run</strong><span class="min-pill">6 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 60%"></i></div>
+              <p>Build the layout in your notebook. List every component and label it <code class="code-chip">html</code> or <code class="code-chip">dcc</code>.</p>
+            </li>
+            <li class="nb-step">
+              <div class="nb-step-head"><strong>3. Explain</strong><span class="min-pill">2 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 20%"></i></div>
+              <p>Why does each part need an <code class="code-chip">id</code> before a callback can exist? Two sentences.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="field-note">Keep this notebook. We wire it next meeting.</p>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide slide-16" data-notes="Laptops closed, two minutes, on paper. Then compare with a neighbor before you flip anything. If number one comes back with only two boxes, it's usually the repeating question that's gone missing. Number three sets up today. We've got a page that looks finished and doesn't respond. By the middle of this class, it will.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 11.1 and 11.2</div>
+      <div class="content">
+        <h2>From memory: what did we build, and what's missing?</h2>
+        <div class="recall-flaps">
+          <div class="recall-tile">
+            <div class="recall-q"><span class="recall-num">1</span>Name the three boxes a dashboard request has to face.</div>
+            <div class="recall-a">
+              <span class="face-down" aria-hidden="true">Flap 1 · face down</span>
+              <span class="face-up">Plural audience, repeating questions, changing data.</span>
+            </div>
+          </div>
+          <div class="recall-tile">
+            <div class="recall-q"><span class="recall-num">2</span>Which prefix is structure, and which is for controls and charts?</div>
+            <div class="recall-a">
+              <span class="face-down" aria-hidden="true">Flap 2 · face down</span>
+              <span class="face-up">html, then dcc.</span>
+            </div>
+          </div>
+          <div class="recall-tile">
+            <div class="recall-q"><span class="recall-num">3</span>You pick West and nothing changes. What's missing?</div>
+            <div class="recall-a">
+              <span class="face-down" aria-hidden="true">Flap 3 · face down</span>
+              <span class="face-up">A callback.</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">1. Plural audience, repeating questions, changing data. 2. html, then dcc. 3. A callback.</div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li class="done">Tell</li><li aria-current="step">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide dark slide-17" data-notes="Follow the gold token. Somebody picks West. Something was already watching the dropdown, and what it watches is the value. Dash takes that value and hands it to your function. Inside the function is pandas you've known since Chapter 4: filter, resample, sum. The function returns a figure, and the figure lands in the graph named trend. Ask someone to retell it with Midwest instead. Same five stops.&#10;&#10;Time: 4-8 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>One click on West, start to finish</h2>
+        <div class="rail-wrap wide-art" tabindex="0" role="group" aria-label="Scrollable five-stop callback rail diagram">
+          <svg viewBox="0 0 1160 364" role="img" aria-label="Five-stop callback rail left to right: 1. Someone picks West from the gold dropdown. 2. Input watches that dropdown's value. 3. Dash calls refresh_trend('West'). 4. 7,832 orders are filtered to 2,297 and summed into 24 months. 5. Output puts the new blue trend line chart into trend.">
+            <rect width="1160" height="364" rx="8" fill="#001024"/>
+            <!-- Connecting rail line -->
+            <line x1="115" y1="84" x2="1045" y2="84" stroke="#4d80ba" stroke-width="4"/>
+            <!-- Gold arrowheads along rail -->
+            <polygon points="222,84 208,76 208,92" fill="#ffd573"/>
+            <polygon points="452,84 438,76 438,92" fill="#ffd573"/>
+            <polygon points="682,84 668,76 668,92" fill="#ffd573"/>
+            <polygon points="914,84 900,76 900,92" fill="#bcd0e6"/>
+
+            <!-- Stop 1: Gold dropdown -->
+            <rect x="20" y="34" width="184" height="304" rx="10" fill="#092444" stroke="#ffd573" stroke-width="2.5"/>
+            <rect x="34" y="54" width="156" height="54" rx="6" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+            <text x="112" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#001a36">West ▾</text>
+            <text x="112" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd573">Stop 1</text>
+            <text x="112" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Someone picks</text>
+            <text x="112" y="210" text-anchor="middle" font-size="17" font-weight="800" fill="#ffd573">West</text>
+            <!-- Token pill -->
+            <rect x="66" y="280" width="92" height="34" rx="17" fill="#ffd573"/>
+            <text x="112" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">West</text>
+
+            <!-- Stop 2: Input watches value -->
+            <rect x="234" y="34" width="200" height="304" rx="10" fill="#092444" stroke="#ffd573" stroke-width="2.5"/>
+            <rect x="252" y="54" width="164" height="54" rx="6" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+            <text x="334" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#001a36">Input</text>
+            <text x="334" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd573">Stop 2</text>
+            <text x="334" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Input was watching</text>
+            <text x="334" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">that dropdown's</text>
+            <text x="334" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd573">value</text>
+            <rect x="288" y="280" width="92" height="34" rx="17" fill="#ffd573"/>
+            <text x="334" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">West</text>
+
+            <!-- Stop 3: Neutral function block -->
+            <rect x="464" y="34" width="200" height="304" rx="10" fill="#092444" stroke="#bcd0e6" stroke-width="2.2"/>
+            <rect x="480" y="54" width="168" height="54" rx="6" fill="#143257" stroke="#bcd0e6" stroke-width="2"/>
+            <text x="564" y="87" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">refresh_trend</text>
+            <text x="564" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#bcd0e6">Stop 3</text>
+            <text x="564" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Dash calls</text>
+            <text x="564" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#ffd573">refresh_trend('West')</text>
+            <rect x="518" y="280" width="92" height="34" rx="17" fill="#ffd573"/>
+            <text x="564" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">West</text>
+
+            <!-- Stop 4: Three shrinking stacks -->
+            <rect x="694" y="34" width="202" height="304" rx="10" fill="#092444" stroke="#bcd0e6" stroke-width="2.2"/>
+            <!-- 3 shrinking stacks -->
+            <rect x="716" y="48" width="44" height="66" rx="3" fill="#6c87a4"/>
+            <rect x="774" y="76" width="44" height="38" rx="3" fill="#ffd573"/>
+            <rect x="832" y="96" width="44" height="18" rx="3" fill="#bcd0e6"/>
+            <text x="738" y="136" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">7,832</text>
+            <text x="796" y="136" text-anchor="middle" font-size="15" font-weight="800" fill="#ffd573">2,297</text>
+            <text x="854" y="136" text-anchor="middle" font-size="15" font-weight="800" fill="#bcd0e6">24</text>
+            <text x="795" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#bcd0e6">Stop 4</text>
+            <text x="795" y="200" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">7,832 orders,</text>
+            <text x="795" y="222" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">filtered to 2,297,</text>
+            <text x="795" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">summed into</text>
+            <text x="795" y="266" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">24 months</text>
+            <rect x="749" y="280" width="92" height="34" rx="17" fill="#ffd573"/>
+            <text x="795" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">West</text>
+
+            <!-- Stop 5: Output trend graph in soft blue -->
+            <rect x="926" y="34" width="214" height="304" rx="10" fill="#092444" stroke="#bcd0e6" stroke-width="2.5"/>
+            <rect x="944" y="48" width="178" height="78" rx="6" fill="#143257" stroke="#bcd0e6" stroke-width="2"/>
+            <polyline points="958,112 988,106 1018,108 1044,82 1068,104 1094,94 1112,64" fill="none" stroke="#bcd0e6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="1112" cy="64" r="5" fill="#ffd573"/>
+            <text x="1033" y="158" text-anchor="middle" font-size="16" font-weight="800" fill="#bcd0e6">Stop 5</text>
+            <text x="1033" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Output puts the</text>
+            <text x="1033" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">new chart in</text>
+            <text x="1033" y="238" text-anchor="middle" font-size="17" font-weight="800" fill="#bcd0e6">trend</text>
+            <rect x="975" y="280" width="116" height="34" rx="17" fill="#bcd0e6"/>
+            <text x="1033" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">Figure</text>
+          </svg>
+        </div>
+        <p class="field-note">You never call it yourself while the app is running.</p>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide slide-18" data-notes="These are the tags you put on the page last time. Read the input line as a sentence: watch region-picker, and tell me when its value changes. Read the output line the same way: whatever I return becomes trend's figure. The picked value comes in as selected_region. If your dropdown does nothing today, look here first. A misspelled id is the usual suspect.&#10;&#10;Time: 8-10 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>Two lines tell Dash what to watch and where to write</h2>
+        <pre class="code dec-code" aria-label="Python">@app.callback(<span class="hl-output">Output('trend', 'figure')</span>,
+              <span class="hl-input">Input('region-picker', 'value')</span>)
+<span class="keyword">def</span> <span class="function">refresh_trend</span>(<span class="hl-param">selected_region</span>):
+    <span class="string">"""Redraw the monthly trend for the region picked."""</span></pre>
+        <div class="dec-legend">
+          <div class="dec-item is-in">
+            <span class="chip-picked">Input</span>
+            <span>watch this part, this property</span>
+          </div>
+          <div class="dec-item is-out">
+            <span class="chip-redraw">Output</span>
+            <span>write to this part, this property</span>
+          </div>
+          <div class="dec-item">
+            <span><code class="code-chip">selected_region</code></span>
+            <span>whatever was picked</span>
+          </div>
+        </div>
+        <div class="dec-tags">
+          <span class="id-tag">id='region-picker'</span>
+          <span class="id-tag">id='trend'</span>
+          <p class="field-note"><code class="code-chip">'region-picker'</code> has to match the <code class="code-chip">id</code> in your layout, letter for letter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide dark slide-19" data-notes="We put All in the dropdown ourselves. It's a word for people, and the file has never heard of it. So the function checks for it first. Then everything below the branch is the same for every choice. Look at the last line too. The new title says West revenue by month. Is that a claim? Compare it with the title the chart started with, and think about what your lab wants on every panel.&#10;&#10;Time: 10-13 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>"All" isn't a region, so it needs its own branch</h2>
+        <div class="s19-grid">
+          <div class="stack">
+            <pre class="code s19-code" aria-label="Python"><span class="keyword">if</span> selected_region == <span class="string">'All'</span>:
+    view = df_sales
+<span class="keyword">else</span>:
+    view = df_sales[df_sales[<span class="string">'region'</span>] == selected_region]
+monthly_view = (view.<span class="function">set_index</span>(<span class="string">'date'</span>)
+                .<span class="function">resample</span>(<span class="string">'ME'</span>)[<span class="string">'revenue'</span>].<span class="function">sum</span>())
+<span class="keyword">return</span> px.<span class="function">line</span>(x=monthly_view.index, y=monthly_view.values,
+               title=<span class="string">f'{selected_region} revenue by month'</span>)</pre>
+            <div class="s19-mini-run">
+              <span>len(df_sales[df_sales['region'] == 'All'])</span>
+              <span class="s19-mini-out">0</span>
+            </div>
+          </div>
+          <div class="ladder-frame">
+            <svg viewBox="0 0 460 356" role="img" aria-label="Branch ladder tracing selected_region: All takes the if rung to 7,832 rows; West takes the else rung to 2,297 rows; a dashed dim path shows All without the if branch landing at 0 rows.">
+              <rect width="460" height="356" rx="8" fill="#001024"/>
+              <!-- Top input -->
+              <rect x="115" y="18" width="230" height="44" rx="6" fill="#ffd573"/>
+              <text x="230" y="47" text-anchor="middle" font-size="18" font-weight="800" fill="#001a36">selected_region</text>
+
+              <!-- Vertical spine -->
+              <line x1="140" y1="62" x2="140" y2="278" stroke="#bcd0e6" stroke-width="3"/>
+
+              <!-- Rung 1: if == 'All' -->
+              <line x1="140" y1="114" x2="226" y2="114" stroke="#bcd0e6" stroke-width="3"/>
+              <rect x="28" y="92" width="104" height="42" rx="5" fill="#143257" stroke="#bcd0e6" stroke-width="2"/>
+              <text x="80" y="119" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">'All'</text>
+              <rect x="226" y="92" width="206" height="44" rx="6" fill="#1d5ea3" stroke="#bcd0e6" stroke-width="2"/>
+              <text x="329" y="120" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">if → 7,832 rows</text>
+
+              <!-- Rung 2: else ('West') -->
+              <line x1="140" y1="196" x2="226" y2="196" stroke="#ffd573" stroke-width="3.5"/>
+              <rect x="28" y="174" width="104" height="42" rx="5" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+              <text x="80" y="201" text-anchor="middle" font-size="16" font-weight="800" fill="#001a36">'West'</text>
+              <rect x="226" y="174" width="206" height="44" rx="6" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+              <text x="329" y="202" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">else → 2,297 rows</text>
+
+              <!-- Rung 3: dashed dim path without if branch -->
+              <line x1="140" y1="278" x2="226" y2="278" stroke="#8da6c2" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <rect x="28" y="256" width="104" height="42" rx="5" fill="#092444" stroke="#8da6c2" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <text x="80" y="283" text-anchor="middle" font-size="15" font-weight="700" fill="#bcd0e6">no if</text>
+              <rect x="226" y="256" width="206" height="44" rx="6" fill="#092444" stroke="#8da6c2" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="329" y="284" text-anchor="middle" font-size="17" font-weight="800" fill="#bcd0e6">'All' → 0 rows</text>
+
+              <text x="230" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#bcd0e6">Every choice shares the resample below</text>
+            </svg>
+          </div>
+        </div>
+        <p class="field-note">No order has the region 'All'. Filter for it and you'd chart nothing.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide gold slide-20" data-notes="No browser, no server. It's an ordinary function, so you call it. That's a gift, because you can test your dashboard from a notebook cell. Now the typo question. Let them commit. The printout can't tell West from Midwest. So pick something you already know, like the region's two-year total, and see if the chart agrees. Do this for one region and for All.&#10;&#10;Time: 13-16 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>Check: the callback returned a figure. Is it right?</h2>
+        <figure class="run s20-run">
+          <span class="run-label">Run</span>
+          <pre class="code" aria-label="Python">west_view = <span class="function">refresh_trend</span>(<span class="string">'West'</span>)
+<span class="function">print</span>(<span class="string">f"Returned a {type(west_view).__name__} "</span>
+      <span class="string">f"with {len(west_view.data)} trace"</span>)</pre>
+          <pre class="output" aria-label="Output">Returned a Figure with 1 trace</pre>
+        </figure>
+        <p class="field-note">Suppose a typo made the function filter for Midwest every time. What would this print?</p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><strong>The same line.</strong> A figure proves the code ran. To check the answer, add up the points: West's 24 months should total $234,568. Midwest's total $144,205.</div>
+        <div class="s20-flaps" aria-label="Two-year revenue totals: West $234,568 and Midwest $144,205.">
+          <div class="total-flap is-west"><span>West (24 months)</span><strong>$234,568</strong></div>
+          <div class="total-flap is-midwest"><span>Midwest (24 months)</span><strong>$144,205</strong></div>
+        </div>
+        <p class="s20-check-line">Check with: <code class="code-chip">sum(west_view.data[0].y)</code></p>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide gold slide-21" data-notes="Have them point at the code on their own screen. The decorator names trend, so trend is what changes. The bars stay put. Linking them is this same pattern again: same input, new output, new function. Then ask a harder one. The book's version shows only the West's two bars once you pick West. What did the reader lose? The other four. Maybe you'd highlight the West and keep the rest.&#10;&#10;Time: 16-19 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>Check: you pick West. Do the region bars move?</h2>
+        <div class="s21-grid">
+          <div class="stack">
+            <p class="lede">The dropdown now says West. Two charts are on the page: <code class="code-chip">trend</code> and <code class="code-chip">regions</code>. So far you've wired only <code class="code-chip">refresh_trend</code>.</p>
+            <p class="field-note">Which ones redraw? Point at the line of code that decides.</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer"><strong>Only <code class="code-chip">trend</code>.</strong> It's the only part <code class="code-chip">Output</code> names. The book's second callback, <code class="code-chip">refresh_regions</code>, watches the same dropdown and writes to <code class="code-chip">regions</code>. Add it, and one pick redraws both. Those are <strong>linked views</strong>.</div>
+          </div>
+          <div class="s21-diagram wide-art" tabindex="0" role="group" aria-label="Scrollable page diagram showing dropdown set to West and two charts">
+            <svg viewBox="0 0 640 356" role="img" aria-label="Dashboard page with dropdown set to West and two panels below: trend and regions. Neither panel shows yet whether it redraws." data-revealed-label="Dashboard page with dropdown set to West. A solid gold wire labeled refresh_trend connects the dropdown to the lit blue trend panel, which redraws. A dashed wire labeled add refresh_regions points toward the unchanged regions panel.">
+              <rect width="640" height="356" rx="8" fill="#ffffff"/>
+              <!-- Browser header -->
+              <rect x="18" y="16" width="604" height="324" rx="8" fill="#e3ecf5" stroke="#001a36" stroke-width="2.2"/>
+              <rect x="18" y="16" width="604" height="36" rx="8" fill="#001a36"/>
+              <text x="38" y="40" font-size="16" font-weight="700" fill="#ffffff">Retailer Sales</text>
+
+              <!-- Gold dropdown -->
+              <rect x="44" y="68" width="210" height="44" rx="6" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+              <text x="64" y="96" font-size="17" font-weight="800" fill="#001a36">West</text>
+              <text x="230" y="96" text-anchor="end" font-size="17" font-weight="800" fill="#001a36">▾</text>
+              <rect x="270" y="74" width="166" height="32" rx="4" fill="#001a36"/>
+              <text x="353" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffd573">region-picker</text>
+
+              <!-- Pre-reveal neutral panels -->
+              <g class="pre-only">
+                <rect x="44" y="186" width="264" height="132" rx="6" fill="#ffffff" stroke="#465c75" stroke-width="2"/>
+                <text x="176" y="218" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">trend</text>
+                <text x="176" y="266" text-anchor="middle" font-size="18" font-weight="800" fill="#465c75">Redraws?</text>
+
+                <rect x="332" y="186" width="264" height="132" rx="6" fill="#ffffff" stroke="#465c75" stroke-width="2"/>
+                <text x="464" y="218" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">regions</text>
+                <text x="464" y="266" text-anchor="middle" font-size="18" font-weight="800" fill="#465c75">Redraws?</text>
+              </g>
+
+              <!-- Revealed state: trend lit blue, regions unchanged, split wires -->
+              <g class="reveal-only">
+                <!-- Solid wire to trend -->
+                <path d="M 149 112 L 149 182" fill="none" stroke="#001a36" stroke-width="4"/>
+                <path d="M 149 112 L 149 182" fill="none" stroke="#ffd573" stroke-width="2.2"/>
+                <polygon points="149,186 142,174 156,174" fill="#001a36"/>
+                <rect x="42" y="128" width="174" height="32" rx="4" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+                <text x="129" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">refresh_trend</text>
+
+                <!-- Dashed wire to regions -->
+                <path d="M 149 112 L 149 124 L 464 124 L 464 182" fill="none" stroke="#465c75" stroke-width="3" stroke-dasharray="7 5"/>
+                <polygon points="464,186 457,174 471,174" fill="#465c75"/>
+                <rect x="358" y="128" width="212" height="32" rx="4" fill="#ffffff" stroke="#465c75" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <text x="464" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">add refresh_regions</text>
+
+                <!-- Trend panel lit in soft blue -->
+                <rect x="44" y="186" width="264" height="132" rx="6" fill="#dbe8f6" stroke="#1d5ea3" stroke-width="3"/>
+                <text x="176" y="216" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">trend · Redraws</text>
+                <polyline points="68,296 108,288 152,276 196,264 236,248 282,232" fill="none" stroke="#1d5ea3" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Regions panel unchanged -->
+                <rect x="332" y="186" width="264" height="132" rx="6" fill="#edf2f7" stroke="#7d92aa" stroke-width="2"/>
+                <text x="464" y="216" text-anchor="middle" font-size="17" font-weight="800" fill="#465c75">regions · Unchanged</text>
+                <rect x="364" y="242" width="160" height="14" rx="2" fill="#7d92aa"/>
+                <rect x="364" y="264" width="110" height="14" rx="2" fill="#7d92aa"/>
+                <rect x="364" y="286" width="102" height="14" rx="2" fill="#7d92aa"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide slide-22" data-notes="A server's whole job is to keep listening. In a terminal, the line never finishes, and that's it working. Your book runs its code that way, so it keeps the switch off. JupyterLab is kinder. The cell finishes and the page shows up underneath. Flip the switch to True when you want to click around. Flip it back before you submit, so nobody starts your server by accident. In a standalone app file, the usual guard is if name equals main.&#10;&#10;Time: 19-22 minutes.">
+      <div class="brand">CIS360 · 11.3</div>
+      <div class="content">
+        <h2>The line that starts a server gets a switch</h2>
+        <pre class="code s22-code" aria-label="Python">RUN_SERVER = <span class="keyword">False</span>  <span class="comment"># flip to True in JupyterLab or a terminal</span>
+<span class="keyword">if</span> RUN_SERVER:
+    app.<span class="function">run</span>(debug=<span class="keyword">True</span>)</pre>
+        <div class="win-grid">
+          <div class="win-card">
+            <div class="win-bar"><span>Notebook · False</span><span>[12]:</span></div>
+            <div class="win-body" aria-hidden="true">
+              <div class="win-cell-line">RUN_SERVER = False</div>
+              <div class="win-empty">Cell finished · no server</div>
+            </div>
+            <p class="win-desc"><strong>False:</strong> no server. The notebook builds and tests, and that's all.</p>
+          </div>
+          <div class="win-card">
+            <div class="win-bar"><span>JupyterLab · True</span><span>[13]:</span></div>
+            <div class="win-body" aria-hidden="true">
+              <div class="win-cell-line">RUN_SERVER = True</div>
+              <div class="mini-live-dash">
+                <div class="mini-live-top"><span>Retailer Sales</span><span class="mini-live-pill">West ▾</span></div>
+                <svg viewBox="0 0 210 38">
+                  <polyline points="8,30 46,28 84,26 112,16 144,24 176,18 202,6" fill="none" stroke="#1d5ea3" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="202" cy="6" r="3.5" fill="#ffd573" stroke="#001a36" stroke-width="1.2"/>
+                </svg>
+              </div>
+            </div>
+            <p class="win-desc"><strong>True, in JupyterLab:</strong> the cell finishes and your page opens under it. The server stays on behind the notebook.</p>
+          </div>
+          <div class="win-card is-term">
+            <div class="win-bar"><span>Terminal · True</span><span>python app.py</span></div>
+            <div class="win-body" aria-hidden="true">
+              <span>$ python app.py</span>
+              <span>Dash is running on http://127.0.0.1:8050/</span>
+              <span class="term-status">still running</span>
+            </div>
+            <p class="win-desc"><strong>True, in a terminal:</strong> the command stays busy until you stop it with Ctrl+C.</p>
+          </div>
+        </div>
+        <p class="field-note">Build and test freely. Guard the one line that opens a server.</p>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide dark slide-23" data-notes="Open the notebook from last meeting and add the callback under the layout. They have the Midwest total from slide 20, $144,205, so they can check the chart against it. Watch for two things: an id that doesn't match, and people who change a cell and then wonder why the page didn't. Have them rerun from app = Dash() down. With two minutes left, ask who got the live page up, and let them show it.&#10;&#10;Time: 22-34 minutes (10 to work, 2 to share).">
+      <div class="brand">CIS360 · Try It 11.3</div>
+      <div class="content">
+        <h2>Your turn: call the callback yourself</h2>
+        <div class="nb-sheet">
+          <ol class="nb-steps">
+            <li class="nb-step">
+              <div class="nb-step-head"><strong>1. Predict</strong><span class="min-pill">2 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 20%"></i></div>
+              <p>Someone moves the dropdown from All to Midwest. Write the five stops.</p>
+            </li>
+            <li class="nb-step is-gold">
+              <div class="nb-step-head"><strong>2. Run</strong><span class="min-pill">6 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 60%"></i></div>
+              <p>Wire <code class="code-chip">refresh_trend</code> in your notebook. Call it with <span class="keep"><code class="code-chip">'Midwest'</code>,</span> then <span class="keep"><code class="code-chip">'All'</code>.</span> Compare the two titles. Check the Midwest total.</p>
+            </li>
+            <li class="nb-step">
+              <div class="nb-step-head"><strong>3. Explain</strong><span class="min-pill">2 min</span></div>
+              <div class="timer-bar" aria-hidden="true"><i style="--t: 20%"></i></div>
+              <p>Why can you test this without starting a server?</p>
+            </li>
+          </ol>
+          <div class="nb-bonus"><strong>Bonus:</strong> Add <code class="code-chip">refresh_regions</code>. Flip <code class="code-chip">RUN_SERVER</code> to <code class="code-chip">True</code>, click around, then flip it back.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide slide-24" data-notes="Think of one person who would never open your dashboard. They still need the numbers. So your code writes the document. Group by year, aggregate, and to_html hands you a table that any browser can open. Read the columns across. Two went up and one went down. Then count how many of these numbers a person typed. Zero. Your lab asks why that matters, so start collecting reasons.&#10;&#10;Time: 34-38 minutes.&#10;Visual credit: generated illustration.">
+      <div class="brand">CIS360 · 11.4</div>
+      <div class="content">
+        <h2>Some readers will never click</h2>
+        <div class="s24-split">
+          <div class="stack">
+            <p class="lede">Board packet. Compliance archive. An executive on a plane.</p>
+            <pre class="code s24-code" aria-label="Python">summary = (df_sales.<span class="function">assign</span>(year=year).<span class="function">groupby</span>(<span class="string">'year'</span>)
+           .<span class="function">agg</span>(revenue=(<span class="string">'revenue'</span>, <span class="string">'sum'</span>),
+                orders=(<span class="string">'order_id'</span>, <span class="string">'size'</span>),
+                avg_order=(<span class="string">'revenue'</span>, <span class="string">'mean'</span>)).<span class="function">round</span>(2))
+report_html = summary.<span class="function">to_html</span>()</pre>
+            <div class="s24-table-wrap">
+              <table class="data-table s24-table">
+                <thead>
+                  <tr><th scope="col">year</th><th scope="col">revenue</th><th scope="col">orders</th><th scope="col">avg_order</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">2024</th><td>382996.83</td><td>3717</td><td>103.04</td></tr>
+                  <tr class="focus"><th scope="row">2025</th><td>413388.06</td><td>4115</td><td>100.46</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="field-note">More orders, a little smaller on average. Nobody typed any of these numbers.</p>
+          </div>
+          <figure class="visual-art print-frame s24-art">
+            <img src="assets/printed-timetable.png" alt="A traveler on a moving train reads a folded paper timetable while the station board fades into the distance.">
+            <figcaption>Same trains, on paper. It's only as fresh as the last printing.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide dark slide-25" data-notes="In 2024, Electronics was the biggest category in the company. Look at it now. You'd never learn that from plus eight percent. This panel belongs in the report too, because the people reading on paper deserve the bad news as much as the people clicking. Now the limit. Someone will ask why it fell. New competitor? Fewer products? The file doesn't say, so the title can't either.&#10;&#10;Time: 38-41 minutes.">
+      <div class="brand">CIS360 · 11.4</div>
+      <div class="content">
+        <h2>Four categories grew. One fell 31%.</h2>
+        <p class="lede">Electronics dropped from $97,744 to $67,396 while the total went up.</p>
+        <div class="chart-frame s25-chart wide-art" tabindex="0" role="group" aria-label="Scrollable grouped bar chart of 2024 and 2025 revenue by category">
+          <svg viewBox="0 0 1120 374" role="img" aria-label="Grouped vertical bar chart of 2024 (outlined) and 2025 (solid) revenue by category on a zero to $160,000 axis. Sporting Goods grew from $94,798 to $144,774; Home &amp; Garden from $78,543 to $82,636; Clothing from $64,112 to $67,549; Grocery from $47,800 to $51,033. Electronics is marked in red with a down arrow, falling 31% from $97,744 to $67,396.">
+            <rect width="1120" height="374" rx="6" fill="#ffffff"/>
+            <!-- Legend -->
+            <rect x="752" y="14" width="22" height="14" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="782" y="27" font-size="16" font-weight="700" fill="#001a36">2024 (outlined)</text>
+            <rect x="932" y="14" width="22" height="14" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.6"/>
+            <text x="962" y="27" font-size="16" font-weight="700" fill="#001a36">2025 (solid)</text>
+
+            <!-- Gridlines -->
+            <line x1="108" y1="234" x2="1086" y2="234" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="108" y1="172" x2="1086" y2="172" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="108" y1="110" x2="1086" y2="110" stroke="#bcd0e6" stroke-width="1.2"/>
+            <line x1="108" y1="48" x2="1086" y2="48" stroke="#bcd0e6" stroke-width="1.2"/>
+            <!-- Axes -->
+            <line x1="108" y1="48" x2="108" y2="296" stroke="#001a36" stroke-width="2.2"/>
+            <line x1="108" y1="296" x2="1086" y2="296" stroke="#001a36" stroke-width="2.2"/>
+            <!-- Y axis ticks -->
+            <text x="96" y="302" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$0</text>
+            <text x="96" y="240" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$40k</text>
+            <text x="96" y="178" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$80k</text>
+            <text x="96" y="116" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$120k</text>
+            <text x="96" y="54" text-anchor="end" font-size="16" font-weight="700" fill="#001a36">$160k</text>
+
+            <!-- 1. Sporting Goods -->
+            <rect x="142" y="149.1" width="60" height="146.9" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="172" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#465c75">$94,798</text>
+            <rect x="218" y="71.6" width="60" height="224.4" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.8"/>
+            <text x="248" y="61" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">$144,774</text>
+            <text x="210" y="328" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Sporting Goods</text>
+
+            <!-- 2. Home & Garden -->
+            <rect x="338" y="174.3" width="60" height="121.7" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="364" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#465c75">$78,543</text>
+            <rect x="414" y="167.9" width="60" height="128.1" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.8"/>
+            <text x="448" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">$82,636</text>
+            <text x="406" y="328" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Home &amp; Garden</text>
+
+            <!-- 3. Clothing -->
+            <rect x="534" y="196.6" width="60" height="99.4" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="560" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#465c75">$64,112</text>
+            <rect x="610" y="191.3" width="60" height="104.7" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.8"/>
+            <text x="644" y="168" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">$67,549</text>
+            <text x="602" y="328" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Clothing</text>
+
+            <!-- 4. Electronics (Danger red focus + down arrow -31%) -->
+            <rect x="730" y="144.5" width="60" height="151.5" rx="2" fill="#fdebe7" stroke="#a6321f" stroke-width="2.8"/>
+            <text x="760" y="134" text-anchor="middle" font-size="15" font-weight="800" fill="#a6321f">$97,744</text>
+            <rect x="806" y="191.5" width="60" height="104.5" rx="2" fill="#a6321f" stroke="#001a36" stroke-width="1.8"/>
+            <text x="836" y="181" text-anchor="middle" font-size="15" font-weight="800" fill="#a6321f">$67,396</text>
+            <!-- Red callout badge with down arrow -->
+            <rect x="774" y="84" width="102" height="34" rx="5" fill="#a6321f"/>
+            <text x="825" y="107" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">↓ -31%</text>
+            <text x="798" y="328" text-anchor="middle" font-size="17" font-weight="800" fill="#a6321f">Electronics</text>
+
+            <!-- 5. Grocery -->
+            <rect x="926" y="221.9" width="60" height="74.1" rx="2" fill="#edf2f7" stroke="#465c75" stroke-width="2.4"/>
+            <text x="952" y="211" text-anchor="middle" font-size="15" font-weight="700" fill="#465c75">$47,800</text>
+            <rect x="1002" y="216.9" width="60" height="79.1" rx="2" fill="#7d92aa" stroke="#001a36" stroke-width="1.8"/>
+            <text x="1036" y="194" text-anchor="middle" font-size="15" font-weight="800" fill="#001a36">$51,033</text>
+            <text x="994" y="328" text-anchor="middle" font-size="16" font-weight="700" fill="#001a36">Grocery</text>
+          </svg>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> why Electronics fell.</p>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide gold slide-26" data-notes="Go fast on this one. The auditor is the case worth slowing down for. A dashboard that updates is a problem for someone who needs to prove what the numbers were in March. Ask how each reader will meet your work, and the answer usually picks the format for you. Sometimes it picks both, and then they'd better come from one source.&#10;&#10;Time: 41-43 minutes.">
+      <div class="brand">CIS360 · 11.4</div>
+      <div class="content">
+        <h2>Check: who gets the dashboard, and who gets the report?</h2>
+        <div class="s26-grid">
+          <div class="s26-svg-box wide-art" tabindex="0" role="group" aria-label="Scrollable matching diagram of three readers, two deliverables, and one database">
+            <svg viewBox="0 0 1060 292" role="img" aria-label="Three reader cards on the left: An analyst exploring live, A board reading a printed packet, and An auditor archiving quarterly numbers. On the right, a lit dashboard board and a printed report sheet both connect back to one database cylinder labeled the same orders." data-revealed-label="Wires connect An analyst exploring live to the lit dashboard board, and connect both the board packet reader and the auditor to the printed report sheet. Both deliverables feed from one database cylinder labeled the same orders.">
+              <rect width="1060" height="292" rx="6" fill="#ffffff"/>
+
+              <!-- Left: Three reader cards (400 wide for generous label margin) -->
+              <rect x="20" y="20" width="400" height="70" rx="8" fill="#e3ecf5" stroke="#001a36" stroke-width="2.2"/>
+              <text x="220" y="61" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">An analyst exploring live</text>
+
+              <rect x="20" y="111" width="400" height="70" rx="8" fill="#e3ecf5" stroke="#001a36" stroke-width="2.2"/>
+              <text x="220" y="152" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">A board reading a printed packet</text>
+
+              <rect x="20" y="202" width="400" height="70" rx="8" fill="#e3ecf5" stroke="#001a36" stroke-width="2.2"/>
+              <text x="220" y="243" text-anchor="middle" font-size="17" font-weight="800" fill="#001a36">An auditor archiving quarterly numbers</text>
+
+              <!-- Revealed connecting wires -->
+              <g class="wire-revealed">
+                <!-- Analyst -> Lit board -->
+                <path d="M 420 55 C 485 55 505 84 574 84" fill="none" stroke="#1d5ea3" stroke-width="4"/>
+                <polygon points="578,84 564,76 564,92" fill="#1d5ea3"/>
+                <!-- Board -> Printed sheet -->
+                <path d="M 420 146 C 485 146 505 196 574 196" fill="none" stroke="#001a36" stroke-width="3.6"/>
+                <polygon points="578,196 564,188 564,204" fill="#001a36"/>
+                <!-- Auditor -> Printed sheet -->
+                <path d="M 420 237 C 485 237 505 218 574 218" fill="none" stroke="#001a36" stroke-width="3.6"/>
+                <polygon points="578,218 564,210 564,226" fill="#001a36"/>
+              </g>
+
+              <!-- Center-right: Lit board & Printed sheet -->
+              <rect x="582" y="34" width="214" height="98" rx="8" fill="#001a36" stroke="#001a36" stroke-width="2.2"/>
+              <rect x="596" y="46" width="186" height="6" rx="2" fill="#ffd573"/>
+              <text x="689" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#ffd573">Lit board</text>
+              <text x="689" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#bcd0e6">Live dashboard</text>
+
+              <rect x="582" y="158" width="214" height="98" rx="8" fill="#fff9e8" stroke="#001a36" stroke-width="2.2"/>
+              <line x1="604" y1="226" x2="774" y2="226" stroke="#bcd0e6" stroke-width="2"/>
+              <line x1="604" y1="240" x2="744" y2="240" stroke="#bcd0e6" stroke-width="2"/>
+              <text x="689" y="192" text-anchor="middle" font-size="18" font-weight="800" fill="#001a36">Printed sheet</text>
+              <text x="689" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#465c75">Frozen report</text>
+
+              <!-- Both connect back to one database cylinder -->
+              <path d="M 862 146 L 832 146 L 832 84 L 798 84" fill="none" stroke="#1d5ea3" stroke-width="3.2"/>
+              <path d="M 862 146 L 832 146 L 832 206 L 798 206" fill="none" stroke="#1d5ea3" stroke-width="3.2"/>
+
+              <!-- Database cylinder -->
+              <path d="M 864 96 L 864 196 A 84 20 0 0 0 1032 196 L 1032 96 Z" fill="#1d5ea3" stroke="#001a36" stroke-width="2.2"/>
+              <ellipse cx="948" cy="96" rx="84" ry="20" fill="#bcd0e6" stroke="#001a36" stroke-width="2.2"/>
+              <text x="948" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">the same</text>
+              <text x="948" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd573">orders</text>
+            </svg>
+          </div>
+          <p class="field-note">Dashboard or report? One word each, then one reason.</p>
+          <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+          <div class="answer"><strong>Analyst:</strong> dashboard, because they have follow-up questions. <strong>Board:</strong> report, because paper doesn't filter. <strong>Auditor:</strong> report, because an archive has to stay the way it was.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide dark slide-27" data-notes="If you copy the local address and text it to a friend, they get nothing. It points at their own machine. To share the app, it has to live on a computer that stays on, a cloud service or a server inside the company. How to set that up is a later course. What you need now is the word, the reason, and a clear idea of who would use the page.&#10;&#10;Time: 43-46 minutes.&#10;Visual credit: generated illustration.">
+      <div class="brand">CIS360 · 11.4</div>
+      <div class="content">
+        <h2>Your laptop's address only works on your laptop</h2>
+        <div class="s27-split">
+          <div class="deploy-rows">
+            <div class="deploy-row">
+              <div class="deploy-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="40" height="40">
+                  <rect x="6" y="24" width="36" height="8" rx="2" fill="#4d80ba"/>
+                  <rect x="4" y="32" width="40" height="5" rx="2" fill="#bcd0e6"/>
+                  <line x1="8" y1="24" x2="40" y2="24" stroke="#001a36" stroke-width="2"/>
+                </svg>
+              </div>
+              <p><strong>On your laptop:</strong> <code class="code-chip">app.run()</code> serves a local address. Close the lid and it's gone.</p>
+            </div>
+            <div class="deploy-row is-host">
+              <div class="deploy-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="40" height="40">
+                  <rect x="10" y="6" width="28" height="36" rx="3" fill="#1d5ea3" stroke="#bcd0e6" stroke-width="2"/>
+                  <line x1="15" y1="16" x2="27" y2="16" stroke="#bcd0e6" stroke-width="2"/>
+                  <line x1="15" y1="26" x2="27" y2="26" stroke="#bcd0e6" stroke-width="2"/>
+                  <line x1="15" y1="36" x2="27" y2="36" stroke="#bcd0e6" stroke-width="2"/>
+                  <circle cx="33" cy="16" r="2.8" fill="#ffd573"/>
+                  <circle cx="33" cy="26" r="2.8" fill="#ffd573"/>
+                  <circle cx="33" cy="36" r="2.8" fill="#2f7d54"/>
+                </svg>
+              </div>
+              <p><strong>Deployed:</strong> the app runs on a host that stays on. A colleague opens a link and never touches Python.</p>
+            </div>
+          </div>
+          <figure class="visual-art print-frame s27-art">
+            <img src="assets/board-after-hours.png" alt="A closed laptop in a dark office, while the station board outside stays lit for a late traveler.">
+            <figcaption>The office is dark. The board is still working.</figcaption>
+          </figure>
+        </div>
+        <p class="field-note">More eyes means the same rules: a claim in every title, a colorblind-safe palette, alt text on every exported figure.</p>
+      </div>
+    </section>
+
+    <!-- Slide 28 -->
+    <section class="slide slide-28" data-notes="We started with three people and three charts. You don't write the same story every Monday. You build the page once and defend every choice on it. Go through the three parts and say what each one is for. I won't tell you what you'll find. Two minutes for the exit ticket. One more thing: start looking for your capstone dataset this week. It has to be yours to use, and it can't come from this course.&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · Skills Lab 11A</div>
+      <div class="content">
+        <h2>One page, three people, and a report for the fourth</h2>
+        <p class="s28-answer">Monday, 8 a.m. Three people open one page, and each picks their own slice. The one who won't click gets a report from the same orders.</p>
+        <div class="s28-grid">
+          <div class="lab-board">
+            <span class="lab-board-title">Skills Lab 11A: The Retailer's Sales Dashboard</span>
+            <ol class="lab-rows">
+              <li><strong>Part 1:</strong> KPI row, trend, and a layout that builds. <em>So the page has a headline.</em></li>
+              <li><strong>Part 2:</strong> a second linked chart, working callbacks, and your reasons. <em>So the page answers back.</em></li>
+              <li><strong>Part 3:</strong> an automated report, a design pass, and a deployment note. <em>So everyone gets served.</em></li>
+            </ol>
+          </div>
+          <div class="exit-ticket">
+            <span class="exit-tag">Exit ticket</span>
+            <p>Name one person who'd use your dashboard, the decision they own, and the question your first panel answers.</p>
+            <div class="submit-guard">Before you submit: <code class="code-chip">RUN_SERVER = False</code>, then run all cells.</div>
+          </div>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li class="done">Tell</li><li aria-current="step">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    // Start each phone slide at its title after scrolling a long slide.
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    // Keep revealed diagram descriptions synchronized with reveal toggles.
+    for (const button of document.querySelectorAll(".reveal")) {
+        const diagrams = button.closest(".slide").querySelectorAll("[data-revealed-label]");
+        const prompts = [...diagrams].map((d) => d.getAttribute("aria-label"));
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            diagrams.forEach((diagram, idx) => {
+                diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompts[idx]);
+            });
+        });
+    }
+  </script>
+</body>
+</html>
