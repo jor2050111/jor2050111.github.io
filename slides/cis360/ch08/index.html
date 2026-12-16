@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 8 classroom presentation: Classification and Pattern Recognition.">
+  <meta name="theme-color" content="#002e5d">
+  <title>CIS360: Classification and Pattern Recognition</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='12' width='52' height='40' rx='5' fill='%23ffc845' stroke='%23002e5d' stroke-width='4'/%3E%3Cline x1='6' y1='25' x2='58' y2='25' stroke='%23002e5d' stroke-width='3.5'/%3E%3Cline x1='6' y1='39' x2='58' y2='39' stroke='%23002e5d' stroke-width='3.5'/%3E%3Crect x='13' y='12' width='8' height='40' fill='%230374b5' stroke='%23002e5d' stroke-width='3'/%3E%3Crect x='43' y='12' width='8' height='40' fill='%230374b5' stroke='%23002e5d' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Classification and Pattern Recognition" data-course="cis360"
+  data-chapter="ch08" data-palette="phoenix-classic">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="Last week you predicted a number. This week you sort people into groups, and that changes the stakes. If you're wrong by five rides, somebody's shift is slow. If you put a person in the wrong group, they get a call they didn't need, or nobody calls them at all. Keep the sorting line in your head. We'll use it all week.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Editorial packing shed illustration created for this deck.">
+      <div class="title-art">
+        <img src="assets/title-packing-shed.webp" alt="A worker in a citrus packing shed holds one fruit to the light, deciding between two crates as more fruit rolls past.">
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 8 · Two meetings</div>
+        <h1>Classification and Pattern Recognition</h1>
+        <p class="lede">The budget covers 150 calls. Who gets one?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Model, stage 7 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li><li class="done">Test</li>
+          <li aria-current="step">Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide s02" data-notes="The program has 960 members, and one in four left last cycle. That leaves 720 to keep, and the money covers about 150 calls. Guess wrong one way and you spend a call on somebody who was staying. Guess wrong the other way and you lose somebody nobody called. The VP needs a list, and the VP also needs to know how much to trust it. That second part is most of our week.&#10;&#10;Time: 2-5 minutes.">
+      <div class="brand">CIS360 · Chapter 8</div>
+      <div class="content">
+        <h2>720 members are still here. You get 150 calls</h2>
+        <div class="s02-grid">
+          <div class="stack">
+            <dl class="decision">
+              <dt>Who decides</dt><dd>The retailer's marketing VP.</dd>
+              <dt>What they decide</dt><dd>Which 150 loyalty members get a call before renewal.</dd>
+              <dt>What they need</dt><dd>Who is likely to leave, how often the model is wrong, and who it's wrong about.</dd>
+            </dl>
+            <ul class="targets-mini" aria-label="Chapter 8 learning targets">
+              <li><strong>8.1</strong>Test a model on rows it hasn't seen.</li>
+              <li><strong>8.2</strong>Judge classifiers by the mistakes they make.</li>
+              <li><strong>8.3</strong>Find groups nobody labeled, and name them.</li>
+            </ul>
+          </div>
+          <div class="card-white s02-art wide-art" tabindex="0" role="group" aria-label="960 loyalty members grid">
+            <svg viewBox="0 0 760 470" role="img" aria-label="Grid of 960 circles in 24 rows of 40. The top 6 rows hold 240 filled circles labeled already left. The other 18 rows hold 720 open circles labeled still here. The last 150 positions have a heavy dark outline labeled calls we can afford, which ones, proving the budget reaches about 1 in 5 of the members who can still be called.">
+              <defs>
+                <g id="row-left">
+                  <circle cx="14" cy="0" r="4.8"/><circle cx="28" cy="0" r="4.8"/><circle cx="42" cy="0" r="4.8"/><circle cx="56" cy="0" r="4.8"/><circle cx="70" cy="0" r="4.8"/><circle cx="84" cy="0" r="4.8"/><circle cx="98" cy="0" r="4.8"/><circle cx="112" cy="0" r="4.8"/><circle cx="126" cy="0" r="4.8"/><circle cx="140" cy="0" r="4.8"/>
+                  <circle cx="154" cy="0" r="4.8"/><circle cx="168" cy="0" r="4.8"/><circle cx="182" cy="0" r="4.8"/><circle cx="196" cy="0" r="4.8"/><circle cx="210" cy="0" r="4.8"/><circle cx="224" cy="0" r="4.8"/><circle cx="238" cy="0" r="4.8"/><circle cx="252" cy="0" r="4.8"/><circle cx="266" cy="0" r="4.8"/><circle cx="280" cy="0" r="4.8"/>
+                  <circle cx="294" cy="0" r="4.8"/><circle cx="308" cy="0" r="4.8"/><circle cx="322" cy="0" r="4.8"/><circle cx="336" cy="0" r="4.8"/><circle cx="350" cy="0" r="4.8"/><circle cx="364" cy="0" r="4.8"/><circle cx="378" cy="0" r="4.8"/><circle cx="392" cy="0" r="4.8"/><circle cx="406" cy="0" r="4.8"/><circle cx="420" cy="0" r="4.8"/>
+                  <circle cx="434" cy="0" r="4.8"/><circle cx="448" cy="0" r="4.8"/><circle cx="462" cy="0" r="4.8"/><circle cx="476" cy="0" r="4.8"/><circle cx="490" cy="0" r="4.8"/><circle cx="504" cy="0" r="4.8"/><circle cx="518" cy="0" r="4.8"/><circle cx="532" cy="0" r="4.8"/><circle cx="546" cy="0" r="4.8"/><circle cx="560" cy="0" r="4.8"/>
+                </g>
+              </defs>
+              <!-- 6 rows (240) already left: filled navy circles -->
+              <g fill="#002e5d">
+                <use href="#row-left" y="24"/><use href="#row-left" y="42"/><use href="#row-left" y="60"/>
+                <use href="#row-left" y="78"/><use href="#row-left" y="96"/><use href="#row-left" y="114"/>
+              </g>
+              <!-- Divider line between left and still here -->
+              <line x1="8" y1="126" x2="572" y2="126" stroke="#002e5d" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <!-- 18 rows (720) still here: open circles -->
+              <g fill="#ffffff" stroke="#0374b5" stroke-width="1.8">
+                <use href="#row-left" y="138"/><use href="#row-left" y="156"/><use href="#row-left" y="174"/>
+                <use href="#row-left" y="192"/><use href="#row-left" y="210"/><use href="#row-left" y="228"/>
+                <use href="#row-left" y="246"/><use href="#row-left" y="264"/><use href="#row-left" y="282"/>
+                <use href="#row-left" y="300"/><use href="#row-left" y="318"/><use href="#row-left" y="336"/>
+                <use href="#row-left" y="354"/><use href="#row-left" y="372"/><use href="#row-left" y="390"/>
+                <use href="#row-left" y="408"/><use href="#row-left" y="426"/><use href="#row-left" y="444"/>
+              </g>
+              <!-- Heavy dark outline around the last 150 positions (30 in row 20 + 120 in rows 21-23) -->
+              <path d="M147 381 H569 V453 H5 V399 H147 Z" fill="#ffc845" fill-opacity=".22" stroke="#002e5d" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Right side annotations -->
+              <g font-family="Avenir Next, sans-serif" fill="#002e5d">
+                <line x1="576" y1="22" x2="586" y2="22" stroke="#002e5d" stroke-width="2"/>
+                <line x1="586" y1="22" x2="586" y2="116" stroke="#002e5d" stroke-width="2"/>
+                <line x1="576" y1="116" x2="586" y2="116" stroke="#002e5d" stroke-width="2"/>
+                <text x="598" y="64" font-size="22" font-weight="800">240</text>
+                <text x="598" y="88" font-size="18" font-weight="600">already left</text>
+
+                <line x1="576" y1="136" x2="586" y2="136" stroke="#0374b5" stroke-width="2"/>
+                <line x1="586" y1="136" x2="586" y2="366" stroke="#0374b5" stroke-width="2"/>
+                <line x1="576" y1="366" x2="586" y2="366" stroke="#0374b5" stroke-width="2"/>
+                <text x="598" y="246" font-size="22" font-weight="800" fill="#0374b5">720</text>
+                <text x="598" y="270" font-size="18" font-weight="600" fill="#0374b5">still here</text>
+
+                <line x1="576" y1="382" x2="586" y2="382" stroke="#002e5d" stroke-width="3"/>
+                <line x1="586" y1="382" x2="586" y2="452" stroke="#002e5d" stroke-width="3"/>
+                <line x1="576" y1="452" x2="586" y2="452" stroke="#002e5d" stroke-width="3"/>
+                <text x="598" y="406" font-size="20" font-weight="800">150 calls</text>
+                <text x="598" y="428" font-size="17" font-weight="600">we can afford</text>
+                <text x="598" y="452" font-size="17" font-weight="800" fill="#0374b5">which ones?</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide dark s03" data-notes="Remember what you found in the residuals? Here's the fix, and it's hardly new code. You hand it more columns. The skill's in reading them. One at a time, with the others held still. The two temperature numbers are the exception, so read those as a pair. The rain number is twenty-one rides per inch, and no day in this file had an inch. So I say it per tenth. And say &quot;goes with&quot;. We watched the weather, we didn't assign it.&#10;&#10;Time: 5-9 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Rain moves out of the misses and gets its own number</h2>
+        <div class="evidence">
+          <div class="stack">
+            <span class="evidence-label">Four columns</span>
+            <p class="s03-read">Last week the curve guessed 4.5 rides too high on rainy days. Now <code>LinearRegression</code> gets four columns.</p>
+            <table class="data-table s03-table">
+              <thead><tr><th scope="col">Column</th><th scope="col">Coefficient</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>high_temp_f</code></th><td>6.003</td></tr>
+                <tr><th scope="row"><code>temp_sq</code></th><td>-0.035</td></tr>
+                <tr class="focus"><th scope="row"><code>precip_inches</code></th><td>-21.182</td></tr>
+                <tr><th scope="row"><code>is_weekend</code></th><td>5.709</td></tr>
+              </tbody>
+            </table>
+            <p class="s03-read">With the other columns held constant, a weekend day goes with about 6 more rides, and each tenth of an inch of rain with about 2 fewer.</p>
+          </div>
+          <div class="card-white s03-flow wide-art" tabindex="0" role="group" aria-label="Four columns into linear regression model">
+            <svg viewBox="0 0 680 420" role="img" aria-label="Four feature tiles feed one LinearRegression model box, which outputs rides. high_temp_f and temp_sq share a bracket labeled together they draw the arch. precip_inches arrives along a path from a dashed misses bin, showing rain used to live in the residuals. is_weekend enters below.">
+              <defs>
+                <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#0374b5"/>
+                </marker>
+              </defs>
+              <!-- Bracket for temperature pair -->
+              <path d="M190 54 H172 V146 H190" fill="none" stroke="#0374b5" stroke-width="3"/>
+              <text x="86" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#0374b5">together they</text>
+              <text x="86" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#0374b5">draw the arch</text>
+
+              <!-- Feature tiles (generous width for >=12 units padding each side) -->
+              <rect x="200" y="28" width="184" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="292" y="60" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" fill="#002e5d">high_temp_f</text>
+
+              <rect x="200" y="118" width="184" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="292" y="150" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" fill="#002e5d">temp_sq</text>
+
+              <!-- Misses bin feeding precip_inches -->
+              <rect x="22" y="206" width="120" height="56" rx="6" fill="#f7f4ec" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="82" y="240" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">misses</text>
+              <path d="M144 234 H192" fill="none" stroke="#002e5d" stroke-width="3" marker-end="url(#arr-navy)"/>
+
+              <rect x="200" y="208" width="184" height="52" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <text x="292" y="240" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="800" fill="#002e5d">precip_inches</text>
+
+              <rect x="200" y="302" width="184" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="292" y="334" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" fill="#002e5d">is_weekend</text>
+
+              <!-- Arrows to model box -->
+              <path d="M386 54 L438 164" fill="none" stroke="#0374b5" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+              <path d="M386 144 L436 184" fill="none" stroke="#0374b5" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+              <path d="M386 234 L436 208" fill="none" stroke="#002e5d" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+              <path d="M386 328 L438 228" fill="none" stroke="#0374b5" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+
+              <!-- Model box -->
+              <rect x="444" y="142" width="114" height="106" rx="8" fill="#002e5d"/>
+              <text x="501" y="190" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff">Model</text>
+              <text x="501" y="216" text-anchor="middle" font-size="16" font-weight="700" fill="#ffc845">4 inputs</text>
+
+              <!-- Output arrow & rides box -->
+              <path d="M560 195 H586" fill="none" stroke="#002e5d" stroke-width="3.2" marker-end="url(#arr-navy)"/>
+              <rect x="592" y="164" width="76" height="62" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="630" y="201" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">rides</text>
+            </svg>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> a one-inch day. The wettest day on file had 0.68.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide s04" data-notes="I told you last week to hold this thought. Every grade we gave came from the rows the model learned on. Picture me handing out the final exam as homework, with the key, and then bragging about the class average. A high score could mean you learned it. It could mean you memorized it. We can't tell the two apart. So let's fix the exam.&#10;&#10;Time: 9-10 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Every score in Chapter 7 was graded on the homework</h2>
+        <div class="s04-stage">
+          <div class="s04-score-card">
+            <div class="reading"><strong>0.554</strong>R-squared · Scored on which days?</div>
+            <p class="s04-a">The same 731 days it learned from.</p>
+          </div>
+          <div class="card-white s04-cards wide-art" tabindex="0" role="group" aria-label="Identical study and exam card stacks">
+            <svg viewBox="0 0 640 310" role="img" aria-label="Two identical stacks of 731 day cards side by side, one labeled study in support blue and one labeled exam in gold, joined by a large equals sign showing the model was tested on its own training rows.">
+              <!-- Left stack: study -->
+              <g transform="translate(36, 46)">
+                <rect x="16" y="18" width="204" height="196" rx="8" fill="#edf5fa" stroke="#0374b5" stroke-width="2.5"/>
+                <rect x="8" y="9" width="204" height="196" rx="8" fill="#ffffff" stroke="#0374b5" stroke-width="2.5"/>
+                <rect x="0" y="0" width="204" height="196" rx="8" fill="#0374b5" stroke="#002e5d" stroke-width="3"/>
+                <text x="102" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">study</text>
+                <text x="102" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff">731</text>
+                <text x="102" y="146" text-anchor="middle" font-size="19" font-weight="600" fill="#edf5fa">day cards</text>
+              </g>
+              <!-- Equals sign -->
+              <text x="320" y="164" text-anchor="middle" font-size="68" font-weight="900" fill="#002e5d">=</text>
+              <!-- Right stack: exam -->
+              <g transform="translate(384, 46)">
+                <rect x="16" y="18" width="204" height="196" rx="8" fill="#fff0cf" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="8" y="9" width="204" height="196" rx="8" fill="#ffe3a3" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="0" y="0" width="204" height="196" rx="8" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="102" y="64" text-anchor="middle" font-size="24" font-weight="800" fill="#002e5d">exam</text>
+                <text x="102" y="114" text-anchor="middle" font-size="40" font-weight="900" fill="#002e5d">731</text>
+                <text x="102" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#002e5d">same day cards</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="field-note">If you'd already seen the answers, what would a high score prove?</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide s05" data-notes="Order matters. You split first, then you fit. Four things come back, and the order trips people up: features train, features test, target train, target test. The shuffle is random, so random_state pins it and we all get the same crate today. Don't peek in the crate. If you use it to make choices, it stops being an exam. More on that in a few minutes.&#10;&#10;Time: 10-13 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Seal 183 days in a crate before you fit anything</h2>
+        <div class="s05-grid">
+          <div class="stack">
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">features_train, features_test, target_train, target_test = (
+    <span class="function">train_test_split</span>(df_rides[weather_cols],
+                     df_rides[<span class="string">'rides'</span>],
+                     test_size=0.25, random_state=360))</pre>
+              <pre class="output" aria-label="Output">548 training days, 183 exam days</pre>
+              <figcaption><strong>So</strong> Fit on 548. Grade on the 183 it never saw.</figcaption>
+            </figure>
+            <p class="small-note"><code>random_state</code> makes the shuffle repeatable.</p>
+          </div>
+          <div class="card-white s05-flow wide-art" tabindex="0" role="group" aria-label="Train and test split workflow">
+            <svg viewBox="0 0 600 380" role="img" aria-label="Left to right split: 731 day cards shuffle and part into 548 support-blue study cards in an open tray and 183 gold exam cards in a sealed crate. Step 1 fits the model on the study tray. Step 2 scores the model on the sealed exam crate.">
+              <defs>
+                <marker id="s5-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#0374b5"/>
+                </marker>
+                <marker id="s5-arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                </marker>
+              </defs>
+              <!-- 731 cards -->
+              <rect x="12" y="132" width="114" height="106" rx="8" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="69" y="180" text-anchor="middle" font-size="30" font-weight="900" fill="#002e5d">731</text>
+              <text x="69" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#002e5d">days</text>
+
+              <!-- Shuffle arrows -->
+              <text x="172" y="192" text-anchor="middle" font-size="21" font-weight="800" fill="#0374b5">shuffle</text>
+              <path d="M128 164 L212 102" fill="none" stroke="#0374b5" stroke-width="3.2" marker-end="url(#s5-arr-b)"/>
+              <path d="M128 208 L212 276" fill="none" stroke="#002e5d" stroke-width="3.2" marker-end="url(#s5-arr-n)"/>
+
+              <!-- Study tray (open blue) -->
+              <rect x="220" y="26" width="184" height="122" rx="6" fill="#0374b5" stroke="#002e5d" stroke-width="3"/>
+              <text x="312" y="68" text-anchor="middle" font-size="21" font-weight="800" fill="#ffffff">study · tray</text>
+              <text x="312" y="118" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">548</text>
+
+              <!-- Exam crate (sealed gold with cord) -->
+              <rect x="220" y="220" width="184" height="122" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3.5"/>
+              <line x1="220" y1="250" x2="404" y2="250" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="312" y="288" text-anchor="middle" font-size="21" font-weight="800" fill="#002e5d">exam · sealed</text>
+              <text x="312" y="328" text-anchor="middle" font-size="34" font-weight="900" fill="#002e5d">183</text>
+
+              <!-- Fit & Score arrows to Model -->
+              <path d="M406 88 L478 154" fill="none" stroke="#0374b5" stroke-width="3.2" marker-end="url(#s5-arr-b)"/>
+              <text x="446" y="84" text-anchor="start" font-size="21" font-weight="800" fill="#0374b5">1. fit</text>
+
+              <path d="M406 280 L478 216" fill="none" stroke="#002e5d" stroke-width="3.2" stroke-dasharray="7 5" marker-end="url(#s5-arr-n)"/>
+              <text x="446" y="302" text-anchor="start" font-size="21" font-weight="800" fill="#002e5d">2. score</text>
+
+              <!-- Model box -->
+              <rect x="484" y="136" width="106" height="104" rx="8" fill="#002e5d"/>
+              <text x="537" y="196" text-anchor="middle" font-size="23" font-weight="800" fill="#ffffff">Model</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide s06" data-notes="People see this and think they made a mistake. You didn't. Each score comes from a random batch of days, and some batches are easier. Chapter 6 called that sampling variation. The good news is the second row. Rain and the weekend flag raised the score on days the model never saw. Now, the gap I do worry about runs the other way. Let me show you a bad one.&#10;&#10;Time: 13-15 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>The exam score can beat the study score. That's a wobble</h2>
+        <div class="card-white s06-chart wide-art" tabindex="0" role="group" aria-label="Study versus exam R-squared comparison">
+          <svg viewBox="0 0 920 275" role="img" aria-label="Paired dot chart on an R-squared axis from 0.4 to 1.0. Temperature only scores 0.526 on study rows and 0.624 on exam rows. All four columns score 0.675 on study rows and 0.730 on exam rows, proving rain and the weekend flag raised the exam score from 0.624 to 0.730.">
+            <!-- Legend -->
+            <circle cx="576" cy="24" r="9" fill="#0374b5"/>
+            <text x="594" y="31" font-size="18" font-weight="700" fill="#0374b5">study (548)</text>
+            <circle cx="728" cy="24" r="9" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+            <text x="746" y="31" font-size="18" font-weight="800" fill="#002e5d">exam (183)</text>
+
+            <!-- Vertical grid lines 0.4 to 1.0 (x = 260 + (v - 0.4) * 1000) -->
+            <g stroke="#d9d1bd" stroke-width="1.5">
+              <line x1="260" y1="48" x2="260" y2="220"/>
+              <line x1="360" y1="48" x2="360" y2="220"/>
+              <line x1="460" y1="48" x2="460" y2="220"/>
+              <line x1="560" y1="48" x2="560" y2="220"/>
+              <line x1="660" y1="48" x2="660" y2="220"/>
+              <line x1="760" y1="48" x2="760" y2="220"/>
+              <line x1="860" y1="48" x2="860" y2="220"/>
+            </g>
+            <!-- Baseline -->
+            <line x1="260" y1="220" x2="860" y2="220" stroke="#002e5d" stroke-width="2.5"/>
+            <g font-size="18" font-weight="700" fill="#002e5d" text-anchor="middle">
+              <text x="260" y="248">0.4</text><text x="360" y="248">0.5</text>
+              <text x="460" y="248">0.6</text><text x="560" y="248">0.7</text>
+              <text x="660" y="248">0.8</text><text x="760" y="248">0.9</text>
+              <text x="860" y="248">1.0</text>
+              <text x="560" y="270" font-size="17" fill="#0374b5">R-squared</text>
+            </g>
+
+            <!-- Row 1: Temperature only (0.526 -> x=386, 0.624 -> x=484) -->
+            <text x="240" y="102" text-anchor="end" font-size="21" font-weight="700" fill="#002e5d">Temperature only</text>
+            <line x1="386" y1="95" x2="484" y2="95" stroke="#002e5d" stroke-width="4"/>
+            <circle cx="386" cy="95" r="11" fill="#0374b5"/>
+            <text x="386" y="74" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#0374b5">0.526</text>
+            <circle cx="484" cy="95" r="11" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <text x="484" y="74" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#002e5d">0.624</text>
+
+            <!-- Row 2: All four columns (0.675 -> x=535, 0.730 -> x=590) -->
+            <text x="240" y="182" text-anchor="end" font-size="21" font-weight="800" fill="#002e5d">All four columns</text>
+            <line x1="535" y1="175" x2="590" y2="175" stroke="#002e5d" stroke-width="4"/>
+            <circle cx="535" cy="175" r="11" fill="#0374b5"/>
+            <text x="518" y="154" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#0374b5">0.675</text>
+            <circle cx="590" cy="175" r="11" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <text x="614" y="154" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#002e5d">0.730</text>
+          </svg>
+        </div>
+        <div class="s06-cards">
+          <p class="s06-card"><strong>Exam above study:</strong> sampling variation. A lucky draw of days.</p>
+          <p class="s06-card warn-card"><strong>Study far above exam:</strong> the model memorized.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide gold s07" data-notes="Who guessed above 0.8? Most people do. It falls to 0.417. The tree built 408 little buckets for 548 days, and 290 of them hold a single day. Now look at the short tree. Its two scores agree, so it's honest. It also loses to the plain regression. That's underfitting, and the gap won't show it to you. You need a better model to compare with.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Check: this tree scored 0.926 on its homework. Guess the exam</h2>
+        <div class="s07-grid">
+          <div class="stack">
+            <p class="lede">A decision tree with no depth limit studies the same 548 days. Study score 0.926. Write your guess for the exam.</p>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">tree = <span class="function">DecisionTreeRegressor</span>(random_state=360)
+tree.<span class="function">fit</span>(features_train, target_train)</pre>
+              <pre class="output pre-reveal-only" aria-label="Output">study: 0.926    exam: ?</pre>
+              <pre class="output reveal-only" aria-label="Output">study: 0.926    exam: 0.417</pre>
+            </figure>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>0.417.</strong> It grew 408 end points for 548 days. That's closer to a list of answers than a pattern.</p>
+              <p>Stopped at depth 4: study 0.615, exam 0.585.</p>
+              <div class="s07-terms">
+                <p><strong>Overfitting:</strong> memorizing the noise.</p>
+                <p><strong>Underfitting:</strong> too simple to catch the pattern.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-white wide-art" tabindex="0" role="group" aria-label="Decision tree study and exam scores">
+            <svg viewBox="60 0 630 325" role="img"
+              aria-label="R-squared axis from 0.4 to 1.0 showing a deep tree with a study score of 0.926 and a reference line at 0.730 for four-column regression exam. The exam score stays hidden until reveal."
+              data-revealed-label="R-squared axis from 0.4 to 1.0. Deep tree drops from 0.926 study to 0.417 exam. Depth-4 tree scores 0.615 study and 0.585 exam, both below the four-column regression exam line at 0.730.">
+              <!-- Legend -->
+              <circle cx="76" cy="24" r="8.5" fill="#0374b5"/>
+              <text x="92" y="30" font-size="17" font-weight="700" fill="#0374b5">study</text>
+              <circle cx="164" cy="24" r="8.5" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="180" y="30" font-size="17" font-weight="800" fill="#002e5d">exam</text>
+
+              <!-- Vertical grid 0.4..1.0: x = 185 + (v - 0.4) * 800 -->
+              <g stroke="#d9d1bd" stroke-width="1.4">
+                <line x1="185" y1="54" x2="185" y2="262"/>
+                <line x1="265" y1="54" x2="265" y2="262"/>
+                <line x1="345" y1="54" x2="345" y2="262"/>
+                <line x1="425" y1="54" x2="425" y2="262"/>
+                <line x1="505" y1="54" x2="505" y2="262"/>
+                <line x1="585" y1="54" x2="585" y2="262"/>
+                <line x1="665" y1="54" x2="665" y2="262"/>
+              </g>
+              <!-- Reference line at 0.730 (x = 185 + 0.33 * 800 = 449) -->
+              <line x1="449" y1="52" x2="449" y2="262" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="449" y="46" text-anchor="middle" font-size="15.5" font-weight="700" fill="#002e5d">four-column regression, exam</text>
+
+              <!-- Baseline -->
+              <line x1="185" y1="262" x2="665" y2="262" stroke="#002e5d" stroke-width="2.4"/>
+              <g font-size="17" font-weight="700" fill="#002e5d" text-anchor="middle">
+                <text x="185" y="290">0.4</text><text x="265" y="290">0.5</text>
+                <text x="345" y="290">0.6</text><text x="425" y="290">0.7</text>
+                <text x="505" y="290">0.8</text><text x="585" y="290">0.9</text>
+                <text x="665" y="290">1.0</text>
+                <text x="425" y="316" font-size="16" fill="#0374b5">R-squared</text>
+              </g>
+
+              <!-- Row 1: Deep tree (0.926 -> x=605.8, 0.417 -> x=198.6) -->
+              <text x="166" y="128" text-anchor="end" font-size="20" font-weight="800" fill="#002e5d">Deep tree</text>
+              <g class="pre-reveal-only">
+                <rect x="242" y="99" width="136" height="44" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2.2" stroke-dasharray="6 4"/>
+                <text x="310" y="127" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">exam: ?</text>
+              </g>
+              <g class="reveal-only">
+                <line x1="199" y1="121" x2="606" y2="121" stroke="#002e5d" stroke-width="4" stroke-dasharray="8 5"/>
+                <circle cx="199" cy="121" r="11" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="206" y="100" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#002e5d">0.417</text>
+              </g>
+              <circle cx="606" cy="121" r="11" fill="#0374b5"/>
+              <text x="606" y="100" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#0374b5">0.926</text>
+
+              <!-- Row 2: Depth 4 (0.615 -> x=357, 0.585 -> x=333) -->
+              <g class="reveal-only">
+                <text x="166" y="218" text-anchor="end" font-size="20" font-weight="700" fill="#002e5d">Depth 4</text>
+                <line x1="333" y1="211" x2="357" y2="211" stroke="#002e5d" stroke-width="4"/>
+                <circle cx="333" cy="211" r="10.5" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="292" y="191" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="800" fill="#002e5d">0.585</text>
+                <circle cx="357" cy="211" r="10.5" fill="#0374b5"/>
+                <text x="394" y="191" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700" fill="#0374b5">0.615</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide dark s08" data-notes="This is the tree with temperature only. Eighty-five degrees, thirty-eight rides. Eighty-five and a quarter, twenty-four. Does anybody here decide to ride a bike over a quarter of a degree? Of course not. It's repeating what happened on particular days. The smooth curve says about 27 all the way across. When somebody asks why you limited a model, show them this picture.&#10;&#10;Time: 18-20 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>A memorizing model chases every noisy day</h2>
+        <div class="evidence">
+          <div class="stack">
+            <span class="evidence-label">Zoomed · 84 to 87.75 F</span>
+            <p>A quarter of a degree warmer, and the deep tree changes its mind by 14 rides.</p>
+            <p class="field-note">At 85 degrees it says 38 rides. A quarter of a degree later, 24.</p>
+          </div>
+          <div class="card-white s08-chart wide-art" tabindex="0" role="group" aria-label="Zoomed deep tree versus smooth curve chart">
+            <svg viewBox="0 0 820 455" role="img" aria-label="Zoomed chart from 84 to 87.75 degrees F and 15 to 45 rides plotting 47 recorded days. Chapter 7's smooth curve stays nearly flat at 27.4 rides, while the deep tree jumps sharply across quarter-degree steps, including from 38 rides at 85 degrees down to 24 rides a quarter-degree warmer, proving the jumps follow one or two days at a time.">
+              <!-- Horizontal grid lines: 15, 25, 35, 45 -->
+              <g stroke="#e3ecf5" stroke-width="1.5">
+                <line x1="76" y1="394" x2="780" y2="394"/>
+                <line x1="76" y1="295.8" x2="780" y2="295.8"/>
+                <line x1="76" y1="197.5" x2="780" y2="197.5"/>
+                <line x1="76" y1="99.3" x2="780" y2="99.3"/>
+              </g>
+              <!-- Axes -->
+              <line x1="76" y1="54" x2="76" y2="394" stroke="#002e5d" stroke-width="2.4"/>
+              <line x1="76" y1="394" x2="780" y2="394" stroke="#002e5d" stroke-width="2.4"/>
+              <!-- Y ticks -->
+              <g font-size="17" font-weight="700" fill="#002e5d" text-anchor="end">
+                <text x="64" y="400">15</text>
+                <text x="64" y="302">25</text>
+                <text x="64" y="203">35</text>
+                <text x="64" y="105">45</text>
+              </g>
+              <text x="24" y="226" text-anchor="middle" font-size="17" font-weight="700" fill="#0374b5" transform="rotate(-90 24 226)">rides</text>
+              <!-- X ticks -->
+              <g font-size="17" font-weight="700" fill="#002e5d" text-anchor="middle">
+                <text x="76" y="422">84°F</text>
+                <text x="264" y="422">85°F</text>
+                <text x="452" y="422">86°F</text>
+                <text x="639" y="422">87°F</text>
+                <text x="774" y="422">87.75°F</text>
+                <text x="428" y="448" font-size="16" fill="#0374b5">high temperature</text>
+              </g>
+
+              <!-- 47 recorded days in S8 -->
+              <g fill="#86a8d1" stroke="#03488f" stroke-width="1.2" opacity=".88">
+                <circle cx="94.8" cy="177.9" r="5"/><circle cx="94.8" cy="344.9" r="5"/><circle cx="113.5" cy="207.4" r="5"/><circle cx="113.5" cy="266.3" r="5"/><circle cx="132.3" cy="344.9" r="5"/><circle cx="151.1" cy="295.8" r="5"/><circle cx="151.1" cy="148.4" r="5"/><circle cx="151.1" cy="187.7" r="5"/><circle cx="169.9" cy="197.5" r="5"/><circle cx="169.9" cy="256.5" r="5"/><circle cx="188.6" cy="285.9" r="5"/><circle cx="188.6" cy="236.8" r="5"/><circle cx="207.4" cy="266.3" r="5"/><circle cx="207.4" cy="197.5" r="5"/><circle cx="207.4" cy="315.4" r="5"/><circle cx="245.0" cy="69.8" r="5"/><circle cx="245.0" cy="266.3" r="5"/><circle cx="263.7" cy="177.9" r="5"/><circle cx="282.5" cy="295.8" r="5"/><circle cx="301.3" cy="246.6" r="5"/><circle cx="301.3" cy="364.5" r="5"/><circle cx="320.1" cy="354.7" r="5"/><circle cx="320.1" cy="217.2" r="5"/><circle cx="320.1" cy="236.8" r="5"/><circle cx="338.8" cy="236.8" r="5"/><circle cx="338.8" cy="227.0" r="5"/><circle cx="357.6" cy="315.4" r="5"/><circle cx="395.1" cy="266.3" r="5"/><circle cx="413.9" cy="158.2" r="5"/><circle cx="413.9" cy="256.5" r="5"/><circle cx="432.7" cy="128.8" r="5"/><circle cx="432.7" cy="256.5" r="5"/><circle cx="470.2" cy="315.4" r="5"/><circle cx="470.2" cy="315.4" r="5"/><circle cx="470.2" cy="177.9" r="5"/><circle cx="489.0" cy="236.8" r="5"/><circle cx="526.6" cy="177.9" r="5"/><circle cx="564.1" cy="187.7" r="5"/><circle cx="601.7" cy="285.9" r="5"/><circle cx="620.4" cy="207.4" r="5"/><circle cx="639.2" cy="227.0" r="5"/><circle cx="658.0" cy="276.1" r="5"/><circle cx="658.0" cy="276.1" r="5"/><circle cx="676.7" cy="315.4" r="5"/><circle cx="714.3" cy="217.2" r="5"/><circle cx="733.1" cy="89.5" r="5"/><circle cx="770.6" cy="276.1" r="5"/>
+              </g>
+
+              <!-- Chapter 7 smooth curve at ~27.4 rides -->
+              <path d="M 76 271 Q 428 272 780 274" fill="none" stroke="#0374b5" stroke-width="4.5"/>
+              <rect x="524" y="344" width="234" height="34" rx="5" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+              <text x="641" y="367" text-anchor="middle" font-size="16" font-weight="800" fill="#0374b5">Chapter 7 curve (27.4)</text>
+
+              <!-- Deep tree jagged stepped line -->
+              <path d="M 76.0 335.1 H 99.5 V 266.3 H 146.4 V 227.0 H 193.3 V 259.4 H 240.3 V 168.1 H 287.2 V 305.6 H 334.1 V 231.9 H 381.1 V 266.3 H 428.0 V 192.6 H 474.9 V 236.8 H 521.9 V 177.9 H 568.8 V 187.7 H 615.7 V 227.0 H 662.7 V 315.4 H 709.6 V 217.2 H 756.5 V 276.1 H 780.0" fill="none" stroke="#002e5d" stroke-width="3.6" stroke-linejoin="round"/>
+
+              <!-- Highlight the 85.0 (38) -> 85.25 (24) drop -->
+              <circle cx="263.7" cy="168.1" r="8" fill="#ffc845" stroke="#002e5d" stroke-width="2.8"/>
+              <circle cx="310.7" cy="305.6" r="8" fill="#ffc845" stroke="#002e5d" stroke-width="2.8"/>
+              <rect x="282" y="102" width="120" height="34" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <text x="342" y="125" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">85°: 38</text>
+              <line x1="271" y1="162" x2="294" y2="136" stroke="#002e5d" stroke-width="2"/>
+              <rect x="336" y="344" width="144" height="34" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <text x="408" y="367" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">85.25°: 24</text>
+              <line x1="318" y1="311" x2="348" y2="344" stroke="#002e5d" stroke-width="2"/>
+
+              <!-- Legend top left -->
+              <line x1="94" y1="34" x2="128" y2="34" stroke="#002e5d" stroke-width="4"/>
+              <text x="138" y="40" font-size="16" font-weight="800" fill="#002e5d">Deep tree</text>
+              <circle cx="264" cy="34" r="5.5" fill="#86a8d1" stroke="#03488f" stroke-width="1.2"/>
+              <text x="278" y="40" font-size="16" font-weight="700" fill="#03488f">47 recorded days</text>
+
+              <!-- Full arch inset top right -->
+              <g transform="translate(596, 16)">
+                <rect x="0" y="0" width="194" height="104" rx="6" fill="#f7f4ec" stroke="#002e5d" stroke-width="2"/>
+                <text x="97" y="24" text-anchor="middle" font-size="15.5" font-weight="800" fill="#002e5d">Full arch (zoom)</text>
+                <path d="M 18 88 Q 100 18 176 86" fill="none" stroke="#0374b5" stroke-width="3"/>
+                <rect x="122" y="46" width="22" height="28" fill="#ffc845" fill-opacity=".45" stroke="#002e5d" stroke-width="2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide s09" data-notes="Ten minutes. Build the four columns from Section 8.1 first, and make sure you get 0.730 with 360. Then change one number. Nothing else. When you're done, try your own favorite number and tell your neighbor what you got. Then take on question three, because that's where the argument is.&#10;&#10;Time: 20-30 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Your turn: same model, different exam</h2>
+        <div class="workbench">
+          <div class="stack">
+            <ol class="step-list">
+              <li><strong>1. Predict</strong> (write it first): the four-column model scored 0.730. Change <code>random_state</code> to 7 and refit. Will the exam score be identical, close, or wildly different?</li>
+              <li><strong>2. Run</strong> Section 8.1's split, fit, and score with the new number.</li>
+              <li><strong>3. Explain:</strong> Wind and humidity were dropped over a gap of 0.002. Could that choice survive a different split?</li>
+            </ol>
+            <p class="field-note">Change one thing: <code>random_state=7</code></p>
+          </div>
+          <div class="notebook-stack">
+            <div class="nb-cell">
+              <div class="nb-head"><span>Markdown cell</span><span>Step 1 · Predict</span></div>
+              <div class="nb-md">My prediction for <code>random_state=7</code>:<span class="caret" aria-hidden="true"></span></div>
+            </div>
+            <div class="nb-cell">
+              <div class="nb-head"><span>Code cell · In [ ]:</span><span class="seed-change">random_state=360 → 7</span></div>
+              <pre class="code" aria-label="Python">features_train, features_test, target_train, target_test = (
+    <span class="function">train_test_split</span>(df_rides[weather_cols],
+                     df_rides[<span class="string">'rides'</span>],
+                     test_size=0.25, random_state=<span class="keyword">7</span>))</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide gold s10" data-notes="What did your number give you? Shout a few out. They're all over, from about 0.63 to 0.73. So when somebody tells you their model scores 0.730, the third decimal is decoration. We dropped wind and humidity over two thousandths, and on ten other splits that pick flips four times. I'd still drop them, and here's my reason: the smaller model does about the same and it's easier to explain. That's a reason that survives a reshuffle.&#10;&#10;Time: 30-33 minutes.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2><span class="reveal-only">0.672. </span>Nobody touched the model</h2>
+        <p class="lede">Identical, close, or wildly different?</p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <p><strong>0.672</strong>, down from 0.730. A different 183 days landed in the crate.</p>
+          <p>Adding wind and humidity moved the score by 0.002. Changing the split moved it by 0.058. On ten other splits, the bigger model won four times.</p>
+        </div>
+        <div class="card-white s10-chart wide-art" tabindex="0" role="group" aria-label="Exam scores across ten random splits">
+          <svg viewBox="0 0 920 265" role="img"
+            aria-label="Number line from 0.60 to 0.75 showing seed 360 at 0.730. Ten additional splits remain hidden until reveal."
+            data-revealed-label="Dot strip of exam R-squared across random_state 1 to 10 from 0.632 to 0.713, with seed 7 outlined at 0.672 and seed 360 marked at 0.730. A 0.002 bar beside it shows how tiny the wind-and-humidity difference is, and ticks on seeds 3, 4, 6, and 10 mark where wind and humidity won, proving the choice between the two models flips when the split changes.">
+            <!-- Axis 0.60 to 0.75: x = 70 + (v - 0.60) / 0.15 * 780 -->
+            <g stroke="#d9d1bd" stroke-width="1.4">
+              <line x1="70" y1="42" x2="70" y2="196"/>
+              <line x1="226" y1="42" x2="226" y2="196"/>
+              <line x1="382" y1="42" x2="382" y2="196"/>
+              <line x1="538" y1="42" x2="538" y2="196"/>
+              <line x1="694" y1="42" x2="694" y2="196"/>
+              <line x1="850" y1="42" x2="850" y2="196"/>
+            </g>
+            <line x1="70" y1="196" x2="850" y2="196" stroke="#002e5d" stroke-width="2.5"/>
+            <g font-size="18" font-weight="700" fill="#002e5d" text-anchor="middle">
+              <text x="70" y="224">0.60</text><text x="226" y="224">0.63</text>
+              <text x="382" y="224">0.66</text><text x="538" y="224">0.69</text>
+              <text x="694" y="224">0.72</text><text x="850" y="224">0.75</text>
+              <text x="460" y="254" font-size="17" fill="#0374b5">Exam R-squared (four-column model)</text>
+            </g>
+
+            <!-- Seed 360 baseline at 0.730 -> x = 70 + 0.13/0.15*780 = 746 -->
+            <line x1="746" y1="46" x2="746" y2="196" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="746" cy="134" r="10" fill="#002e5d"/>
+            <text x="746" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#002e5d">seed 360: 0.730</text>
+
+            <!-- Pre-reveal prompt -->
+            <g class="pre-reveal-only">
+              <rect x="250" y="106" width="380" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="440" y="139" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">Ten other splits hidden until reveal</text>
+            </g>
+
+            <!-- Revealed 10 splits (seeds 1..10):
+                 s3=0.632 (236.4, tick), s9=0.664 (402.8), s7=0.672 (444.4, GOLD),
+                 s4=0.689 (532.8, tick), s10=0.689 (532.8, tick), s8=0.694 (558.8),
+                 s1=0.695 (564.0), s2=0.705 (616.0), s6=0.712 (652.4, tick), s5=0.713 (657.6) -->
+            <g class="reveal-only">
+              <!-- Tiny 0.002 scale bar (width = 10.4) -->
+              <rect x="92" y="42" width="11" height="22" fill="#0374b5"/>
+              <text class="halo" x="114" y="59" font-size="16" font-weight="700" fill="#0374b5">0.002 gap (wind + humidity)</text>
+
+              <!-- Ticks marking wind & humidity wins on seeds 3, 4, 6, 10 -->
+              <g stroke="#002e5d" stroke-width="2.6">
+                <line x1="236" y1="158" x2="236" y2="188"/>
+                <line x1="533" y1="158" x2="533" y2="188"/>
+                <line x1="544" y1="166" x2="544" y2="188"/>
+                <line x1="652" y1="158" x2="652" y2="188"/>
+              </g>
+              <line x1="97.5" y1="72" x2="97.5" y2="92" stroke="#002e5d" stroke-width="2.6"/>
+              <text class="halo" x="114" y="88" font-size="16" font-weight="700" fill="#002e5d">wind and humidity won here</text>
+
+              <!-- Dots -->
+              <circle cx="236" cy="134" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="403" cy="134" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="533" cy="124" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="533" cy="146" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="559" cy="122" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="566" cy="144" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="616" cy="134" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="652" cy="122" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+              <circle cx="658" cy="144" r="8.5" fill="#0374b5" stroke="#002e5d" stroke-width="2"/>
+
+              <!-- Seed 7 outlined gold -->
+              <circle cx="444" cy="134" r="11.5" fill="#ffc845" stroke="#002e5d" stroke-width="3.5"/>
+              <text x="444" y="96" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#002e5d">seed 7: 0.672</text>
+              <line x1="444" y1="104" x2="444" y2="122" stroke="#002e5d" stroke-width="2.2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide s11" data-notes="Say you try twenty models and keep the one with the best exam score. You may not have the best model. You may have the one that got lucky on those 183 days. So you carve a practice exam out of the study rows and make your choices there. Cross-validation does that several times and averages it. We take the shortcut this week, and the book tells you so. On a job, protect the crate.&#10;&#10;Time: 33-35 minutes.&#10;Visual: Editorial sealed-crate illustration created for this deck.">
+      <div class="brand">CIS360 · 8.1</div>
+      <div class="content">
+        <h2>Every time you peek, the exam is worth a little less</h2>
+        <div class="visual-split">
+          <figure class="visual-art print-frame">
+            <img src="assets/sealed-crate.webp" alt="Two workers compare fruit from an open crate while one stops the other from reaching for a tied crate on a high shelf.">
+            <figcaption>Choose with the practice rows. Report from the sealed ones.</figcaption>
+          </figure>
+          <div class="stack">
+            <div class="card-white wide-art" tabindex="0" role="group" aria-label="Three-part split strip">
+              <svg viewBox="0 0 640 120" role="img" aria-label="Left to right three-part data split: a long support-blue study tray, a shorter striped practice exam tray, and a sealed gold final exam crate.">
+                <defs>
+                  <pattern id="practice-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="12" height="12" fill="#edf5fa"/>
+                    <rect width="5" height="12" fill="#0374b5" opacity=".32"/>
+                  </pattern>
+                </defs>
+                <!-- Long blue study tray -->
+                <rect x="14" y="22" width="336" height="76" rx="6" fill="#0374b5" stroke="#002e5d" stroke-width="3"/>
+                <text x="182" y="67" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">study</text>
+                <!-- Shorter striped practice tray -->
+                <rect x="362" y="22" width="132" height="76" rx="6" fill="url(#practice-stripe)" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <text x="428" y="67" text-anchor="middle" font-size="19" font-weight="800" fill="#002e5d">practice</text>
+                <!-- Sealed gold final crate -->
+                <rect x="506" y="22" width="120" height="76" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3.5"/>
+                <line x1="506" y1="38" x2="626" y2="38" stroke="#002e5d" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="566" y="72" text-anchor="middle" font-size="19" font-weight="800" fill="#002e5d">exam</text>
+              </svg>
+            </div>
+            <ul class="split-terms">
+              <li><strong>Study:</strong> fit the model.</li>
+              <li><strong>Practice exam (validation split):</strong> compare your choices.</li>
+              <li><strong>Final exam:</strong> open once, report it.</li>
+            </ul>
+            <p class="limit">This week's deck and lab use a two-part split to stay readable. Our scores may run a little generous.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide dark s12" data-notes="New data. Same retailer you've had since Chapter 1, now with 960 members. One in four left. So here's the laziest model in the world. It prints &quot;stays&quot; 960 times. Three out of four right. Any model you build has to beat that before you get excited. Remember the van and the blank card last week? Find the base rate first, then train. One trap: our split is also 720 and 240. Same numbers, different cut.&#10;&#10;Time: 35-37 minutes.">
+      <div class="brand">CIS360 · 8.2</div>
+      <div class="content">
+        <h2>"Everybody stays" is right 75% of the time</h2>
+        <div class="card-white s12-strip wide-art" tabindex="0" role="group" aria-label="Base rate four-block strip">
+          <svg viewBox="0 0 900 185" role="img" aria-label="Four equal blocks representing 960 members: three blocks of open circles for the 720 who stayed and one block of filled circles for the 240 who left. A bold stamp reading stays sits across all four blocks, proving a model can score 75 percent while finding zero leavers.">
+            <defs>
+              <g id="blk-dots">
+                <circle cx="24" cy="24" r="6"/><circle cx="52" cy="24" r="6"/><circle cx="80" cy="24" r="6"/><circle cx="108" cy="24" r="6"/><circle cx="136" cy="24" r="6"/><circle cx="164" cy="24" r="6"/>
+                <circle cx="24" cy="52" r="6"/><circle cx="52" cy="52" r="6"/><circle cx="80" cy="52" r="6"/><circle cx="108" cy="52" r="6"/><circle cx="136" cy="52" r="6"/><circle cx="164" cy="52" r="6"/>
+                <circle cx="24" cy="80" r="6"/><circle cx="52" cy="80" r="6"/><circle cx="80" cy="80" r="6"/><circle cx="108" cy="80" r="6"/><circle cx="136" cy="80" r="6"/><circle cx="164" cy="80" r="6"/>
+              </g>
+            </defs>
+            <!-- Three blocks of open circles (720 stayed) -->
+            <rect x="24" y="20" width="188" height="106" rx="6" fill="#edf5fa" stroke="#0374b5" stroke-width="2.5"/>
+            <use href="#blk-dots" x="24" y="20" fill="#ffffff" stroke="#0374b5" stroke-width="2"/>
+            <rect x="232" y="20" width="188" height="106" rx="6" fill="#edf5fa" stroke="#0374b5" stroke-width="2.5"/>
+            <use href="#blk-dots" x="232" y="20" fill="#ffffff" stroke="#0374b5" stroke-width="2"/>
+            <rect x="440" y="20" width="188" height="106" rx="6" fill="#edf5fa" stroke="#0374b5" stroke-width="2.5"/>
+            <use href="#blk-dots" x="440" y="20" fill="#ffffff" stroke="#0374b5" stroke-width="2"/>
+            <!-- One block of filled circles (240 left) -->
+            <rect x="668" y="20" width="208" height="106" rx="6" fill="#f7f4ec" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <use href="#blk-dots" x="678" y="20" fill="#002e5d"/>
+
+            <!-- Bold "stays" stamp sitting across all four -->
+            <path d="M24 56 H876 V90 H24 Z" fill="#ffc845" fill-opacity=".35"/>
+            <g>
+              <rect x="292" y="49" width="316" height="48" rx="6" fill="#ffc845" fill-opacity=".96" stroke="#002e5d" stroke-width="3.5"/>
+              <text x="450" y="81" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="24" font-weight="900" fill="#002e5d" letter-spacing="2">STAYS</text>
+            </g>
+
+            <!-- Bottom labels -->
+            <line x1="24" y1="142" x2="628" y2="142" stroke="#0374b5" stroke-width="3"/>
+            <text x="326" y="170" text-anchor="middle" font-size="19" font-weight="800" fill="#0374b5">720 stayed · right by accident (75%)</text>
+            <line x1="668" y1="142" x2="876" y2="142" stroke="#002e5d" stroke-width="3" stroke-dasharray="6 4"/>
+            <text x="772" y="170" text-anchor="middle" font-size="19" font-weight="800" fill="#002e5d">240 left · missed</text>
+          </svg>
+        </div>
+        <div class="s12-grid">
+          <div class="stack">
+            <p class="lede">960 members. 240 left. A model that says <em>stays</em> for everyone gets 720 right.</p>
+            <p class="field-note">It finds nobody. It's the floor, never the goal.</p>
+          </div>
+          <div class="stack">
+            <p class="s12-def"><strong>Base rate:</strong> what you score by guessing the bigger group every time.</p>
+            <p class="small-note">Our split: 720 members to study, 240 for the exam, one in four leavers in each (<code>stratify</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide s13" data-notes="Meet LM10085. Three months since their last order, and more than half their orders on discount. Who's similar? Without scaling, the closest people are the ones who spend the same dollars, down to sixteen cents, because dollars run in the hundreds and everything else is tiny. Those people mostly stayed. Scale it and the neighbors look like this member. All five left. That's one member, picked so you can see it happen. Across the whole exam, the two versions land within a few members of each other.&#10;&#10;Time: 37-41 minutes.">
+      <div class="brand">CIS360 · 8.2</div>
+      <div class="content">
+        <h2>Put every column on one ruler before you count neighbors</h2>
+        <div class="s13-grid">
+          <div class="stack">
+            <p class="lede"><strong>KNN:</strong> find the five most similar members and let them vote.</p>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">model_knn = <span class="function">make_pipeline</span>(
+    <span class="function">StandardScaler</span>(), <span class="function">KNeighborsClassifier</span>())
+model_knn.<span class="function">fit</span>(features_train, target_train)</pre>
+              <pre class="output" aria-label="Output">LM10085 scaled:     5 of 5 left  -> leaves
+LM10085 not scaled: 1 of 5 left  -> stays</pre>
+              <figcaption><strong>So</strong> LM10085 left. Without scaling, dollars picked the neighbors.</figcaption>
+            </figure>
+          </div>
+          <div class="card-white s13-rings wide-art" tabindex="0" role="group" aria-label="LM10085 five nearest neighbors before and after scaling">
+            <svg viewBox="0 0 680 430" role="img" aria-label="Two neighbor rings around exam member LM10085, who left. Left ring, Not scaled, has 1 filled circle and 4 open circles, predicting stays; callout on LM10473 shows $266.01 against $266.17, sixteen cents apart, discount share 15% against 58%, last order 0.5 months ago against 3.0. Right ring, Scaled, has 5 filled circles, predicting leaves; callout on LM10548 shows $224.71, discount share 56%, last order 3.0 months ago. Proves the same member gets a different answer when units change.">
+              <!-- Legend top -->
+              <circle cx="24" cy="20" r="7" fill="#002e5d"/>
+              <text x="39" y="26" font-size="16" font-weight="700" fill="#002e5d">left</text>
+              <circle cx="104" cy="20" r="7" fill="#ffffff" stroke="#0374b5" stroke-width="2.5"/>
+              <text x="119" y="26" font-size="16" font-weight="700" fill="#0374b5">stayed</text>
+              <circle cx="222" cy="20" r="8" fill="#002e5d" stroke="#ffc845" stroke-width="3.5"/>
+              <text x="239" y="26" font-size="16" font-weight="800" fill="#002e5d">LM10085 (exam, left)</text>
+
+              <!-- Left: Not scaled ring -->
+              <text x="165" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#002e5d">Not scaled · 1 of 5 left</text>
+              <circle cx="165" cy="176" r="88" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <!-- Center LM10085 -->
+              <circle cx="165" cy="176" r="15" fill="#002e5d" stroke="#ffc845" stroke-width="4"/>
+              <!-- 4 open (stayed) + 1 filled (left) -->
+              <circle cx="165" cy="108" r="11" fill="#ffffff" stroke="#002e5d" stroke-width="3"/>
+              <circle cx="230" cy="155" r="11" fill="#ffffff" stroke="#0374b5" stroke-width="2.8"/>
+              <circle cx="206" cy="230" r="11" fill="#ffffff" stroke="#0374b5" stroke-width="2.8"/>
+              <circle cx="122" cy="230" r="11" fill="#ffffff" stroke="#0374b5" stroke-width="2.8"/>
+              <circle cx="100" cy="155" r="11" fill="#002e5d"/>
+              <!-- Callout box for LM10473 -->
+              <line x1="165" y1="264" x2="165" y2="288" stroke="#002e5d" stroke-width="2"/>
+              <rect x="14" y="288" width="308" height="128" rx="6" fill="#f7f4ec" stroke="#002e5d" stroke-width="2"/>
+              <text x="28" y="314" font-size="16" font-weight="800" fill="#002e5d">LM10473 (stayed)</text>
+              <text x="28" y="340" font-size="15.5" font-weight="600" fill="#002e5d">$266.01 vs $266.17 (16¢ apart)</text>
+              <text x="28" y="366" font-size="15.5" font-weight="600" fill="#03488f">Discount share: 15% vs 58%</text>
+              <text x="28" y="392" font-size="15.5" font-weight="600" fill="#03488f">Last order: 0.5 mo vs 3.0 mo</text>
+
+              <!-- Arrow between rings -->
+              <text x="340" y="182" text-anchor="middle" font-size="30" font-weight="900" fill="#0374b5">→</text>
+
+              <!-- Right: Scaled ring -->
+              <text x="515" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#0374b5">Scaled · 5 of 5 left</text>
+              <circle cx="515" cy="176" r="88" fill="#fff0cf" stroke="#002e5d" stroke-width="3"/>
+              <!-- Center LM10085 -->
+              <circle cx="515" cy="176" r="15" fill="#002e5d" stroke="#ffc845" stroke-width="4"/>
+              <!-- 5 filled (left) -->
+              <circle cx="515" cy="108" r="11" fill="#002e5d"/>
+              <circle cx="580" cy="155" r="11" fill="#002e5d"/>
+              <circle cx="556" cy="230" r="11" fill="#002e5d"/>
+              <circle cx="472" cy="230" r="11" fill="#002e5d"/>
+              <circle cx="450" cy="155" r="11" fill="#002e5d"/>
+              <!-- Callout box for LM10548 -->
+              <line x1="515" y1="264" x2="515" y2="288" stroke="#002e5d" stroke-width="2"/>
+              <rect x="358" y="288" width="308" height="128" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2.2"/>
+              <text x="372" y="314" font-size="16" font-weight="800" fill="#002e5d">LM10548 (left)</text>
+              <text x="372" y="340" font-size="15.5" font-weight="600" fill="#002e5d">Average order: $224.71</text>
+              <text x="372" y="366" font-size="15.5" font-weight="600" fill="#002e5d">Discount share: 56%</text>
+              <text x="372" y="392" font-size="15.5" font-weight="600" fill="#002e5d">Last order: 3.0 months ago</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide dark s14" data-notes="The tree asks one question at a time, and you could read these to the VP. The last one doesn't change the answer here. Both sides say leaves, and it only moves how sure the tree is. You can also ask the tree which columns it leaned on. That's feature_importances_. Support tickets came back 0.00. That means this tree never asked about tickets. It doesn't mean support is doing fine. Importance describes the model.&#10;&#10;Time: 41-44 minutes.">
+      <div class="brand">CIS360 · 8.2</div>
+      <div class="content">
+        <h2>A tree asks questions you can read out loud</h2>
+        <div class="s14-grid">
+          <div class="card-white s14-ladder wide-art" tabindex="0" role="group" aria-label="Four-question decision tree path for LM10085">
+            <svg viewBox="0 0 740 465" role="img" aria-label="Vertical four-step decision tree ladder for LM10085. Step 1: Discount share above 0.33? Yes, 0.58. Step 2: More than 2.25 months since the last order? Yes, 3.0. Step 3: 4.55 or fewer orders a month? Yes, 3.4. Step 4: Discount share above 0.51? Yes, 0.58. Each untaken No branch is dashed and short. The taken path ends in a crate of 69 filled circles and 3 open circles, predicting leaves.">
+              <defs>
+                <marker id="s14-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                </marker>
+              </defs>
+              <text x="24" y="28" font-size="18" font-weight="800" fill="#0374b5">LM10085 answers four questions</text>
+
+              <!-- Step 1 -->
+              <rect x="24" y="42" width="440" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="244" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">Discount share above 0.33?</text>
+              <line x1="464" y1="68" x2="564" y2="68" stroke="#86a8d1" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="576" y="74" font-size="16" font-weight="700" fill="#03488f">No</text>
+              <line x1="244" y1="94" x2="244" y2="124" stroke="#002e5d" stroke-width="4" marker-end="url(#s14-arr)"/>
+              <text x="260" y="116" font-size="16" font-weight="800" fill="#002e5d">Yes, 0.58</text>
+
+              <!-- Step 2 -->
+              <rect x="24" y="132" width="440" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="244" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">More than 2.25 months since last order?</text>
+              <line x1="464" y1="158" x2="564" y2="158" stroke="#86a8d1" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="576" y="164" font-size="16" font-weight="700" fill="#03488f">No</text>
+              <line x1="244" y1="184" x2="244" y2="214" stroke="#002e5d" stroke-width="4" marker-end="url(#s14-arr)"/>
+              <text x="260" y="206" font-size="16" font-weight="800" fill="#002e5d">Yes, 3.0</text>
+
+              <!-- Step 3 -->
+              <rect x="24" y="222" width="440" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="244" y="254" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">4.55 or fewer orders a month?</text>
+              <line x1="464" y1="248" x2="564" y2="248" stroke="#86a8d1" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="576" y="254" font-size="16" font-weight="700" fill="#03488f">No</text>
+              <line x1="244" y1="274" x2="244" y2="304" stroke="#002e5d" stroke-width="4" marker-end="url(#s14-arr)"/>
+              <text x="260" y="296" font-size="16" font-weight="800" fill="#002e5d">Yes, 3.4</text>
+
+              <!-- Step 4 -->
+              <rect x="24" y="312" width="440" height="52" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="244" y="344" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">Discount share above 0.51?</text>
+              <line x1="464" y1="338" x2="564" y2="338" stroke="#86a8d1" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="576" y="344" font-size="16" font-weight="700" fill="#03488f">No</text>
+              <line x1="244" y1="364" x2="244" y2="394" stroke="#002e5d" stroke-width="4" marker-end="url(#s14-arr)"/>
+              <text x="260" y="386" font-size="16" font-weight="800" fill="#002e5d">Yes, 0.58</text>
+
+              <!-- End point crate: 69 filled + 3 open -->
+              <rect x="24" y="400" width="690" height="54" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <!-- Visual dot sample inside left of crate: 18 filled + 1 open ratio indicator -->
+              <g fill="#002e5d">
+                <circle cx="48" cy="418" r="5"/><circle cx="64" cy="418" r="5"/><circle cx="80" cy="418" r="5"/><circle cx="96" cy="418" r="5"/><circle cx="112" cy="418" r="5"/><circle cx="128" cy="418" r="5"/><circle cx="144" cy="418" r="5"/><circle cx="160" cy="418" r="5"/><circle cx="176" cy="418" r="5"/>
+                <circle cx="48" cy="436" r="5"/><circle cx="64" cy="436" r="5"/><circle cx="80" cy="436" r="5"/><circle cx="96" cy="436" r="5"/><circle cx="112" cy="436" r="5"/><circle cx="128" cy="436" r="5"/><circle cx="144" cy="436" r="5"/>
+              </g>
+              <g fill="#ffffff" stroke="#002e5d" stroke-width="2">
+                <circle cx="160" cy="436" r="5"/><circle cx="176" cy="436" r="5"/>
+              </g>
+              <text x="448" y="434" text-anchor="middle" font-size="18.5" font-weight="800" fill="#002e5d">69 of 72 study members left · Predicts leaves</text>
+            </svg>
+          </div>
+          <div class="s14-side">
+            <p class="s14-verdict">69 of 72 study members here left. Predicts <em>leaves</em>.</p>
+            <p class="lede">No scaler. A yes-or-no question doesn't care about units.</p>
+            <p class="limit"><strong>What this can't tell you:</strong> why they left.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide gold s15" data-notes="Think about who's closest to you in a room that includes you. It's you. Distance zero. So every study row votes for its own answer and the score is perfect. Perfect study scores should make you nervous by now. Same disease as the deep tree, different model. Five neighbors help because one odd member can't decide it alone.&#10;&#10;Time: 44-46 minutes.">
+      <div class="brand">CIS360 · 8.2</div>
+      <div class="content">
+        <h2>Check: ask only one neighbor. What's the study score?</h2>
+        <div class="s15-grid">
+          <div class="card-white wide-art" tabindex="0" role="group" aria-label="One-nearest-neighbor self loop and accuracy axis">
+            <svg viewBox="0 0 600 330" role="img"
+              aria-label="A single member circle with an arrow looping back to itself labeled distance 0. Below sits an accuracy axis from 75 percent, labeled everybody stays, to 100 percent. Scores stay hidden until reveal."
+              data-revealed-label="A member circle loops back to itself at distance 0. On the accuracy axis from 75 percent to 100 percent, 1-NN scores 100.0 percent on study rows and drops to 86.7 percent on exam rows.">
+              <defs>
+                <marker id="s15-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                </marker>
+              </defs>
+              <!-- Self-loop diagram -->
+              <circle cx="240" cy="96" r="24" fill="#0374b5" stroke="#002e5d" stroke-width="3.5"/>
+              <path d="M262 84 C326 30, 356 154, 266 108" fill="none" stroke="#002e5d" stroke-width="4" marker-end="url(#s15-arr)"/>
+              <text x="394" y="102" font-size="21" font-weight="800" fill="#002e5d">distance 0</text>
+              <text x="150" y="102" text-anchor="end" font-size="19" font-weight="700" fill="#0374b5">study member</text>
+
+              <!-- Accuracy axis from 75% (x=76) to 100% (x=540) -->
+              <line x1="76" y1="242" x2="540" y2="242" stroke="#002e5d" stroke-width="2.6"/>
+              <line x1="76" y1="184" x2="76" y2="252" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <line x1="262" y1="234" x2="262" y2="250" stroke="#002e5d" stroke-width="2"/>
+              <line x1="447" y1="234" x2="447" y2="250" stroke="#002e5d" stroke-width="2"/>
+              <line x1="540" y1="202" x2="540" y2="252" stroke="#002e5d" stroke-width="2"/>
+              <g font-size="17" font-weight="700" fill="#002e5d" text-anchor="middle">
+                <text x="76" y="278">75%</text>
+                <text x="98" y="302" font-size="15.5" fill="#0374b5">everybody stays</text>
+                <text x="262" y="278">85%</text>
+                <text x="447" y="278">95%</text>
+                <text x="540" y="278">100%</text>
+              </g>
+
+              <g class="pre-reveal-only">
+                <rect x="174" y="188" width="290" height="40" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="319" y="214" text-anchor="middle" font-size="17" font-weight="700" fill="#002e5d">Scores hidden until reveal</text>
+              </g>
+
+              <!-- Revealed dots: 86.7% -> 76 + 11.7/25*464 = 293.2, 100.0% -> 540 -->
+              <g class="reveal-only">
+                <line x1="293" y1="214" x2="540" y2="214" stroke="#002e5d" stroke-width="4" stroke-dasharray="7 5"/>
+                <circle cx="293" cy="214" r="11" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="293" y="191" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="800" fill="#002e5d">exam 86.7%</text>
+                <circle cx="540" cy="214" r="11" fill="#0374b5"/>
+                <text x="506" y="191" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" fill="#0374b5">study 100.0%</text>
+              </g>
+            </svg>
+          </div>
+          <div class="stack">
+            <p class="lede"><code>KNeighborsClassifier(<wbr>n_neighbors=1)</code>, scaled. You can work out the study accuracy without running it. Write it down. Then guess whether the exam score keeps up.</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p>Study <strong>100.0%</strong>. Exam <strong>86.7%</strong>.</p>
+              <p>In the study rows, your nearest neighbor is you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide s16" data-notes="Here's your leaderboard. I left the names off on purpose. The winner beat the last-place model by two people. After what you saw with the splits, would you bet on that order holding up? I wouldn't. So accuracy got us past the floor, and now it's done helping. Write me one question you'd ask next. I'm hoping a lot of you ask which members each one gets wrong.&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · 8.2</div>
+      <div class="content">
+        <h2>Four models, and the best beats the worst by two members</h2>
+        <div class="card-white s16-line wide-art" tabindex="0" role="group" aria-label="Four unnamed classifiers on a 180 to 240 accuracy number line">
+          <svg viewBox="0 0 920 150" role="img" aria-label="Number line from 180 to 240 right answers on the exam set. A marker at 180 reads everybody stays. Four unnamed dots sit almost on top of each other at 211, 212, 212, and 213, proving all four models clear the floor and nearly tie.">
+            <!-- Axis 180 (x=90) to 240 (x=830): x = 90 + (v - 180) / 60 * 740 -->
+            <line x1="90" y1="86" x2="830" y2="86" stroke="#002e5d" stroke-width="3"/>
+            <line x1="90" y1="36" x2="90" y2="98" stroke="#002e5d" stroke-width="3" stroke-dasharray="6 4"/>
+            <line x1="337" y1="78" x2="337" y2="94" stroke="#002e5d" stroke-width="2"/>
+            <line x1="583" y1="78" x2="583" y2="94" stroke="#002e5d" stroke-width="2"/>
+            <line x1="830" y1="74" x2="830" y2="98" stroke="#002e5d" stroke-width="2.5"/>
+
+            <g font-size="18" font-weight="700" fill="#002e5d" text-anchor="middle">
+              <text x="90" y="122">180</text>
+              <text x="116" y="144" font-size="16" fill="#0374b5">everybody stays</text>
+              <text x="337" y="122">200</text>
+              <text x="583" y="122">220</text>
+              <text x="830" y="122">240</text>
+            </g>
+
+            <!-- Four unnamed dots: 211 (472), 212 (485 x2), 213 (497) -->
+            <circle cx="472" cy="86" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <circle cx="485" cy="70" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <circle cx="485" cy="100" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <circle cx="497" cy="86" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <text x="485" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="#002e5d">Right answers out of 240: 211, 212, 212, 213</text>
+          </svg>
+        </div>
+        <ul class="term-grid">
+          <li><strong>KNN</strong> votes by similarity. Needs scaling.</li>
+          <li><strong>Decision tree</strong> asks questions. Needs a depth limit.</li>
+          <li><strong>Random forest</strong> lets 200 trees vote. Harder to explain.</li>
+          <li><strong>Naive Bayes</strong> multiplies evidence. Assumes the features are independent within each group.</li>
+        </ul>
+        <p class="field-note">Two members apart. Write one question you'd ask before you pick.</p>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide s17" data-notes="Two minutes on your own, then compare. B is the sneaky one. The two scores agree, so it looks healthy, and you only catch it because something better exists. Last question's the floor, 75%. All four of our models cleared it and they nearly tied. Today we stop asking how many they got right. We ask what they got wrong.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>From memory: which model memorized?</h2>
+        <div class="s17-top">
+          <div class="card-white s17-chart wide-art" tabindex="0" role="group" aria-label="Three unnamed models with study and exam R-squared scores">
+            <svg viewBox="0 0 640 275" role="img"
+              aria-label="Three paired-dot rows on an R-squared axis from 0.4 to 1.0 with model names hidden. Row A has study 0.926 and exam 0.417. Row B has study 0.615 and exam 0.585. Row C has study 0.675 and exam 0.730."
+              data-revealed-label="Three paired-dot rows on an R-squared axis from 0.4 to 1.0. Row A memorized, dropping from 0.926 to 0.417. Row B is too simple at 0.615 and 0.585 because C beats it. Row C is a lucky draw at 0.675 study and 0.730 exam.">
+              <!-- Legend -->
+              <circle cx="408" cy="22" r="8" fill="#0374b5"/>
+              <text x="424" y="28" font-size="16" font-weight="700" fill="#0374b5">study</text>
+              <circle cx="508" cy="22" r="8" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="524" y="28" font-size="16" font-weight="800" fill="#002e5d">exam</text>
+
+              <!-- Axis 0.4 (x=90) to 1.0 (x=600): x = 90 + (v - 0.4) / 0.6 * 510 -->
+              <g stroke="#d9d1bd" stroke-width="1.3">
+                <line x1="90" y1="42" x2="90" y2="232"/>
+                <line x1="260" y1="42" x2="260" y2="232"/>
+                <line x1="430" y1="42" x2="430" y2="232"/>
+                <line x1="600" y1="42" x2="600" y2="232"/>
+              </g>
+              <line x1="90" y1="232" x2="600" y2="232" stroke="#002e5d" stroke-width="2.4"/>
+              <g font-size="17" font-weight="700" fill="#002e5d" text-anchor="middle">
+                <text x="90" y="260">0.4</text><text x="260" y="260">0.6</text>
+                <text x="430" y="260">0.8</text><text x="600" y="260">1.0</text>
+              </g>
+
+              <!-- Row A: 0.926 -> 537, 0.417 -> 104 -->
+              <text x="56" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#002e5d">A</text>
+              <line x1="104" y1="76" x2="537" y2="76" stroke="#002e5d" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <circle cx="104" cy="76" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <text x="122" y="58" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="800" fill="#002e5d">0.417</text>
+              <circle cx="537" cy="76" r="10" fill="#0374b5"/>
+              <text x="537" y="58" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#0374b5">0.926</text>
+
+              <!-- Row B: 0.615 -> 273, 0.585 -> 247 -->
+              <text x="56" y="148" text-anchor="middle" font-size="24" font-weight="900" fill="#002e5d">B</text>
+              <line x1="247" y1="140" x2="273" y2="140" stroke="#002e5d" stroke-width="3.5"/>
+              <circle cx="247" cy="140" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <text x="210" y="124" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="800" fill="#002e5d">0.585</text>
+              <circle cx="273" cy="140" r="10" fill="#0374b5"/>
+              <text x="314" y="124" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#0374b5">0.615</text>
+
+              <!-- Row C: 0.675 -> 324, 0.730 -> 371 -->
+              <text x="56" y="210" text-anchor="middle" font-size="24" font-weight="900" fill="#002e5d">C</text>
+              <line x1="324" y1="202" x2="371" y2="202" stroke="#002e5d" stroke-width="3.5"/>
+              <circle cx="324" cy="202" r="10" fill="#0374b5"/>
+              <text x="294" y="186" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#0374b5">0.675</text>
+              <circle cx="371" cy="202" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+              <text x="412" y="186" text-anchor="middle" font-family="SFMono-Regular, Menlo, monospace" font-size="16" font-weight="800" fill="#002e5d">0.730</text>
+            </svg>
+          </div>
+          <div class="s17-q">
+            <p class="lede">Close your notebook. Name each one: memorized, too simple, or lucky draw.</p>
+            <p class="small-note">A: study 0.926, exam 0.417. B: study 0.615, exam 0.585, and C beats it. C: study 0.675, exam 0.730.</p>
+            <p class="field-note">Then: 240 of 960 members left. What does <em>everybody stays</em> score?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>A memorized. B too simple. C lucky draw. 75%.</strong></p>
+            </div>
+          </div>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Model, stage 7 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li><li class="done">Test</li>
+          <li aria-current="step">Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide dark s18" data-notes="Don't reach for a formula yet. Say each crate out loud in plain words. This is a replay of last cycle, so nobody was called. We're asking who would've been. A hundred sixty-four stayed, and we'd leave them in peace. Sixteen would get a call they didn't need. Thirteen left and the phone never rings. Forty-seven left and we'd have a chance. LM10085 is one. Check that it adds to 240. And check which way the table runs, because if you swap rows and columns, you'll report the wrong mistake.&#10;&#10;Time: 4-8 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>Four crates, and every member lands in one</h2>
+        <div class="s18-grid">
+          <div class="stack">
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python"><span class="function">confusion_matrix</span>(target_test, predicted)</pre>
+              <pre class="output" aria-label="Output">[[164  16]
+ [ 13  47]]</pre>
+              <figcaption><strong>So</strong> The random forest, on 240 members it never studied.</figcaption>
+            </figure>
+            <div class="s18-words">
+              <p><strong>164</strong> stayed, not flagged. No call needed.</p>
+              <p class="is-err"><strong>16</strong> stayed, flagged. A wasted call.</p>
+              <p class="is-err"><strong>13</strong> left, not flagged. Nobody would have called.</p>
+              <p><strong>47</strong> left, flagged. They'd have gotten a call.</p>
+            </div>
+            <p class="field-note">Rows are what happened. Columns are what the model said.</p>
+          </div>
+          <div class="card-white s18-crates wide-art" tabindex="0" role="group" aria-label="Two by two confusion matrix crates">
+            <svg viewBox="0 0 680 420" role="img" aria-label="Two by two set of crates for the 240 exam members. Rows are stayed (total 180) and left (total 60). Columns are model says stays and model says leaves. Crates hold 164 stayed not flagged, 16 flagged stayed with dashed outline, 13 missed left with dashed outline, and 47 left flagged containing tagged filled circle LM10085.">
+              <!-- Column headers -->
+              <text x="235" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">model says stays</text>
+              <text x="485" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">model says leaves</text>
+              <text x="636" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#0374b5">total</text>
+
+              <!-- Row headers -->
+              <text x="98" y="138" text-anchor="end" font-size="19" font-weight="800" fill="#0374b5">stayed</text>
+              <text x="98" y="318" text-anchor="end" font-size="19" font-weight="800" fill="#002e5d">left</text>
+
+              <!-- Top-left crate: 164 -->
+              <rect x="116" y="54" width="236" height="162" rx="8" fill="#edf5fa" stroke="#0374b5" stroke-width="3"/>
+              <text x="234" y="124" text-anchor="middle" font-size="52" font-weight="900" fill="#002e5d">164</text>
+              <g fill="#ffffff" stroke="#0374b5" stroke-width="2">
+                <circle cx="154" cy="158" r="7"/><circle cx="176" cy="158" r="7"/><circle cx="198" cy="158" r="7"/><circle cx="220" cy="158" r="7"/><circle cx="242" cy="158" r="7"/><circle cx="264" cy="158" r="7"/><circle cx="286" cy="158" r="7"/><circle cx="308" cy="158" r="7"/>
+              </g>
+              <text x="234" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#03488f">stayed, not flagged</text>
+
+              <!-- Top-right crate: 16 (dashed mistake) -->
+              <rect x="368" y="54" width="236" height="162" rx="8" fill="#ffffff" stroke="#002e5d" stroke-width="3.2" stroke-dasharray="9 6"/>
+              <text x="486" y="124" text-anchor="middle" font-size="52" font-weight="900" fill="#002e5d">16</text>
+              <g fill="#ffffff" stroke="#0374b5" stroke-width="2">
+                <circle cx="446" cy="158" r="7"/><circle cx="472" cy="158" r="7"/><circle cx="498" cy="158" r="7"/><circle cx="524" cy="158" r="7"/>
+              </g>
+              <text x="486" y="196" text-anchor="middle" font-size="16.5" font-weight="800" fill="#002e5d">flagged, stayed</text>
+
+              <!-- Row 1 total -->
+              <text x="636" y="142" text-anchor="middle" font-size="24" font-weight="800" fill="#0374b5">180</text>
+
+              <!-- Bottom-left crate: 13 (dashed mistake) -->
+              <rect x="116" y="232" width="236" height="162" rx="8" fill="#ffffff" stroke="#002e5d" stroke-width="3.2" stroke-dasharray="9 6"/>
+              <text x="234" y="302" text-anchor="middle" font-size="52" font-weight="900" fill="#002e5d">13</text>
+              <g fill="#002e5d">
+                <circle cx="196" cy="336" r="7"/><circle cx="222" cy="336" r="7"/><circle cx="248" cy="336" r="7"/><circle cx="274" cy="336" r="7"/>
+              </g>
+              <text x="234" y="374" text-anchor="middle" font-size="16.5" font-weight="800" fill="#002e5d">missed, left</text>
+
+              <!-- Bottom-right crate: 47 (with tagged LM10085) -->
+              <rect x="368" y="232" width="236" height="162" rx="8" fill="#ffc845" stroke="#002e5d" stroke-width="3.2"/>
+              <text x="486" y="298" text-anchor="middle" font-size="52" font-weight="900" fill="#002e5d">47</text>
+              <g fill="#002e5d">
+                <circle cx="398" cy="334" r="7"/><circle cx="420" cy="334" r="7"/><circle cx="442" cy="334" r="7"/><circle cx="464" cy="334" r="7"/>
+              </g>
+              <!-- Tagged LM10085 -->
+              <circle cx="496" cy="334" r="8.5" fill="#002e5d" stroke="#ffffff" stroke-width="3"/>
+              <text x="514" y="340" font-family="SFMono-Regular, Menlo, monospace" font-size="15.5" font-weight="800" fill="#002e5d">LM10085</text>
+              <text x="486" y="374" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">left, flagged</text>
+
+              <!-- Row 2 total -->
+              <text x="636" y="320" text-anchor="middle" font-size="24" font-weight="800" fill="#002e5d">60</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide s19" data-notes="If you memorize formulas, you'll flip these on me. So don't. Both start with the 47. Precision looks down the column: everyone we flagged. Recall looks across the row: everyone who left. Ask yourself who you're dividing by, and the name follows. Try saying it without the word precision. &quot;About one call in four goes to somebody who was staying.&quot; That's what the VP can use.&#10;&#10;Time: 8-12 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>Same 47 on top. Two different questions underneath</h2>
+        <div class="s19-pair">
+          <div class="s19-card">
+            <div class="wide-art" tabindex="0" role="group" aria-label="Precision denominator column">
+              <svg viewBox="0 0 460 220" role="img" aria-label="Miniature confusion matrix crates with the model says leaves column outlined around 16 and 47, totaling 63 flagged. The 47 crate is solid gold, showing precision divides 47 by 63.">
+                <text x="155" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#03488f">says stays</text>
+                <text x="315" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">says leaves</text>
+                <text x="68" y="84" text-anchor="end" font-size="16" font-weight="700" fill="#03488f">stayed</text>
+                <text x="68" y="168" text-anchor="end" font-size="16" font-weight="800" fill="#002e5d">left</text>
+                <!-- Dimmed left column -->
+                <rect x="86" y="38" width="136" height="72" rx="6" fill="#edf5fa" stroke="#86a8d1" stroke-width="2"/>
+                <text x="154" y="83" text-anchor="middle" font-size="28" font-weight="700" fill="#4d80ba">164</text>
+                <rect x="86" y="122" width="136" height="72" rx="6" fill="#edf5fa" stroke="#86a8d1" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="154" y="167" text-anchor="middle" font-size="28" font-weight="700" fill="#4d80ba">13</text>
+                <!-- Outlined right column: 16 + 47 = 63 -->
+                <rect x="236" y="30" width="156" height="172" rx="10" fill="none" stroke="#0374b5" stroke-width="4.5"/>
+                <rect x="246" y="38" width="136" height="72" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <text x="314" y="83" text-anchor="middle" font-size="30" font-weight="800" fill="#002e5d">16</text>
+                <rect x="246" y="122" width="136" height="72" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="314" y="167" text-anchor="middle" font-size="32" font-weight="900" fill="#002e5d">47</text>
+                <text x="424" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#0374b5">63</text>
+              </svg>
+            </div>
+            <p><strong>Precision</strong> = 47 of the <strong>63 we flagged</strong> = 0.746.</p>
+            <p><em>Of the calls we'd make, how many are worth making?</em></p>
+          </div>
+          <div class="s19-card recall-card">
+            <div class="wide-art" tabindex="0" role="group" aria-label="Recall denominator row">
+              <svg viewBox="0 0 460 220" role="img" aria-label="Miniature confusion matrix crates with the left row outlined around 13 and 47, totaling 60 who left. The 47 crate is solid gold, showing recall divides 47 by 60.">
+                <text x="155" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#03488f">says stays</text>
+                <text x="315" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">says leaves</text>
+                <text x="68" y="84" text-anchor="end" font-size="16" font-weight="700" fill="#03488f">stayed</text>
+                <text x="68" y="168" text-anchor="end" font-size="16" font-weight="800" fill="#002e5d">left</text>
+                <!-- Dimmed top row -->
+                <rect x="86" y="38" width="136" height="72" rx="6" fill="#edf5fa" stroke="#86a8d1" stroke-width="2"/>
+                <text x="154" y="83" text-anchor="middle" font-size="28" font-weight="700" fill="#4d80ba">164</text>
+                <rect x="246" y="38" width="136" height="72" rx="6" fill="#edf5fa" stroke="#86a8d1" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="314" y="83" text-anchor="middle" font-size="28" font-weight="700" fill="#4d80ba">16</text>
+                <!-- Outlined bottom row: 13 + 47 = 60 -->
+                <rect x="76" y="114" width="316" height="88" rx="10" fill="none" stroke="#002e5d" stroke-width="4.5"/>
+                <rect x="86" y="122" width="136" height="72" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <text x="154" y="167" text-anchor="middle" font-size="30" font-weight="800" fill="#002e5d">13</text>
+                <rect x="246" y="122" width="136" height="72" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="314" y="167" text-anchor="middle" font-size="32" font-weight="900" fill="#002e5d">47</text>
+                <text x="424" y="166" text-anchor="middle" font-size="20" font-weight="900" fill="#002e5d">60</text>
+              </svg>
+            </div>
+            <p><strong>Recall</strong> = 47 of the <strong>60 who left</strong> = 0.783.</p>
+            <p><em>Of the people who left, how many would we reach?</em></p>
+          </div>
+        </div>
+        <figure class="run">
+          <pre class="code s19-code" aria-label="Python"><span class="function">precision_score</span>(target_test, predicted)    <span class="comment"># 0.746</span>
+<span class="function">recall_score</span>(target_test, predicted)       <span class="comment"># 0.783</span></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide gold s20" data-notes="Work it from the crates. It never says &quot;leaves&quot;, so that whole column is empty. Zero over sixty. Seventy-five percent accurate and it found nobody. If a vendor shows you only an accuracy, this is the trick you check for. Ask how common the thing is, and then ask how much of it they caught.&#10;&#10;Time: 12-14 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>Check: what recall does "everybody stays" get?</h2>
+        <div class="s20-grid">
+          <div class="stack">
+            <p class="lede">On the exam rows, <em>everybody stays</em> scores 75.0% accuracy. Predict its recall.</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p><strong>0.0%.</strong> It never flags anyone, so it reaches 0 of the 60 who left.</p>
+            </div>
+          </div>
+          <div class="card-white wide-art" tabindex="0" role="group" aria-label="Everybody stays four crates">
+            <svg viewBox="0 0 600 355" role="img"
+              aria-label="Four crates for the everybody stays model on 240 exam members: 180 in stayed says stays, 60 in left says stays, and both says leaves crates empty."
+              data-revealed-label="Four crates for the everybody stays model: 180 in stayed says stays, 60 in left says stays, and both says leaves crates empty. The bottom-right crate highlights 0 of 60 caught, giving 0.0 percent recall.">
+              <text x="235" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">model says stays</text>
+              <text x="465" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">model says leaves</text>
+              <text x="106" y="128" text-anchor="end" font-size="19" font-weight="800" fill="#0374b5">stayed</text>
+              <text x="106" y="278" text-anchor="end" font-size="19" font-weight="800" fill="#002e5d">left</text>
+
+              <!-- 180 -->
+              <rect x="124" y="54" width="218" height="132" rx="8" fill="#edf5fa" stroke="#0374b5" stroke-width="3"/>
+              <text x="233" y="132" text-anchor="middle" font-size="48" font-weight="900" fill="#002e5d">180</text>
+              <!-- empty top-right -->
+              <rect x="358" y="54" width="218" height="132" rx="8" fill="#f7f4ec" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <text x="467" y="128" text-anchor="middle" font-size="22" font-weight="700" fill="#03488f">empty</text>
+              <!-- 60 missed -->
+              <rect x="124" y="204" width="218" height="132" rx="8" fill="#ffffff" stroke="#002e5d" stroke-width="3.2" stroke-dasharray="8 5"/>
+              <text x="233" y="276" text-anchor="middle" font-size="48" font-weight="900" fill="#002e5d">60</text>
+              <text x="233" y="316" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">missed, left</text>
+              <!-- empty bottom-right, pulses on reveal -->
+              <rect class="pulse-crate" x="358" y="204" width="218" height="132" rx="8" fill="#f7f4ec" stroke="#002e5d" stroke-width="3" stroke-dasharray="7 5"/>
+              <text class="reveal-only" x="467" y="280" text-anchor="middle" font-size="34" font-weight="900" fill="#002e5d">0 of 60</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide s21" data-notes="The scale's level because I don't want to tip it for you. What does each mistake cost this retailer? Argue it out for two minutes. Then connect it to last week's van. The cutoff's the lever. You watched the number of calls change when it moved from 0.5 to 0.3. Work out what that does to each crate here. The chapter takes a side on this. Read it and see if it convinces you, because the lab asks for your argument.&#10;&#10;Time: 14-17 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>Two mistakes, two costs. Which would you put up with?</h2>
+        <div class="s21-grid">
+          <div class="stack">
+            <dl class="decision">
+              <dt>Who decides</dt><dd>The VP, with your numbers.</dd>
+              <dt>What they decide</dt><dd>Which mistake to allow more of.</dd>
+              <dt>The two mistakes</dt>
+              <dd class="s21-mistakes">
+                <span><strong>Flagged, stayed:</strong> A call to someone who was staying. You spend an offer.</span>
+                <span><strong>Missed, left:</strong> No call to someone who left. You lose a member.</span>
+              </dd>
+            </dl>
+            <p class="field-note">Pick a side with your neighbor. Then say which way you'd move the cutoff.</p>
+          </div>
+          <div class="card-white s21-scale wide-art" tabindex="0" role="group" aria-label="Level balance scale comparing the two mistakes and cutoff slider">
+            <svg viewBox="0 0 640 420" role="img" aria-label="A level two-pan balance scale holding a dashed crate of 16 open circles labeled flagged, stayed on the left and a dashed crate of 13 filled circles labeled missed, left on the right, drawn level on purpose. Below sits a cutoff slider at 0.5 with arrows pointing both ways and no answer marked.">
+              <defs>
+                <marker id="s21-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                </marker>
+              </defs>
+              <!-- Fulcrum and pillar -->
+              <polygon points="320,92 284,274 356,274" fill="#edf5fa" stroke="#002e5d" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="234" y="274" width="172" height="16" rx="4" fill="#002e5d"/>
+              <!-- Level horizontal beam -->
+              <line x1="110" y1="92" x2="530" y2="92" stroke="#002e5d" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="320" cy="92" r="11" fill="#ffc845" stroke="#002e5d" stroke-width="3.5"/>
+
+              <!-- Left pan strings & crate (16 open circles) -->
+              <line x1="126" y1="92" x2="88" y2="174" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="126" y1="92" x2="212" y2="174" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="56" y1="240" x2="244" y2="240" stroke="#002e5d" stroke-width="5" stroke-linecap="round"/>
+              <rect x="64" y="138" width="172" height="98" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="3" stroke-dasharray="8 5"/>
+              <text x="150" y="168" text-anchor="middle" font-size="22" font-weight="900" fill="#002e5d">16</text>
+              <g fill="#ffffff" stroke="#0374b5" stroke-width="2">
+                <circle cx="94" cy="186" r="5.2"/><circle cx="110" cy="186" r="5.2"/><circle cx="126" cy="186" r="5.2"/><circle cx="142" cy="186" r="5.2"/><circle cx="158" cy="186" r="5.2"/><circle cx="174" cy="186" r="5.2"/><circle cx="190" cy="186" r="5.2"/><circle cx="206" cy="186" r="5.2"/>
+                <circle cx="94" cy="202" r="5.2"/><circle cx="110" cy="202" r="5.2"/><circle cx="126" cy="202" r="5.2"/><circle cx="142" cy="202" r="5.2"/><circle cx="158" cy="202" r="5.2"/><circle cx="174" cy="202" r="5.2"/><circle cx="190" cy="202" r="5.2"/><circle cx="206" cy="202" r="5.2"/>
+              </g>
+              <text x="150" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">flagged, stayed</text>
+
+              <!-- Right pan strings & crate (13 filled circles) -->
+              <line x1="514" y1="92" x2="428" y2="174" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="514" y1="92" x2="552" y2="174" stroke="#002e5d" stroke-width="2.5"/>
+              <line x1="396" y1="240" x2="584" y2="240" stroke="#002e5d" stroke-width="5" stroke-linecap="round"/>
+              <rect x="404" y="138" width="172" height="98" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="3" stroke-dasharray="8 5"/>
+              <text x="490" y="168" text-anchor="middle" font-size="22" font-weight="900" fill="#002e5d">13</text>
+              <g fill="#002e5d">
+                <circle cx="436" cy="186" r="5.2"/><circle cx="454" cy="186" r="5.2"/><circle cx="472" cy="186" r="5.2"/><circle cx="490" cy="186" r="5.2"/><circle cx="508" cy="186" r="5.2"/><circle cx="526" cy="186" r="5.2"/><circle cx="544" cy="186" r="5.2"/>
+                <circle cx="445" cy="202" r="5.2"/><circle cx="463" cy="202" r="5.2"/><circle cx="481" cy="202" r="5.2"/><circle cx="499" cy="202" r="5.2"/><circle cx="517" cy="202" r="5.2"/><circle cx="535" cy="202" r="5.2"/>
+              </g>
+              <text x="490" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">missed, left</text>
+
+              <!-- Cutoff slider at 0.5 -->
+              <rect x="44" y="314" width="552" height="88" rx="8" fill="#edf5fa" stroke="#002e5d" stroke-width="2"/>
+              <text x="320" y="340" text-anchor="middle" font-size="17" font-weight="800" fill="#002e5d">Cutoff: 0.5</text>
+              <line x1="116" y1="368" x2="524" y2="368" stroke="#002e5d" stroke-width="4" marker-start="url(#s21-arr)" marker-end="url(#s21-arr)"/>
+              <circle cx="320" cy="368" r="13" fill="#ffc845" stroke="#002e5d" stroke-width="3.5"/>
+              <text x="116" y="394" text-anchor="start" font-size="15.5" font-weight="700" fill="#0374b5">lower cutoff</text>
+              <text x="524" y="394" text-anchor="end" font-size="15.5" font-weight="700" fill="#0374b5">higher cutoff</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide dark s22" data-notes="Forty-seven of sixty sounded fine. But nearly half of the recent shoppers who left were missed. The other group gets most of the needless calls. Is that bias? Not by itself. Part of it is history: 40 of 68 left in one group, 20 of 172 in the other. It turns serious when an ordinary column stands in for something about people. Lending models have turned people down by ZIP code without a race column in sight. Which of our columns might stand in for income? You'll audit one in the lab.&#10;&#10;Time: 17-21 minutes.">
+      <div class="brand">CIS360 · 8.3</div>
+      <div class="content">
+        <h2>Check: recall is 0.783 overall. Is it 0.783 for everyone?</h2>
+        <div class="s22-grid">
+          <div class="stack">
+            <p class="lede">Split the 240 exam members by last order: more than two months ago, or two months or less. Predict which group the model misses more.</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <p>Longer ago: caught <strong>36 of 40</strong>. More recent: caught <strong>11 of 20</strong>. To this model, a recent order looks like staying.</p>
+              <p>Needless calls run the other way: 10 of 28 who stayed, against 6 of 152.</p>
+              <p><strong>Algorithmic bias:</strong> a model repeating unequal treatment it learned, often through an ordinary column.</p>
+            </div>
+          </div>
+          <div class="card-white s22-chart wide-art" tabindex="0" role="group" aria-label="Recall overall and by recency group">
+            <svg viewBox="0 0 640 315" role="img"
+              aria-label="Zero-based horizontal bar chart showing overall recall of 0.783, or 47 of 60 leavers caught. The two recency groups stay hidden until reveal."
+              data-revealed-label="Zero-based horizontal bar chart showing overall recall of 0.783 (47 of 60) splitting into 0.900 (36 of 40, 68 members) for orders more than two months ago and 0.550 (11 of 20, 172 members) for more recent orders. Same model, same exam.">
+              <!-- Zero-based axis 0.0 to 1.0: x = 190 to 590 (width = 400) -->
+              <g stroke="#d9d1bd" stroke-width="1.4">
+                <line x1="190" y1="24" x2="190" y2="256"/>
+                <line x1="290" y1="24" x2="290" y2="256"/>
+                <line x1="390" y1="24" x2="390" y2="256"/>
+                <line x1="490" y1="24" x2="490" y2="256"/>
+                <line x1="590" y1="24" x2="590" y2="256"/>
+              </g>
+              <line x1="190" y1="256" x2="590" y2="256" stroke="#002e5d" stroke-width="2.4"/>
+              <g font-size="16" font-weight="700" fill="#002e5d" text-anchor="middle">
+                <text x="190" y="282">0.0</text><text x="290" y="282">0.25</text>
+                <text x="390" y="282">0.50</text><text x="490" y="282">0.75</text>
+                <text x="590" y="282">1.0</text>
+                <text x="390" y="306" font-size="16" fill="#0374b5">Recall</text>
+              </g>
+
+              <!-- Overall bar: 0.783 -> width = 313.2 -->
+              <text x="176" y="64" text-anchor="end" font-size="17" font-weight="800" fill="#002e5d">Everyone</text>
+              <text x="176" y="84" text-anchor="end" font-size="15.5" font-weight="600" fill="#03488f">240 members</text>
+              <rect x="190" y="42" width="313" height="46" rx="4" fill="#002e5d"/>
+              <text x="346" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">0.783 · 47 of 60</text>
+
+              <!-- Pre-reveal box -->
+              <g class="pre-reveal-only">
+                <rect x="190" y="132" width="400" height="82" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="390" y="179" text-anchor="middle" font-size="18" font-weight="700" fill="#002e5d">Split by last order on reveal</text>
+              </g>
+
+              <!-- Revealed split bars -->
+              <g class="reveal-only">
+                <!-- > 2 months ago: 0.900 -> width = 360 -->
+                <text x="176" y="146" text-anchor="end" font-size="17" font-weight="800" fill="#0374b5">Longer ago</text>
+                <text x="176" y="166" text-anchor="end" font-size="15.5" font-weight="600" fill="#03488f">68 members</text>
+                <rect x="190" y="124" width="360" height="46" rx="4" fill="#0374b5"/>
+                <text x="370" y="154" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">0.900 · 36 of 40</text>
+
+                <!-- <= 2 months ago: 0.550 -> width = 220 -->
+                <text x="176" y="218" text-anchor="end" font-size="17" font-weight="800" fill="#002e5d">More recent</text>
+                <text x="176" y="238" text-anchor="end" font-size="15.5" font-weight="600" fill="#03488f">172 members</text>
+                <rect x="190" y="196" width="220" height="46" rx="4" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+                <text x="300" y="226" text-anchor="middle" font-size="17" font-weight="900" fill="#002e5d">0.550 · 11 of 20</text>
+              </g>
+            </svg>
+            <p class="s22-footer">Same model. Same exam.</p>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> the exact gap. Only 20 recent members left, and we picked the two-month line ourselves.</p>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide s23" data-notes="Everything so far had an answer column. Cover it up. Now the question is whether these members fall into groups at all. Two steps. Join the nearest center. Move the center to the middle. Watch the switches fall until nobody moves. Where you drop the first centers matters, so n_init=10 tries ten starts and keeps the tightest result. And notice who picked three. You did.&#10;&#10;Time: 21-25 minutes.&#10;Visual: Editorial unsorted-pile illustration created for this deck.">
+      <div class="brand">CIS360 · 8.4</div>
+      <div class="content">
+        <h2>Take away the labels and let the pile sort itself</h2>
+        <div class="s23-top">
+          <figure class="visual-art print-frame">
+            <img src="assets/unsorted-pile.webp" alt="A mixed pile of untagged citrus settles into three loose groups near three empty baskets while a person studies them.">
+            <figcaption>Nobody labeled the fruit. Somebody still chose how many piles.</figcaption>
+          </figure>
+          <div class="s23-steps">
+            <p><strong>Unsupervised learning:</strong> no answer column. You pick k. Then <span class="keep">K-means</span> repeats two steps.</p>
+            <ol>
+              <li><strong>1.</strong> Each member joins the nearest center.</li>
+              <li><strong>2.</strong> Each center moves to the middle of its members.</li>
+            </ol>
+            <p>Stop when nobody switches. <strong>Distance again, so scale first.</strong></p>
+            <p class="small-note">One run on our 960 members, k = 3: 239 switched, then 204, then 45, then 0.</p>
+          </div>
+        </div>
+        <div class="s23-bottom">
+          <div class="card-white wide-art" tabindex="0" role="group" aria-label="Three sketch panels showing K-means join, move, and settled">
+            <svg viewBox="0 0 640 142" role="img" aria-label="Three sketch panels labeled sketch: 1 join shows points connecting to nearest centers, 2 move shows centers shifting to cluster midpoints, 3 settled shows three stable clusters with zero switches.">
+              <text x="12" y="20" font-size="15.5" font-weight="800" fill="#0374b5">sketch</text>
+              <!-- Panel 1: join -->
+              <rect x="12" y="28" width="184" height="104" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2"/>
+              <text x="104" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">1. join</text>
+              <circle cx="48" cy="56" r="5" fill="#0374b5"/><circle cx="72" cy="70" r="5" fill="#0374b5"/><circle cx="52" cy="88" r="5" fill="#0374b5"/>
+              <circle cx="148" cy="54" r="5" fill="#002e5d"/><circle cx="164" cy="78" r="5" fill="#002e5d"/><circle cx="136" cy="86" r="5" fill="#002e5d"/>
+              <polygon points="88,42 94,54 82,54" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <polygon points="122,86 128,98 116,98" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <text x="210" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#002e5d">→</text>
+              <!-- Panel 2: move -->
+              <rect x="226" y="28" width="184" height="104" rx="6" fill="#edf5fa" stroke="#002e5d" stroke-width="2"/>
+              <text x="318" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">2. move</text>
+              <circle cx="262" cy="56" r="5" fill="#0374b5"/><circle cx="286" cy="70" r="5" fill="#0374b5"/><circle cx="266" cy="88" r="5" fill="#0374b5"/>
+              <circle cx="362" cy="54" r="5" fill="#002e5d"/><circle cx="378" cy="78" r="5" fill="#002e5d"/><circle cx="350" cy="86" r="5" fill="#002e5d"/>
+              <line x1="302" y1="48" x2="274" y2="70" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="336" y1="92" x2="362" y2="72" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3"/>
+              <polygon points="274,64 280,76 268,76" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <polygon points="362,66 368,78 356,78" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <text x="424" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#002e5d">→</text>
+              <!-- Panel 3: settled -->
+              <rect x="440" y="28" width="188" height="104" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="534" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">3. settled</text>
+              <circle cx="484" cy="72" r="26" fill="none" stroke="#0374b5" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="578" cy="72" r="26" fill="none" stroke="#002e5d" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="476" cy="58" r="5" fill="#0374b5"/><circle cx="496" cy="72" r="5" fill="#0374b5"/><circle cx="478" cy="86" r="5" fill="#0374b5"/>
+              <circle cx="574" cy="56" r="5" fill="#002e5d"/><circle cx="592" cy="76" r="5" fill="#002e5d"/><circle cx="566" cy="84" r="5" fill="#002e5d"/>
+              <polygon points="484,66 490,78 478,78" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+              <polygon points="578,66 584,78 572,78" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="card-white wide-art" tabindex="0" role="group" aria-label="Switches per K-means pass">
+            <svg viewBox="0 0 460 168" role="img" aria-label="Zero-based vertical bar chart of member switches across four K-means passes on 960 members with k equals 3: 239, 204, 45, and 0, proving the assignments settle quickly.">
+              <text x="16" y="22" font-size="16" font-weight="800" fill="#002e5d">Switches per pass (k = 3)</text>
+              <!-- Zero baseline at y=132; max 250 -> height 70 -->
+              <line x1="24" y1="132" x2="436" y2="132" stroke="#002e5d" stroke-width="2.4"/>
+              <!-- 239 -> h=67, y=65 -->
+              <rect x="44" y="65" width="70" height="67" rx="3" fill="#0374b5"/>
+              <text x="79" y="57" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">239</text>
+              <text x="79" y="156" text-anchor="middle" font-size="15.5" font-weight="700" fill="#03488f">pass 1</text>
+              <!-- 204 -> h=57, y=75 -->
+              <rect x="148" y="75" width="70" height="57" rx="3" fill="#0374b5"/>
+              <text x="183" y="67" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">204</text>
+              <text x="183" y="156" text-anchor="middle" font-size="15.5" font-weight="700" fill="#03488f">pass 2</text>
+              <!-- 45 -> h=13, y=119 -->
+              <rect x="252" y="119" width="70" height="13" rx="2" fill="#0374b5"/>
+              <text x="287" y="111" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">45</text>
+              <text x="287" y="156" text-anchor="middle" font-size="15.5" font-weight="700" fill="#03488f">pass 3</text>
+              <!-- 0 -->
+              <rect x="356" y="128" width="70" height="4" fill="#ffc845" stroke="#002e5d" stroke-width="1.5"/>
+              <text x="391" y="120" text-anchor="middle" font-size="17" font-weight="900" fill="#002e5d">0</text>
+              <text x="391" y="156" text-anchor="middle" font-size="15.5" font-weight="800" fill="#002e5d">pass 4</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide dark s24" data-notes="The computer hands you zero, one, and two. That's all it knows. You go back to the original columns, average them, and ask who this is. About six orders a month, around three hundred twenty dollars each, mostly full price. What would you call them? Take thirty seconds. A good name is one that tells marketing what to say. The other two cards stay face down, because naming them is your job in the lab.&#10;&#10;Time: 25-27 minutes.">
+      <div class="brand">CIS360 · 8.4</div>
+      <div class="content">
+        <h2>A cluster is a number until you can describe a person</h2>
+        <div class="s24-grid">
+          <div class="record-stack" aria-label="Three cluster record cards: Cluster 2 face up, Cluster 0 and Cluster 1 face down behind it">
+            <div class="back-card c0" aria-hidden="true">Cluster 0</div>
+            <div class="back-card c1" aria-hidden="true">Cluster 1</div>
+            <div class="front-record">
+              <div class="front-record-head">
+                <span>Cluster 2</span>
+                <span>385 members</span>
+              </div>
+              <dl>
+                <dt>Orders per month</dt><dd>5.97</dd>
+                <dt>Average order</dt><dd>$319.66</dd>
+                <dt>Orders on discount</dt><dd>15%</dd>
+              </dl>
+              <div class="blank-name">Segment name: _____________________</div>
+            </div>
+          </div>
+          <div class="stack">
+            <p class="lede">Would you recognize this shopper? Give them a name the campaign could write an offer for.</p>
+            <p class="limit"><strong>What the number 2 can't tell you:</strong> anything. Change the seed and the same people could be cluster 0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide s25" data-notes="Ten minutes. Prediction first. Run the load cell and the three-cluster cell from Section 8.4, then this one. Then group by the new column and average all five of the columns you clustered on. Don't stop when you see four rows. Read them. Which two would you have trouble telling apart if they walked into the store? Find the one column where those two differ, and decide whether marketing would care.&#10;&#10;Time: 27-37 minutes.">
+      <div class="brand">CIS360 · 8.4</div>
+      <div class="content">
+        <h2>Your turn: ask for four</h2>
+        <div class="workbench">
+          <ol class="step-list">
+            <li><strong>1. Predict</strong> (write it first): set <code>n_clusters=4</code>. Will it refuse, warn you, or hand you four segments?</li>
+            <li><strong>2. Run</strong> it on the same scaled columns, and average the original columns by cluster.</li>
+            <li><strong>3. Explain:</strong> Read the four profiles side by side. Are they four different kinds of people?</li>
+          </ol>
+          <div class="notebook-stack">
+            <div class="nb-cell">
+              <div class="nb-head"><span>Markdown cell</span><span>Step 1 · Predict</span></div>
+              <div class="nb-md">My prediction for <code>n_clusters=4</code>:<span class="caret" aria-hidden="true"></span></div>
+            </div>
+            <div class="nb-cell">
+              <div class="nb-head"><span>Code cell · In [ ]:</span><span>Try It Yourself 8.4</span></div>
+              <pre class="code" aria-label="Python">features_scaled = <span class="function">StandardScaler</span>().<span class="function">fit_transform</span>(
+    df_members[member_cols])
+model_four = <span class="function">KMeans</span>(n_clusters=4, n_init=10,
+                    random_state=360)
+df_members[<span class="string">'four'</span>] = model_four.<span class="function">fit_predict</span>(
+    features_scaled)</pre>
+            </div>
+            <div class="nb-cell">
+              <div class="nb-head"><span>Profile table to fill</span><span>4 clusters</span></div>
+              <table class="empty-four" aria-label="Empty four-cluster profile table outline">
+                <thead><tr><th scope="col">Cluster</th><th scope="col">Orders</th><th scope="col">Avg order</th><th scope="col">Discount</th><th scope="col">Recency</th><th scope="col">Tickets</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">0</th><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">1</th><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide gold s26" data-notes="No refusal and no warning. And two of the four are nearly the same shopper. Same orders, same dollars, same discounts. The only thing splitting them is support tickets. Is that a segment? If the service team wants to call people with problems, maybe so. For a renewal offer, probably not. The math can't settle that. You settle it, by looking at the profiles and asking who'd use the difference.&#10;&#10;Time: 37-40 minutes.">
+      <div class="brand">CIS360 · 8.4</div>
+      <div class="content">
+        <h2><span class="pre-reveal-only">You asked for four. What came back?</span><span class="reveal-only">It gave you four. Two of them are twins</span></h2>
+        <p class="lede">Refuse, warn, or four segments?</p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <p><strong>Four segments, no warning.</strong> K-means always returns the k you ask for.</p>
+        </div>
+        <div class="s26-mystery pre-reveal-only" aria-label="Four unrevealed cluster slots">
+          <div class="mystery-slot">Cluster 0 · ?</div>
+          <div class="mystery-slot">Cluster 1 · ?</div>
+          <div class="mystery-slot">Cluster 2 · ?</div>
+          <div class="mystery-slot">Cluster 3 · ?</div>
+        </div>
+        <div class="twins-board reveal-only" aria-label="Comparison of two twin segments with 282 members and 107 members showing nearly identical orders, average order value, and discount share, differing only in support tickets at 0.48 versus 2.43">
+          <div class="twin-card">
+            <div class="twin-head"><span>Twin A</span><span>282 members</span></div>
+            <div class="twin-rows">
+              <div><span>Orders per month</span><strong>5.90</strong></div>
+              <div><span>Average order</span><strong>$318.39</strong></div>
+              <div><span>Orders on discount</span><strong>15%</strong></div>
+              <div class="diff-row"><span>Support tickets</span><strong>0.48</strong></div>
+            </div>
+          </div>
+          <div class="twin-marks" aria-hidden="true">
+            <span></span>
+            <span class="mark-eq">=</span>
+            <span class="mark-eq">=</span>
+            <span class="mark-eq">=</span>
+            <span class="mark-diff">different</span>
+          </div>
+          <div class="twin-card twin-b">
+            <div class="twin-head"><span>Twin B</span><span>107 members</span></div>
+            <div class="twin-rows">
+              <div><span>Orders per month</span><strong>6.08</strong></div>
+              <div><span>Average order</span><strong>$320.35</strong></div>
+              <div><span>Orders on discount</span><strong>15%</strong></div>
+              <div class="diff-row"><span>Support tickets</span><strong>2.43</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide s27" data-notes="You've got five columns and a flat screen. Hold an object under a lamp and turn it until the shadow spreads out the most. PCA does the turning. You still lose something, and explained_variance_ratio_ tells you how much you kept. You'll print that in the lab and decide if it's enough to trust the picture. And don't name the axes. Somebody always asks what component 1 means. It's a blend.&#10;&#10;Time: 40-43 minutes.&#10;Visual: Editorial crate-shadow illustration created for this deck.">
+      <div class="brand">CIS360 · 8.4</div>
+      <div class="content">
+        <h2>Five columns won't fit on a page, so PCA casts a shadow</h2>
+        <div class="visual-split">
+          <figure class="visual-art print-frame">
+            <img src="assets/crate-shadow.webp" alt="A person turns a crate of fruit under a lamp until its flat shadow on the wall shows three separate clumps.">
+            <figcaption>A good angle keeps the shape. Every shadow loses something.</figcaption>
+          </figure>
+          <div class="stack">
+            <div class="s27-points">
+              <p><strong>PCA</strong> finds the directions where members differ most and keeps the top two.</p>
+              <p><strong>The plot</strong> lets you see whether the groups separate.</p>
+              <p><strong>The profile table</strong> tells you who they are.</p>
+            </div>
+            <div class="card-white s27-flow wide-art" tabindex="0" role="group" aria-label="Five columns blended by PCA into two components">
+              <svg viewBox="0 0 660 212" role="img" aria-label="Five labeled column strips, orders, value, discount, recency, and tickets, flow left to right through PCA into two blank axes labeled component 1 and component 2.">
+                <defs>
+                  <marker id="s27-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+                  </marker>
+                </defs>
+                <!-- Five input strips -->
+                <g font-size="16" font-weight="700" fill="#002e5d" text-anchor="middle">
+                  <rect x="14" y="10" width="144" height="32" rx="4" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+                  <text x="86" y="32">orders</text>
+                  <rect x="14" y="50" width="144" height="32" rx="4" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+                  <text x="86" y="72">value</text>
+                  <rect x="14" y="90" width="144" height="32" rx="4" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+                  <text x="86" y="112">discount</text>
+                  <rect x="14" y="130" width="144" height="32" rx="4" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+                  <text x="86" y="152">recency</text>
+                  <rect x="14" y="170" width="144" height="32" rx="4" fill="#edf5fa" stroke="#0374b5" stroke-width="2"/>
+                  <text x="86" y="192">tickets</text>
+                </g>
+                <!-- Converging lines to PCA -->
+                <g fill="none" stroke="#0374b5" stroke-width="2.4">
+                  <path d="M160 26 L262 90"/>
+                  <path d="M160 66 L262 98"/>
+                  <path d="M160 106 L262 106"/>
+                  <path d="M160 146 L262 114"/>
+                  <path d="M160 186 L262 122"/>
+                </g>
+                <!-- PCA block -->
+                <rect x="266" y="64" width="112" height="84" rx="8" fill="#002e5d"/>
+                <text x="322" y="113" text-anchor="middle" font-size="22" font-weight="900" fill="#ffc845">PCA</text>
+                <!-- Output arrows -->
+                <path d="M380 94 L438 66" fill="none" stroke="#002e5d" stroke-width="3" marker-end="url(#s27-arr)"/>
+                <path d="M380 118 L438 146" fill="none" stroke="#002e5d" stroke-width="3" marker-end="url(#s27-arr)"/>
+                <!-- Two blank axes boxes -->
+                <rect x="446" y="34" width="198" height="54" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.8"/>
+                <text x="545" y="67" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">component 1</text>
+                <rect x="446" y="122" width="198" height="54" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.8"/>
+                <text x="545" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">component 2</text>
+              </svg>
+            </div>
+            <p class="limit"><strong>What the axes can't tell you:</strong> anything with a business name. Each one blends all five columns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 28 -->
+    <section class="slide dark s28" data-notes="Let's go back to the 150 calls. You score members with a model that didn't study them, keep the ones who are still here, and take the top of the list. So the budget sets your cutoff. The file can't tell you whether a call changes anybody's mind, so the memo shouldn't promise it. Read the three parts now and ask me what's fuzzy. Then take three minutes on the exit ticket. Next week all of this turns into pictures somebody can read in ten seconds.&#10;&#10;Time: 43-50 minutes.">
+      <div class="brand">CIS360 · Lab 8A</div>
+      <div class="content">
+        <h2>Now you can say who gets a call, and why</h2>
+        <div class="card-white s28-relay wide-art" tabindex="0" role="group" aria-label="Three-part Skills Lab 8A relay to the VP's desk">
+          <svg viewBox="0 0 920 156" role="img" aria-label="Three crates left to right representing Skills Lab 8A: Part 1 floor line, Part 2 four sorting lanes, Part 3 clipboard list, leading to the VP's desk card reading 150 names, two kinds of mistakes, who the model misses, and three labels.">
+            <defs>
+              <marker id="s28-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+              </marker>
+            </defs>
+            <!-- Crate 1: floor line -->
+            <rect x="16" y="20" width="174" height="116" rx="7" fill="#edf5fa" stroke="#002e5d" stroke-width="2.8"/>
+            <text x="103" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0374b5">Part 1</text>
+            <line x1="36" y1="88" x2="170" y2="88" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <circle cx="114" cy="70" r="7" fill="#0374b5"/><circle cx="144" cy="64" r="7" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+            <text x="103" y="120" text-anchor="middle" font-size="16.5" font-weight="800" fill="#002e5d">floor line</text>
+
+            <path d="M194 78 H222" stroke="#002e5d" stroke-width="3" marker-end="url(#s28-arr)"/>
+
+            <!-- Crate 2: four lanes -->
+            <rect x="230" y="20" width="174" height="116" rx="7" fill="#edf5fa" stroke="#002e5d" stroke-width="2.8"/>
+            <text x="317" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0374b5">Part 2</text>
+            <g stroke="#002e5d" stroke-width="2.2">
+              <line x1="252" y1="64" x2="382" y2="64"/>
+              <line x1="252" y1="76" x2="382" y2="76"/>
+              <line x1="252" y1="88" x2="382" y2="88"/>
+              <line x1="252" y1="100" x2="382" y2="100"/>
+            </g>
+            <text x="317" y="124" text-anchor="middle" font-size="16.5" font-weight="800" fill="#002e5d">four lanes</text>
+
+            <path d="M408 78 H436" stroke="#002e5d" stroke-width="3" marker-end="url(#s28-arr)"/>
+
+            <!-- Crate 3: clipboard list -->
+            <rect x="444" y="20" width="174" height="116" rx="7" fill="#edf5fa" stroke="#002e5d" stroke-width="2.8"/>
+            <text x="531" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0374b5">Part 3</text>
+            <rect x="498" y="56" width="66" height="44" rx="4" fill="#ffffff" stroke="#002e5d" stroke-width="2.2"/>
+            <path d="M510 70h42M510 80h42M510 90h30" stroke="#0374b5" stroke-width="2.5"/>
+            <text x="531" y="124" text-anchor="middle" font-size="16.5" font-weight="800" fill="#002e5d">call list</text>
+
+            <path d="M622 78 H650" stroke="#002e5d" stroke-width="3" marker-end="url(#s28-arr)"/>
+
+            <!-- VP's desk card -->
+            <rect x="658" y="12" width="248" height="132" rx="8" fill="#ffc845" stroke="#002e5d" stroke-width="3.2"/>
+            <text x="782" y="38" text-anchor="middle" font-size="17" font-weight="900" fill="#002e5d">VP's desk</text>
+            <text x="782" y="64" text-anchor="middle" font-size="15.5" font-weight="700" fill="#002e5d">150 names</text>
+            <text x="782" y="88" text-anchor="middle" font-size="15.5" font-weight="700" fill="#002e5d">the two kinds of mistakes</text>
+            <text x="782" y="112" text-anchor="middle" font-size="15.5" font-weight="700" fill="#002e5d">who the model misses</text>
+            <text x="782" y="136" text-anchor="middle" font-size="15.5" font-weight="700" fill="#002e5d">three labels</text>
+          </svg>
+        </div>
+        <div class="s28-grid">
+          <div class="stack">
+            <p class="small-note"><strong>Skills Lab 8A: The Renewal Call List</strong></p>
+            <ul class="lab-parts">
+              <li><strong>Part 1:</strong> set the floor, then see whether two models clear it.</li>
+              <li><strong>Part 2:</strong> line up four models and count the mistakes each one makes.</li>
+              <li><strong>Part 3:</strong> name the segments, check who the model fails, and hand the VP 150 names with a memo.</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <p class="field-note">Who gets a call? The members a tested model ranks highest, after you've checked who it gets wrong.</p>
+            <div class="exit-box">
+              <span class="exit-tag">Exit ticket · without the word accuracy</span>
+              <p>Finish this without the word <em>accuracy</em>: <strong>Before I trust a call list, I want to see...</strong></p>
+            </div>
+          </div>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Model, stage 7 of 10. Upcoming: Visualize, Tell, and Deliver.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li><li class="done">Test</li>
+          <li aria-current="step">Model</li><li class="upcoming">Visualize</li><li class="upcoming">Tell</li><li class="upcoming">Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    const onSlideChange = new MutationObserver(() => {
+      if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+      onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    for (const button of document.querySelectorAll(".reveal")) {
+      const slide = button.closest(".slide");
+      const diagrams = [...slide.querySelectorAll("[data-revealed-label]")];
+      const closedLabels = diagrams.map((d) => d.getAttribute("aria-label"));
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        diagrams.forEach((d, idx) => {
+          d.setAttribute("aria-label", open ? d.dataset.revealedLabel : closedLabels[idx]);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
