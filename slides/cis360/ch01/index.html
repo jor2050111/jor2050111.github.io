@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 1 classroom presentation: Evaluating Data Analysis Scope and Objectives.">
+  <meta name="theme-color" content="#002E5D">
+  <title>CIS360: Evaluating Data Analysis Scope and Objectives</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23ffc845'/%3E%3Cpath d='M32 12L51 46H13Z' fill='%23002e5d'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Evaluating Data Analysis Scope and Objectives" data-course="cis360"
+  data-chapter="ch01" data-palette="phoenix-classic">
+  <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Welcome to CIS360. In CIS215 you learned to load it, clean it, and chart it. You're good at that now. This course starts one step earlier, with a question that stings a little: should anybody do this analysis at all? Read the line on the screen. Somebody did good work for six months and it went on a shelf. Hold your guess for one minute.&#10;&#10;Time: 0-2 minutes.&#10;Visual: AI-generated course illustration created for this deck.">
+            <div class="title-art"><img src="assets/ch01-title-benchmark.webp" alt="A brass survey marker and a string line at a desert building site. The half-built structure behind them stands outside the line."></div>
+            <div class="brand">Phoenix College · CIS360</div>
+            <div class="content">
+                <div class="eyebrow">Chapter 1 · Plan</div>
+                <h1>Evaluating <span class="heading-line">Data Analysis Scope</span> and Objectives</h1>
+                <p class="lede">The code ran. The charts were polished. Why did the hospital shelve it?</p>
+                <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Plan, stage 1 of 10.">
+                    <li aria-current="step">Plan</li><li>Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+                    <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide shelf" data-notes="Show me with your fingers: one for A, two for B, three for C. A and B are fair guesses, because the model and the data are where we spend our time. Now reveal. The code was clean and the models were smart. The people in charge needed help with staff schedules, and nobody asked them. Six months. That's the mistake this whole chapter is built to stop.&#10;&#10;Time: 2-5 minutes.&#10;Visual: AI-generated course illustration created for this deck.">
+            <div class="brand">CIS360 · Chapter 1</div>
+            <div class="content">
+                <h2>Six months of good work went on a shelf. Why?</h2>
+                <div class="visual-split">
+                    <div class="stack"><p class="lede">A hospital wanted shorter emergency department waits. The data team built a patient volume forecast.</p>
+                        <p><strong>Pick one before you click:</strong></p>
+                        <div class="choices"><p><b>A. </b>The model was wrong</p>
+                            <p><b>B. </b>The data was messy</p>
+                            <p><b>C. </b>It answered a question nobody had to decide</p></div>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>C. </b>The administrators had to decide on staff scheduling. They got a forecast. Nobody checked what they needed before the first line of code.</div></div>
+                    <figure class="visual-art print-frame">
+                        <img src="assets/ch01-hospital-shelf.webp" alt="A polished machine sits under a dust cover on a shelf. Through the doorway, two hospital staff work at an empty scheduling board.">
+                        <figcaption>Good work, wrong question.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark map" data-notes="You'll see this strip in every deck. The lit piece tells you where we are. Your book groups the same work into five phases, so I put those on top. Look at the dotted line. CIS215 gave you a lot of the middle. What's new is the two ends, deciding what to ask and getting someone to act on the answer, plus governing and modeling along the way. Today we're at the left end.&#10;&#10;Time: 5-7 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2><span class="heading-line">Ten stages.</span> You're standing on the first one.</h2>
+                <div class="course-map" role="img" aria-label="Plan covers Plan, chapter 1, our current stage. Acquire covers Acquire in 2 and Govern in 3. Clean covers Clean in 4 and Transform in 5. Analyze covers Test in 6 and Model in 7 and 8. Communicate covers Visualize in 9, Tell in 10 and Deliver in 11 and 12. CIS215 introduced Acquire, Clean, Transform, Test and Visualize.">
+                    <div class="phase-brackets"><span style="--span:1">Plan</span>
+                        <span style="--span:2">Acquire</span>
+                        <span style="--span:2">Clean</span>
+                        <span style="--span:2">Analyze</span>
+                        <span style="--span:3">Communicate</span></div>
+                    <ol class="pipeline"><li aria-current="step"><span>Plan</span><small>1</small></li>
+                        <li><span class="prior">Acquire</span><small>2</small></li>
+                        <li><span>Govern</span><small>3</small></li>
+                        <li><span class="prior">Clean</span><small>4</small></li>
+                        <li><span class="prior">Transform</span><small>5</small></li>
+                        <li><span class="prior">Test</span><small>6</small></li>
+                        <li><span>Model</span><small>7 and 8</small></li>
+                        <li><span class="prior">Visualize</span><small>9</small></li>
+                        <li><span>Tell</span><small>10</small></li>
+                        <li><span>Deliver</span><small>11 and 12</small></li></ol>
+                    <p class="prior-key">You started these in CIS215</p>
+                </div>
+                <p class="field-note">Plan is the phase teams skip most often. It's also where the hospital project failed.</p>
+            </div>
+        </section>
+
+        <section class="slide targets" data-notes="Three things to be able to do. Today is the first one: look at a request and say yes, no, or not yet. Thursday is the other two. Notice that none of these says &quot;write better code.&quot; You already write decent code. We're working on judgment, and judgment is something you can practice.&#10;&#10;Time: 7-8 minutes.">
+            <div class="brand">CIS360 · Chapter 1</div>
+            <div class="content">
+                <h2><span class="heading-line">By Thursday, you'll judge a project</span> before you code it</h2>
+                <ol class="stakes goals"><li><span class="day">Today</span><strong>Assess</strong><p>Decide if a project is feasible, given its goal, its data, and its limits</p><span class="objective">Objective 1.1</span></li>
+                    <li><span class="day">Thursday</span><strong>Categorize</strong><p>Name the type of analytics a problem needs</p><span class="objective">Objective 1.2</span></li>
+                    <li><span class="day">Thursday</span><strong>Construct</strong><p>Write a question the data can answer and someone can act on</p><span class="objective">Objective 1.3</span></li></ol>
+            </div>
+        </section>
+
+        <section class="slide boundary" data-notes="Inside the square is what we're good at. Outside is where analysts get in trouble. Take the third wall. If your survey went out by email, a person without internet isn't in it. Ten thousand more emails won't fix that. Ask the room: which wall have you run into at work, or in CIS215? Take two answers. Then say the bottom line together: more rows won't move a wall.&#10;&#10;Time: 8-12 minutes.">
+            <div class="brand">CIS360 · 1.1</div>
+            <div class="content">
+                <h2>Five jobs fit inside the line. Four walls don't move.</h2>
+                <div class="plot" role="img" aria-label="Data can help you. find a pattern. measure a relationship. test a claim. forecast a trend. compare options. Cause. Ice cream sales and drownings both rise in summer. Chance. Which customer will call tomorrow?. Missing people. The survey only reached people online. Context. The model is right 85% of the time. Which 15% hurts?">
+                    <div class="lot"><strong>Data can help you</strong><span>find a pattern</span>
+                        <span>measure a relationship</span>
+                        <span>test a claim</span>
+                        <span>forecast a trend</span>
+                        <span>compare options</span><i></i><i></i><i></i><i></i></div>
+                    <p class="wall"><b>Cause</b> Ice cream sales and drownings both rise in summer</p>
+                    <p class="wall"><b>Chance</b> Which customer will call tomorrow?</p>
+                    <p class="wall"><b>Missing people</b> The survey only reached people online</p>
+                    <p class="wall"><b>Context</b> The model is right 85% of the time. Which 15% hurts?</p>
+                </div>
+                <p class="field-note">More rows won't move a wall.</p>
+            </div>
+        </section>
+
+        <section class="slide gold parking" data-notes="Don't laugh yet. Put this on a slide with a nice chart and it sounds smart. Take 30 seconds and write a reason. Let's hear three. Then reveal. Here's the habit: when two things rise together, ask what else could be pushing both. The algorithm found a pattern, and it did its job. Deciding what the pattern means is your job.&#10;&#10;Time: 12-15 minutes.">
+            <div class="brand">CIS360 · 1.1</div>
+            <div class="content">
+                <h2>Lot B parkers get more done. Move everyone to Lot B?</h2>
+                <div class="causal">
+                    <div class="stack"><p class="lede">A model finds that employees who park in Lot B are more productive. The boss wants to move everyone there.</p>
+                        <p><strong>Write down one reason it might not work.</strong></p>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                        <div class="answer">A likely one: seniority. Senior employees get the closer parking, and they may get more done too. The lot is along for the ride.</div></div>
+                    <div class="cause-map" role="img" aria-label="A dashed line asks whether parking in Lot B explains higher productivity." data-revealed-label="Seniority points to both parking in Lot B and higher productivity. The direct link between the two remains uncertain.">
+                        <div class="common"><b>Seniority</b><svg viewBox="0 0 300 75" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V25H56V69 M150 25H244V69 M47 58L56 70L65 58 M235 58L244 70L253 58" stroke="currentColor" stroke-width="3" fill="none"/></svg></div>
+                        <div class="correlation"><span>Parks in Lot B</span><b>?</b><span>More productive</span></div>
+                    </div></div>
+            </div>
+        </section>
+
+        <section class="slide loyalty" data-notes="This is the format for the whole term. Claim on the left, the one thing that backs it on the right, and the limit right underneath. Read the claim again. It says after. It doesn't say because of. One word changes what you're promising. We also can't say yet if $30 is more than chance. That test is Chapter 6. People trust the analyst who tells them the limit first.&#10;&#10;Time: 15-18 minutes.">
+            <div class="brand">CIS360 · 1.1</div>
+            <div class="content">
+                <h2>Put the limit right beside the finding</h2>
+                <div class="evidence">
+                    <div><span class="evidence-label">Claim</span><p>The average order rose about $30 after the loyalty program launched.</p></div>
+                    <div><span class="evidence-label">Evidence</span><figure class="measure">
+                            <div class="bars" role="img" aria-label="Mean order in dollars, zero to 400. Before July 1, 2024: $335.80. From that date: $366.07.">
+                                <div><span>Before July 1, 2024</span><i style="--bar:83.95%"></i><strong>$335.80</strong></div>
+                                <div class="focus"><span>July 1, 2024 and after</span><i style="--bar:91.5175%"></i><strong>$366.07</strong></div>
+                                <div class="axis" aria-hidden="true"><span></span><span><b>$0</b><b>$200</b><b>$400</b></span><span></span></div>
+                            </div>
+                            <figcaption>retail_transactions.csv, the 14,735 orders with a recorded value</figcaption></figure></div>
+                </div>
+                <p class="limit"><strong>What this can't tell you:</strong> whether the program caused the rise. The file only knows the date.</p>
+                <p class="field-note">Every slide, notebook, and lab: claim, evidence, limit.</p>
+            </div>
+        </section>
+
+        <section class="slide dark payback" data-notes="Do the division with me. 200,000 over 50,000 is four years before this project breaks even. Would you sign that? The third one is the sneaky one. If the boss already decided, you're being asked for a rubber stamp. So ask early: are we looking for an answer, or backing one up? Saying no with a reason is work you can be proud of.&#10;&#10;Time: 18-20 minutes.">
+            <div class="brand">CIS360 · 1.1</div>
+            <div class="content">
+                <h2>Sometimes the best analysis is &quot;don't&quot;</h2>
+                <div class="split"><div class="cost">
+                        <p><b>$200,000</b> to run it</p><p><b>$50,000</b> saved each year</p>
+                        <div class="years" role="img" aria-label="Four equal years of $50,000 in savings cover the $200,000 cost."><span>Year 1</span>
+                            <span>Year 2</span>
+                            <span>Year 3</span>
+                            <span>Year 4</span></div><p class="lede">Four years before it pays for itself</p></div>
+                    <div class="stack"><h3>Stop and say so when:</h3><ol class="stake-list"><li>The data doesn't exist yet</li>
+                            <li>The question is about strategy or values</li>
+                            <li>The decision is already made</li>
+                            <li>It costs more than the answer is worth</li></ol></div></div>
+            </div>
+        </section>
+
+        <section class="slide gold sorting" data-notes="Two minutes with a neighbor. Sort them and say why. A is the one to argue about. You could call it impossible, or you could call it easy. It's in between. You can say who looks like past leavers. You can't promise who leaves. And somebody should ask who gets to see that list. What makes C so much easier? It has edges.&#10;&#10;Time: 20-24 minutes.">
+            <div class="brand">CIS360 · 1.1</div>
+            <div class="content">
+                <h2>Feasible, feasible with limits, or not?</h2>
+                <div class="requests"><p><b>A. </b>Predict which employees will resign next quarter using two years of HR data.</p>
+                    <p><b>B. </b>Find the single best price for every product we sell, worldwide.</p>
+                    <p><b>C. </b>Identify which marketing campaign brought the most new signups last month.</p></div>
+                <p class="lede">Sort all three. Give one reason each.</p>
+                <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+                <div class="answer verdicts"><div><strong>On the line</strong><p>Feasible with limits. History can estimate risk. It can't name who will quit.</p></div>
+                    <div><strong>Outside the line</strong><p>Not as asked. 'Every product, worldwide' has no boundary, and 'best' has no measure.</p></div>
+                    <div><strong>Inside the line</strong><p>Feasible, if signups record their campaign. One measure, one month.</p></div></div>
+            </div>
+        </section>
+
+        <section class="slide manager" data-notes="Here's the sentence we'll follow for both days. It sounds clear. Try to answer it, though. Which stores? Sales in dollars or in orders? Down since when? And what happens once you tell them? The card fixes that. Start with the middle row. If nobody can tell you what they'd decide, you don't have a project yet. The hospital team never filled in that row.&#10;&#10;Time: 24-26 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2>A manager says one sentence. You fill three blanks.</h2>
+                <div class="handover"><div class="speech"><blockquote>“Our weekend sales are declining. Why?”</blockquote><p>A retail chain manager</p></div><span aria-hidden="true">→</span>
+                    <dl class="decision">
+                        <dt>Who decides:</dt><dd>the regional manager, Southeast</dd>
+                        <dt>What they decide:</dt><dd>whether to change weekend staffing or promotions</dd>
+                        <dt>Evidence they need:</dt><dd>how far sales fell, and where</dd>
+                    </dl>
+                </div>
+                <p class="field-note">Can't fill a row? Ask before you open a notebook.</p>
+            </div>
+        </section>
+
+        <section class="slide scope" data-notes="This is the book's example, trimmed to fit a screen. Cover the left side with your hand and see if you can name each part. The questions row has one big question and one small test under it. We'll build that pair Thursday. Look at constraints. They said on day one that online sales aren't in the file. In week six, that's a problem. On day one, it's a note. Could another analyst pick this up and know what to do? Would they know what not to do? That's the test.&#10;&#10;Time: 26-30 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2>Five parts, one page, and no surprises later</h2>
+                <div class="scope-page"><h3>Weekend Sales Decline Analysis</h3>
+                    <dl><dt>What will change?</dt><dd><strong>Objective:</strong> Find out whether Southeast weekend sales fell over 12 months, so the manager can decide on staffing or promotions.</dd>
+                        <dt>What will you answer?</dt><dd><strong>Questions:</strong> To what extent did weekend order value change, and which categories, stores, or months drove it? First test: did it drop more than 10% from last year?</dd>
+                        <dt>From where?</dt><dd><strong>Data sources:</strong> retail_transactions.csv, Southeast stores only</dd>
+                        <dt>What's in the way?</dt><dd><strong>Constraints:</strong> Online sales are in another system. Holiday weekends need a flag.</dd>
+                        <dt>What will you hand over?</dt><dd><strong>Deliverables:</strong> One notebook and a one-page summary, in two weeks</dd></dl></div>
+            </div>
+        </section>
+
+        <section class="slide dark creep" data-notes="Read these out loud in a friendly voice. They're all polite, and they're all small. That's how a two-week project turns into two months. You don't have to say no. Say, &quot;Happy to. Which do you want first, or should we move the date?&quot; Now it's their trade to make, not your weekend to lose. The scope page is what lets you say it without a fight.&#10;&#10;Time: 30-32 minutes.&#10;Visual: AI-generated course illustration created for this deck.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2>Scope creep always asks nicely</h2>
+                <div class="visual-split"><div class="stack"><p class="request">“While you're in there, could you check our return rates?”</p>
+                        <p class="request">“Marketing wants their data included too.”</p>
+                        <p class="request">“Can you look into this pattern before the deadline?”</p><p class="field-note">New request? New deadline, or something comes off the page.</p></div>
+                    <figure class="visual-art print-frame">
+                        <img src="assets/ch01-moved-stakes.webp" alt="A garden plot whose boundary stakes were moved outward one at a time. One gardener with one watering can faces a plot twice the original size.">
+                        <figcaption>Nobody doubled the project. It moved one stake at a time.</figcaption>
+                    </figure></div>
+            </div>
+        </section>
+
+        <section class="slide checks" data-notes="You know every method here. What's different is why we're running them. We haven't looked at one sales figure yet. We're asking if the file can carry the question. Point at each tag. Each check fills in a part of the scope page. Five minutes now, or you find out in week six that the file stops a year short. Which one would you skip? None of them.&#10;&#10;Time: 32-36 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2><span class="heading-line">Three checks tell you</span> if the file can do the job</h2>
+                <p><code>df_transactions</code> holds retail_transactions.csv</p>
+                <div class="run-set">
+                    <div class="sample"><h3>Data sources</h3>
+                        <figure class="run">
+                            <span class="run-label">Run</span>
+                            <pre class="code" aria-label="Python">df_transactions.shape</pre>
+                            <pre class="output" aria-label="Output">(15081, 9)</pre>
+                            <figcaption><strong>So</strong> Plenty of rows. Read the nine names next.</figcaption>
+                        </figure></div>
+                    <div class="sample"><h3>Timeframe</h3>
+                        <figure class="run">
+                            <span class="run-label">Run</span>
+                            <pre class="code" aria-label="Python">df_transactions<wbr>[<span class="string">'date'</span>]<wbr>.<span class="function">agg</span>([<span class="string">'min'</span>, <span class="string">'max'</span>])</pre>
+                            <pre class="output" aria-label="Output">min   2023-01-01
+max   2025-12-31</pre>
+                            <figcaption><strong>So</strong> Three full years, so we can compare one to the next.</figcaption>
+                        </figure></div>
+                    <div class="sample"><h3>Constraints</h3>
+                        <figure class="run">
+                            <span class="run-label">Run</span>
+                            <pre class="code" aria-label="Python"><span class="function">print</span>(df_transactions<wbr>[<span class="string">'order_value'</span>]<wbr>.<span class="function">isna</span>()<wbr>.<span class="function">mean</span>()<wbr>.<span class="function">round</span>(<span class="keyword">3</span>))</pre>
+                            <pre class="output" aria-label="Output">0.023</pre>
+                            <figcaption><strong>So</strong> About 2% is missing. Write it down and keep going.</figcaption>
+                        </figure></div>
+                </div>
+                <p class="field-note">A check fails? Change the question, find more data, or recommend against it.</p>
+            </div>
+        </section>
+
+        <section class="slide gold workshop" data-notes="Open a notebook. Write your prediction before you type any code. The book's block loads the file and converts the date first, so copy the whole thing. A path error almost always means the notebook is saved in the wrong folder, so check that first. Finish early? Make your two questions sharper: what measure, which stores, which dates? Keep this notebook open, because we'll use it again Thursday.&#10;&#10;Time: 36-46 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2><span class="heading-line">Your turn:</span> is the manager's worry even real?</h2>
+                <div class="workbench">
+                    <div class="stack"><p class="timer">10 minutes</p>
+                        <ol class="tasks"><li><b>1. Predict (2 min).</b> Which of the five scope parts is hardest to pin down without asking the manager?</li>
+                            <li><b>2. Run (4 min).</b> Copy the block from Section 1.2. Is there a decline?</li>
+                            <li><b>3. Draft (4 min).</b> Objective, two questions, data, one constraint, deliverable.</li></ol></div>
+                    <div class="notebook"><span aria-hidden="true">In [ ]:</span><pre class="code">weekend = df_transactions<wbr>[<span class="string">'date'</span>]<wbr>.dt.day_of_week &gt;= <span class="keyword">5</span>
+southeast = df_transactions<wbr>[<span class="string">'region'</span>] == <span class="string">'Southeast'</span>
+year = df_transactions<wbr>[<span class="string">'date'</span>]<wbr>.dt.year
+<span class="function">print</span>(df_transactions<wbr>[weekend &amp; southeast]
+      <wbr>.<span class="function">groupby</span>(year)<wbr>[<span class="string">'order_value'</span>]
+      <wbr>.<span class="function">mean</span>()<wbr>.<span class="function">round</span>(<span class="keyword">2</span>))</pre></div>
+                </div>
+                <p class="field-note">Save your notebook in the data pack's <code>cis360</code> folder so the file path works.</p>
+            </div>
+        </section>
+
+        <section class="slide drop" data-notes="Did everybody get 253.57? Good. The manager was right. The average order did drop. Now suppose you email them this chart. What do they write back? &quot;I know. I told you that. Why?&quot; That's the hospital story in small. You confirmed something true and nobody can act on it yet. Take the last minute and rewrite their question in one sentence. We'll fix it up Thursday.&#10;&#10;Time: 46-50 minutes.">
+            <div class="brand">CIS360 · 1.2</div>
+            <div class="content">
+                <h2>The drop is real. You still can't say why.</h2>
+                <div class="evidence">
+                    <div><span class="evidence-label">Claim</span><p>Southeast weekend orders averaged a third less in 2025 than in 2024.</p></div>
+                    <div><span class="evidence-label">Evidence</span><figure class="measure">
+                            <div class="bars" role="img" aria-label="Average Southeast weekend order value from zero to $400. 2023 $329.90. 2024 $376.06. 2025 $253.57, down 33% from 2024.">
+                                <div><span>2023</span><i style="--bar:82.475%"></i><strong>$329.90</strong></div>
+                                <div><span>2024</span><i style="--bar:94.015%"></i><strong>$376.06</strong></div>
+                                <div class="focus"><span>2025</span><i style="--bar:63.3925%"></i><strong>$253.57</strong></div>
+                                <div class="axis" aria-hidden="true"><span></span><span><b>$0</b><b>$200</b><b>$400</b></span><span></span></div>
+                            </div>
+                            <span class="bracket">down 33%</span></figure></div>
+                </div>
+                <p class="limit"><strong>What this can't tell you:</strong> why it fell, or what to do about it.</p>
+                <p class="field-note">Rewrite the manager's question in one sentence. Bring it Thursday.</p>
+            </div>
+        </section>
+
+        <section class="slide dark recall" data-notes="Notes closed, two minutes, write it down. Pulling it out of your own head is what makes it stick, even when you miss one. Then check with a neighbor before I click. Number one is the one to nail, because you'll build that page in the lab. Missing constraints? Most people are. It's the part where you admit something.&#10;&#10;Time: 0-4 minutes.">
+            <div class="brand">CIS360 · Chapter 1</div>
+            <div class="content">
+                <h2>Before we go on: what did you keep?</h2>
+                <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Plan, stage 1 of 10.">
+                    <li aria-current="step">Plan</li><li>Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+                    <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+                </ol>
+                <p class="lede">Close your notes. Write what you remember.</p>
+                <div class="recall-grid"><p>1. Name the five parts of a scope page.</p><p class="blank"><span>Objective, analytical questions, data sources, constraints, deliverables</span></p>
+                    <p>2. Name two walls that more data won't move.</p><p class="blank"><span>Any two: cause, chance, missing people, context</span></p>
+                    <p>3. Someone adds 'one small thing.' What do you say?</p><p class="blank"><span>Happy to. Do we move the date, or take something off?</span></p></div>
+                <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+                <div class="answer key-only" aria-hidden="true"><span class="sr-only">Objective, analytical questions, data sources, constraints, deliverables. Any two: cause, chance, missing people, context. Happy to. Do we move the date, or take something off?</span></div>
+            </div>
+        </section>
+
+        <section class="slide rungs" data-notes="Same problem, four different jobs. Start at the bottom. What happened? You did that Tuesday. Now the second rung, and this is the good part. We compared the thing that fell with things that didn't. Weekdays in the same stores went from 369 to 372. Put the other four regions together and their weekends went up too. So it isn't the whole chain, and it isn't the whole week. You haven't found the cause, but you know where to look.&#10;&#10;Time: 4-8 minutes.">
+            <div class="brand">CIS360 · 1.3</div>
+            <div class="content">
+                <h2>Four questions climb one ladder</h2>
+                <ol class="ladder" role="img" aria-label="From bottom to top. Descriptive: What happened? Southeast weekend orders fell from $376.06 to $253.57 Diagnostic: Why? Southeast weekdays held at $372.24. Weekends across the other four regions rose to $368.14. Look at Southeast weekends. Predictive: What will happen? What will 2026 weekends look like? Prescriptive: What should we do? Change staffing, promotions, or neither? The last two are open questions.">
+                    <li><p><strong>Descriptive:</strong> What happened?</p><p>Southeast weekend orders fell from $376.06 to $253.57</p></li>
+                    <li><p><strong>Diagnostic:</strong> Why?</p><p>Southeast weekdays held at $372.24. Weekends across the other four regions rose to $368.14. Look at Southeast weekends.</p></li>
+                    <li><p><strong>Predictive:</strong> What will happen? <small>Chapters 7 and 8</small></p><p>What will 2026 weekends look like?</p></li>
+                    <li><p><strong>Prescriptive:</strong> What should we do?</p><p>Change staffing, promotions, or neither?</p></li>
+                </ol>
+                <p class="field-note">Use the lowest rung that answers the question.</p>
+            </div>
+        </section>
+
+        <section class="slide gold enrollment" data-notes="Vote with your fingers, one through five. If you picked B, you're in good company. &quot;Do something&quot; sounds like fixing. But you're guessing, and the dean hasn't told you. One more question from you settles it: what decision does this support? Look at the three answers. Different data, different methods, different deadlines. The topic never changed.&#10;&#10;Time: 8-11 minutes.">
+            <div class="brand">CIS360 · 1.3</div>
+            <div class="content">
+                <h2>&quot;We need to do something about enrollment.&quot; Which type?</h2>
+                <div class="options"><span><b>A. </b>Descriptive</span>
+                    <span><b>B. </b>Diagnostic</span>
+                    <span><b>C. </b>Predictive</span>
+                    <span><b>D. </b>Prescriptive</span>
+                    <span><b>E. </b>Can't tell yet</span></div>
+                <div class="fan"><div class="stack"><p class="lede">A dean says: 'We need to do something about our enrollment numbers.'</p>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>E. </b>Ask what they have to decide.</div></div>
+                    <div class="branches"><p><span>'How far has it dropped?'</span><b>Descriptive</b></p>
+                        <p><span>'Why is it happening, so we can fix it?'</span><b>Diagnostic</b></p>
+                        <p><span>'What will next fall look like, so we can budget?'</span><b>Predictive</b></p></div></div>
+            </div>
+        </section>
+
+        <section class="slide quarters" data-notes="New question, same file, whole chain this time. Say the number alone: 336.64. Is that bad? You can't tell. A number by itself has no opinion. Put it beside the other three quarters and now it means something. The code is the same groupby you wrote in CIS215. Your question changed, and that's what moved you up a rung.&#10;&#10;Time: 11-13 minutes.">
+            <div class="brand">CIS360 · 1.3</div>
+            <div class="content">
+                <h2>One average says what. Four averages start on why.</h2>
+                <p class="setup"><code>df_2025</code> is the 2025 rows. <code>quarter</code> is <code>df_2025['date'].dt.quarter</code>.</p>
+                <div class="quarter-pair"><div class="single"><p>Q4 2025 average order: <strong>$336.64</strong></p><p class="lede">Is that low?</p></div>
+                    <figure class="run">
+                        <span class="run-label">Run</span>
+                        <pre class="code" aria-label="Python">df_2025<wbr>.<span class="function">groupby</span>(quarter)<wbr>[<span class="string">'order_value'</span>]<wbr>.<span class="function">mean</span>()<wbr>.<span class="function">round</span>(<span class="keyword">2</span>)</pre>
+                        <pre class="output" aria-label="Output">1    379.82
+2    356.42
+3    358.14
+<mark>4    336.64</mark></pre>
+                        <figcaption><strong>So</strong> Q4 is the weakest quarter, about $43 under Q1.</figcaption>
+                    </figure></div>
+            </div>
+        </section>
+
+        <section class="slide categories" data-notes="Think before you vote. If shoppers everywhere got nervous about money, you'd expect all five bars to sag. If something broke in one department, you'd see one. Vote, then reveal. One bar. Grocery slipped a little, and the other three held or rose. That rules out the easy story, and all we did was split one average by category. Then read the limit tag. The file shows where the problem is. Somebody still has to pick up the phone and ask Electronics what happened.&#10;&#10;Time: 13-16 minutes.">
+            <div class="brand">CIS360 · 1.3</div>
+            <div class="content">
+                <h2>Did everyone spend less, or did one category drop sharply?</h2>
+                <div class="evidence">
+                    <div><span class="evidence-label">Claim</span><div class="stack"><p class="lede">Q4 is down. Split it into five categories. Predict what you'll see:</p><div class="choices"><p><b>A. </b>Everyone spent less, so all five bars sag</p>
+                                <p><b>B. </b>One category dropped sharply, so one bar is short</p></div><button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                            <div class="answer"><b>B. </b>Electronics fell from $361.71 in Q3 to $243.80 in Q4. The other four average $331 or more.</div></div></div>
+                    <div><span class="evidence-label">Evidence</span><figure class="measure">
+                            <div class="bars" role="img" aria-label="Five empty slots for Electronics, Grocery, Home and Garden, Clothing and Sporting Goods on a zero to 400 dollar scale." data-revealed-label="Q4 2025 mean orders in dollars compared with Q3 ticks. Electronics 243.80 vs 361.71, Grocery 331.14 vs 352.91, Home and Garden 362.28 vs 343.19, Clothing 369.90 vs 368.89, Sporting Goods 377.50 vs 363.41.">
+                                <div class="focus"><span>Electronics</span><i style="--bar:60.95%; --tick:90.4275%"></i><strong>$243.80</strong></div>
+                                <div><span>Grocery</span><i style="--bar:82.785%; --tick:88.2275%"></i><strong>$331.14</strong></div>
+                                <div><span>Home &amp; Garden</span><i style="--bar:90.57%; --tick:85.7975%"></i><strong>$362.28</strong></div>
+                                <div><span>Clothing</span><i style="--bar:92.475%; --tick:92.2225%"></i><strong>$369.90</strong></div>
+                                <div><span>Sporting Goods</span><i style="--bar:94.375%; --tick:90.8525%"></i><strong>$377.50</strong></div>
+                                <div class="axis" aria-hidden="true"><span><span class="q3-key">Q3</span></span><span><b>$0</b><b>$200</b><b>$400</b></span><span></span></div>
+                            </div>
+                        </figure></div>
+                </div>
+                <p class="limit"><strong>What this can't tell you:</strong> what happened to Electronics. A rival's sale? A supply problem? A price change?</p>
+            </div>
+        </section>
+
+        <section class="slide dark research" data-notes="Pull out the sentence you wrote Tuesday. Here's the standard I'll use all term. A yes or no stops the conversation. So does one number. You already have &quot;down 33%,&quot; so look at the second half, &quot;and which.&quot; That's what keeps it open. Run yours through the four tests. Stuck? Start with &quot;To what extent&quot; and see where it goes. Take one minute and fix your sentence. Two people read theirs out loud, and we'll find the missing piece together.&#10;&#10;Time: 16-20 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2>A strong research question leads to a decision</h2>
+                <div class="weak"><p>Are weekend sales down?</p><p>Yes. Now what?</p></div>
+                <div class="rq">
+                    <p class="rq-question"><span class="rq-open">To what extent</span> did <span class="rq-specific">average weekend order value</span> at <span class="rq-specific">our Southeast stores</span> change <span class="rq-specific">from 2024 to 2025</span>, and <span class="rq-open">which categories, stores, or months</span> drove the change?</p>
+                    <p class="rq-decision">For the regional manager, who decides on weekend staffing or promotions.</p>
+                    <ol class="rq-tests"><li class="rq-open">1. It's open</li><li class="rq-specific">2. It's specific: what, for whom, when</li><li class="rq-data">3. Your data can answer it<div><code>order_value</code>
+                                <code>region</code>
+                                <code>date</code>
+                                <code>category</code>
+                                <code>store_id</code></div></li><li class="rq-decision">4. Someone will use the answer</li></ol>
+                </div>
+                <div class="standard"><p><strong>If yes, no, or one number can answer it, keep working.</strong></p><p>Stuck? Try starting with 'To what extent...?' It helps, and it's not required.</p></div>
+            </div>
+        </section>
+
+        <section class="slide training" data-notes="Two questions, two jobs. The open one runs the whole project. The testable one hangs under it, and it's allowed to be yes or no, because one check or one test answers it. Most projects have two or three of those. The five steps build the testable one. Pick the threshold before you look at the data. If you pick it afterward, you'll pick the one that makes you look good. We all would.&#10;&#10;Time: 20-23 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2><span class="heading-line">Five steps build it.</span> The last one sets the line.</h2>
+                <div class="threshold">
+                    <p class="start">“Is our training program effective?”</p>
+                    <ol class="stake-list"><li><strong>1. Metric:</strong> review scores, 1 to 5</li>
+                        <li><strong>2. Population:</strong> people who finished training in 2025</li>
+                        <li><strong>3. Timeframe:</strong> six months before and six months after</li>
+                        <li><strong>4. Comparison:</strong> each person against their own earlier score</li>
+                        <li><strong>5. Threshold:</strong> a gain of 0.5 points or more</li></ol>
+                    <div class="questions"><p><strong>Research question:</strong> To what extent did performance reviews change after the 2025 training program, and for which employees did they change most?</p><p><strong>Testable question under it:</strong> Did employees who completed the program improve their average review by <mark>0.5 points or more</mark>, comparing the six months after with the six months before?</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold membership" data-notes="Three checks, three passes. Who's ready to run it? Give them a minute with those nine names. Someone will catch it. There's no member column. Everything you'd compute would be about all shoppers, and it'd be wrong with a straight face. No error message, no warning. So add a habit: point at the people in your question, then point at the column that finds them.&#10;&#10;Time: 23-26 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2>All three checks passed. Can the file answer it?</h2>
+                <p class="lede">Did average order value rise for loyalty members after the July 1, 2024 launch?</p>
+                <div class="inventory"><ul class="checklist"><li><span><strong>Column:</strong> <code>order_value</code> is there</span></li>
+                        <li><span><strong>Coverage:</strong> 7,552 rows before launch, 7,529 from launch day on</span></li>
+                        <li><span><strong>Completeness:</strong> 2.3% of <code>order_value</code> is missing</span></li></ul>
+                    <div class="columns"><p><b>The nine columns:</b></p><div><code>date</code>
+                            <code>store_id</code>
+                            <code>region</code>
+                            <code>category</code>
+                            <code>product</code>
+                            <code>quantity</code>
+                            <code>unit_price</code>
+                            <code>order_value</code>
+                            <code>payment_method</code><strong class="missing">Missing: member</strong></div></div></div>
+                <p><strong>Ready to run? Commit to yes or no.</strong></p>
+                <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                <div class="answer">No. No column says who is a member. Ask about all orders, get the member list, or recommend against it.</div>
+            </div>
+        </section>
+
+        <section class="slide gold workshop" data-notes="Same notebook as Tuesday, so your file is already loaded and the date is converted. This is a shorter version of the book's code and it gives the same numbers. The part I care about is step two. How many points of change would make you say the word &quot;moving&quot;? Two? Five? Ten? Put that number in your testable question before you run the cell. The open question doesn't need one. I'm coming around to read questions, not code.&#10;&#10;Time: 26-37 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2><span class="heading-line">Your turn:</span> &quot;Are customers moving to mobile payments?&quot;</h2>
+                <div class="workbench">
+                    <div class="stack"><p class="timer">11 minutes</p>
+                        <ol class="tasks"><li><b>1. Predict (2 min).</b> Write two reasons this can't be answered as asked.</li>
+                            <li><b>2. Rewrite (4 min).</b> Use the five steps to write one testable question. Then write the open research question it sits under.</li>
+                            <li><b>3. Run (3 min).</b> Can the file answer yours?</li>
+                            <li><b>4. Decide (2 min).</b> What would you tell the director?</li></ol></div>
+                    <div class="notebook"><span aria-hidden="true">In [ ]:</span><pre class="code">mobile = df_transactions<wbr>[<span class="string">'payment_method'</span>] == <span class="string">'mobile'</span>
+year = df_transactions<wbr>[<span class="string">'date'</span>]<wbr>.dt.year
+<span class="function">print</span>(mobile<wbr>.<span class="function">groupby</span>(year)<wbr>.<span class="function">mean</span>()<wbr>.<span class="function">round</span>(<span class="keyword">3</span>))</pre></div>
+                </div>
+                <p class="field-note">Write your threshold before you run the cell.</p>
+            </div>
+        </section>
+
+        <section class="slide mobile-share" data-notes="Hands up if your threshold was two points. Five? Either way, it didn't cross. Now picture this with the axis zoomed in from 33 to 34. It'd look like a roller coaster, and somebody would order new card readers. That's why you pick the number first. &quot;No shift&quot; is a finding, too. You just saved the director some money.&#10;&#10;Time: 37-40 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2>A third paid by mobile, three years in a row</h2>
+                <div class="evidence">
+                    <div><span class="evidence-label">Claim</span><p>Mobile's share never moved by a full point. I wouldn't call that a shift.</p></div>
+                    <div><span class="evidence-label">Evidence</span><figure class="measure">
+                            <div class="bars" role="img" aria-label="Mobile as a share of all payments, zero to 100 percent. The reference line marks 2023 at 33.5%. 2024 is 33.9% and 2025 is 33.2%.">
+                                <div><span>2023</span><i style="--bar:33.5%"></i><strong>33.5%</strong></div>
+                                <div><span>2024</span><i style="--bar:33.9%"></i><strong>33.9%</strong></div>
+                                <div><span>2025</span><i style="--bar:33.2%"></i><strong>33.2%</strong></div>
+                                <div class="axis" aria-hidden="true"><span></span><span><b>0%</b><b>50%</b><b>100%</b></span><span></span></div>
+                            </div>
+                        </figure></div>
+                </div>
+                <p class="limit"><strong>What this can't tell you:</strong> whether individual shoppers switched. The file counts payments, not people.</p>
+                <p class="field-note">Did your result cross the line you wrote down?</p>
+            </div>
+        </section>
+
+        <section class="slide dark hypotheses" data-notes="A test answers a yes or no question, so use the testable one, not the open one. Then write both answers. The null is the boring one. Nothing happened. The alternative is the one you're hoping for. Here's my confession: I showed you 336 and 366 on Tuesday, so it's too late for us to be fair about this one. That's the trap. In your own project, write both sentences first, then open the data.&#10;&#10;Time: 40-43 minutes.">
+            <div class="brand">CIS360 · 1.4</div>
+            <div class="content">
+                <h2>Write both answers down before you look</h2>
+                <p class="lede">Did average order value rise after the loyalty program launched?</p>
+                <div class="pair"><p><strong>Null hypothesis:</strong> Average order value did not change.</p>
+                    <p><strong>Alternative hypothesis:</strong> Average order value increased.</p></div>
+                <div class="sealed"><strong>Open after both are written</strong></div>
+                <p class="field-note">Look first and something will always seem interesting.</p><p>Chapter 6 runs the test.</p>
+            </div>
+        </section>
+
+        <section class="slide lab" data-notes="The file is too wide on purpose. Forty-six columns, and you'll use a handful. Choosing what to leave out is part of the job, so tell me why you left it out. Start with the request the way it's written and ask what's vague about it. The four tests are for your research question. The five steps are for the three testable questions under it. Don't forget the two Questions and Analysis answers at the end. They carry real weight.&#10;&#10;Time: 43-47 minutes.">
+            <div class="brand">CIS360 · Lab 1A</div>
+            <div class="content">
+                <h2>Skills Lab 1A: scope it before you solve it</h2>
+                <p class="lede">“How have community college graduation rates changed over the past decade?”</p>
+                <div class="lab-plan"><dl class="decision">
+                        <dt>Who's asking:</dt><dd>a state legislature</dd>
+                        <dt>What they decide:</dt><dd>you'll write that into your objective</dd>
+                        <dt>Evidence they need:</dt><dd>a question this file can support</dd>
+                    </dl>
+                    <ol class="stakes parts"><li><strong>Part 1.</strong> Size up the file and judge the request</li>
+                        <li><strong>Part 2.</strong> Write one open research question and three testable questions under it, then check the file can answer them</li>
+                        <li><strong>Part 3.</strong> Hand over a one-page scope, then look for its weak spot</li></ol></div>
+                <p class="file"><strong>The file:</strong> college_metrics.csv. Ten years, 180 colleges, 46 columns. Modeled on the College Scorecard, with no real colleges in it.</p>
+                <p class="submit"><code>skills_lab_1a_lastname.ipynb</code></p>
+            </div>
+        </section>
+
+        <section class="slide dark close" data-notes="Back to the shelf. The models were fine. The gap was one blank on a card: what do they have to decide? Ask it on day one and you get six months back. So here's your way out the door today. One research question about something you care about. Hand it to me or post it, and hang on to it. A good one can grow into your capstone. Next week we go get the data.&#10;&#10;Time: 47-50 minutes.">
+            <div class="brand">CIS360 · Chapter 1</div>
+            <div class="content">
+                <h2>One page would have saved the hospital six months</h2>
+                <div class="gap"><p><strong>What the team built:</strong> a patient volume forecast</p><b>Nobody wrote down the decision.</b><p><strong>What administrators had to decide:</strong> staff scheduling</p></div>
+                <p class="lede">Write one open research question about your job, your campus, or your neighborhood. What's measured, for whom, over what period, for what decision?</p>
+                <ol class="pipeline" aria-label="Course pipeline, ten stages. Plan complete. Next stage: Acquire, stage 2 of 10.">
+                    <li class="done">Plan</li><li class="next"><small>Next</small>Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+                    <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+                </ol>
+                <p class="field-note">Chapter 2: the answer lives in four places, in four formats.</p>
+            </div>
+        </section>
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    // A long phone slide ends at the controls. Start the next one at its title.
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    // Keep the diagram descriptions in step with the shared reveal buttons.
+    for (const button of document.querySelectorAll(".reveal")) {
+        const diagram = button.closest(".slide").querySelector("[data-revealed-label]");
+        const prompt = diagram?.getAttribute("aria-label");
+        const plural = button.textContent === "Reveal answers";
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+            if (diagram) {
+                diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompt);
+            }
+        });
+    }
+  </script>
+</body>
+</html>

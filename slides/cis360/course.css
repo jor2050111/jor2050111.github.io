@@ -1,0 +1,793 @@
+/* CIS360 | Evidence and decisions
+   Load after shared/deck.css. Copy the semantic markup in gallery.html.
+   Keep chapter-specific marks, backgrounds and diagrams in chapter.css. */
+
+.slide {
+    --field: var(--canvas);
+    --signal: var(--navy);
+    --rule: color-mix(in srgb, currentColor 32%, transparent);
+    --edge: color-mix(in srgb, var(--navy) 18%, transparent);
+    --lift: 0 .32rem 0 var(--edge), 0 .75rem 2rem var(--edge);
+    --inset: clamp(1rem, 1.8vw, 2rem);
+    --tag: clamp(.8rem, 1.1vw, 1.18rem);
+    --reading: clamp(1rem, 1.55vw, 1.65rem);
+    --measure: clamp(1.15rem, 2vw, 2.2rem);
+}
+
+.slide.dark {
+    --field: var(--navy);
+    --signal: var(--gold);
+    --edge: color-mix(in srgb, var(--navy-900) 35%, transparent);
+}
+
+.slide.gold {
+    --field: var(--gold);
+}
+
+.slide > .brand {
+    z-index: 3;
+}
+
+.slide h2 {
+    max-width: none;
+}
+
+.slide :where(h1, h2, h3, p, li, dd, td, th, pre, code) {
+    overflow-wrap: anywhere;
+}
+
+.slide :where(.content, .content *, .run, .visual-art, .visual-split > *) {
+    min-width: 0;
+}
+
+.slide .code {
+    max-width: 100%;
+}
+
+.slide .code :is(.function, .keyword) {
+    font-weight: 700;
+}
+
+.slide .answer {
+    font-size: var(--reading);
+    line-height: 1.36;
+    margin-top: 0;
+    max-width: none;
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.slide .reveal {
+    min-height: 2.75rem;
+    margin: 0;
+    font-weight: 750;
+    font-size: clamp(1rem, 1.35vw, 1.42rem);
+    border-radius: .25rem;
+}
+
+.slide.gold .reveal:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+    outline-color: var(--navy);
+}
+
+.slide.gold .prompt {
+    border-color: var(--navy);
+}
+
+.slide.gold :is(.eyebrow, .prompt strong) {
+    color: var(--navy);
+}
+
+/* A run reads like a notebook cell. The output and its interpretation
+   share a left edge with the input, even when a long expression wraps. */
+.run {
+    --gutter: clamp(5.4rem, 6.8vw, 8rem);
+    --pad: clamp(.85rem, 1.45vw, 1.65rem);
+    margin: 0;
+    border: .1rem solid var(--navy);
+    border-radius: .38rem;
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: var(--lift);
+}
+
+.run > :is(.code, .output) {
+    position: relative;
+    padding: var(--pad) var(--pad) var(--pad) var(--gutter);
+    margin: 0;
+    white-space: pre-wrap;
+    border: 0;
+}
+
+.run > .code {
+    border-radius: .25rem .25rem 0 0;
+    background: var(--navy-900);
+    box-shadow: inset .36rem 0 var(--gold);
+}
+
+.run > .output {
+    font: 650 clamp(1rem, 1.6vw, 1.85rem)/1.4 var(--code);
+    font-variant-numeric: tabular-nums;
+    background: var(--white);
+    color: var(--blue);
+}
+
+.run > :is(.output, .code)::before {
+    position: absolute;
+    left: 0;
+    width: var(--gutter);
+    text-align: center;
+    font: 700 var(--tag)/1.9 var(--code);
+}
+
+.run > .code::before {
+    content: "In [ ]:";
+    color: var(--gold);
+}
+
+.run > .output::before {
+    content: "Output";
+    color: var(--blue);
+    line-height: 1.9;
+}
+
+.run > .run-label {
+    display: block;
+    padding: .45rem .95rem;
+    font: 750 var(--tag)/1.2 var(--code);
+    border-top: .22rem solid var(--gold);
+}
+
+.run figcaption strong {
+    position: absolute;
+    left: 0;
+    width: var(--gutter);
+    text-align: center;
+    font: 750 var(--tag)/1.75 var(--code);
+}
+
+.run figcaption {
+    position: relative;
+    border-top: .08rem solid var(--edge);
+    padding: var(--pad) var(--pad) var(--pad) var(--gutter);
+    color: var(--navy);
+    background: color-mix(in srgb, var(--mist) 65%, var(--white));
+    font-size: var(--reading);
+    font-weight: 650;
+    line-height: 1.3;
+    border-radius: 0 0 .25rem .25rem;
+}
+
+.evidence > div > .evidence-label {
+    display: block;
+    font: 750 var(--tag)/1.2 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .065em;
+    color: var(--signal);
+    border-bottom: .12rem solid var(--rule);
+    padding-bottom: .56rem;
+}
+
+.evidence > div {
+    display: grid;
+    gap: var(--inset);
+    align-self: stretch;
+    grid-template-rows: auto 1fr;
+}
+
+.evidence > div > p {
+    align-self: center;
+    font-size: clamp(1.6rem, 2.5vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    font-weight: 700;
+    text-wrap: pretty;
+}
+
+/* A single piece of evidence occupies the larger half. Brackets mark
+   the observed value without putting a second panel around the claim. */
+.evidence {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(1.4rem, 4vw, 4.8rem);
+    align-items: center;
+    margin: 0;
+}
+
+.evidence > :first-child {
+    display: grid;
+    gap: var(--inset);
+}
+
+.evidence > p:first-child {
+    display: block;
+    font-weight: 700;
+    font-size: clamp(1.65rem, 3vw, 3.5rem);
+    letter-spacing: -.024em;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.reading {
+    position: relative;
+    display: grid;
+    gap: .65rem;
+    justify-items: center;
+    text-align: center;
+    padding: var(--inset);
+    margin: 0;
+    line-height: 1.2;
+    font-size: var(--reading);
+    font-weight: 600;
+}
+
+.reading > strong {
+    font-size: clamp(3.3rem, 6vw, 7rem);
+    line-height: 1;
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+    color: var(--signal);
+}
+
+.reading::before, .reading::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1.2rem;
+    border: .24rem solid var(--signal);
+    border-right: 0;
+}
+
+.reading::after {
+    left: auto;
+    right: 0;
+    transform: rotate(180deg);
+}
+
+/* A stake marks the boundary of the evidence. */
+.limit {
+    position: relative;
+    font-size: var(--reading);
+    line-height: 1.35;
+    margin: 0;
+    padding: .65em 1em .65em 2.35em;
+    border: .09em dashed currentColor;
+    border-radius: .25rem;
+}
+
+.limit::before {
+    content: "";
+    position: absolute;
+    top: .73em;
+    left: .85em;
+    width: .85em;
+    height: 1.2em;
+    background: currentColor;
+    clip-path: polygon(10% 0,90% 0,90% 16%,70% 16%,70% 72%,50% 100%,30% 72%,30% 16%,10% 16%);
+}
+
+.limit strong {
+    color: var(--signal);
+}
+
+/* Set aria-current on one stage. A completed stage takes .done.
+   Use .next with a small "Next" label to point ahead on a closing slide. */
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    margin: 0;
+    padding: 1.55rem 0 0;
+    gap: clamp(.24rem, .48vw, .55rem);
+    width: 100%;
+    list-style: none;
+}
+
+.pipeline li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: clamp(.83rem, 1.22vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.25;
+    padding: .5em 0;
+    text-align: center;
+    border: .1rem solid color-mix(in srgb, currentColor 65%, transparent);
+    border-radius: .18rem;
+    background: var(--field);
+}
+
+.pipeline [aria-current="step"] {
+    background: var(--gold);
+    color: var(--navy);
+    border: .13rem solid var(--navy);
+    font-weight: 850;
+}
+
+.pipeline [aria-current="step"]::before {
+    content: "";
+    position: absolute;
+    top: -1.58rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: .1rem solid var(--navy);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: inset 0 0 0 .13rem var(--gold), inset 0 0 0 .19rem var(--navy);
+}
+
+.pipeline [aria-current="step"]::after {
+    content: "";
+    position: absolute;
+    top: -1.24rem;
+    width: .58rem;
+    height: .54rem;
+    background: var(--navy);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.pipeline .done {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.pipeline .done::before {
+    content: "✓";
+    font-weight: 800;
+    margin-right: .2em;
+}
+
+.pipeline .next {
+    border: .15rem solid var(--signal);
+    color: var(--signal);
+}
+
+.pipeline .next small {
+    position: absolute;
+    bottom: 112%;
+    font-weight: 800;
+}
+
+/* A decision record. Put the person, choice and evidence in a dl. */
+.decision {
+    margin: 0;
+    display: grid;
+    grid-template-columns: fit-content(32%) 1fr;
+    align-items: baseline;
+    border-top: .38rem solid var(--navy);
+    color: var(--navy);
+    background: var(--white);
+    padding-inline: 0;
+    box-shadow: var(--lift);
+    border-radius: .2rem;
+}
+
+.dark .decision {
+    border-color: var(--gold);
+}
+
+.decision :is(dt,dd) {
+    margin: 0;
+    padding-block: clamp(.7rem, 1.35vw, 1.6rem);
+    border-bottom: .095rem solid var(--edge);
+    align-self: stretch;
+    padding-inline: var(--inset);
+    align-content: center;
+}
+
+.decision dt {
+    font: 750 var(--tag)/1.35 var(--code);
+    padding-right: var(--inset);
+    letter-spacing: .025em;
+}
+
+.decision dd {
+    font-size: var(--reading);
+    line-height: 1.3;
+}
+
+.decision :is(dt, dd):nth-of-type(2) {
+    background: var(--gold);
+    box-shadow: inset 0 .12rem var(--navy), inset 0 -.12rem var(--navy);
+}
+
+.decision dd:nth-of-type(2) {
+    font-weight: 750;
+    font-size: var(--measure);
+}
+
+.decision :nth-last-child(-n+2) {
+    border: 0;
+}
+
+/* Compare two versions. The after state carries a solid baseline. */
+.before-after {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(1rem, 2.6vw, 3rem);
+    align-items: center;
+}
+
+.before-after::before {
+    content: "→";
+    grid-area: 1 / 2;
+    color: var(--signal);
+    font-weight: 750;
+    font-size: clamp(2.25rem, 4vw, 5rem);
+    line-height: 1;
+}
+
+.before-after > * {
+    align-self: stretch;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    border-top: .2rem dashed var(--rule);
+    padding-block: var(--inset);
+}
+
+.before-after > :last-child {
+    border-top: .25rem solid var(--signal);
+}
+
+.ba-label {
+    font: 750 var(--tag)/1.3 var(--code);
+    color: var(--signal);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.before-after p {
+    font-size: var(--measure);
+    line-height: 1.26;
+}
+
+/* One scale for all direct labels. --bar is a percentage of the same
+   zero-based maximum for every row. Keep category and value in the DOM. */
+.bars {
+    display: grid;
+    gap: clamp(.8rem, 1.55vw, 1.8rem) clamp(.65rem, 1.7vw, 2rem);
+    grid-template-columns: fit-content(35%) minmax(0, 1fr) max-content;
+    align-items: center;
+    font-size: var(--reading);
+    font-variant-numeric: tabular-nums;
+}
+
+.bars > div {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+    font-weight: 550;
+}
+
+.bars strong {
+    text-align: right;
+    font-family: var(--code);
+    font-weight: 600;
+}
+
+.bars i {
+    height: 1.52em;
+    background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 25%);
+    box-shadow: inset .08rem 0 currentColor, inset -1px 0 var(--rule);
+}
+
+.bars i::before {
+    content: "";
+    display: block;
+    width: var(--bar);
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--bar-color, var(--navy));
+}
+
+.dark .bars { --bar-color: var(--navy-300); }
+
+.bars .focus i::before {
+    background: var(--gold);
+    border: .13rem solid var(--navy);
+    border-right-width: .38rem;
+}
+
+.gold .bars i { background-color: var(--white); }
+
+.bars .focus, .bars .focus strong {
+    font-weight: 850;
+    color: var(--signal);
+}
+
+/* Use real row and column headers. A .focus row or cell follows the
+   traced value. All other cells keep a quiet baseline for comparison. */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--reading);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.28;
+    text-align: right;
+    color: var(--navy);
+    background: var(--white);
+    box-shadow: var(--lift);
+}
+
+.data-table caption {
+    padding-bottom: .6rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.dark .data-table caption {
+    color: var(--white);
+}
+
+.data-table :is(th, td) {
+    padding: clamp(.55rem, 1vw, 1.2rem) var(--inset);
+    border-bottom: .08rem solid var(--edge);
+}
+
+.data-table thead {
+    color: var(--white);
+    background: var(--navy);
+}
+
+.data-table tr > :first-child {
+    text-align: left;
+}
+
+.data-table .focus {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    box-shadow: inset 0 -.18rem var(--navy);
+}
+
+/* Mount original aspect ratios. With a portrait image set --art-height
+   on the figure. The overlaid title code never crops the source. */
+.visual-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    align-items: center;
+    gap: clamp(1.8rem, 4vw, 5rem);
+}
+
+.visual-split.reverse > .visual-art {
+    order: -1;
+}
+
+.visual-art {
+    margin: 0;
+}
+
+:is(.visual-art, .title-art) :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.visual-art :is(img, svg) {
+    max-height: var(--art-height, 49vh);
+}
+
+.print-frame {
+    padding: clamp(.45rem, .8vw, .9rem);
+    background: var(--white);
+    color: var(--navy);
+    border: .08rem solid var(--edge);
+    border-radius: .16rem;
+    box-shadow: var(--lift);
+}
+
+.print-frame figcaption {
+    display: flex;
+    gap: .72rem;
+    align-items: baseline;
+    font-size: clamp(1rem, 1.35vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.28;
+    padding: .75em .25em .2em;
+}
+
+.print-frame figcaption::before {
+    content: "";
+    flex: none;
+    width: 1.35em;
+    height: .46em;
+    background: var(--gold);
+    border-left: .16em solid var(--navy);
+}
+
+.title-slide {
+    isolation: isolate;
+}
+
+.title-art {
+    position: absolute;
+    inset: 8% 0 14% auto;
+    width: 50%;
+    margin: 0;
+    display: grid;
+    align-items: center;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: linear-gradient(90deg, transparent, black 22%);
+}
+
+.title-art :is(img, svg) {
+    max-height: 100%;
+}
+
+.title-slide .content {
+    width: 100%;
+}
+
+.title-slide .content > :not(.pipeline) {
+    max-width: 53%;
+}
+
+.title-slide .pipeline {
+    margin-top: clamp(1rem, 4vh, 3.5rem);
+}
+
+@media (max-width: 1000px) {
+    .pipeline {
+        grid-template-columns: repeat(5, 1fr);
+        row-gap: 1.55rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .visual-split, .evidence, .before-after {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .visual-split.reverse > .visual-art {
+        order: 0;
+    }
+
+    .before-after::before {
+        grid-area: 2 / 1;
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    .before-after > * {
+        padding-bottom: 0;
+        gap: .55rem;
+    }
+
+    .decision {
+        grid-template-columns: 1fr;
+    }
+
+    .decision dt {
+        border: none;
+        padding-bottom: .12rem;
+    }
+
+    .decision dd {
+        padding-top: .15rem;
+    }
+
+    .data-table :is(th,td) {
+        padding: .55rem .32rem;
+    }
+
+    .pipeline li {
+        font-size: clamp(.675rem, 3.1vw, .97rem);
+        letter-spacing: -.03em;
+    }
+
+    /* Give long stage names the whole cell after completion. */
+    .pipeline .done::before {
+        position: absolute;
+        bottom: calc(100% + .22rem);
+        margin: 0;
+        width: 1.08rem;
+        height: 1.08rem;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--blue);
+        line-height: 1.08rem;
+    }
+
+    .title-slide .content > :not(.pipeline) {
+        max-width: none;
+    }
+
+    .title-art {
+        inset: 0;
+        opacity: .18;
+        width: 100%;
+        mask-image: none;
+    }
+
+    .run > :is(.code, .output), .run figcaption {
+        padding: 1rem;
+    }
+
+    .run > :is(.code, .output)::before, .run figcaption strong {
+        position: static;
+        display: block;
+        width: auto;
+        text-align: left;
+        margin-bottom: .28rem;
+        line-height: 1.2;
+    }
+
+    .decision dt:nth-of-type(2) { box-shadow: inset 0 .12rem var(--navy); }
+    .decision dd:nth-of-type(2) { box-shadow: inset 0 -.12rem var(--navy); }
+    .limit { padding: .75em; }
+    .limit::before { position: static; display: inline-block; margin-right: .4em; vertical-align: middle; }
+}
+
+/* Annotate an open research question with four tests. The same marks
+   connect underlined words to the short leaders above each test. */
+.rq {
+    --open: var(--white);
+    --specific: var(--navy-200);
+    --data: var(--canvas-blue-tint);
+    --decision: var(--gold);
+    display: grid;
+    gap: clamp(.7rem,1.2vw,1.4rem);
+    padding: var(--inset);
+    background: var(--navy);
+    color: var(--white);
+    border-radius: .2rem;
+}
+.dark .rq { background: transparent; padding: 0; }
+.rq-open { color: var(--open); }
+.rq-specific { color: var(--specific); }
+.rq-data { color: var(--data); }
+.rq-decision { color: var(--decision); }
+.rq-question {
+    font-size: clamp(1.5rem, 2.35vw, 2.75rem);
+    line-height: 1.36;
+    font-weight: 650;
+    letter-spacing: -.018em;
+}
+.rq-question span, .rq > .rq-decision {
+    text-decoration: underline .07em;
+    text-underline-offset: .15em;
+}
+.rq-question .rq-open { text-decoration-style: double; }
+.rq > .rq-decision { font-weight: 750; font-size: var(--measure); }
+.rq-tests {
+    display: grid;
+    grid-template-columns: .64fr 1.22fr 1.35fr 1.04fr;
+    gap: var(--inset);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.rq-tests li { font-size: var(--type,var(--reading)); font-weight: 700; line-height: 1.25; }
+.rq-tests li::before {
+    content: "";
+    display: block;
+    width: 2em;
+    height: .72em;
+    border: solid currentColor;
+    border-width: 0 0 .12em .12em;
+    margin-bottom: .5em;
+}
+.rq-tests .rq-open::before { border-bottom: .17em double; }
+.rq-tests .rq-data::before { border-bottom-style: dotted; }
+.rq-data div { display: flex; gap: .26em; flex-wrap: wrap; margin-top: .48em; }
+.rq-data code {
+    padding: .18em .33em;
+    color: var(--navy);
+    font: 700 var(--tag)/1.25 var(--code);
+    background: var(--data);
+    border-radius: .12em;
+}
+@media(max-width:760px) {
+    .rq-tests { grid-template-columns: 1fr; gap: .8rem; }
+    .rq-tests li::before { display: inline-block; width: 1em; margin: 0 .5em .18em 0; }
+}

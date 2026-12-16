@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002e5d">
+    <title>CIS360 | Component gallery</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../shared/deck.css">
+    <link rel="stylesheet" href="course.css">
+    <style>
+        html, body { height: auto; overflow: visible; }
+        body { background: var(--white); color: var(--navy); }
+        header, main, .tools > div { width: min(89rem, 92%); margin: auto; }
+        header { padding: clamp(2rem,4vw,5rem) 0 1.6rem; }
+        header h1 { font-size: clamp(2.65rem,6vw,5.8rem); max-width: none; margin: .35rem 0 1rem; }
+        header p { max-width: 62ch; font-size: clamp(1rem,1.4vw,1.4rem); }
+        .tools { position: sticky; top: 0; background: var(--navy); color: var(--white); z-index: 5; }
+        .tools > div { display: flex; gap: 1em; padding: .75rem 0; align-items: center; flex-wrap: wrap; }
+        .tools label { display: flex; gap: .7rem; align-items: center; font-weight: 700; }
+        select { font: inherit; color: var(--navy); background: var(--white); border-radius: .2rem; min-height: 2.75rem; padding: .3rem .55rem; }
+        .specimen { padding-top: 3rem; scroll-margin-top: 4.8rem; }
+        .specimen > h2 { font-size: clamp(1.8rem,3.2vw,3.3rem); max-width: none; }
+        .specimen > p { margin: .7rem 0; font-size: clamp(1rem, 1.4vw, 1.4rem); }
+        .specimen > h2 code { font-size: .65em; letter-spacing: -.04em; font-weight: 500; }
+        .specimen .slide { display: grid; min-height: 0; padding: clamp(1.3rem,3vw,3rem); gap: 1.15rem; }
+        .specimen .slide:first-of-type { border-radius: .4rem .4rem 0 0; }
+        .specimen .slide:last-child { border-radius: 0 0 .4rem .4rem; }
+        .specimen .slide > .eyebrow { z-index: 1; }
+        .specimen .content { width: 100%; }
+        .specimen .title-slide h3 { font-size: clamp(2.1rem,4.5vw,5rem); }
+        .specimen .title-art { inset-block: 0; grid-template-rows: minmax(0,1fr); }
+        details { margin: 0 0 1rem; }
+        summary { cursor: pointer; min-height: 2.75rem; padding-block: .7rem; font-weight: 750; }
+        details pre { padding: 1rem; background: var(--mist); white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.4 var(--code); }
+        main { padding-bottom: 4rem; }
+        @media (max-width: 760px) {
+            .tools > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+            .tools label { flex-direction: column; align-items: start; gap: .3rem; min-width: 0; }
+            select { width: 100%; font-size: .96rem; }
+            .specimen { scroll-margin-top: 6rem; }
+            .specimen .slide { padding-inline: .75rem; }
+        }
+    </style>
+</head>
+<body data-palette="phoenix-classic">
+    <header>
+        <p class="eyebrow">Phoenix College · CIS360</p>
+        <h1>Show the evidence.</h1>
+        <p>Use the same examples on three grounds. Choose a course palette, then open the HTML for the piece you need.</p>
+    </header>
+    <div class="tools"><div>
+        <label>Palette
+            <select id="palette">
+                <option value="phoenix-classic">Phoenix classic</option>
+                <option value="midnight-gold">Midnight gold</option>
+                <option value="twilight-data">Twilight data</option>
+                <option value="canvas-light">Canvas light</option>
+                <option value="canyon-sand">Canyon sand</option>
+                <option value="golden-hour">Golden hour</option>
+            </select>
+        </label>
+        <label>Component
+            <select id="jump"><option value="">All examples</option></select>
+        </label>
+    </div></div>
+    <main>
+        <section class="specimen" id="run">
+            <h2>Run card <code>.run</code></h2>
+            <p>Follow the code through its output to one interpretation. Here, df_q4 holds the fourth quarter of 2025.</p>
+            <template>
+                <figure class="run">
+                    <span class="run-label">Run</span>
+                    <pre class="code" aria-label="Python"><span class="function">print</span>(<span class="string">f"Q4 2025 average order: ${df_q4['order_value'].mean():,.2f}"</span>)</pre>
+                    <pre class="output" aria-label="Output">Q4 2025 average order: $336.64</pre>
+                    <figcaption><strong>So</strong> Orders with a recorded value averaged $336.64 in the fourth quarter.</figcaption>
+                </figure>
+            </template>
+        </section>
+        <section class="specimen" id="evidence">
+            <h2>Evidence pair <code>.evidence</code></h2>
+            <p>Set a claim beside one measurement, chart or table.</p>
+            <template>
+                <div class="evidence">
+                    <div><span class="evidence-label">Claim</span><p>The average order fell below the Q1 mean of $379.82.</p></div>
+                    <div><span class="evidence-label">Evidence</span><div class="reading"><strong>$336.64</strong>Mean order value · Q4 2025</div></div>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="limit">
+            <h2>Limit tag <code>.limit</code></h2>
+            <p>Place the unanswered question next to the result.</p>
+            <template>
+                <p class="limit"><strong>What this can't tell you:</strong> why the average order fell in Q4.</p>
+            </template>
+        </section>
+        <section class="specimen" id="pipeline">
+            <h2>Pipeline strip <code>.pipeline</code></h2>
+            <p>Mark the current stage on the title and second meeting opener. On the closing slide, check off that stage and point ahead.</p>
+            <template>
+                <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Test, stage 6 of 10.">
+                    <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+                    <li aria-current="step">Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+                </ol>
+                <ol class="pipeline" aria-label="Course pipeline, ten stages. Test complete. Next stage: Model, stage 7 of 10.">
+                    <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+                    <li class="done">Test</li><li class="next"><small>Next</small>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+                </ol>
+            </template>
+        </section>
+        <section class="specimen" id="decision">
+            <h2>Decision card <code>.decision</code></h2>
+            <p>Name the decision maker, the choice and the evidence that would change it.</p>
+            <template>
+                <dl class="decision">
+                    <dt>Who decides</dt><dd>Dean of student services</dd>
+                    <dt>What they decide</dt><dd>Invest in recruiting events or improve onboarding?</dd>
+                    <dt>Evidence they need</dt><dd>Where first-year enrollment fell over the past three years.</dd>
+                </dl>
+            </template>
+        </section>
+        <section class="specimen" id="comparison">
+            <h2>Before and after <code>.before-after</code></h2>
+            <p>Compare the original question with a measurable version.</p>
+            <template>
+                <div class="before-after">
+                    <div><span class="ba-label">Before</span><p>Are our customers happy?</p></div>
+                    <div><span class="ba-label">After</span><p>How much did average Net Promoter Score change for returning customers from Q1 to Q4 of 2025?</p></div>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="bars">
+            <h2>Direct labels <code>.bars</code></h2>
+            <p>Q4 had the lowest average order in 2025. All bars start at zero and use a $400 scale.</p>
+            <template>
+                <div class="bars" role="img" aria-label="Average order value by quarter in 2025, on a zero to 400 dollar scale. Q1 $379.82, Q2 $356.42, Q3 $358.14 and Q4 $336.64, the lowest.">
+                    <div><span>Q1</span><i style="--bar:94.955%"></i><strong>$379.82</strong></div>
+                    <div><span>Q2</span><i style="--bar:89.105%"></i><strong>$356.42</strong></div>
+                    <div><span>Q3</span><i style="--bar:89.535%"></i><strong>$358.14</strong></div>
+                    <div class="focus"><span>Q4</span><i style="--bar:84.16%"></i><strong>$336.64</strong></div>
+                </div>
+                <pre class="code">df_2025<wbr>.<span class="function">groupby</span>(<wbr>df_2025[<span class="string">'date'</span>].dt.quarter)<wbr>[<span class="string">'order_value'</span>]<wbr>.<span class="function">mean</span>()<wbr>.<span class="function">round</span>(2)</pre>
+            </template>
+        </section>
+        <section class="specimen" id="table">
+            <h2>Data table <code>.data-table</code></h2>
+            <p>Trace the change in Electronics from Q3 to Q4. Highlight the cell that matters.</p>
+            <template>
+                <table class="data-table">
+                    <caption>Average order value by category · 2025</caption>
+                    <thead><tr><th scope="col">Quarter</th><th scope="col">Electronics</th><th scope="col">Grocery</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Q1</th><td>$409.15</td><td>$401.41</td></tr>
+                        <tr><th scope="row">Q2</th><td>$355.19</td><td>$331.17</td></tr>
+                        <tr><th scope="row">Q3</th><td>$361.71</td><td>$352.91</td></tr>
+                        <tr><th scope="row">Q4</th><td class="focus">$243.80</td><td>$331.14</td></tr>
+                    </tbody>
+                </table>
+            </template>
+        </section>
+        <section class="specimen" id="print">
+            <h2>Print frame <code>.visual-art.print-frame</code></h2>
+            <p>Put the takeaway in the caption. The image keeps its original shape.</p>
+            <template>
+                <div class="visual-split">
+                    <p class="lede">Which quarter had the smallest mean order?</p>
+                    <figure class="visual-art print-frame">
+                        <svg viewBox="0 0 480 270" role="img" aria-label="Four bars from Q1 through Q4, showing average orders of $379.82, $356.42, $358.14 and $336.64.">
+                            <rect width="480" height="270" fill="var(--mist)"/>
+                            <g fill="var(--blue)">
+                                <rect x="42" y="40.09" width="78" height="189.91"/><rect x="148" y="51.79" width="78" height="178.21"/>
+                                <rect x="254" y="50.93" width="78" height="179.07"/><rect x="360" y="61.68" width="78" height="168.32" fill="var(--gold)" stroke="var(--navy)" stroke-width="3"/>
+                            </g>
+                            <path d="M24 230H456" stroke="var(--navy)" stroke-width="3"/>
+                            <g font-size="20" font-weight="700" fill="var(--navy)" text-anchor="middle">
+                                <text x="81" y="32">$379.82</text><text x="187" y="42">$356.42</text><text x="293" y="42">$358.14</text><text x="399" y="53">$336.64</text>
+                                <text x="81" y="256">Q1</text><text x="187" y="256">Q2</text><text x="293" y="256">Q3</text><text x="399" y="256">Q4</text>
+                            </g>
+                        </svg>
+                        <figcaption>Q4 had the lowest mean order in 2025.</figcaption>
+                    </figure>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="title">
+            <h2>Title art <code>.title-art</code></h2>
+            <p>Use a wide illustration inside a title slide. Keep the heading and question on the left.</p>
+            <template>
+                <div class="title-art" aria-hidden="true">
+                    <svg viewBox="0 0 480 300">
+                        <g transform="rotate(-7 240 150)" stroke="var(--navy)" stroke-width="4">
+                            <rect x="106" y="51" width="284" height="206" rx="6" fill="var(--mist)"/>
+                            <rect x="94" y="40" width="284" height="206" rx="6" fill="var(--white)"/>
+                            <path d="M94 85H378M94 125H378M94 165H378M94 205H378M165 40V246M236 40V246M307 40V246" stroke="var(--blue)" opacity=".5"/>
+                            <path d="M99 45H373V83H99Z" fill="var(--navy)"/>
+                            <path d="M239 128H304V162H239Z" fill="var(--gold)" stroke="none"/>
+                        </g>
+                        <path d="M332 190L405 257" stroke="var(--navy)" stroke-width="28" stroke-linecap="round"/>
+                        <path d="M332 190L405 257" stroke="var(--gold)" stroke-width="14" stroke-linecap="round"/>
+                        <circle cx="274" cy="139" r="73" stroke="var(--navy)" stroke-width="17" fill="none"/>
+                        <circle cx="274" cy="139" r="73" stroke="var(--gold)" stroke-width="9" fill="none"/>
+                    </svg>
+                </div>
+                <div class="content">
+                    <h3>Start with a decision.</h3>
+                    <p class="lede">Which data would change your mind?</p>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="rq">
+            <h2>Research question <code>.rq</code></h2>
+            <p>Connect the open question and its decision to four tests. Name the columns that supply the evidence.</p>
+            <template>
+                <div class="rq">
+                    <p class="rq-question"><span class="rq-open">To what extent</span> did <span class="rq-specific">average weekend order value</span> at <span class="rq-specific">our Southeast stores</span> change <span class="rq-specific">from 2024 to 2025</span>, and <span class="rq-open">which categories, stores, or months</span> drove the change?</p>
+                    <p class="rq-decision">For the regional manager, who decides on weekend staffing or promotions.</p>
+                    <ol class="rq-tests"><li class="rq-open">1. It's open</li><li class="rq-specific">2. It's specific: what, for whom, when</li><li class="rq-data">3. Your data can answer it<div><code>order_value</code>
+                                <code>region</code>
+                                <code>date</code>
+                                <code>category</code>
+                                <code>store_id</code></div></li><li class="rq-decision">4. Someone will use the answer</li></ol>
+                </div>
+            </template>
+        </section>
+    </main>
+    <script>
+        const palette = document.querySelector("#palette");
+        const jump = document.querySelector("#jump");
+        palette.addEventListener("change", () => {
+            document.body.dataset.palette = palette.value;
+        });
+        jump.addEventListener("change", () => {
+            if (jump.value) location.hash = jump.value;
+            else location.hash = "";
+        });
+        for (const item of document.querySelectorAll(".specimen")) {
+            const sample = item.querySelector("template");
+            const title = item.id === "title";
+            jump.add(new Option(item.querySelector("h2").firstChild.data, item.id));
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "View HTML";
+            const source = document.createElement("pre");
+            source.textContent = sample.innerHTML.replace(/^ {16}/gm, "").trim();
+            details.append(summary, source);
+            item.append(details);
+            for (const [name, type] of [["Light", ""], ["Dark", "dark"], ["Accent", "gold"]]) {
+                const field = document.createElement("div");
+                field.className = ["slide", type, title ? "title-slide" : ""].join(" ").trim();
+                const label = document.createElement("span");
+                label.className = "eyebrow";
+                label.textContent = name;
+                field.append(label, sample.content.cloneNode(true));
+                item.append(field);
+            }
+        }
+        function selectComponent() {
+            jump.value = location.hash.slice(1);
+            document.getElementById(jump.value)?.scrollIntoView();
+        }
+        if (location.hash) selectComponent();
+        window.addEventListener("hashchange", selectComponent);
+    </script>
+</body>
+</html>
