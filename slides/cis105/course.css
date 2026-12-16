@@ -1,0 +1,415 @@
+/* CIS105 | Inside ordinary things
+   After shared/deck.css. See gallery.html for working examples on each ground.
+   A chapter supplies its illustrations, background layers and .brand glyph. */
+.slide {
+    --ground: var(--canvas);
+    --lead: var(--navy);
+    --line: color-mix(in srgb, currentColor 35%, transparent);
+    --tint: color-mix(in srgb, var(--mist) 60%, var(--white));
+    --edge: color-mix(in srgb, var(--navy) 19%, transparent);
+    --rise: 0 .24em 0 var(--edge);
+    --round: clamp(.8rem, 1.35vw, 1.55rem);
+    --space: clamp(1rem, 1.6vw, 2rem);
+    --tight: clamp(.65rem, .95vw, 1.15rem);
+    --label: clamp(1rem, 1.32vw, 1.55rem);
+    --text: clamp(1.06rem, 1.62vw, 1.85rem);
+    --name: clamp(1.3rem, 2.18vw, 2.55rem);
+    color: var(--navy);
+    isolation: isolate;
+}
+.slide.dark { --ground: var(--navy); --lead: var(--gold); }
+.slide.gold { --ground: var(--gold); }
+.slide .brand {
+    left: clamp(1.25rem, 4vw, 5rem);
+    right: auto;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    font-size: clamp(.8rem, 1.1vw, 1.14rem);
+    letter-spacing: .075em;
+    line-height: 1.5;
+}
+.slide .content { width: min(100%, 105rem); gap: var(--space); }
+.slide :where(.content, .content *, .split > *) { min-width: 0; }
+.slide :where(ol, ul, figure, dl, dd, blockquote) { margin: 0; padding: 0; list-style: none; }
+.slide h2 { max-width: none; line-height: 1.045; letter-spacing: -.045em; }
+.slide h3 { font-size: var(--name); }
+.slide :where(p, li, dd, dt) { font-size: var(--text); line-height: 1.29; }
+.slide .lede { max-width: none; text-wrap: pretty; }
+.slide code, .slide kbd { font-family: var(--code); }
+.slide.gold .eyebrow, .slide .screen code, .slide .check-it code { color: var(--navy); }
+.slide :where(img, svg) { display: block; max-width: 100%; height: auto; }
+.slide mark { color: var(--navy); background: var(--gold); }
+.slide .stack { display: grid; gap: var(--space); }
+.slide .takeaway {
+    display: block;
+    font-size: clamp(1.18rem, 1.98vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.26;
+}
+.takeaway strong, .dark .stack > p > strong { color: var(--lead); }
+.scene {
+    background: var(--white);
+    color: var(--navy);
+    padding: clamp(.35rem, .56vw, .75rem);
+    border: .1rem solid var(--navy);
+    border-radius: var(--round);
+    justify-self: center;
+    box-shadow: var(--rise);
+    width: min(100%, var(--scene, 65vh));
+}
+.scene img { width: 100%; border-radius: calc(var(--round) * .68); }
+.scene figcaption { padding: .56em .42em .22em; font-size: var(--label); font-weight: 700; }
+.title-slide .title-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 92%, transparent),
+                linear-gradient(transparent, black 14%, black 86%, transparent);
+    mask-composite: intersect;
+}
+.title-art img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.title-slide .content > :not(.title-art) { max-width: 53%; }
+.title-slide h1 { line-height: 1; letter-spacing: -.055em; }
+
+/* A cutaway. Use --rows for the number of identically spaced callouts.
+   The art includes leaders ending at its right edge, centered in each row.
+   Real text can grow independently of the illustration. */
+.cutaway {
+    display: grid;
+    grid-template-columns: minmax(0, var(--art, 48%)) minmax(0, 1fr);
+    align-items: stretch;
+}
+.cutaway > :first-child { width: 100%; align-self: center; }
+.cutaway > dl {
+    display: grid;
+    grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr));
+    padding-block: var(--offset, 0);
+}
+.cutaway > dl > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: .34em 0 .34em var(--space);
+}
+.cutaway > dl > div::before {
+    content: "";
+    position: absolute;
+    right: calc(100% - var(--space) * .6);
+    width: calc(.6 * var(--space));
+    top: calc(50% - 1px);
+    border-top: 2px solid;
+}
+.cutaway dt { font-weight: 800; font-size: var(--name); line-height: 1.12; }
+.cutaway dd { margin-top: .14em; }
+
+/* A trace has one continuous route. Counters survive copying or reordering
+   stops. Attach an optional moving object to the wrapper around the list. */
+.trace {
+    --node: 2.05em;
+    --picture: clamp(5rem, 10vw, 12rem);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    counter-reset: stop;
+}
+.trace > li {
+    counter-increment: stop;
+    display: grid;
+    position: relative;
+    grid-template-rows: var(--picture) auto 1fr;
+    gap: var(--tight);
+    justify-items: center;
+    text-align: center;
+    padding-inline: .48em;
+}
+.trace > li > :is(svg, img) { grid-row: 1; height: 100%; width: 100%; object-fit: contain; }
+.trace > li::before, .screen li::before, .your-turn .steps li::before {
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    background: var(--gold);
+    border-radius: 50%;
+    font-weight: 800;
+    width: var(--node);
+    height: var(--node);
+    box-sizing: border-box;
+    line-height: 1;
+    z-index: 1;
+}
+.trace > li::before { content: counter(stop); grid-row: 2; }
+.trace > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 100%;
+    top: calc(var(--picture) + var(--tight) + var(--node) / 2 - 1px);
+    border-top: .12em solid currentColor;
+}
+.trace b { font-size: var(--name); display: block; line-height: 1.1; margin-bottom: .2em; }
+.gold .trace > li::before, .your-turn .steps li::before { background: var(--navy); color: var(--white); }
+
+/* Match each benefit with its cost on the same baseline. */
+.trade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter, 5vw);
+    position: relative;
+}
+.trade::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    border-left: 2px solid var(--line);
+}
+.trade > div {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    text-align: center;
+}
+.trade > div > :is(img, svg) { height: var(--object-height, 24vh); width: 100%; object-fit: contain; }
+.trade h3 { margin: .4em 0 .2em; color: var(--lead); line-height: 1.15; }
+.trade .cost {
+    align-self: start;
+    margin-top: .72em;
+    padding-top: .66em;
+    border-top: 2px solid var(--line);
+    line-height: 1.33;
+}
+
+/* .screen accepts a title bar, optional ribbon and one body. The screen
+   is always light, including when mounted on a dark ground. */
+.screen, .check-it {
+    --node: 1.7em;
+    color: var(--navy);
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-radius: var(--round);
+    box-shadow: var(--rise);
+}
+.dark :is(.screen, .check-it) { border-color: var(--white); }
+.screen > .bar {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: calc(var(--round) - .2rem) calc(var(--round) - .2rem) 0 0;
+    padding: .48em .88em;
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    font-size: var(--label);
+    font-weight: 750;
+}
+.screen > .bar::before {
+    content: "";
+    border: .11em solid;
+    border-top-width: .3em;
+    width: 1.05em;
+    height: .7em;
+    border-radius: .15em;
+}
+.screen > .bar::after {
+    content: "";
+    margin-left: auto;
+    width: .43em;
+    height: .43em;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: -.8em 0, -1.6em 0;
+}
+.screen .ribbon {
+    display: flex;
+    gap: 1.4em;
+    background: var(--tint);
+    font-size: var(--label);
+    padding: .6em 1em 0;
+    border-bottom: 1px solid var(--edge);
+}
+.ribbon > * { padding-bottom: .33em; }
+.ribbon > b { border-bottom: .18em solid var(--navy); }
+.screen ol, .screen > p, .check-it, .steps { display: grid; gap: var(--tight); counter-reset: task; }
+.screen ol, .screen > p, .check-it { padding: var(--space); }
+.screen li, .check-it li, .your-turn .steps li {
+    display: grid;
+    grid-template-columns: var(--node) minmax(0, 1fr);
+    align-items: baseline;
+    gap: .62em;
+    counter-increment: task;
+}
+.screen li::before, .your-turn .steps li::before { content: counter(task) "."; }
+.screen kbd { font-size: .95em; white-space: nowrap; }
+.screen > p { display: block; }
+.check-it { --node: 1.18em; }
+.check-it li::before {
+    content: "";
+    width: .94em;
+    height: .94em;
+    border-radius: .2em;
+    border: .09em solid var(--navy);
+    background: var(--gold);
+    grid-area: 1 / 1;
+    align-self: start;
+    margin-top: .12em;
+}
+.check-it li::after {
+    content: "";
+    width: .52em;
+    height: .23em;
+    border: solid var(--navy);
+    border-width: 0 0 .12em .12em;
+    transform: rotate(-45deg);
+    grid-area: 1 / 1;
+    align-self: start;
+    margin: .4em 0 0 .21em;
+}
+
+/* Use the shared button immediately before its .answer. .on-open and
+   .on-close tie picture changes to that same state, including for AT. */
+.question, .your-turn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 4rem);
+}
+.question > .stack, .your-turn > .stack { gap: var(--tight); }
+.choices { display: grid; gap: .38em; }
+.choices > :is(li, p) {
+    display: grid;
+    grid-template-columns: 1.5em 1fr;
+    align-items: baseline;
+    font-size: var(--text);
+}
+.choices > :is(li, p) > b { color: var(--lead); font-weight: 850; }
+.slide .reveal {
+    border-radius: .62em;
+    margin: 0;
+    min-height: 2.75rem;
+    padding: .55em 1em;
+    font-size: var(--label);
+    font-weight: 750;
+    justify-self: start;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    background: var(--white);
+    box-shadow: 0 .16em 0 var(--navy);
+}
+.dark .reveal { box-shadow: 0 .16em 0 var(--gold); }
+.slide .reveal:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background: var(--navy);
+    color: var(--white);
+    outline-color: var(--navy);
+    border-color: var(--navy);
+}
+.slide.dark .reveal:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--navy);
+    background: var(--gold);
+    outline-color: var(--white);
+}
+.slide .answer {
+    color: var(--navy);
+    background: var(--white);
+    border: 0;
+    border-left: .32em solid var(--navy);
+    padding: .56em .84em;
+    font-size: var(--text);
+    line-height: 1.28;
+    border-radius: 0 .55em .55em 0;
+    margin: 0;
+    max-width: none;
+}
+.dark .answer { border-color: var(--gold); }
+.slide:not(:has(.answer.show)) .on-open,
+.slide:has(.answer.show) .on-close,
+.slide .answer:not(.show) { display: none; }
+.your-turn { --node: 1.86em; }
+.your-turn .steps { gap: var(--space); }
+.your-turn .steps b { display: block; margin-bottom: .12em; }
+.timer {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: .6em;
+    font-weight: 800;
+    font-size: var(--label);
+}
+.timer::before {
+    content: "";
+    width: 1.12em;
+    height: 1.12em;
+    border: .13em solid var(--navy);
+    border-radius: 50%;
+    background: conic-gradient(var(--navy) 25%, var(--white) 25%);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .slide .answer.show, .slide:has(.answer.show) :where(div, span, ul, p).on-open {
+        animation: arrive .23s ease-out both;
+    }
+    @keyframes arrive { from { transform: translateY(-.38em); opacity: 0; } }
+}
+@media (max-width: 760px), (min-width: 761px) and (max-aspect-ratio: 6/5),
+       (min-width: 761px) and (min-aspect-ratio: 2/1) {
+    html, body, .deck { height: auto; min-height: 100dvh; }
+    body { position: relative; overflow-y: auto; }
+    .slide { min-height: 100dvh; overflow: visible; padding-block: 4.5rem calc(6rem + env(safe-area-inset-bottom)); }
+    .nav, .progress { position: absolute; }
+}
+@media (max-width: 760px) {
+    .slide { --space: 1.22rem; --tight: .86rem; }
+    .slide .brand { left: 1.25rem; }
+    .slide h2 { text-wrap: balance; line-height: 1.06; }
+    .slide .content { width: 100%; }
+    .slide.title-slide.active { display: grid; align-content: center; gap: var(--space); }
+    .title-slide .content > :not(.title-art) { max-width: none; }
+    .title-slide .title-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        mask-image: none;
+        opacity: 1;
+    }
+    .question, .your-turn, .trade { grid-template-columns: minmax(0, 1fr); gap: var(--space); }
+    .trade::before { display: none; }
+    .trade > div { display: block; }
+    .trade > div > :is(svg, img) { height: var(--object-height, 10rem); }
+    .cutaway { --art: 40%; }
+    .cutaway > dl { padding-block: 0; }
+    .cutaway > dl > div { padding-left: .72rem; }
+    .cutaway > dl > div::before { width: .45rem; right: calc(100% - .45rem); }
+    .cutaway > svg { height: 100%; }
+    .trace { --picture: 5.35rem; grid-auto-flow: row; grid-auto-columns: 100%; }
+    .trace > li {
+        grid-template-rows: auto;
+        grid-template-columns: var(--picture) var(--node) 1fr;
+        text-align: left;
+        align-items: center;
+        justify-items: start;
+        padding: .6em 0;
+    }
+    .trace > li::before { grid-column: 2; grid-row: 1; }
+    .trace > li:not(:last-child)::after {
+        top: 50%;
+        left: calc(var(--picture) + var(--tight) + var(--node) / 2 - 1px);
+        width: 0;
+        height: 100%;
+        border-top: none;
+        border-left: .12em solid;
+    }
+    .trace > li > :is(svg, img) { grid-area: 1 / 1; height: var(--picture); }
+    .trace b { font-size: 1.1em; }
+    .screen .ribbon { gap: .8em; padding-inline: .62em; flex-wrap: wrap; }
+    .wide-art { overflow-x: auto; overscroll-behavior-x: contain; }
+    .slide .wide-art > svg { width: var(--drawing-width, 40rem); max-width: none; max-height: none; }
+    .wide-art::after {
+        display: block;
+        width: fit-content;
+        content: "Swipe to see it all \2192";
+        position: sticky;
+        left: 0;
+        padding-top: .45rem;
+        font: 700 1rem/1.3 var(--body);
+    }
+}

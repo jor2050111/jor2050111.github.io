@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002e5d">
+    <title>CIS105 | Component gallery</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../shared/deck.css">
+    <link rel="stylesheet" href="course.css">
+    <style>
+        html, body { height: auto; overflow: visible; }
+        body { background: var(--white); color: var(--navy); }
+        header, main, .tools > div { width: min(89rem, 92%); margin: auto; }
+        header { padding: clamp(2rem,4vw,5rem) 0 1.6rem; }
+        header h1 { font-size: clamp(2.65rem,6vw,5.8rem); max-width: none; margin: .35rem 0 1rem; }
+        header p { max-width: 62ch; font-size: clamp(1rem,1.4vw,1.4rem); }
+        .tools { position: sticky; top: 0; background: var(--navy); color: var(--white); z-index: 5; }
+        .tools > div { display: flex; gap: 1em; padding: .75rem 0; align-items: center; flex-wrap: wrap; }
+        .tools label { display: flex; gap: .7rem; align-items: center; font-weight: 700; }
+        select { font: inherit; color: var(--navy); background: var(--white); border-radius: .2rem; min-height: 2.75rem; padding: .3rem .55rem; }
+        .specimen { padding-top: 3rem; scroll-margin-top: 4.8rem; }
+        .specimen > h2 { font-size: clamp(1.8rem,3.2vw,3.3rem); max-width: none; }
+        .specimen > p { margin: .7rem 0; font-size: clamp(1rem, 1.4vw, 1.4rem); }
+        .specimen > h2 code { font-size: .65em; letter-spacing: -.04em; font-weight: 500; }
+        .specimen .slide { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding: clamp(1.3rem,3vw,3rem); gap: 1.15rem; }
+        .specimen .slide:first-of-type { border-radius: .4rem .4rem 0 0; }
+        .specimen .slide:last-child { border-radius: 0 0 .4rem .4rem; }
+        .specimen .slide > .eyebrow { z-index: 1; }
+        .specimen .slide > .eyebrow { color: var(--lead); }
+        .specimen summary:focus-visible { outline-color: var(--navy); }
+        .question svg, .your-turn > svg { height: 12rem; width: 100%; }
+        details { margin: 0 0 1rem; }
+        summary { cursor: pointer; min-height: 2.75rem; padding-block: .7rem; font-weight: 750; }
+        details pre { padding: 1rem; background: var(--mist); white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.4 var(--code); }
+        main { padding-bottom: 4rem; }
+        @media (max-width: 760px) {
+            .tools > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+            .tools label { flex-direction: column; align-items: start; gap: .3rem; min-width: 0; }
+            select { width: 100%; font-size: .96rem; }
+            .specimen { scroll-margin-top: 6rem; }
+            .specimen .slide { padding-inline: .75rem; }
+        }
+    </style>
+</head>
+<body data-palette="phoenix-classic">
+    <header>
+        <p class="eyebrow">Phoenix College · CIS105</p>
+        <h1>How does it work?</h1>
+        <p>Try each piece on light, dark and gold. Choose a palette, then open the HTML to copy an example.</p>
+    </header>
+    <div class="tools"><div>
+        <label>Palette
+            <select id="palette">
+                <option value="phoenix-classic">Phoenix classic</option>
+                <option value="midnight-gold">Midnight gold</option>
+                <option value="twilight-data">Twilight data</option>
+                <option value="canvas-light">Canvas light</option>
+                <option value="canyon-sand">Canyon sand</option>
+                <option value="golden-hour">Golden hour</option>
+            </select>
+        </label>
+        <label>Component
+            <select id="jump"><option value="">All examples</option></select>
+        </label>
+    </div></div>
+    <main>
+        <section class="specimen" id="cutaway">
+            <h2>Cutaway <code>.cutaway</code></h2>
+            <p>Remove the cover. Connect each part to a name and a short description. Match the ends of the lines to the middle of the rows.</p>
+            <template>
+                <div class="cutaway" style="--rows: 2">
+                    <svg viewBox="0 0 320 186" preserveAspectRatio="none" role="img" aria-label="The back of a phone lifts away to show a camera and a battery." stroke="var(--navy)" stroke-width="3" stroke-linejoin="round">
+                        <rect x="34" y="23" width="91" height="153" rx="12" fill="var(--mist)" transform="rotate(-9 80 100)"/>
+                        <rect x="51" y="37" width="26" height="26" rx="6" fill="var(--ground)" transform="rotate(-9 80 100)"/>
+                        <rect x="133" y="5" width="100" height="176" rx="13" fill="var(--white)"/>
+                        <rect x="141" y="14" width="84" height="56" rx="7" fill="var(--blue)"/>
+                        <circle cx="166" cy="40" r="16" fill="var(--mist)"/>
+                        <circle cx="166" cy="40" r="9" fill="var(--navy)"/>
+                        <rect x="148" y="84" width="70" height="84" rx="6" fill="var(--gold)"/>
+                        <path d="M176 84V78H190V84M186 103L173 129H186L179 149 198 122H184Z" fill="var(--navy)"/>
+                        <path d="M184 40H253L262 46.5H320M205 136H253L260 139.5H320" stroke="var(--lead)" fill="none"/>
+                    </svg>
+                    <dl>
+                        <div><dt>Camera</dt><dd>Captures the picture</dd></div>
+                        <div><dt>Battery</dt><dd>Powers the phone</dd></div>
+                    </dl>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="trace">
+            <h2>Trace <code>.trace</code></h2>
+            <p>Follow one action through three to five stops. On a phone the route turns downward.</p>
+            <template>
+                <ol class="trace">
+                    <li><svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="36" y="5" width="48" height="90" rx="9" fill="var(--white)"/><rect x="41" y="15" width="38" height="67" rx="3" fill="var(--mist)"/><path d="M54 89H66M56 10H64"/><path d="M51 56Q60 46 69 56M45 49Q60 33 75 49"/><circle cx="60" cy="62" r="3" fill="var(--navy)"/></svg><span><b>Phone</b>Send your order</span></li>
+                    <li><svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><g fill="var(--white)"><rect x="13" y="13" width="94" height="23" rx="4"/><path d="M25 24h34"/><circle cx="92" cy="24" r="4" fill="var(--gold)"/><rect x="13" y="39" width="94" height="23" rx="4"/><path d="M25 50h34"/><circle cx="92" cy="50" r="4" fill="var(--gold)"/><rect x="13" y="65" width="94" height="23" rx="4"/><path d="M25 76h34"/><circle cx="92" cy="76" r="4" fill="var(--gold)"/></g></svg><span><b>Server</b>Record the sale</span></li>
+                    <li><svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="11" y="14" width="98" height="72" rx="7" fill="var(--white)"/><rect x="17" y="20" width="80" height="60" rx="2" fill="var(--mist)"/><circle cx="103" cy="50" r="2"/><path d="M28 36H84M28 50H51M28 64H72"/></svg><span><b>Tablet</b>Show your order to the shop</span></li>
+                </ol>
+            </template>
+        </section>
+        <section class="specimen" id="trade">
+            <h2>Trade <code>.trade</code></h2>
+            <p>Put both choices on the same scale. End each column with the cost.</p>
+            <template>
+                <div class="trade">
+                    <div>
+                        <svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="36" y="5" width="48" height="90" rx="9" fill="var(--white)"/><rect x="41" y="15" width="38" height="67" rx="3" fill="var(--mist)"/><path d="M54 89H66M56 10H64"/><path d="M51 56Q60 46 69 56M45 49Q60 33 75 49"/><circle cx="60" cy="62" r="3" fill="var(--navy)"/></svg>
+                        <div><h3>Phone</h3><p>Fits in a pocket</p></div>
+                        <p class="cost"><strong>What it costs you:</strong> less space to read</p>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="11" y="14" width="98" height="72" rx="7" fill="var(--white)"/><rect x="17" y="20" width="80" height="60" rx="2" fill="var(--mist)"/><circle cx="103" cy="50" r="2"/><path d="M28 36H84M28 50H51M28 64H72"/></svg>
+                        <div><h3>Tablet</h3><p>Gives you a larger page</p></div>
+                        <p class="cost"><strong>What it costs you:</strong> more room in your bag</p>
+                    </div>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="screen">
+            <h2>Screen card <code>.screen</code></h2>
+            <p>Put the program in the title bar. Use up to four steps and match the menu names.</p>
+            <template>
+                <div class="screen">
+                    <div class="bar">Word</div>
+                    <div class="ribbon"><b>Home</b><span>Insert</span><span>Layout</span><span>Review</span></div>
+                    <ol>
+                        <li><span>Select the whole page with <b>Ctrl+A</b> (Mac: <b>Cmd+A</b>).</span></li>
+                        <li><span>Choose <b>Home &gt; Line and Paragraph Spacing</b>.</span></li>
+                    </ol>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="check-it">
+            <h2>Check it <code>.check-it</code></h2>
+            <p>Use a short verb to start each of two to five checks.</p>
+            <template>
+                <ul class="check-it">
+                    <li><span><b>Check</b> the names.</span></li>
+                    <li><span><b>Verify</b> the date.</span></li>
+                    <li><span><b>Read</b> the letter aloud.</span></li>
+                </ul>
+            </template>
+        </section>
+        <section class="specimen" id="question">
+            <h2>Question <code>.question</code></h2>
+            <p>Put the answer right after the shared button. Switch the drawing with .on-close and .on-open.</p>
+            <template>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">Which device shows the shop your order?</p>
+                        <ul class="choices">
+                            <li><b>A.</b> Your phone</li>
+                            <li><b>B.</b> The shop's tablet</li>
+                        </ul>
+                        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>B.</b> The tablet displays the order for the barista.</div>
+                    </div>
+                    <div>
+                        <div class="on-close"><svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M33 9H87V91L78 85 69 91 60 85 51 91 42 85 33 91Z" fill="var(--white)"/><path d="M44 22H76M44 36H64M44 50H76M44 64H68"/><path d="M87 9Q99 9 99 21H87Z" fill="var(--gold)"/></svg></div>
+                        <div class="on-open"><svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="11" y="14" width="98" height="72" rx="7" fill="var(--white)"/><rect x="17" y="20" width="80" height="60" rx="2" fill="var(--mist)"/><circle cx="103" cy="50" r="2"/><path d="M28 36H84M28 50H51M28 64H72"/></svg></div>
+                    </div>
+                </div>
+            </template>
+        </section>
+        <section class="specimen" id="your-turn">
+            <h2>Your turn <code>.your-turn</code></h2>
+            <p>Give the exercise a time, three actions and a picture of the starting point.</p>
+            <template>
+                <div class="your-turn">
+                    <div class="stack">
+                        <p class="timer">9 minutes</p>
+                        <ol class="steps">
+                            <li><span><b>Predict (2 min).</b> What will work in airplane mode?</span></li>
+                            <li><span><b>Run (4 min).</b> Test your app, then switch airplane mode off.</span></li>
+                            <li><span><b>Explain (3 min).</b> What kept working?</span></li>
+                        </ol>
+                    </div>
+                    <svg viewBox="0 0 120 100" aria-hidden="true" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="36" y="5" width="48" height="90" rx="9" fill="var(--white)"/><rect x="41" y="15" width="38" height="67" rx="3" fill="var(--mist)"/><path d="M54 89H66M56 10H64"/><path d="M51 56Q60 46 69 56M45 49Q60 33 75 49"/><circle cx="60" cy="62" r="3" fill="var(--navy)"/></svg>
+                </div>
+            </template>
+        </section>
+    </main>
+    <script>
+        const palette = document.querySelector("#palette");
+        const jump = document.querySelector("#jump");
+        palette.addEventListener("change", () => {
+            document.body.dataset.palette = palette.value;
+        });
+        jump.addEventListener("change", () => {
+            if (jump.value) location.hash = jump.value;
+            else location.hash = "";
+        });
+        for (const item of document.querySelectorAll(".specimen")) {
+            const sample = item.querySelector("template");
+            jump.add(new Option(item.querySelector("h2").firstChild.data, item.id));
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "View HTML";
+            const source = document.createElement("pre");
+            source.textContent = sample.innerHTML.replace(/^ {16}/gm, "").trim();
+            details.append(summary, source);
+            item.append(details);
+            for (const [name, type] of [["Light", ""], ["Dark", "dark"], ["Gold", "gold"]]) {
+                const field = document.createElement("div");
+                field.className = ["slide", type].join(" ").trim();
+                const label = document.createElement("span");
+                label.className = "eyebrow";
+                label.textContent = name;
+                field.append(label, sample.content.cloneNode(true));
+                item.append(field);
+            }
+        }
+        // This page has no deck navigation. Mirror deck.js for the samples.
+        document.querySelectorAll(".reveal").forEach((button, i) => {
+            const answer = button.nextElementSibling;
+            answer.id = "example-" + i;
+            button.setAttribute("aria-controls", answer.id);
+            button.addEventListener("click", () => {
+                const open = answer.classList.toggle("show");
+                button.setAttribute("aria-expanded", String(open));
+                button.textContent = open ? "Hide answer" : "Reveal answer";
+            });
+        });
+        function selectComponent() {
+            jump.value = location.hash.slice(1);
+            document.getElementById(jump.value)?.scrollIntoView();
+        }
+        if (location.hash) selectComponent();
+        window.addEventListener("hashchange", selectComponent);
+    </script>
+</body>
+</html>
