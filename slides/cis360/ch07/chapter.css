@@ -1061,3 +1061,11 @@ code { font-family: var(--code); font-size: .92em; }
 @media (max-width: 760px) {
     .slide.dark, .slide.gold { --gauge-edge: none; }
 }
+
+/* Phone: crop the cover to the drawn part of the scene, and keep each lab
+   arrow in the gap below its own card once it points down. */
+@media (max-width: 760px) {
+    .title-slide .title-art { aspect-ratio: 32 / 27; }
+    .lab-arrow { justify-self: center; line-height: 1; }
+    .lab-relay { gap: .5rem; }
+}
