@@ -1,0 +1,379 @@
+/* Moving day. A floor plan sits in the upper right corner and a low row of
+   closed cartons runs along the bottom edge. Both are background layers. */
+.slide { --plan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 420' fill='none' stroke='%23002e5d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.12'%3E%3Cpath d='M620 388H404M344 388H40V150H150M214 150H230M230 0V212M230 272V388M230 150H420M484 150H620M420 0V60M420 120V150'/%3E%3Cpath d='M404 388A60 60 0 0 0 344 328V388M150 150A64 64 0 0 1 214 214V150M230 272A60 60 0 0 1 290 212H230M484 150A64 64 0 0 0 420 86V150'/%3E%3Cpath d='M62 300H150V366H62ZM62 322H150M480 300H590V366H480ZM500 300V366M570 300V366M280 36H380V100H280ZM500 30H600V100H500ZM500 52H600'/%3E%3C/svg%3E"); --cartons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 972 98' fill='none' stroke='%23002e5d' stroke-width='2.6' stroke-linejoin='round' opacity='0.17'%3E%3Cpath d='M0 96V34H88V96M0 34L14 21H74L88 34M38 21V48H50V21M100 96V52H170V96M100 52L111 42H159L170 52M129 42V66H141V42M182 96V22H286V96M182 22L199 6H269L286 22M228 6V36H240V6M298 96V46H362V96M298 46L308 36H352L362 46M324 36V60H336V36M374 96V38H466V96M374 38L389 24H451L466 38M414 24V52H426V24M478 96V26H556V96M478 26L490 14H544L556 26M511 14V40H523V14M568 96V44H678V96M568 44L586 28H660L678 44M617 28V58H629V28M690 96V56H756V96M690 56L701 46H745L756 56M717 46V70H729V46M768 96V30H864V96M768 30L783 16H849L864 30M810 16V44H822V16M876 96V48H960V96M876 48L889 35H947L960 48M912 35V62H924V35M0 96.5H972'/%3E%3C/svg%3E"); }
+.slide.gold { --plan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 420' fill='none' stroke='%23001a36' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.15'%3E%3Cpath d='M620 388H404M344 388H40V150H150M214 150H230M230 0V212M230 272V388M230 150H420M484 150H620M420 0V60M420 120V150'/%3E%3Cpath d='M404 388A60 60 0 0 0 344 328V388M150 150A64 64 0 0 1 214 214V150M230 272A60 60 0 0 1 290 212H230M484 150A64 64 0 0 0 420 86V150'/%3E%3Cpath d='M62 300H150V366H62ZM62 322H150M480 300H590V366H480ZM500 300V366M570 300V366M280 36H380V100H280ZM500 30H600V100H500ZM500 52H600'/%3E%3C/svg%3E"); --cartons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 972 98' fill='none' stroke='%23001a36' stroke-width='2.6' stroke-linejoin='round' opacity='0.2'%3E%3Cpath d='M0 96V34H88V96M0 34L14 21H74L88 34M38 21V48H50V21M100 96V52H170V96M100 52L111 42H159L170 52M129 42V66H141V42M182 96V22H286V96M182 22L199 6H269L286 22M228 6V36H240V6M298 96V46H362V96M298 46L308 36H352L362 46M324 36V60H336V36M374 96V38H466V96M374 38L389 24H451L466 38M414 24V52H426V24M478 96V26H556V96M478 26L490 14H544L556 26M511 14V40H523V14M568 96V44H678V96M568 44L586 28H660L678 44M617 28V58H629V28M690 96V56H756V96M690 56L701 46H745L756 56M717 46V70H729V46M768 96V30H864V96M768 30L783 16H849L864 30M810 16V44H822V16M876 96V48H960V96M876 48L889 35H947L960 48M912 35V62H924V35M0 96.5H972'/%3E%3C/svg%3E"); }
+.slide.dark { --plan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 420' fill='none' stroke='%23bcd0e6' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.16'%3E%3Cpath d='M620 388H404M344 388H40V150H150M214 150H230M230 0V212M230 272V388M230 150H420M484 150H620M420 0V60M420 120V150'/%3E%3Cpath d='M404 388A60 60 0 0 0 344 328V388M150 150A64 64 0 0 1 214 214V150M230 272A60 60 0 0 1 290 212H230M484 150A64 64 0 0 0 420 86V150'/%3E%3Cpath d='M62 300H150V366H62ZM62 322H150M480 300H590V366H480ZM500 300V366M570 300V366M280 36H380V100H280ZM500 30H600V100H500ZM500 52H600'/%3E%3C/svg%3E"); --cartons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 972 98' fill='none' stroke='%23bcd0e6' stroke-width='2.6' stroke-linejoin='round' opacity='0.22'%3E%3Cpath d='M0 96V34H88V96M0 34L14 21H74L88 34M38 21V48H50V21M100 96V52H170V96M100 52L111 42H159L170 52M129 42V66H141V42M182 96V22H286V96M182 22L199 6H269L286 22M228 6V36H240V6M298 96V46H362V96M298 46L308 36H352L362 46M324 36V60H336V36M374 96V38H466V96M374 38L389 24H451L466 38M414 24V52H426V24M478 96V26H556V96M478 26L490 14H544L556 26M511 14V40H523V14M568 96V44H678V96M568 44L586 28H660L678 44M617 28V58H629V28M690 96V56H756V96M690 56L701 46H745L756 56M717 46V70H729V46M768 96V30H864V96M768 30L783 16H849L864 30M810 16V44H822V16M876 96V48H960V96M876 48L889 35H947L960 48M912 35V62H924V35M0 96.5H972'/%3E%3C/svg%3E"); }
+.slide, .slide.gold, .slide.dark {
+    background-image: var(--plan), linear-gradient(90deg, var(--base) 7.5vw, transparent 11vw 84vw, var(--base) 88vw), var(--cartons);
+    background-repeat: no-repeat, no-repeat, repeat-x;
+    background-position: right top, left bottom, left bottom -.1vw;
+    background-size: 13.5vw auto, 100% 6vw, 45vw auto;
+    color: var(--ink);
+}
+.slide { --base: #e3f2fa; }
+.slide.gold { --base: #ffc845; }
+.slide.dark { --base: #002e5d; color: var(--white); }
+.slide.dark.title-slide { background-image: none; }
+.slide.odd, .slide.shops, .slide.two { --plan: linear-gradient(transparent, transparent); }
+.slide .brand { color: inherit; top: 1.9vw; }
+.slide .brand::before {
+    content: "";
+    width: 1.75em;
+    height: 1.75em;
+    background: url(assets/carton.svg) center / contain no-repeat;
+}
+.slide .content { gap: min(2.6vh, var(--space)); }
+.slide h2 { text-wrap: balance; }
+.slide :is(h1, h2, p, span, b, li, div) .line { display: block; }
+.slide strong { font-weight: 800; }
+.slide :is(p, div) strong { color: var(--blue); }
+.slide.dark :is(p, div) strong { color: var(--gold); }
+.slide.gold :is(p, div) strong { color: var(--ink); }
+.slide .answer strong { color: var(--blue); }
+@media (min-width: 761px) {
+    .slide { padding-block: max(3.6rem, 4.5vw) max(4.45rem, 5vw); }
+    .long h2 { font-size: 3.82vw; }
+    .hand { display: none !important; }
+}
+
+/* One line for every drawing. */
+.pen { stroke: var(--ink); stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; }
+.pen[stroke-width] { stroke-width: revert-layer; }
+.slide svg text { font-family: var(--body); font-weight: 750; fill: var(--ink); letter-spacing: -.01em; }
+
+/* A stage is 1680 units wide. Words sit on it as real text, and on a phone
+   they leave the stage and read in order. */
+.stage { position: relative; container-type: inline-size; width: 100%; }
+.stage > * { --u: calc(100cqw / 1680); }
+@media (min-width: 761px) {
+    .stage { aspect-ratio: 1680 / var(--tall, 760); }
+    .stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .stage > .at {
+        position: absolute;
+        left: calc(var(--x) * var(--u));
+        top: calc(var(--y) * var(--u));
+        width: calc(var(--w) * var(--u));
+        height: calc(var(--h) * var(--u));
+        font-size: calc(var(--fs, 34) * var(--u));
+        line-height: 1.22;
+    }
+    .stage > .at :is(p, li, b) { font-size: 1em; line-height: inherit; }
+}
+.at.mid { display: grid; align-content: center; }
+.at.low { display: grid; align-content: end; }
+.at.ctr { text-align: center; justify-items: center; }
+.at p, .slide .stage p.at { margin: 0; text-wrap: balance; }
+.name { display: block; font-size: 1.26em !important; font-weight: 800; letter-spacing: -.03em; line-height: 1.1 !important; }
+.slide .stage strong.name { margin-bottom: .16em; }
+.slide .stage .move { font-weight: 750; letter-spacing: -.01em; }
+
+/* The reveal keeps its room, so nothing above it jumps. */
+.reply { display: grid; gap: 1vw; align-content: start; min-height: var(--room, 9.4vw); }
+.slide .reply .answer { font-size: clamp(1.1rem, 1.8vw, 2.1rem); }
+
+/* 1. Cover */
+.title-slide .title-art {
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent 12%, black 46%), linear-gradient(transparent, black 6% 94%, transparent);
+}
+.title-slide .title-art img { object-fit: cover; }
+.title-slide .content > h1 { max-width: 56%; font-size: clamp(3rem, 5.3vw, 6.3rem); }
+.title-slide h1 span { display: block; color: var(--gold); margin-top: .16em; }
+.title-slide .content > .lede { max-width: 36%; font-size: clamp(1.3rem, 2.15vw, 2.55rem); }
+
+/* Slips of gold paper */
+.slip {
+    color: var(--ink);
+    background: var(--gold);
+    border: .13em solid var(--ink);
+    border-radius: .3em;
+    padding: .5em .8em .55em;
+    font-weight: 750;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+    box-shadow: var(--rise);
+}
+
+/* 2, 15, 20. Framed pictures */
+.pictured { display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 3.2vw; align-items: center; }
+.slide .scene { --scene: 100%; }
+.pictured .scene { width: min(100%, 47vw); }
+.asks { display: grid; gap: 1.15vw; }
+.slide .asks li { font-size: clamp(1.15rem, 1.95vw, 2.3rem); }
+.renee .stack { gap: 1.7vw; }
+.slide .ask { font-size: clamp(1.3rem, 2.2vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; }
+.week { border-top: 2px solid var(--line); padding-top: 1.3vw; }
+
+/* 3. Four cartons, put in order */
+.order .lede { font-size: clamp(1.2rem, 2vw, 2.4rem); }
+.crates .crate { container-type: normal; }
+.crate > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.crate > span { position: absolute; inset: 35% 10.5% 4% 4%; display: grid; place-content: center; text-align: center; font-weight: 750; line-height: 1.16; letter-spacing: -.015em; text-wrap: balance; }
+.crate > b { position: absolute; left: 7%; top: 21.5%; font-size: 1.55em !important; line-height: 1 !important; font-weight: 850; }
+.crates .spare { opacity: 0; }
+.slide:has(.answer.show) .crates .spare { opacity: 1; }
+@media (min-width: 761px) {
+    .slide:has(.answer.show) .crates .crate {
+        left: calc(var(--x2) * var(--u));
+        top: calc(var(--y2) * var(--u));
+        width: calc(var(--w2) * var(--u));
+        height: calc(var(--h2) * var(--u));
+        font-size: calc(var(--f2) * var(--u));
+    }
+}
+.crates .six { font-weight: 800; letter-spacing: -.02em; }
+
+/* 5. The design that failed */
+.slide .verdict { text-wrap: balance; font-size: clamp(1.2rem, 2vw, 2.35rem); line-height: 1.24; font-weight: 650; }
+
+/* 7, 9, 14, 17, 19, 22. Questions */
+.question { gap: 3vw; }
+.question .stack { gap: 1.5vw; }
+.story { font-size: clamp(1.15rem, 1.85vw, 2.2rem) !important; line-height: 1.3 !important; }
+.question .choices { gap: .6em; }
+.question .choices li { font-size: clamp(1.15rem, 1.9vw, 2.25rem); }
+.question svg { width: 100%; }
+.bill .question { grid-template-columns: 36% minmax(0, 1fr); }
+.bill .reply { --room: 13vw; }
+
+/* 8. The big carton */
+.card8 { font-weight: 750; text-align: center; letter-spacing: -.015em; }
+@media (min-width: 761px) {
+    .deep8 > svg.sleeve { inset: auto; left: calc(1542 * var(--u)); top: calc(-164 * var(--u)); width: calc(50vw - 702 * var(--u)); height: calc(420 * var(--u)); overflow: hidden; }
+}
+.label8 { font-weight: 850; letter-spacing: -.035em; }
+.deep p { font-size: 1em; }
+.deep8 strong { font-size: 1.22em; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+.ask8 { font-weight: 800; letter-spacing: -.02em; border-top: 2px solid var(--line); }
+.slide .tag8 { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+
+/* 9. Slips and a clipboard */
+.slips .slip { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); align-items: center; padding: 0 .7em; background: var(--white); z-index: 1; }
+.slips .slip b { font-weight: 850; }
+.slips .slip .why { font-weight: 750; }
+.board h3 { font-size: 1em; letter-spacing: -.03em; font-weight: 800; }
+@media (min-width: 761px) { .slide.odd .reply .answer { font-size: clamp(1.1rem, 1.7vw, 2rem); } }
+@media (min-width: 761px) {
+    .slide:has(.answer.show) .slips .slip { left: calc(var(--x2) * var(--u)); top: calc(var(--y2) * var(--u)); width: calc(var(--w2) * var(--u)); }
+}
+
+/* 10. Four legs */
+.leg strong { display: block; font-size: 1.22em; letter-spacing: -.03em; line-height: 1.12; }
+.slide .legs .leg.gone strong { color: var(--ink); }
+.legs .gone { background: var(--gold); border: .1em solid var(--ink); border-radius: .35em; padding: .42em .7em; }
+.slide .defined { font-size: clamp(1.25rem, 2.1vw, 2.5rem); }
+
+/* 11. Three doors */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: 3.4vw; }
+.doors > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.doors h3 { font-size: clamp(1.4rem, 2.35vw, 2.8rem); letter-spacing: -.04em; color: var(--blue); margin-top: .35em; }
+.doors p { font-size: clamp(1.1rem, 1.72vw, 2rem); line-height: 1.25; }
+.doors p + p { margin-top: .55em; padding-top: .5em; border-top: 2px solid var(--line); }
+.doors .plus { font-weight: 750; margin-top: .15em; }
+.doors svg { width: 100%; }
+.slide .rent { font-size: clamp(1.15rem, 1.85vw, 2.2rem); }
+
+/* 12, 21. Your turn */
+.your-turn .steps { gap: 1.5vw; }
+.your-turn .steps li { font-size: clamp(1.08rem, 1.72vw, 2.02rem); line-height: 1.27; }
+.your-turn { gap: 3vw; }
+.clinic .lede { font-size: clamp(1.15rem, 1.95vw, 2.3rem); }
+.your-turn svg { width: 100%; max-height: 37vw; }
+
+/* 13. A ticket for next time */
+.ticket .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: stretch; }
+.ticket .stack:first-child { align-content: space-between; }
+.ticket .stack { gap: 1.5vw; }
+.slide .ticket13 { font-size: clamp(1.2rem, 2vw, 2.4rem); line-height: 1.26; }
+.paper13 { background: var(--white); color: var(--ink); border-radius: .4em; padding: .7em 1em 1.1em; font-size: clamp(1.2rem, 2vw, 2.4rem); }
+.paper13 b { display: block; font-weight: 800; letter-spacing: -.03em; }
+.paper13 i { display: block; height: 1.75em; border-bottom: .07em solid var(--navy-300); }
+.slide .next { color: var(--gold); font-weight: 750; border-top: 2px solid var(--line); padding-top: 1vw; }
+
+/* 14. From memory */
+.slide .four14 { display: grid; grid-template-columns: .66fr 1fr; gap: .9vw 2vw; }
+.four14 li { display: grid; grid-template-columns: 1.5em 1fr; font-size: clamp(1.15rem, 1.85vw, 2.2rem); line-height: 1.22; }
+.four14 b { font-weight: 850; }
+.recall .content > svg { width: 100%; }
+.recall .reply { --room: 7.6vw; gap: .7vw; }
+.recall .answer ol { display: grid; grid-template-columns: 2.5fr .72fr 1fr 1.35fr; gap: 1.3vw; }
+.recall .answer li { text-wrap: wrap; font-size: clamp(1.05rem, 1.5vw, 1.8rem); line-height: 1.26; }
+
+/* 15. Tape */
+.slide .big15 { font-size: clamp(1.25rem, 2.15vw, 2.55rem); line-height: 1.24; }
+.big15 strong { display: block; font-size: 1.28em; letter-spacing: -.03em; line-height: 1.1; margin-bottom: .12em; }
+.taped .stack svg { width: 100%; }
+.slide .taped .stack > p { font-size: clamp(1.15rem, 1.85vw, 2.2rem); }
+
+/* 16. Two timelines */
+.two16 strong { white-space: nowrap; }
+.two16 b { font-weight: 750; }
+
+/* 17. Is it ready */
+.ready .question { grid-template-columns: 44% minmax(0, 1fr); }
+.ready .check-it { padding: 1.7vw 1.5vw 1.1vw; gap: .8vw; position: relative; margin-top: 1vw; }
+.ready .check-it::before { content: ""; position: absolute; left: 50%; top: -1.1em; width: 9em; height: 1.9em; transform: translateX(-50%); background: var(--navy-200); border: .14rem solid var(--navy); border-radius: .9em .9em .3em .3em; }
+.ready .check-it li { font-size: clamp(1.1rem, 1.7vw, 2rem); font-weight: 650; }
+.art17 { min-height: 37.5vw; display: grid; align-items: center; }
+.art17 .stack { gap: 1.6vw; }
+.reply { --room: 12vw; }
+.order .reply, .odd .reply { --room: 8.6vw; }
+
+/* 18. Four ways to move */
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vw 4.4vw; }
+.moves svg { width: 91%; margin-bottom: .3vw; }
+.slide .moves p { font-size: clamp(1.1rem, 1.72vw, 2rem); line-height: 1.24; }
+.moves strong { font-size: 1.1em; }
+
+/* 19. Pilot or phased */
+.shops .question { grid-template-columns: 38% minmax(0, 1fr); }
+.pairs { grid-template-columns: 1fr 1fr; }
+
+/* 20. People take longer */
+.slide .steps20 { display: grid; gap: 1vw; border-top: 2px solid var(--line); padding-top: 2vw; }
+.steps20 li { font-size: clamp(1.3rem, 2.3vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.16; }
+.curb .stack { gap: 2.2vw; }
+.curb .pictured { grid-template-columns: 45% minmax(0, 1fr); }
+.curb .pictured .scene { width: min(100%, 44vw); }
+
+/* 21. The chores */
+.chores h2 { font-size: 3.5vw; }
+.chores .content { gap: 1vw; }
+.chores .your-turn { grid-template-columns: 55% minmax(0, 1fr); gap: 2.6vw; }
+.chores .stack { gap: .8vw; }
+.chores .your-turn .steps { gap: 1vw; }
+.chores .your-turn > .stack > .steps > li { font-size: clamp(1.08rem, 1.62vw, 1.9rem); }
+.chores .screen { margin-top: .5vw; }
+.chores .screen .bar { padding-block: .32em; }
+.slide.chores .screen ol { display: grid; gap: .5vw; padding: .8vw 1.1vw; }
+.slide.chores .your-turn .screen li { font-size: clamp(1.02rem, 1.5vw, 1.75rem); line-height: 1.25; }
+.slide.chores .your-turn .screen li::before { background: var(--gold); color: var(--ink); }
+.slide .screen strong { color: var(--ink); font-weight: 800; }
+.screen .whole { white-space: nowrap; }
+
+/* 22. Once around */
+.abc { grid-template-columns: 1fr 1.05fr 1.2fr; gap: 1vw 2vw !important; }
+.slide .abc li { font-size: clamp(1.15rem, 1.85vw, 2.2rem); }
+.again22 .reply { --room: 8vw; gap: .7vw; }
+.again22 .content { gap: 1.1vw; }
+.again22 .content > svg { width: 100%; }
+.key22 { font-weight: 800; }
+
+/* 23. Small loops */
+.two16 .n23 { white-space: normal; }
+
+/* 24. One box got small */
+.slide .ck24 .check-it { font-size: 1em; padding: .6em .9em; gap: .32em; }
+.asleep .content { gap: 1vw; }
+.slide.asleep .lede { font-size: clamp(1.15rem, 1.95vw, 2.3rem); }
+
+/* 25. The lab */
+.slide.handoff .lede { font-size: clamp(1.15rem, 1.9vw, 2.25rem); }
+.part25 strong { display: block; font-size: 1.28em; letter-spacing: -.03em; }
+.slide .turn-in { width: fit-content; font-size: clamp(1.1rem, 1.75vw, 2.05rem); font-weight: 700; background: var(--ink); color: var(--white); border-radius: .4em; padding: .45em .9em; overflow-wrap: anywhere; }
+
+/* 26. Answered */
+.stage > .s26 { padding: 0 .6em; box-shadow: none; font-weight: 650; }
+.s26 b { font-weight: 850; }
+.s26 .line { text-wrap: balance; }
+.last26 .takeaway { text-wrap: balance; }
+.last26 { display: grid; grid-template-columns: 1.2fr 1fr 1.15fr; gap: 3vw; align-items: start; }
+.last26 p { font-size: clamp(1.15rem, 1.8vw, 2.1rem); line-height: 1.26; }
+.last26 .takeaway { font-weight: 800; color: var(--gold); font-size: clamp(1.25rem, 2.05vw, 2.45rem); }
+.last26 b { display: block; font-weight: 850; color: var(--mist); }
+
+/* Tall slides give back a little air, so each one fits a 16:9 screen. */
+@media (min-width: 761px) {
+    .two .stage.early { margin-top: -1.6vw; }
+    .live .stage.loop { margin-top: -1.1vw; }
+    .bill .question { margin-top: -1.5vw; }
+    .odd .stage.slips { margin-top: -1.2vw; }
+    .four .stage.legs { margin-top: -2.4vw; }
+    .three .doors svg { width: 92%; }
+    .clinic .your-turn svg { max-height: 35.6vw; }
+    .ways .moves { gap: .9vw 4.4vw; }
+    .ways .moves svg { width: 86%; margin-bottom: 0; }
+    .asleep .stage.boxes24 { margin-top: -1.4vw; }
+}
+
+/* 6. The loop */
+.again { font-weight: 800; letter-spacing: -.03em; line-height: 1.08 !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .slips .slip { transition: left .6s cubic-bezier(.5, 0, .2, 1), top .6s cubic-bezier(.5, 0, .2, 1), width .6s; }
+    .crates .crate { transition: left .7s cubic-bezier(.5, 0, .2, 1), top .7s, width .7s, height .7s, font-size .7s, opacity .4s .45s; }
+}
+
+/* Phones: words leave the stage and follow their picture. */
+@media (max-width: 760px) {
+    .slide, .slide.gold, .slide.dark { background-image: none; }
+    .slide .brand { top: 1.35rem; }
+    .desk { display: none !important; }
+    .slide .content { gap: 1.2rem; }
+    .stage { display: grid; gap: .8rem; container-type: normal; }
+    .stage > .at { font-size: 1.12rem; line-height: 1.32; height: auto; text-align: left; justify-items: start; }
+    .stage > .at :is(p, li, b) { font-size: 1em; }
+    .stage > svg, .hand { width: 100%; }
+    .reply { min-height: 0; gap: .9rem; }
+
+    .title-slide .title-art {
+        position: relative;
+        inset: auto;
+        order: -1;
+        margin: 0 -1.25rem;
+        width: calc(100% + 2.5rem);
+        aspect-ratio: 1.1;
+        mask-image: linear-gradient(transparent, black 8% 84%, transparent);
+    }
+    .title-slide .title-art img { object-position: 92% center; }
+    .title-slide .content > :is(h1, .lede) { max-width: none; }
+
+    .pictured { grid-template-columns: minmax(0, 1fr) !important; gap: 1.4rem; }
+    .stack, .renee .stack { gap: 1.1rem; }
+    .asks { gap: .8rem; }
+    .pictured .scene { width: 100%; }
+    .week { padding-top: 1rem; }
+
+    .crates { grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .stage.crates > .crate { position: relative; aspect-ratio: 1.02; font-size: 1.06rem; }
+    .crates .spare { display: none; }
+    .slide:has(.answer.show) .crates .spare { display: block; }
+    .slide:has(.answer.show) .crates .crate { order: var(--o); }
+    .crates .six { order: 9; grid-column: 1 / -1; }
+    .order .slide:not(:has(.answer.show)) .six { display: none; }
+
+    .question, .your-turn, .ticket .two { grid-template-columns: minmax(0, 1fr) !important; gap: 1.4rem; }
+    .question .stack, .ticket .stack { gap: 1rem; }
+    .abc, .last26 { grid-template-columns: minmax(0, 1fr) !important; gap: .8rem !important; }
+    .slide.chores h2 { font-size: clamp(2.3rem, 4.5vw, 5.1rem); }
+    .chores .content { gap: 1.2rem; }
+    .chores .stack, .chores .your-turn .steps { gap: 1.1rem; }
+    .slide.chores .screen ol { padding: .8rem; gap: .7rem; }
+    .chores .screen { margin-top: .6rem; }
+    .slide .ck24 .check-it { padding: 1rem; gap: .6rem; }
+    .stage > .s26 { padding: .7rem .9rem; }
+    .stage.lab25 > .part25 { background: var(--white); border: 2px solid var(--ink); border-radius: .4rem; padding: .8rem 1rem; }
+    .stage.lab25 > .hand { width: 13rem; justify-self: center; }
+    .four14, .recall .answer ol, .moves { grid-template-columns: minmax(0, 1fr) !important; gap: .7rem; }
+    .moves { gap: 1.6rem; }
+    .steps20 { gap: .7rem; padding-top: 1rem; }
+    .ready .check-it { padding: 1rem; gap: .7rem; }
+    .doors { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 2rem; }
+    .doors > div { display: block; }
+    .doors p + p { margin-top: .6rem; }
+    .stage.slips { gap: .8rem; }
+    .slips .slip { padding: .7rem .8rem !important; }
+    .legs .gone { padding: .6rem .9rem; }
+    .stage > .ask8 { padding-top: .7rem; }
+    .stage > .at.ctr:not(.move) { text-align: center; justify-items: center; }
+    .stage > .at.again { font-size: 1.5rem; }
+    .reply, .recall .reply, .again22 .reply { gap: .9rem; }
+    .your-turn svg { max-height: none; }
+    .curb .pictured .scene { width: 100%; }
+    .slide.ready .check-it { padding-top: 1.7rem; }
+    .slide:has(.answer.show) .slips .slip { order: 2; }
+    .slide:has(.answer.show) .slips .board { order: 1; }
+    .slide:has(.answer.show) .slips .board.ctr { order: 3; text-align: left; justify-items: start; }
+    .slide:has(.answer.show) .slips .sB { order: 4; }
+    .slips .board { font-size: 1.3rem !important; }
+}
