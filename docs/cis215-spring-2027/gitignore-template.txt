@@ -1,0 +1,21 @@
+# Save this file in your project root with the exact name: .gitignore
+# (a leading dot and no .txt extension)
+
+# JupyterLab autosave folders
+.ipynb_checkpoints/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
+
+# Secrets never belong in a repository
+.env
+credentials.json
+
+# Large data files (over 10 MB). List each one here and say in
+# data/README.md where a reader can download it.
+# data/raw/big-file.csv
