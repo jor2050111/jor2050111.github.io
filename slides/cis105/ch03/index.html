@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002e5d">
+    <meta name="description" content="CIS105 Chapter 3 at Phoenix College. Follow a campus bookstore manager as she chooses an app, where it runs and how much to ask of AI.">
+    <title>CIS105: Apps and AI Copilots: Choosing the Right Tool</title>
+    <link rel="icon" href="assets/tools.svg">
+    <link rel="stylesheet" href="../../shared/deck.css">
+    <link rel="stylesheet" href="../course.css">
+    <link rel="stylesheet" href="chapter.css">
+</head>
+<body data-deck-title="CIS105: Apps and AI Copilots: Choosing the Right Tool" data-course="cis105" data-chapter="ch03" data-palette="canvas-light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="page" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="49" y="12" width="92" height="120" rx="4" class="soft"/>
+                <path class="paper" d="M39 4H109L130 25V122H39Z"/>
+                <path d="M109 4V25H130" class="ice"/>
+                <path class="blue-line" stroke-width="6" d="M52 22H93M52 68H105"/>
+                <path d="M52 35H116M52 43H116M52 51H88M52 81H116M52 89H116M52 97H108M52 105H80"/>
+            </g>
+        </symbol>
+        <symbol id="grid" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="8" y="11" width="164" height="114" rx="6" class="paper"/>
+                <path class="soft" d="M8 32H172V17Q172 11 166 11H14Q8 11 8 17Z"/>
+                <path class="pool" d="M135 32H172V113H135Z"/>
+                <path stroke-width="1.3" d="M49 12V124M78 12V124M106 12V124M135 12V124M8 59H172M8 86H172M8 113H172"/>
+                <path class="sun" d="M8 59H49V86H8Z"/>
+                <path class="blue-line" stroke-width="2.3" d="M49 72.5H132M81 72.5Q95 72.5 95 59T109 45.5H132M81 72.5Q95 72.5 95 86T109 99.5H132M126 40L132 45.5L126 51M126 67L132 72.5L126 78M126 94L132 99.5L126 105"/>
+            </g>
+        </symbol>
+        <symbol id="records" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="15" y="32" width="150" height="92" rx="8" class="soft"/>
+                <path class="paper" d="M20 122V52H85L96 41H160V122Z"/>
+                <rect x="35" y="5" width="110" height="99" rx="6" class="sun"/>
+                <circle cx="57" cy="26" r="9" class="paper"/>
+                <path d="M45 48Q46 36 57 36Q68 36 69 48Z" class="paper"/>
+                <path d="M83 23H128M83 34H120M83 45H107"/>
+                <path class="ice" d="M13 61H66L79 70H164Q171 70 170 78L165 124Q164 131 157 131H23Q16 131 15 124L9 69Q8 61 13 61Z"/>
+                <rect x="58" y="84" width="64" height="25" rx="3" class="paper"/>
+                <path d="M67 96H113"/>
+            </g>
+        </symbol>
+        <symbol id="screen" viewBox="0 0 180 136">
+            <g class="pen">
+                <path d="M90 80V109L56 131M90 109L124 131"/>
+                <rect x="19" y="14" width="142" height="85" class="paper"/>
+                <rect x="12" y="6" width="156" height="10" rx="4" class="pool"/>
+                <rect x="12" y="97" width="156" height="8" rx="3" class="pool"/>
+                <path class="blue-line" stroke-width="6" d="M32 32H99"/>
+                <path d="M32 49H92M32 60H86M32 71H68"/>
+                <circle cx="125" cy="62" r="20" class="soft"/>
+                <path class="sun" d="M125 62V42A20 20 0 0 1 145 62Z"/>
+            </g>
+        </symbol>
+        <symbol id="listener" viewBox="0 0 72 72">
+            <g class="pen">
+                <path d="M3 69Q4 41 36 41T69 69Z" fill="var(--shirt,var(--soft-fill))"/>
+                <path d="M28 37V49Q36 55 44 49V37" class="warm"/>
+                <circle cx="36" cy="23" r="20" class="warm"/>
+                <path d="M16 25C10 -2 63 -9 56 26L50 34Q35 42 22 35Z" class="ink"/>
+            </g>
+        </symbol>
+        <symbol id="room" viewBox="0 0 320 203">
+            <use href="#screen" x="82" y="0" width="225" height="170"/>
+            <g class="pen">
+                <path class="pool" d="M25 142L28 91Q27 72 50 71L68 72Q82 75 90 96L95 101L124 82L133 96L99 122Q86 129 76 111V141Z"/>
+                <path class="warm" d="M125 82L141 62Q148 61 144 70L140 78Q153 84 132 95Z"/>
+                <path class="warm" d="M49 58V75Q60 85 67 73V58"/>
+                <path class="warm" d="M41 37Q42 15 66 19Q84 23 81 46T63 67Q43 66 41 37Z"/>
+                <path class="ink" d="M81 34Q70 33 64 25Q60 43 47 46L45 62H32Q24 14 55 12Q81 9 81 34Z"/>
+                <path d="M46 98V136M70 43H72M68 56L73 54"/>
+                <path class="paper" d="M13 125H89V177H13Z"/>
+                <rect x="8" y="118" width="86" height="10" rx="4" class="soft"/>
+                <path d="M18 177H307"/>
+            </g>
+            <use href="#listener" x="82" y="124" width="79" height="79"/>
+            <use href="#listener" x="157" y="124" width="79" height="79" style="--shirt:var(--white)"/>
+            <use href="#listener" x="232" y="124" width="79" height="79" style="--shirt:var(--navy-300)"/>
+        </symbol>
+        <symbol id="laptop" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="17" y="14" width="146" height="99" rx="8" class="ink"/>
+                <rect x="22" y="20" width="136" height="87" rx="4" class="soft"/>
+                <path class="paper" d="M4 113H176Q173 126 163 126H17Q6 126 4 113Z"/>
+                <path class="ink" d="M73 113H107L103 118H77Z"/>
+                <circle cx="90" cy="17" r="1.5" fill="white" stroke="none"/>
+                <path class="pool" d="M22 20H158V33H22Z"/>
+                <path stroke="white" d="M31 26H43M51 26H61M69 26H79"/>
+            </g>
+            <use href="#page" x="45" y="35" width="90" height="68"/>
+        </symbol>
+        <symbol id="browser" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="9" y="12" width="162" height="112" rx="8" class="ice"/>
+                <path d="M9 45H171M9 29H24L29 17H69L75 29H171"/>
+                <path d="M9 46H171V116Q171 124 163 124H17Q9 124 9 116Z" class="soft"/>
+                <rect x="44" y="34" width="114" height="6" rx="3" class="paper" stroke-width="1.5"/>
+                <path d="M27 37H16L20 33M16 37L20 41M33 37H37"/>
+                <path d="M144 20H145M153 20H154M162 20H163" stroke-width="4"/>
+            </g>
+            <use href="#page" x="42" y="48" width="96" height="73"/>
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 100 100">
+            <g class="pen">
+                <path class="pool" d="M23 76Q-5 31 48 23Q73 21 88 8Q96 80 52 85Q38 87 23 76Z"/>
+                <path d="M9 92L23 76M23 76Q49 55 71 34" stroke-width="5"/>
+                <path d="M25 74Q49 55 71 34" stroke="white" stroke-width="4"/>
+            </g>
+        </symbol>
+        <symbol id="lens" viewBox="0 0 220 181">
+            <g class="pen" stroke-width="4">
+                <path d="M150 120L170 138" stroke-width="12"/>
+                <path class="soft" d="M159 144L177 125L212 156Q218 162 207 173Q200 181 192 174Z"/>
+                <circle cx="93" cy="82" r="78" class="soft"/>
+                <circle cx="93" cy="82" r="68" class="paper"/>
+            </g>
+        </symbol>
+        <clipPath id="rim"><circle cx="93" cy="82" r="66"/></clipPath>
+        <symbol id="pixel-zoom" viewBox="0 0 220 181">
+            <use href="#lens"/>
+            <g clip-path="url(#rim)">
+                <path class="pool" d="M12 156V105H33V83H55V61H77V50H99V39H121V28H165V156Z"/>
+                <path stroke="var(--navy-300)" stroke-width=".8" opacity=".7" d="M22 0V161M0 6H164M33 0V161M0 17H164M44 0V161M0 28H164M55 0V161M0 39H164M66 0V161M0 50H164M77 0V161M0 61H164M88 0V161M0 72H164M99 0V161M0 83H164M110 0V161M0 94H164M121 0V161M0 105H164M132 0V161M0 116H164M143 0V161M0 127H164M154 0V161M0 138H164M165 0V161M0 149H164"/>
+            </g>
+        </symbol>
+        <symbol id="curve-zoom" viewBox="0 0 220 181">
+            <use href="#lens"/>
+            <g clip-path="url(#rim)" class="pen">
+                <path class="pool" d="M19 163V134Q54 45 165 28V163Z"/>
+                <g class="paper" stroke-width="3">
+                    <rect x="37" y="84" width="12" height="12"/>
+                    <rect x="111" y="34" width="12" height="12"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="phone" viewBox="0 0 180 136">
+            <g class="pen">
+                <rect x="55" y="3" width="70" height="130" rx="12" class="paper"/>
+                <rect x="60" y="15" width="60" height="105" rx="5" class="soft"/>
+                <path d="M83 9H97M81 126H99"/>
+                <path d="M60 98H120V115Q120 120 115 120H65Q60 120 60 115Z" class="pool"/>
+                <circle cx="90" cy="109" r="8" class="paper"/>
+                <path d="M75 35L80 31L85 35L90 31L95 35L100 31L105 35V80L100 84L95 80L90 84L85 80L80 84L75 80Z" class="paper"/>
+                <path d="M80 43H96M80 52H100M80 59H100M87 72H100" stroke-width="2"/>
+                <path d="M67 35V25H78M102 25H113V35M67 80V90H78M102 90H113V80" class="blue-line"/>
+            </g>
+        </symbol>
+        <symbol id="together" viewBox="0 0 180 136">
+            <use href="#browser"/>
+            <g class="pen" stroke-width="2">
+                <path class="sun" d="M46 54L48 80L54 74L61 84L66 80L59 70L68 69Z"/>
+                <path class="pool" d="M139 68L137 94L131 88L124 98L119 94L126 84L117 83Z"/>
+                <path class="paper" d="M80 91L83 116L89 110L95 121L101 117L94 106L103 105Z"/>
+            </g>
+        </symbol>
+        <symbol id="bill" viewBox="0 0 200 150">
+            <g class="pen" stroke-width="2.3">
+                <path class="paper" d="M43 6H157V144L148 137L139 144L130 137L121 144L112 137L103 144L94 137L85 144L76 137L67 144L58 137L49 144L43 139Z"/>
+                <path class="blue-line" stroke-width="5" d="M76 23H124"/>
+                <path stroke-dasharray="4 6" d="M56 37H144M56 98H144"/>
+                <path d="M58 51H90M58 66H103M58 81H96M128 51H142M128 66H142M128 81H142M114 114H142"/>
+            </g>
+        </symbol>
+        <symbol id="roll" viewBox="0 0 360 150">
+            <g class="pen" stroke-width="2.3">
+                <path class="soft" d="M68 8H142C211 8 217 139 142 139H68Z"/>
+                <ellipse class="paper" cx="68" cy="73.5" rx="54" ry="65.5"/>
+                <ellipse class="soft" cx="68" cy="73.5" rx="42" ry="52"/>
+                <ellipse class="ink" cx="68" cy="73.5" rx="17" ry="22"/>
+                <path class="paper" d="M126 73Q127 118 86 139H366V28H204Q197 73 126 73Z"/>
+                <path class="blue-line" d="M220 43V114" stroke-width="5"/>
+                <path d="M237 39V130M315 39V130" stroke-dasharray="3 5"/>
+                <path d="M252 43V69M270 43V88M288 43V75M252 110V124M270 110V124M288 110V124M332 43V86M348 43V66M332 110V124M348 110V124"/>
+                <path class="warm" d="M169 48L193 66L161 100L137 82Z"/>
+            </g>
+        </symbol>
+        <symbol id="flashlight" viewBox="0 0 100 100">
+            <g class="pen" stroke-width="3.6">
+                <rect x="2" y="2" width="96" height="96" rx="22" class="ice"/>
+                <g transform="rotate(35 50 50)">
+                    <path class="warm" d="M32 29L25 13H75L68 29"/>
+                    <path class="pool" d="M32 29H68V42L61 52V82Q61 88 55 88H45Q39 88 39 82V52L32 42Z"/>
+                    <rect x="29" y="25" width="42" height="11" rx="3" class="paper"/>
+                    <circle cx="50" cy="60" r="6" class="paper"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="hoodie" viewBox="0 0 180 136">
+            <g class="pen">
+                <path class="pool" d="M62 33Q60 6 90 5Q119 5 118 33L143 45L166 101L144 113L124 80V128H56V80L36 113L14 101L37 45Z"/>
+                <path class="ice" d="M68 33Q92 -1 112 33L90 53Z"/>
+                <path class="soft" d="M72 84H108L117 110H63Z"/>
+                <path class="soft" d="M56 118H124V128H56ZM14 101L36 113L31 123L9 111ZM144 113L166 101L171 111L149 123Z"/>
+                <path stroke="white" d="M78 44V71M101 44V64"/>
+            </g>
+        </symbol>
+        <symbol id="inspect" viewBox="0 0 180 136">
+            <use href="#page" x="-16" y="0" width="180" height="136"/>
+            <g class="pen" stroke-width="4">
+                <path stroke-width="15" d="M117 86L155 123"/>
+                <circle class="paper" cx="97" cy="63" r="35"/>
+                <path class="blue-line" d="M76 48H113M76 63H117M76 78H101" stroke-width="6"/>
+            </g>
+        </symbol>
+        <symbol id="sign" viewBox="0 0 180 136">
+            <g class="pen">
+                <path class="paper" d="M23 12H117V125H23Z"/>
+                <path d="M37 34H100M37 46H100M37 58H89M37 107H98"/>
+                <path class="blue-line" d="M37 103Q65 58 54 92T70 89Q73 95 85 97"/>
+                <path class="sun" d="M88 97L95 74L153 16Q158 11 163 16L169 22Q173 27 168 31L110 89Z"/>
+                <path class="paper" d="M95 74L110 89L88 97Z"/>
+                <path d="M143 26L158 41M148 21L163 36M88 97L95 90"/>
+            </g>
+        </symbol>
+        <symbol id="lock" viewBox="0 0 48 54">
+            <g class="pen" stroke-width="3.4">
+                <path d="M11 25V16A13 13 0 0 1 37 16V25"/>
+                <rect x="4" y="21" width="40" height="30" rx="6" class="sun"/>
+                <circle cx="24" cy="33" r="3" class="ink"/>
+                <path d="M24 33V41"/>
+            </g>
+        </symbol>
+        <symbol id="banquet" viewBox="0 0 202 146">
+            <g class="pen">
+                <path d="M4 5H198M20 6V22M177 6V22"/>
+                <path class="sun" d="M8 32Q8 18 20 18T32 32ZM165 32Q165 18 177 18T189 32Z"/>
+                <rect x="45" y="14" width="112" height="82" class="paper"/>
+                <path d="M40 14H162M40 96H162" stroke-width="6"/>
+                <path d="M34 137L43 113H159L170 137Z" class="paper"/>
+                <ellipse cx="101" cy="113" rx="60" ry="12" class="ice"/>
+                <path class="soft" d="M92 100H110L106 114H96Z"/>
+                <path d="M101 100V85L94 78M101 94L112 82"/>
+                <circle cx="94" cy="78" r="5" class="sun"/><circle cx="112" cy="82" r="5" class="sun"/>
+            </g>
+            <use href="#listener" x="1" y="79" width="64" height="64"/>
+            <use href="#listener" x="138" y="79" width="64" height="64"/>
+        </symbol>
+        <symbol id="inbox" viewBox="0 0 202 146">
+            <g class="pen" stroke-width="3">
+                <path d="M12 92L37 45H165L190 92V131H12Z" class="soft"/>
+                <rect x="41" y="10" width="120" height="86" rx="6" class="paper"/>
+                <path d="M43 13L101 61L159 13M45 88L84 48M157 88L118 48"/>
+                <path d="M12 92H74Q75 112 101 112T128 92H190V137H12Z" class="pool"/>
+                <path d="M84 125H118" stroke="white" stroke-width="4"/>
+            </g>
+        </symbol>
+        <symbol id="plain" viewBox="0 0 210 235">
+            <g class="pen">
+                <rect x="24" y="6" width="162" height="221" rx="3" fill="#edf0f2"/>
+                <path d="M42 27H168M42 36H168M42 45H168M42 54H168M42 63H168M42 72H168M42 81H168M42 90H168M42 99H168M42 108H168M42 117H168M42 126H168M42 135H168M42 144H168M42 153H168M42 162H168M42 171H168M42 180H168M42 189H168M42 198H168M42 207H117" stroke="#63758a" stroke-width="4"/>
+            </g>
+        </symbol>
+        <symbol id="report" viewBox="0 0 210 235">
+            <g class="pen">
+                <rect x="24" y="6" width="162" height="221" rx="3" class="paper"/>
+                <path d="M42 27H140" stroke-width="10"/>
+                <rect x="40" y="44" width="130" height="48" rx="2" class="ice" stroke="var(--blue)" stroke-width="1.5"/>
+                <path d="M50 56H122M50 68H97M50 80H115M152 56H159M152 68H159M152 80H159"/>
+                <path d="M42 111H106M42 164H127" class="blue-line" stroke-width="7"/>
+                <path d="M42 125H168M42 134H168M42 143H127M42 178H168M42 187H168M42 196H151M42 205H91"/>
+            </g>
+        </symbol>
+    </svg>
+    <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Think about your kitchen drawer. You've got a spoon, a knife, and probably some gadget you used once. You don't stand there asking which one is best. You ask what you're making. Today we'll do the same thing with software. Meet Elena. She runs the campus bookstore, she has a report due, and her computer is offering far too much help.&#10;&#10;Time: 0-1 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">Phoenix College · CIS105</div>
+            <div class="content">
+                <div class="eyebrow">Chapter 3</div>
+                <h1>Apps and AI Copilots: <span>Choosing the Right Tool</span></h1>
+                <p class="lede">Thirteen ways to write one report. Which one should Elena open first?</p>
+            </div>
+            <figure class="title-art"><img src="assets/ch03-title-drawer.webp" width="1600" height="900" alt="An open kitchen drawer crowded with utensils. Beside it, one empty mixing bowl sits in gold light."></figure>
+        </section>
+
+        <section class="slide offers" data-notes="Elena's fall report is due to the college's business office. Last year's was a plain wall of text, and it took two days to format by hand. Now count what's in front of her: six ways on the laptop, six in the browser, and an AI that'll do the whole thing. Have you ever opened a new phone and felt that? Nothing here is broken. She needs a way to choose. Hold on to your own answer, and we'll come back to her at the end.&#10;&#10;Time: 1-3 minutes.">
+            <div class="brand">CIS105 · Chapter 3</div>
+            <div class="content">
+                <h2>Elena has one report and thirteen offers</h2>
+                <div class="cutaway offer-map">
+                    <div class="offer left"><b>Her laptop: 6 ways to write it</b><div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="computer">
+                        <div class="glass"><p>Fall report, due to the business office</p></div>
+                        <div class="base"></div>
+                    </div>
+                    <div class="offer right"><b>Her browser: 6 more</b><div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                    <div class="offer single"><span class="ai">AI</span><b>An AI assistant: 1 offer to draft it all</b></div>
+                </div>
+                <p class="takeaway">The tools aren't the problem. Choosing is.</p>
+                <p>Today you'll learn to pick three things: the app, where it lives, and how much the AI does.</p>
+            </div>
+        </section>
+
+        <section class="slide outputs" data-notes="Start with what comes out. If somebody's going to read it as pages, you want a word processor. That's Word. If it has to calculate, you want a spreadsheet program. That's Excel. Look at the gold cell. Change one price, and every total that depends on it updates by itself. A page can show you numbers. It can't do that with them.&#10;&#10;Time: 3-5 minutes.">
+            <div class="brand">CIS105 · 3.1</div>
+            <div class="content">
+                <h2>Will somebody read it, or does it have to add up?</h2>
+                <div class="cutaway pair">
+                    <figure>
+                        <h3>You read it as pages</h3>
+                        <div class="page-keys">
+                            <svg viewBox="0 0 180 136" role="img" aria-label="The title and paragraph blocks sit on a stack of pages."><use href="#page"/></svg>
+                            <div><b>Structure</b><b>Paragraphs</b><b>Pages</b></div>
+                        </div>
+                        <figcaption><strong>Word processor</strong> (Word) builds documents</figcaption>
+                    </figure>
+                    <figure>
+                        <h3>It calculates, compares, or charts</h3>
+                        <div class="cell-keys">
+                            <b>Change one price</b>
+                            <svg viewBox="0 0 180 136" role="img" aria-label="Arrows connect one gold price cell to three blue totals."><use href="#grid"/></svg>
+                            <b>Every total updates</b>
+                        </div>
+                        <figcaption><strong>Spreadsheet program</strong> (Excel) builds worksheets</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide outputs" data-notes="Two more. When the output is a talk, you want presentation software. One point at a time, with you standing next to it. The last one's probably new to you. A database manager keeps records you can search, filter, and connect. Listen for the question: which customers ordered twice this month? When a job sounds like that, it wants a database. You'll build one later in this course.&#10;&#10;Time: 5-6 minutes.">
+            <div class="brand">CIS105 · 3.1</div>
+            <div class="content">
+                <h2>Is it for a room, or for looking things up?</h2>
+                <div class="cutaway pair">
+                    <figure>
+                        <h3>People follow you through it</h3>
+                        <svg viewBox="0 0 320 203" role="img" aria-label="One speaker walks three listeners through a slide."><use href="#room"/></svg>
+                        <figcaption><strong>Presentation software</strong> (PowerPoint) builds slides</figcaption>
+                    </figure>
+                    <figure>
+                        <h3>You ask it questions</h3>
+                        <div class="search">
+                            <p>Which customers ordered twice this month?</p>
+                            <svg viewBox="0 0 180 136" role="img" aria-label="One matching record rises above the stack."><use href="#records"/></svg>
+                        </div>
+                        <figcaption><strong>Database manager</strong> builds organized records</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark jobs" data-notes="Write down one tool for each. Don't think about which app you like. Think about what has to come out at the end. Now compare with the person next to you. If you two disagree, ask each other what comes out. Number three catches people, because a pile of orders feels like a list you'd type up. But you'll ask it new questions over and over, and that's a database job.&#10;&#10;Time: 6-8 minutes.">
+            <div class="brand">CIS105 · 3.1</div>
+            <div class="content">
+                <h2>Four jobs. Which tool does each one want?</h2>
+                <ol class="matches">
+                    <li>
+                        <p>1. Totals that update when a price changes</p>
+                        <div class="slot"><svg viewBox="0 0 180 136" class="on-open" aria-hidden="true"><use href="#grid"/></svg><b class="on-open">Spreadsheet program</b></div>
+                    </li>
+                    <li>
+                        <p>2. A letter to regular customers</p>
+                        <div class="slot"><svg viewBox="0 0 180 136" class="on-open" aria-hidden="true"><use href="#page"/></svg><b class="on-open">Word processor</b></div>
+                    </li>
+                    <li>
+                        <p>3. Years of orders you can ask questions about</p>
+                        <div class="slot"><svg viewBox="0 0 180 136" class="on-open" aria-hidden="true"><use href="#records"/></svg><b class="on-open">Database manager</b></div>
+                    </li>
+                    <li>
+                        <p>4. A talk to the student senate</p>
+                        <div class="slot"><svg viewBox="0 0 180 136" class="on-open" aria-hidden="true"><use href="#screen"/></svg><b class="on-open">Presentation software</b></div>
+                    </li>
+                </ol>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer"><span><b>1. Spreadsheet program:</b> it calculates.</span> <span><b>2. Word processor:</b> it's read as pages.</span> <span><b>3. Database manager:</b> it's a question about records.</span> <span><b>4. Presentation software:</b> it's a talk to a room.</span></div>
+            </div>
+        </section>
+
+        <section class="slide inventory" data-notes="This one comes from the bookstore. Somebody needed a list, Word was open, so they typed 400 textbook titles into it. Pick A, B, or C. It's C, and that's what makes this tricky. If the wrong tool gave you an error, you'd stop and switch. It doesn't. It says sure, go ahead, and the cost shows up weeks later, often for somebody else.&#10;&#10;Time: 8-10 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 3.1</div>
+            <div class="content">
+                <h2>Somebody typed 400 book titles into Word. What broke that day?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">The bookstore needed an inventory list. Word was already open.</p>
+                        <ul class="choices">
+                            <li><b>A.</b> <span>Word ran out of room</span></li>
+                            <li><b>B.</b> <span>Word refused to make the list</span></li>
+                            <li><b>C.</b> <span>Nothing broke</span></li>
+                        </ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer"><b>C.</b> The wrong tool rarely refuses the work. It makes every later step slower.</div>
+                    </div>
+                    <figure class="scene"><img src="assets/ch03-butter-knife.webp" width="1200" height="900" alt="A hand turns a screw with a butter knife. The screw is going in crooked, and a long row of screws is still waiting."><figcaption class="on-open">It works. That's the trap.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide reorder" data-notes="Follow one list down three paths. In Word, every reorder means scrolling, retyping, and crossing your fingers. In a spreadsheet, you sort by course with one click. In a database, the same titles connect to suppliers and to what sold. Nobody changed the titles. So when you pick a tool, you're leaving something for future you, or for a coworker. It's either a gift or a debt.&#10;&#10;Time: 10-12 minutes.">
+            <div class="brand">CIS105 · 3.1</div>
+            <div class="content">
+                <h2>Same 400 titles, three different weeks</h2>
+                <div class="routes">
+                    <div class="task-card">400 textbook titles</div>
+                    <h3>Time to reorder</h3>
+                    <ol class="trace lanes">
+                        <li>
+                            <b>In a Word document</b>
+                            <div class="winding">
+                                <svg viewBox="0 0 600 90" aria-hidden="true" preserveAspectRatio="none">
+                                    <path d="M0 45H80C122 45 120 5 187 5S265 45 300 45C365 45 343 85 425 85S495 45 530 45H598"/>
+                                </svg>
+                                <span>Scroll</span><span>Retype</span><span>Hope</span>
+                            </div>
+                        </li>
+                        <li><b>In a spreadsheet</b><div class="shortcut"><span>Sort by course, one click</span></div></li>
+                        <li><b>In a database</b><div class="fork"><span>Suppliers</span><span>Sales history</span></div></li>
+                    </ol>
+                </div>
+                <p class="takeaway">Same data. The tool decided what the next person's week looked like.</p>
+            </div>
+        </section>
+
+        <section class="slide gold exercise" data-notes="Write your prediction before you touch anything. Use any four items you like: snacks, shoes, games. Give one of them a quantity of zero. Word may let you sort the table, and that's fine. Sorting changes the order. Filtering hides the rows you don't need, and that's what we're after. If you've never made a table, raise a hand or lean toward a neighbor. Everybody in here had a first one.&#10;&#10;Time: 12-20 minutes.">
+            <div class="brand">CIS105 · Try It 3.1</div>
+            <div class="content">
+                <h2>Your turn: make the wrong tool sweat</h2>
+                <p class="lede">Predict: can Word show only the rows with zero left?</p>
+                <div class="your-turn">
+                    <div class="screen instructions"><ol>
+                    <li><span>Word: <b>Insert&nbsp;&gt; Table</b>, five rows.</span></li>
+                    <li><span>Add headers, four items, and a quantity column.</span></li>
+                    <li><span>Try to hide some rows.</span></li>
+                    <li><span>Excel, same rows: <b>Home&nbsp;&gt; Sort &amp; Filter&nbsp;&gt; Filter</b>.</span></li>
+                </ol></div>
+                    <div class="windows">
+                        <div class="screen"><div class="bar">Word</div><div class="mock" role="img" aria-label="A header and the same four rows.">
+                    <b>Item</b><b>Quantity</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div></div>
+                        <div class="screen"><div class="bar">Excel</div><div class="mock filter" role="img" aria-label="A header and the same four rows, with a filter arrow beside each column heading.">
+                    <b>Item</b><b>Quantity</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div></div>
+                    </div>
+                </div>
+                <div class="time-limit"><p class="timer">You have 8 minutes</p><p class="takeaway">Write one sentence: what couldn't Word do?</p></div>
+            </div>
+        </section>
+
+        <section class="slide relay" data-notes="You don't have to pick one app forever. Elena builds her sales chart in Excel, where the numbers live, and pastes it into her Word report. When she presents, the report's headings become her outline for slides. Each kind of content stays in the app that handles it best, and a copy goes visiting. You'll run this same relay across the course.">
+            <div class="brand">CIS105 · 3.1 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>Keep each thing in its home, <span class="line">then send it visiting</span></h2>
+                <p class="lede">The four aren't rivals. They're a relay team.</p>
+                <div class="exchange">
+                    <div class="station"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#records"/></svg><b>Records</b> (database)</div>
+                    <div class="route-arrow" aria-hidden="true"></div>
+                    <div class="station"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#grid"/></svg><b>Grid</b> (worksheet)</div>
+                    <div class="route-arrow"><b>Sales chart</b></div>
+                    <div class="station"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#page"/></svg><b>Pages</b> (document)</div>
+                    <div class="route-arrow"><b>Headings</b></div>
+                    <div class="station"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#screen"/></svg><b>Slides</b> (deck)</div>
+                    <div class="answers-link"><i></i><b>Answers</b></div>
+                </div>
+                <p class="takeaway">Numbers live in the grid and visit the document. Headings live in the document and start the slides.</p>
+            </div>
+        </section>
+
+        <section class="slide specialist" data-notes="Your drawer has spoons, and it may have a garlic press. Software's the same. The four we just sorted are general purpose. A specialized app goes deep on one thing: editing video, closing the books, charting a patient's visit. What does your field use? Nurses, it's health records. Business folks, it's the register and the accounting software. You don't need to learn those here. You need the habit of asking.&#10;&#10;Time: 20-21 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 3.2</div>
+            <div class="content">
+                <h2>Some jobs want a tool that does one thing well</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p><strong>General-purpose application:</strong> broad tasks, nearly every job</p>
+                        <p><strong>Specialized application:</strong> built deep for one kind of work</p>
+                        <p class="takeaway">Before you bend a general tool, ask if a specialist exists.</p>
+                    </div>
+                    <figure class="scene"><img src="assets/ch03-garlic-press.webp" width="1200" height="900" alt="A kitchen knife beside four different foods, and a garlic press beside one clove of garlic."><figcaption>One job, done well.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide resolution" data-notes="At button size the two look the same. Zoom in and you'll see the difference. A photo from your phone is a raster image, a grid of tiny colored squares. That's right for photos. An icon has to grow and shrink, so it should be a vector image, built from shapes. Next time you see a blurry picture on a big sign, you'll know what happened.">
+            <div class="brand">CIS105 · 3.2 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>The same icon goes on a button and on a wall. Which image file?</h2>
+                <div class="magnify">
+                    <figure>
+                        <div><svg viewBox="0 0 100 100" class="sample" aria-hidden="true"><use href="#leaf"/></svg><p><strong>Raster image:</strong> a grid of colored pixels</p></div>
+                        <svg viewBox="0 0 220 181" class="lens" role="img" aria-label="The enlarged leaf edge forms a staircase of individual squares."><use href="#pixel-zoom"/></svg>
+                        <figcaption>Pixels</figcaption>
+                    </figure>
+                    <figure>
+                        <div><svg viewBox="0 0 100 100" class="sample" aria-hidden="true"><use href="#leaf"/></svg><p><strong>Vector image:</strong> shapes and math</p></div>
+                        <svg viewBox="0 0 220 181" class="lens" role="img" aria-label="Two anchor points on the enlarged leaf mark one continuous curve."><use href="#curve-zoom"/></svg>
+                        <figcaption>Shape</figcaption>
+                    </figure>
+                </div>
+                <div class="vote"><p class="lede">Which one stays sharp on the wall?</p>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer"><b>Vector.</b> Shapes scale to any size. Pixels get stretched, so the edges blur.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide versions" data-notes="Same app, two homes. Installed Word is set up on this computer. It has every feature, and it works when the Internet doesn't. Word in the browser needs nothing installed. Sign in on a friend's laptop and you're working. Look at the file row, because that one matters. A web app keeps one copy in the cloud, so three people can edit it together instead of emailing copies around.&#10;&#10;Time: 21-23 minutes.">
+            <div class="brand">CIS105 · 3.3</div>
+            <div class="content">
+                <h2>Word on the computer or Word in the browser: what's the trade?</h2>
+                <div class="trade comparison">
+                    <div>
+                        <div class="version"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#laptop"/></svg><p><strong>Installed application:</strong> set up on the device</p></div>
+                        <p><b>You get</b> Every feature. Works offline. Best with big files.</p>
+                        <p><b>It costs you</b> Tied to one device. Needs updates.</p>
+                        <p><b>Your file</b> Starts on the device, or in the cloud when AutoSave is on</p>
+                    </div>
+                    <div>
+                        <div class="version"><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#browser"/></svg><p><strong>Web app:</strong> runs in the browser</p></div>
+                        <p><b>You get</b> Always current. Opens on any computer. Easy to share.</p>
+                        <p><b>It costs you</b> Needs a connection. Usually fewer features.</p>
+                        <p><b>Your file</b> Starts in the cloud</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide homes" data-notes="The third home is in your pocket. A mobile app wins when you're standing up and something needs capturing: a receipt, a barcode, a quick voice note. It's a rough place to write ten pages. If your phone has been your main computer until now, you're already good at the first stop. This class adds the middle one.&#10;&#10;Time: 23-24 minutes.">
+            <div class="brand">CIS105 · 3.3</div>
+            <div class="content">
+                <h2>Capture on the phone, polish on the computer, share on the web</h2>
+                <p class="lede"><strong>Mobile app:</strong> built for touch, with a camera and sensors</p>
+                <ol class="trace">
+                    <li><svg viewBox="0 0 180 136" role="img" aria-label="The camera frames a receipt."><use href="#phone"/></svg><span>Photograph the receipt <b>Mobile</b></span></li>
+                    <li><svg viewBox="0 0 180 136" role="img" aria-label="The report on a laptop."><use href="#laptop"/></svg><span>Polish the report <b>Installed</b></span></li>
+                    <li><svg viewBox="0 0 180 136" role="img" aria-label="Three cursors share one document in a browser."><use href="#together"/></svg><span>Share it and edit together <b>Web</b></span></li>
+                </ol>
+                <p class="takeaway">One job can use all three homes.</p>
+            </div>
+        </section>
+
+        <section class="slide dark choose-home" data-notes="Pick one home for each, and be ready to say what decided it. Take your time on number two. It isn't your computer, so you don't want to install anything on it. Ready? The camera decided the first one. The borrowed laptop decided the second. The missing connection decided the third. See the pattern? You never asked which version of the app was best. The task told you.&#10;&#10;Time: 24-26 minutes.">
+            <div class="brand">CIS105 · 3.3</div>
+            <div class="content">
+                <h2>Pick a home: installed, web, or mobile?</h2>
+                <ol class="situations">
+                    <li>
+                        <p>1. Scan a barcode in the stockroom</p>
+                        <div class="devices">
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#laptop"/></svg>Installed</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#browser"/></svg>Web</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#phone"/></svg>Mobile</div>
+                        </div>
+                        <p class="on-open" aria-hidden="true"><b>1. Mobile:</b> the camera's built in.</p>
+                    </li>
+                    <li>
+                        <p>2. Fix a typo from a friend's laptop</p>
+                        <div class="devices">
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#laptop"/></svg>Installed</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#browser"/></svg>Web</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#phone"/></svg>Mobile</div>
+                        </div>
+                        <p class="on-open" aria-hidden="true"><b>2. Web:</b> sign in, with nothing to install.</p>
+                    </li>
+                    <li>
+                        <p>3. Work on a long report with no Internet</p>
+                        <div class="devices">
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#laptop"/></svg>Installed</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#browser"/></svg>Web</div>
+                            <div><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#phone"/></svg>Mobile</div>
+                        </div>
+                        <p class="on-open" aria-hidden="true"><b>3. Installed:</b> it works offline.</p>
+                    </li>
+                </ol>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">1. Mobile: the camera's built in. 2. Web: sign in, with nothing to install. 3. Installed: it works offline.</div>
+            </div>
+        </section>
+
+        <section class="slide pricing" data-notes="Microsoft 365 is a suite: Word, Excel, PowerPoint, and more, with one sign-in. It's also a subscription. Yours is free through the college while you're enrolled, so don't buy a copy for this class. Outside of school, look at both receipts. One stops. The other keeps printing. A subscription can still be the better deal, as long as you decided on it and didn't forget about it.">
+            <div class="brand">CIS105 · 3.3 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>Buy it once, or pay as long as you use it?</h2>
+                <div class="terms">
+                    <p><strong>Software suite:</strong> apps sold together and built to work together</p>
+                    <p><strong>Subscription:</strong> a fee every month or year</p>
+                </div>
+                <div class="trade receipts">
+                    <div>
+                        <svg viewBox="0 0 200 150" role="img" aria-label="A single receipt has a torn end."><use href="#bill"/></svg>
+                        <div><h3>One-time purchase</h3><p>You pay once</p></div>
+                        <p class="cost">Features stay as they shipped</p>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 360 150" class="long-roll" role="img" aria-label="The subscription receipt is taped to a long roll. It keeps printing past the edge."><use href="#roll"/></svg>
+                        <div><h3>Subscription</h3><p>You get steady updates and cloud storage</p></div>
+                        <p class="cost">The fee never ends</p>
+                    </div>
+                </div>
+                <p class="takeaway">Check what your college gives you before you pay.</p>
+            </div>
+        </section>
+
+        <section class="slide listing" data-notes="A flashlight needs to turn on a light. So before you read any listing, guess what it should need. Then look. Open your own phone's store, pick a free utility app, and find the three spots on this slide. Don't install anything. If the app wants far more than its job takes, that's your answer. You can always pick another flashlight.">
+            <div class="brand">CIS105 · Try It 3.3 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>Why would a flashlight app want to know about you?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">An <strong>app store</strong> screens apps for you, but not perfectly.</p>
+                        <ol class="check-it numbered">
+                            <li><span>Check who made it.</span></li>
+                            <li><span>Check what data it collects.</span></li>
+                            <li><span>Check how many reviews it has, and what the recent ones say.</span></li>
+                        </ol>
+                    </div>
+                    <div class="store">
+                        <h3><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flashlight"/></svg>Free flashlight</h3>
+                        <p><b>1</b> Developer</p>
+                        <p><b>2</b> Data safety (Google Play) or App Privacy (App Store)</p>
+                        <p><b>3</b> Reviews</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide inside" data-notes="You may have used a chatbot. You paste something in, and it answers. A copilot moves inside the app, so it can see the file you've got open. Microsoft named its product Copilot with a capital C, but the idea's bigger than one company. Some of these features cost money. No lab in this class needs them. What you're learning is how to judge the draft, and that works with any tool.&#10;&#10;Time: 26-28 minutes.">
+            <div class="brand">CIS105 · 3.4</div>
+            <div class="content">
+                <h2>A chatbot sits outside your file. <span class="line">A copilot sits inside.</span></h2>
+                <div class="terms">
+                    <p><strong>Chatbot:</strong> software you talk with in plain language</p>
+                    <p><strong>AI copilot:</strong> an AI assistant built into an app, aware of your file</p>
+                </div>
+                <div class="cutaway context">
+                    <p class="chat"><strong>Chatbot:</strong> sees what you paste</p>
+                    <div class="screen">
+                        <div class="bar">Word</div>
+                        <div class="editor">
+                            <svg viewBox="0 0 180 136" role="img" aria-label="An open document is visible to the copilot in the Word window."><use href="#page"/></svg>
+                            <i aria-hidden="true"></i>
+                            <p class="ai"><strong>AI copilot:</strong> sees the document you have open</p>
+                        </div>
+                    </div>
+                </div>
+                <ul class="uses">
+                    <li><b>Word:</b> drafts paragraphs</li>
+                    <li><b>Excel:</b> suggests formulas</li>
+                    <li><b>PowerPoint:</b> roughs out slides</li>
+                    <li><b>Email:</b> drafts replies</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide ownership" data-notes="Elena needs a product description for a hoodie. She gives the AI a clear ask, the way you'd brief an intern. It drafts. Then the work comes back to her. Is it true? Does it sound like our store, or like every hoodie ever sold? Would she sign it? Count the gold stops. The AI is fast at one of these. Nobody else can do the last one for you. Try this tonight with any free AI tool.&#10;&#10;Time: 28-30 minutes.">
+            <div class="brand">CIS105 · 3.4</div>
+            <div class="content">
+                <h2>The AI gets one step. You get three.</h2>
+                <ol class="trace production">
+                    <li>
+                        <svg viewBox="0 0 180 136" aria-hidden="true"><use href="#hoodie"/></svg>
+                        <span class="owner">You</span>
+                        <div><b>Direct</b>Write three sentences about our bookstore hoodie.</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 180 136" aria-hidden="true"><use href="#page"/></svg>
+                        <span class="owner ai">AI</span>
+                        <div><b>Draft</b>A smooth draft, in seconds</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 180 136" aria-hidden="true"><use href="#inspect"/></svg>
+                        <span class="owner">You</span>
+                        <div><b>Verify</b>Is every fact true? Does it sound like us?</div>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 180 136" aria-hidden="true"><use href="#sign"/></svg>
+                        <span class="owner">You</span>
+                        <div><b>Decide and sign</b>Would I put my name on it?</div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide summary" data-notes="This mistake is quiet, and that's why it gets people. You read the summary, you nod, and you move on. But the copilot chose what to keep, and it doesn't know that one sentence on page four is the reason for the meeting. The same goes for a suggested formula that looks fine and adds up the wrong rows. So before you forward a summary, open the original and ask what's missing.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 3.4 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>It read the whole file and still left out what mattered</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p>A copilot summed up a long report. It reads well, and nothing looks wrong.</p>
+                        <p class="takeaway">Seeing the file isn't the same as knowing what matters in it.</p>
+                    </div>
+                    <figure class="scene"><img src="assets/ch03-left-behind-bead.webp" width="1200" height="900" alt="A short, tidy necklace of blue beads beside a longer string. One large gold bead has been left out at the edge of the table."><figcaption>A smooth summary can drop the one sentence the decision needed.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide boundaries" data-notes="None of this means the tools are scary. It means some things aren't yours to paste. If you work a front desk, the customer list belongs to the customers. If a class says do your own work, do it, and when a class allows AI, say how you used it. And if somebody pays you for your judgment, use it. Not sure? Ask before you paste. Nobody minds that question.">
+            <div class="brand">CIS105 · 3.4 <span>Read on your own</span></div>
+            <div class="content">
+                <h2>Three times to keep the AI out of it</h2>
+                <div class="question">
+                    <ul class="check-it">
+                        <li><span><strong>It's private.</strong> What you paste travels to somebody else's servers.</span></li>
+                        <li><span><strong>It has to be yours.</strong> Read the rule for each class.</span></li>
+                        <li><span><strong>You were hired to judge.</strong> Don't hand off the decision.</span></li>
+                    </ul>
+                    <div class="cabinet">
+                        <div class="drawer">
+                            <p><strong>Private</strong> a customer list, a patient's details</p>
+                            <b><svg viewBox="0 0 48 54" aria-hidden="true"><use href="#lock"/></svg>Ask first</b>
+                        </div>
+                        <div class="drawer">
+                            <p><strong>Yours</strong> coursework, a license exam</p>
+                            <b><svg viewBox="0 0 48 54" aria-hidden="true"><use href="#lock"/></svg>Ask first</b>
+                        </div>
+                        <div class="drawer">
+                            <p><strong>Judgment</strong> who gets promoted, which supplier to drop</p>
+                            <b><svg viewBox="0 0 48 54" aria-hidden="true"><use href="#lock"/></svg>You decide</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark questions" data-notes="Here's the whole chapter in one place. Read them in order, because the order does the work. What has to come out gives you the app. Who's it for gives you the format. Where you'll work gives you the home. Then check what you already have, since a new app costs money and time. Last, decide how much the AI does. Most people start with the app and work backward. You've seen what that costs.&#10;&#10;Time: 30-32 minutes.">
+            <div class="brand">CIS105 · 3.4</div>
+            <div class="content">
+                <h2>Five questions pick the tool for you</h2>
+                <ol class="trace cabinet">
+                    <li>
+                        <button type="button" class="drawer reveal-drawer" aria-expanded="false" aria-controls="tag-1">
+                            <span>1. What has to come out?</span>
+                            <span class="drawer-tag" id="tag-1" hidden>The app</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="drawer reveal-drawer" aria-expanded="false" aria-controls="tag-2">
+                            <span>2. Who's it for, and how will they use it?</span>
+                            <span class="drawer-tag" id="tag-2" hidden>The format</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="drawer reveal-drawer" aria-expanded="false" aria-controls="tag-3">
+                            <span>3. Where will I work?</span>
+                            <span class="drawer-tag" id="tag-3" hidden>The home</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="drawer reveal-drawer" aria-expanded="false" aria-controls="tag-4">
+                            <span>4. What do I already have?</span>
+                            <span class="drawer-tag" id="tag-4" hidden>Nothing new to buy</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="drawer reveal-drawer" aria-expanded="false" aria-controls="tag-5">
+                            <span>5. Where does AI help or risk?</span>
+                            <span class="drawer-tag" id="tag-5" hidden>The AI's share</span>
+                        </button>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide results" data-notes="Your club president says make something for the results. Pick a tool for A and a tool for B, and write both down. Same club, same numbers. In A, people are watching a screen while somebody talks, so it's slides. In B, somebody's reading alone, so it's a document. The data didn't change at all. Who it's for changed, and that's question two. Ask it before you open anything.&#10;&#10;Time: 32-34 minutes.">
+            <div class="brand">CIS105 · Try It 3.6</div>
+            <div class="content">
+                <h2>A club wants you to <span class="line">“make something.” Make what?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">The job: this year's fundraising results.</p>
+                        <ul class="choices">
+                    <li><b>A.</b> <span>They'll be shown at the awards banquet.</span></li>
+                    <li><b>B.</b> <span>They'll be emailed to members.</span></li>
+                </ul>
+                        <p class="takeaway">Pick a tool for each.</p>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer"><b>A. Slides:</b> a room is following a speaker. <br><b>B. A document:</b> one person reads it alone. <br>Question 2 changed the answer.</div>
+                    </div>
+                    <div class="decision">
+                        <div class="task-card">Fundraising results</div>
+                        <div class="branch">
+                            <b>A</b>
+                            <svg viewBox="0 0 202 146" role="img" aria-label="A banquet room with an audience and a blank screen."><use href="#banquet"/></svg>
+                            <div class="slot on-result"><svg viewBox="0 0 180 136" class="on-open" role="img" aria-label="Slides."><use href="#screen"/></svg></div>
+                        </div>
+                        <div class="branch">
+                            <b>B</b>
+                            <svg viewBox="0 0 202 146" role="img" aria-label="A message arrives in an inbox."><use href="#inbox"/></svg>
+                            <div class="slot on-result"><svg viewBox="0 0 180 136" class="on-open" role="img" aria-label="A document."><use href="#page"/></svg></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide styles" data-notes="Look at both. You can't tell them apart, and neither could your reader. Vote A or B. It's B. In A, you told Word how the line looks. In B, you told Word what the line is. If they look the same on paper, why should anybody care? Good question. Watch what Word can do once the headings have labels. That's next.&#10;&#10;Time: 34-36 minutes.">
+            <div class="brand">CIS105 · 3.6</div>
+            <div class="content">
+                <h2>These two headings look the same. <span class="line">Which one can Word find?</span></h2>
+                <div class="examples">
+                    <div>
+                        <p><b>A.</b> Select the line. Make it big, bold, and blue.</p>
+                        <div class="snippet">
+                            <span class="badge">A</span>
+                            <strong>The Everyday Four</strong>
+                            <div class="back on-open"><span class="blank" role="img" aria-label="The back is blank."></span></div>
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p><b>B.</b> Click in the line. Choose Heading 1.</p>
+                        <div class="snippet">
+                            <span class="badge">B</span>
+                            <strong>The Everyday Four</strong>
+                            <div class="back on-open"><b>Heading 1</b></div>
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
+                </div>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer"><b>B.</b> A <strong>style</strong> is a named set of formatting, so it also labels the line as a heading. Word can read the label.</div>
+            </div>
+        </section>
+
+        <section class="slide contents" data-notes="Watch me do it with three headings from this chapter. I label each one. I ask for a table of contents, pick an automatic style, and Word builds it. I never typed that list. Now I'll move a section, and look, the contents page is out of date. It waits for you to tell it. Click, Update Table, entire table, done. If you only write down one thing today, write down step four.&#10;&#10;Time: 36-40 minutes.">
+            <div class="brand">CIS105 · 3.6</div>
+            <div class="content">
+                <h2>Label the headings once, and Word builds the contents page</h2>
+                <div class="screen">
+                    <div class="bar">Word</div>
+                    <div class="word-view">
+                        <ol>
+                            <li><span>Click in a heading. <b>Home&nbsp;&gt; Styles&nbsp;&gt; Heading 1</b>.</span></li>
+                            <li><span>Click near the top. <b>References&nbsp;&gt; Table of Contents</b>.</span></li>
+                            <li><span>Move a section.</span></li>
+                            <li><span>Click the table. <b>Update Table&nbsp;&gt; Update entire table</b>.</span></li>
+                        </ol>
+                        <div class="pages">
+                            <b>Heading 1</b><b>Table of Contents</b>
+                            <strong>The Everyday Four</strong><i class="route-arrow" aria-hidden="true"></i><span>The Everyday Four<i aria-hidden="true"></i></span>
+                            <strong>Specialized Tools for Specialized Work</strong><i class="route-arrow" aria-hidden="true"></i><span>Specialized Tools for Specialized Work<i aria-hidden="true"></i></span>
+                            <strong>Where Apps Live</strong><i class="route-arrow" aria-hidden="true"></i><span>Where Apps Live<i aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold lab" data-notes="Elena's words are done, and they're right. They're also a wall. Your job is the structure, so a busy reader finds what they need. Don't retype anything. Open the file from the data pack, save your own copy with your last name, and then start labeling. You'll use the same moves you just watched. Try to open the file today, even for five minutes. If something's off, I'd like to hear about it early.&#10;&#10;Time: 40-41 minutes.">
+            <div class="brand">CIS105 · Skills Lab 3A</div>
+            <div class="content">
+                <h2>Lab 3A: turn a wall of text into a report</h2>
+                <p class="lede">You'll give Elena's plain report real structure, so the business office can find things fast.</p>
+                <div class="transformation">
+                    <figure><svg viewBox="0 0 210 235" role="img" aria-label="One page of uninterrupted lines."><use href="#plain"/></svg><figcaption>bookstore-report, as you get it</figcaption></figure>
+                    <i class="route-arrow" aria-hidden="true"></i>
+                    <figure><svg viewBox="0 0 210 235" role="img" aria-label="The same page has a title, a contents block and section headings."><use href="#report"/></svg><figcaption>Your report</figcaption></figure>
+                </div>
+                <div class="hand-in">
+                    <p><b>Turn in:</b> your Word file and a PDF</p>
+                    <p><b>Start:</b> save your own copy first</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark closing" data-notes="Remember the thirteen offers? She doesn't have to judge all thirteen. She answers five questions, and most of them drop away. You'll make the case for her report in your lab. This week, catch yourself once. When you reach for an app, stop and ask what has to come out. Next week we'll go under the apps, to the software that runs every one of them.&#10;&#10;Time: 41-42 minutes.">
+            <div class="brand">CIS105 · Chapter 3</div>
+            <div class="content">
+                <h2>So which one should Elena open first?</h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">None of them. Not yet.</p>
+                        <p>She names the task first. Then the task picks the app, the home, and the AI's share.</p>
+                        <p class="takeaway">Task first, software second.</p>
+                    </div>
+                    <div class="away">
+                        <div class="tray" role="img" aria-label="All thirteen offers are tucked away, six laptop tiles, six browser tiles and one AI tile.">
+                            <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <span class="ai">AI</span>
+                        </div>
+                        <div class="drawer"><div class="task-card">What has to come out?</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+        <h2>Presenter notes</h2>
+        <p id="notes-content"></p>
+    </div>
+    <nav class="nav" aria-label="Presentation controls">
+        <button type="button" id="previous" aria-label="Previous slide">←</button>
+        <button type="button" id="toggle-notes" aria-label="Show presenter notes" aria-controls="notes" aria-pressed="false">N</button>
+        <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+    <script src="../../shared/deck.js"></script>
+    <script>
+        // Return to the top after leaving a long phone exercise.
+        const change = new MutationObserver(() => window.scrollTo(0, 0));
+        for (const slide of document.querySelectorAll(".slide")) {
+            change.observe(slide, { attributeFilter: ["class"] });
+        }
+
+        // Each drawer exposes its own tag, keeping earlier answers in view.
+        for (const drawer of document.querySelectorAll(".reveal-drawer")) {
+            const tag = document.getElementById(drawer.getAttribute("aria-controls"));
+            drawer.addEventListener("click", () => {
+                tag.hidden = !tag.hidden;
+                drawer.setAttribute("aria-expanded", String(!tag.hidden));
+            });
+        }
+    </script>
+</body>
+</html>
