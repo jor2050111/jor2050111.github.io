@@ -1,0 +1,415 @@
+/* The paper address book. A stack of stepped index tabs runs down the right
+   edge, and faint ruled lines fade in beside it. Both are background layers. */
+.slide {
+    --tabs: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2042%20620%22%3E%3Cpath%20d=%22M10%2076q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20134q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20192q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20250q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20308q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20366q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20424q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20482q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20540q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%2303488f%22%20fill-opacity=%220.09%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.2%22%20stroke-width=%222.5%22/%3E%3C/svg%3E");
+    --rules: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20940%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22f%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%2260%22%20x2=%22400%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%2303488f%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2303488f%22%20stop-opacity=%220.16%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill=%22none%22%20stroke=%22url%28%23f%29%22%20stroke-width=%222%22%3E%3Cpath%20d=%22M0%2040H400%22%20/%3E%3Cpath%20d=%22M0%2084H400%22%20/%3E%3Cpath%20d=%22M0%20128H400%22%20/%3E%3Cpath%20d=%22M0%20172H400%22%20/%3E%3Cpath%20d=%22M0%20216H400%22%20/%3E%3Cpath%20d=%22M0%20260H400%22%20/%3E%3Cpath%20d=%22M0%20304H400%22%20/%3E%3Cpath%20d=%22M0%20348H400%22%20/%3E%3Cpath%20d=%22M0%20392H400%22%20/%3E%3Cpath%20d=%22M0%20436H400%22%20/%3E%3Cpath%20d=%22M0%20480H400%22%20/%3E%3Cpath%20d=%22M0%20524H400%22%20/%3E%3Cpath%20d=%22M0%20568H400%22%20/%3E%3Cpath%20d=%22M0%20612H400%22%20/%3E%3Cpath%20d=%22M0%20656H400%22%20/%3E%3Cpath%20d=%22M0%20700H400%22%20/%3E%3Cpath%20d=%22M0%20744H400%22%20/%3E%3Cpath%20d=%22M0%20788H400%22%20/%3E%3Cpath%20d=%22M0%20832H400%22%20/%3E%3Cpath%20d=%22M0%20876H400%22%20/%3E%3C/g%3E%3C/svg%3E");
+}
+.slide.dark {
+    --tabs: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2042%20620%22%3E%3Cpath%20d=%22M10%2076q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20134q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20192q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20250q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20308q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20366q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20424q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20482q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20540q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23edf5fa%22%20fill-opacity=%220.12%22%20stroke=%22%23edf5fa%22%20stroke-opacity=%220.26%22%20stroke-width=%222.5%22/%3E%3C/svg%3E");
+    --rules: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20940%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22f%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%2260%22%20x2=%22400%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23edf5fa%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23edf5fa%22%20stop-opacity=%220.15%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill=%22none%22%20stroke=%22url%28%23f%29%22%20stroke-width=%222%22%3E%3Cpath%20d=%22M0%2040H400%22%20/%3E%3Cpath%20d=%22M0%2084H400%22%20/%3E%3Cpath%20d=%22M0%20128H400%22%20/%3E%3Cpath%20d=%22M0%20172H400%22%20/%3E%3Cpath%20d=%22M0%20216H400%22%20/%3E%3Cpath%20d=%22M0%20260H400%22%20/%3E%3Cpath%20d=%22M0%20304H400%22%20/%3E%3Cpath%20d=%22M0%20348H400%22%20/%3E%3Cpath%20d=%22M0%20392H400%22%20/%3E%3Cpath%20d=%22M0%20436H400%22%20/%3E%3Cpath%20d=%22M0%20480H400%22%20/%3E%3Cpath%20d=%22M0%20524H400%22%20/%3E%3Cpath%20d=%22M0%20568H400%22%20/%3E%3Cpath%20d=%22M0%20612H400%22%20/%3E%3Cpath%20d=%22M0%20656H400%22%20/%3E%3Cpath%20d=%22M0%20700H400%22%20/%3E%3Cpath%20d=%22M0%20744H400%22%20/%3E%3Cpath%20d=%22M0%20788H400%22%20/%3E%3Cpath%20d=%22M0%20832H400%22%20/%3E%3Cpath%20d=%22M0%20876H400%22%20/%3E%3C/g%3E%3C/svg%3E");
+}
+.slide.gold {
+    --tabs: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2042%20620%22%3E%3Cpath%20d=%22M10%2076q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20134q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20192q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20250q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20308q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20366q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20424q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M16%20482q0%20-6%206%20-6h34v46h-34q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3Cpath%20d=%22M10%20540q0%20-6%206%20-6h40v46h-40q-6%200%20-6%20-6z%22%20fill=%22%23ffffff%22%20fill-opacity=%220.13%22%20stroke=%22%23001a36%22%20stroke-opacity=%220.28%22%20stroke-width=%222.5%22/%3E%3C/svg%3E");
+    --rules: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20400%20940%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22f%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%2260%22%20x2=%22400%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23001a36%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23001a36%22%20stop-opacity=%220.13%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20fill=%22none%22%20stroke=%22url%28%23f%29%22%20stroke-width=%222%22%3E%3Cpath%20d=%22M0%2040H400%22%20/%3E%3Cpath%20d=%22M0%2084H400%22%20/%3E%3Cpath%20d=%22M0%20128H400%22%20/%3E%3Cpath%20d=%22M0%20172H400%22%20/%3E%3Cpath%20d=%22M0%20216H400%22%20/%3E%3Cpath%20d=%22M0%20260H400%22%20/%3E%3Cpath%20d=%22M0%20304H400%22%20/%3E%3Cpath%20d=%22M0%20348H400%22%20/%3E%3Cpath%20d=%22M0%20392H400%22%20/%3E%3Cpath%20d=%22M0%20436H400%22%20/%3E%3Cpath%20d=%22M0%20480H400%22%20/%3E%3Cpath%20d=%22M0%20524H400%22%20/%3E%3Cpath%20d=%22M0%20568H400%22%20/%3E%3Cpath%20d=%22M0%20612H400%22%20/%3E%3Cpath%20d=%22M0%20656H400%22%20/%3E%3Cpath%20d=%22M0%20700H400%22%20/%3E%3Cpath%20d=%22M0%20744H400%22%20/%3E%3Cpath%20d=%22M0%20788H400%22%20/%3E%3Cpath%20d=%22M0%20832H400%22%20/%3E%3Cpath%20d=%22M0%20876H400%22%20/%3E%3C/g%3E%3C/svg%3E");
+}
+.slide, .slide.gold, .slide.dark {
+    background-image: var(--tabs), var(--rules);
+    background-repeat: no-repeat;
+    background-position: right top, right top;
+    background-size: 2.6vw auto, 15vw auto;
+    color: var(--ink);
+}
+.slide.dark { color: var(--white); }
+.slide.dark.title-slide { background-image: none; }
+.slide .brand { color: inherit; top: 1.9vw; }
+.slide .brand::before {
+    content: "";
+    width: 1.75em;
+    height: 1.75em;
+    background: url(assets/book.svg) center / contain no-repeat;
+}
+.slide .content { gap: min(2.6vh, var(--space)); }
+.slide h2 { text-wrap: balance; }
+.slide .line { display: block; }
+.slide p strong { color: var(--blue); }
+.slide.dark p strong { color: var(--gold); }
+.slide.gold p strong { color: var(--ink); }
+@media (min-width: 761px) {
+    .slide { padding-block: max(3.6rem, 4.5vw) max(4.45rem, 5vw); }
+    .long h2 { font-size: 3.95vw; }
+}
+
+.slide { --ground: var(--canvas); }
+.slide.dark { --ground: var(--navy); }
+.slide.gold { --ground: var(--gold); }
+
+/* One hand for every drawing: same line, same few fills. */
+.pen { stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.w { fill: var(--sand-100); }
+.p { fill: var(--mist-blue); }
+.m { fill: var(--mist); }
+.b { fill: var(--blue); }
+.d { fill: var(--navy); }
+.g { fill: var(--gold); }
+.gl { fill: var(--gold-300); }
+.k { fill: var(--ink); }
+.red { fill: var(--danger); }
+.skin { fill: #c98d5f; }
+.bl { stroke: var(--blue); stroke-linecap: round; fill: none; }
+.soft { stroke: var(--navy-300); }
+.dotted { stroke-dasharray: 2 13; }
+.dash { fill: none; stroke: currentColor; stroke-dasharray: 13 10; stroke-linecap: round; stroke-linejoin: round; }
+.slide svg text { font-family: var(--body); font-weight: 750; fill: var(--ink); font-size: 31px; letter-spacing: -.01em; }
+.slide svg .on-fill { fill: var(--white); }
+.slide.dark svg .on-dark { fill: var(--white); }
+.slide svg .t28 { font-size: 28px; }
+.slide svg .t31 { font-size: 31px; }
+.slide svg .t33 { font-size: 33px; }
+.slide svg .t35 { font-size: 35px; }
+.slide svg .t37 { font-size: 37px; }
+.slide svg .t40 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+.slide svg .heavy { font-weight: 800; }
+
+/* Shared frames for this chapter */
+.beside { display: grid; grid-template-columns: var(--words, 36%) minmax(0, 1fr); gap: 3vw; align-items: center; }
+.beside > svg, .question > svg, .question > .wide-art > svg { width: 100%; max-height: var(--tall, 66vh); }
+.slide .beside .stack { gap: 2vw; }
+.slide .beside .stack > p { font-size: clamp(1.15rem, 1.95vw, 2.3rem); }
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4vw; align-items: start; }
+.terms p, .slide .lede { font-size: clamp(1.15rem, 1.85vw, 2.15rem); }
+.slide .takeaway, .slide .beside .stack > .takeaway, .write .takeaway { font-size: clamp(1.3rem, 2.2vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.16; text-wrap: balance; }
+.terms p { text-wrap: pretty; }
+.right b, .slide:has(.answer.show) .right { font-weight: 850; }
+.slide .question { grid-template-columns: var(--words, 38%) minmax(0, 1fr); gap: 3vw; }
+.slide .question { align-items: center; min-height: var(--hold, 60vh); }
+.slide .question > .stack { align-self: start; padding-top: 1vw; }
+.slide .question .stack { gap: var(--space); }
+.slide .question .stack > p, .slide .choices li { font-size: clamp(1.1rem, 1.8vw, 2.1rem); }
+.slide .choices { gap: .5em; }
+.slide .reveal + .answer { font-size: clamp(1.08rem, 1.6vw, 1.9rem); }
+.slide .answer strong { font-weight: 850; }
+.finish { display: flex; align-items: center; gap: 1.6vw; border-top: 2px solid var(--ink); padding-top: 1.3vw; }
+.finish p { font-size: clamp(1.1rem, 1.7vw, 1.95rem); font-weight: 600; }
+.finish .timer { font-weight: 800; flex: none; }
+.bench { display: grid; grid-template-columns: var(--words, 38%) minmax(0, 1fr); gap: 3vw; align-items: center; }
+.steps-card { --node: 1.75em; counter-reset: task; background: var(--white); border: .14rem solid var(--ink); border-radius: var(--round); box-shadow: var(--rise); padding: 1.8vw; display: grid; align-content: space-evenly; gap: 1.7vw; }
+.steps-card li { counter-increment: task; display: grid; grid-template-columns: var(--node) 1fr; gap: .7em; align-items: baseline; font-size: clamp(1.1rem, 1.8vw, 2.1rem); }
+.steps-card li::before { content: counter(task) "."; display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; border: 2px solid var(--ink); background: var(--gold); font-weight: 800; line-height: 1; }
+.steps-card li b { display: block; }
+.slide .screen, .slide .check-it { color: var(--ink); border-color: var(--ink); }
+.wide-art > svg { width: 100%; }
+
+/* 1. Cover */
+.title-slide .title-art {
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent 32%, black 52% 95%, transparent),
+                linear-gradient(transparent, black 7% 88%, transparent);
+}
+.title-slide .title-art img { object-fit: cover; }
+.title-slide .content > h1 { max-width: 48%; font-size: clamp(3rem, 5.9vw, 6.9rem); text-wrap: balance; }
+.title-slide h1 span {
+    display: block;
+    margin-top: .42em;
+    font-size: .5em;
+    letter-spacing: -.035em;
+    line-height: 1.14;
+    color: var(--gold);
+}
+.title-slide .content > .lede { max-width: 46%; font-size: clamp(1.3rem, 2.25vw, 2.6rem); }
+
+/* 2. A voicemail */
+.mail-in { --words: 35%; --tall: 71vh; }
+.write { border-top: 2px solid var(--line); padding-top: 1.7vw; }
+.write svg { width: 24vw; margin-top: .8vw; }
+
+/* 3. The trail, opened up */
+.trail { --words: 29%; --tall: 63vh; }
+.trail .levels { display: grid; grid-template-rows: 30% 1fr; align-self: stretch; align-items: center; }
+
+/* 4. Scraps into a profile */
+.broker { --words: 41%; }
+.inout { display: grid; gap: 1.1vw; border-block: 2px solid var(--line); }
+.slide .inout { padding-block: 1.5vw; }
+.inout li { display: grid; grid-template-columns: 2.6em 1fr; font-size: clamp(1.15rem, 1.95vw, 2.3rem); }
+.inout b { color: var(--gold); font-weight: 850; }
+.made { display: grid; gap: 1.3vw; justify-items: center; }
+.broker .scene { --scene: 67vh; }
+.steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 67vh); gap: 2.4vw; }
+.steps-strip li { position: relative; text-align: center; background: var(--white); color: var(--ink); border-radius: 2em; padding: .28em .4em; font-size: clamp(1.05rem, 1.6vw, 1.9rem); font-weight: 800; }
+.steps-strip li:last-child { background: var(--gold); }
+.steps-strip li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + .55vw); top: 50%; width: 1.3vw; height: 1.3vw; translate: 0 -50%; background: var(--white); clip-path: polygon(0 36%, 48% 36%, 48% 0, 100% 50%, 48% 100%, 48% 64%, 0 64%); }
+
+/* 5. The private window */
+.private { --words: 35%; --tall: 62vh; --hold: 64vh; }
+.private .stack { gap: 1.5vw; }
+
+/* 6. One heartbeat, two holders */
+.pulse { fill: none; stroke: var(--blue); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.pulse.thin { stroke-width: 8; }
+.beats .terms { grid-template-columns: 1fr 1.1fr; }
+.beats .wide-art > svg { max-height: 51vh; }
+.rights { display: grid; grid-template-columns: 1fr auto; gap: 2.4vw; align-items: center; border-top: 2px solid var(--line); padding-top: 1.4vw; }
+.rights p { font-size: clamp(1.08rem, 1.6vw, 1.9rem); }
+.rights ul { display: flex; gap: .9vw; }
+.rights li { background: var(--white); border: .16vw solid var(--ink); border-radius: .6em; box-shadow: 0 .3vw 0 var(--ink); padding: .35em .85em; font-size: clamp(1.05rem, 1.6vw, 1.9rem); font-weight: 800; white-space: nowrap; }
+
+/* 7. Two questions for one app */
+.settings { --words: 37%; }
+.settings .bench svg { width: 100%; max-height: 60vh; }
+.blank-switch { fill: var(--mist-blue); stroke-dasharray: 8 8; }
+
+/* 8. Two routes to one account */
+.road > path { fill: none; stroke: var(--white); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.road .unused { stroke: var(--navy-300); stroke-dasharray: 2 20; }
+.road.win > path { stroke: var(--gold); stroke-width: 15; }
+.road.easy > path { stroke: var(--white); }
+.dark .terms { grid-template-columns: 1fr 1fr; }
+.routes .wide-art > svg, .goaround .wide-art > svg { max-height: 53vh; }
+
+/* 9. One trick, three roads */
+.roads { --row: 10.3vw; display: grid; grid-template-columns: minmax(0, 1fr) 19.3125vw; align-items: center; }
+.roads > .meet { height: calc(var(--row) * 3); width: 19.3125vw; }
+.roads ol { display: grid; grid-template-rows: repeat(3, var(--row)); }
+.roads li { position: relative; display: grid; grid-template-columns: 6.2vw 7.2vw minmax(0, 1fr) 12.5vw; gap: 1.8vw; align-items: center; padding-right: 1.5vw; }
+.roads li > svg { width: 100%; max-height: 9.6vw; }
+.roads li p { font-size: clamp(1.15rem, 1.9vw, 2.2rem); line-height: 1.28; }
+.roads li + li::before { content: ""; position: absolute; inset: 0 2vw auto 0; border-top: 2px solid var(--line); }
+.slide .roads .name { font-size: clamp(1.5rem, 2.5vw, 3rem); font-weight: 850; letter-spacing: -.03em; color: var(--blue); }
+.tag { display: inline-block; background: var(--gold); border: 2px solid var(--ink); border-radius: 2em; padding: .08em .7em .12em; font-weight: 800; font-size: .84em; white-space: nowrap; }
+
+/* 10. Two clean messages */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+.phone { position: relative; margin: 0; border: solid var(--navy); border-width: 1.1vw 1.1vw 0; outline: .2vw solid var(--ink); border-radius: 3vw 3vw 0 0; background: var(--white); padding: 1.3vw 1.7vw 1.9vw; clip-path: inset(-.3vw -.3vw 2px -.3vw round 3.2vw 3.2vw 0 0); }
+.phone figcaption { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1vw; }
+.phone figcaption b { display: grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--navy); color: var(--white); font-size: clamp(1.5rem, 2.2vw, 2.6rem); font-weight: 850; line-height: 1; }
+.phone figcaption span { border: 2px solid var(--ink); border-radius: 2em; padding: .1em .8em; font-size: clamp(1rem, 1.35vw, 1.6rem); font-weight: 700; }
+.sms { background: var(--mist); color: var(--ink); border: 3px solid transparent; border-radius: 1.6vw 1.6vw 1.6vw .3vw; padding: 1.1vw 1.5vw 1.2vw; font-size: clamp(1.1rem, 1.85vw, 2.2rem); line-height: 1.34; min-height: 15.4vw; }
+.sms b { font-weight: 800; }
+.addr { white-space: nowrap; }
+.slide:has(.answer.show) .b-side .sms { background: var(--canvas); border: 4px dashed var(--ink); }
+.phone .fake-mark { position: absolute; top: 1.2vw; left: 50%; translate: -50% 0; background: var(--ink); color: var(--white); border-radius: .35em; padding: .05em .7em .1em; font-size: clamp(1.4rem, 2.1vw, 2.5rem); font-weight: 850; }
+.decide { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 2vw; align-items: center; min-height: 13vh; }
+.act { display: flex; gap: 1.8vw; align-items: center; }
+.act .reveal { flex: none; }
+.act .answer { margin: 0; }
+
+/* 11. Four signs that still work */
+.signs { --tall: 52vh; display: grid; grid-template-columns: minmax(0, calc(var(--tall) * 5 / 3)) minmax(0, 1fr); gap: 1.4vw; }
+.signs > svg { width: 100%; height: auto; aspect-ratio: 5 / 3; }
+.signs ol { display: grid; grid-template-rows: repeat(4, 1fr); align-items: center; }
+.signs li { font-size: clamp(1.2rem, 2.1vw, 2.5rem); font-weight: 750; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.slide .sms-text text { font-size: 38px; font-weight: 500; letter-spacing: -.005em; }
+.slide .sms-text .lead { font-weight: 800; letter-spacing: -.02em; }
+.ties path { fill: none; stroke: var(--danger); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.mine { display: flex; align-items: center; justify-content: space-between; gap: 2vw; background: var(--white); border: .14rem solid var(--ink); border-radius: var(--round); padding: 1.1vw 1.8vw; }
+.mine p { font-size: clamp(1.2rem, 2.1vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; }
+.mine ul { display: flex; gap: 2.6vw; }
+.mine li { display: flex; align-items: center; gap: .5em; font-size: clamp(1.2rem, 2vw, 2.4rem); font-weight: 800; }
+.mine li::after { content: ""; width: 1.5em; height: 1.5em; border: .17rem solid var(--ink); border-radius: .25em; background: var(--canvas); }
+
+/* 12. Go around the message */
+.slide.dark svg .gold-text { fill: var(--gold); }
+
+/* 13. What came in the box */
+.gift { --words: 39%; --tall: 64vh; --hold: 66vh; }
+.slide svg .big { font-size: 56px; font-weight: 850; letter-spacing: -.03em; }
+.slide svg text.red { fill: var(--danger); font-weight: 850; }
+
+/* 14. One number, on paper */
+.paper { --words: 33%; --tall: 66vh; }
+.onpaper { display: flex; align-items: center; gap: .6em; border-top: 2px solid var(--ink); padding-top: 1.6vw; font-weight: 600; }
+.onpaper svg { width: 2.2em; flex: none; }
+
+/* 15. The book, from memory */
+.openbook { --row: 13.4vh; display: grid; grid-template-columns: minmax(0, 1fr) 3.4vw minmax(0, 1fr) 4.4vw; grid-template-rows: calc(var(--row) * 3 + 3vw) auto; row-gap: 1.7vw; }
+.openbook::before { content: ""; grid-area: 1 / 1 / 2 / 4; margin: -.6vw -.9vw; background: var(--blue); border: .24vw solid var(--ink); border-radius: 1.2vw; }
+.openbook::after { content: ""; grid-area: 1 / 1 / 2 / 4; border-radius: .6vw; border: .2vw solid var(--ink); background: linear-gradient(90deg, transparent calc(50% - .12vw), var(--ink) 0 calc(50% + .12vw), transparent 0), repeating-linear-gradient(transparent 0 calc(var(--row) / 2 - 2px), var(--mist) 0 calc(var(--row) / 2)) right 1.4vw top 1.5vw / 42% calc(var(--row) * 3 - 3px) no-repeat, var(--white); }
+.openbook > * { z-index: 1; }
+.asks, .stubs, .slide .openbook .answer { grid-row: 1; display: grid; grid-template-rows: repeat(3, var(--row)); padding-block: 1.5vw; align-items: center; color: var(--ink); }
+.asks { grid-column: 1; padding-inline: 2.2vw .6vw; }
+.asks li { position: relative; display: grid; grid-template-columns: 1.4em 1fr; align-content: center; height: 100%; font-size: clamp(1.2rem, 2.1vw, 2.5rem); font-weight: 600; line-height: 1.2; }
+.asks b { color: var(--navy); font-weight: 850; }
+.asks li + li { border-top: 2px solid var(--mist); }
+.rings { grid-area: 1 / 2; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2060%2040'%3E%3Cg%20fill='none'%20stroke-linecap='round'%3E%3Cpath%20d='M9%2028Q30%202%2051%2028'%20stroke='%23001a36'%20stroke-width='12'/%3E%3Cpath%20d='M9%2028Q30%202%2051%2028'%20stroke='%23bcd0e6'%20stroke-width='5'/%3E%3C/g%3E%3C/svg%3E") center top / 100% auto no-repeat round; margin-block: 1.2vw; }
+.stubs { grid-column: 4; margin-left: -.12vw; justify-items: start; z-index: 0; }
+.stubs i { display: grid; place-items: center; width: 3.9vw; height: 58%; background: var(--gold); border: .2vw solid var(--ink); border-left: 0; border-radius: 0 .8vw .8vw 0; font-style: normal; font-weight: 850; font-size: clamp(1.2rem, 2vw, 2.4rem); }
+.openbook .reveal { grid-area: 2 / 1 / 3 / 4; justify-self: start; }
+.slide .openbook .answer { grid-column: 3 / 5; margin: 0; background: none; border: 0; box-shadow: none; padding-inline: .8vw 0; max-width: none; border-radius: 0; gap: 0; }
+.slide .openbook .answer:not(.show) { display: none; }
+.openbook .answer li { display: grid; grid-template-columns: 1.45em 1fr; align-items: center; min-height: 80%; margin-right: .5vw; background: var(--gold); border: .2vw solid var(--ink); border-radius: .5vw .8vw .8vw .5vw; padding: .3vw 1.4vw; font-size: clamp(1.15rem, 1.85vw, 2.2rem); font-weight: 750; line-height: 1.2; color: var(--ink); }
+
+/* 16. One password, five doors */
+.doors { --words: 33%; --tall: 64vh; --hold: 64vh; }
+.slide svg .shut { fill: var(--blue); font-weight: 850; }
+
+/* 17. Who a passkey opens for */
+.passkey { --words: 43%; }
+.two-ways { display: grid; gap: 1.9vw; }
+.two-ways > div { display: grid; gap: 1.1vw; border-bottom: 2px solid var(--line); padding-bottom: 1.7vw; }
+.two-ways p:not(.takeaway) { font-size: clamp(1.15rem, 1.85vw, 2.2rem); }
+.two-ways svg { width: min(100%, 34vw); }
+.passkey .scene { --scene: 74vh; }
+
+/* 18. The second lock */
+.second { --words: 36%; --tall: 62vh; --hold: 62vh; }
+
+/* 19. Four layers with gaps */
+.stacked { --w: 54vw; display: grid; grid-template-columns: minmax(0, 1fr) var(--w); gap: 1.6vw; }
+.stacked > svg { width: 100%; }
+.stacked ol { display: grid; grid-template-rows: repeat(4, calc(var(--w) * .1444)); padding-top: calc(var(--w) * .05); align-items: center; }
+.stacked li { display: grid; grid-template-columns: 1.3em 1fr; font-size: clamp(1.15rem, 1.95vw, 2.35rem); line-height: 1.22; }
+.stacked li b { font-weight: 850; }
+.stacked li strong { font-weight: inherit; }
+.stacked .caught { color: var(--gold); }
+.stacked .solid, .stacked .dashed { stroke: var(--white); stroke-width: 9; fill: none; }
+.stacked .dashed { stroke-dasharray: 10 8; }
+
+/* 20. A guess against the facts */
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+.versus > div + div { border-left: 2px solid var(--line); padding-left: 4vw; margin-left: -2vw; }
+.versus h3 { font-size: clamp(1.3rem, 2.2vw, 2.6rem); margin-bottom: .9vw; line-height: 1; }
+.versus svg { width: 100%; max-height: 41vh; }
+
+/* 21. Question first */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4vw; }
+.three li { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 1.1vw; justify-items: center; text-align: center; }
+.three .ask { align-self: center; font-size: clamp(1.35rem, 2.3vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; }
+.three .down { width: 2.8vw; }
+.three svg:not(.down) { width: 100%; max-height: 37vh; }
+.three .pick { font-size: clamp(1.25rem, 2.05vw, 2.45rem); font-weight: 850; letter-spacing: -.02em; line-height: 1.15; color: var(--blue); }
+.three .pick span { display: block; font-size: .8em; font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.three .cap { font-size: clamp(1.05rem, 1.5vw, 1.8rem); }
+
+/* 22. Look at the bottom of the axis */
+.eyes { --words: 31%; --tall: 63vh; --hold: 64vh; }
+.grid { stroke: var(--mist); }
+.halo { paint-order: stroke; stroke: var(--white); stroke-width: 9px; stroke-linejoin: round; }
+
+/* 23. Make it lie, then fix it */
+.makelie { --words: 45%; }
+.makelie .screen ol { gap: 1.1vw; padding: 1.5vw; }
+.makelie .screen li { font-size: clamp(1.05rem, 1.55vw, 1.85rem); line-height: 1.32; }
+.makelie code { font-weight: 700; white-space: nowrap; }
+.makelie .bench svg { width: 100%; max-height: 56vh; }
+.slide svg .mono { font-family: var(--mono, ui-monospace, Menlo, monospace); font-weight: 600; letter-spacing: -.03em; }
+.slide svg .it { font-style: italic; font-family: Georgia, serif; }
+
+/* 24. One pair, two frames */
+.judged { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 3vw; align-items: center; }
+.judged svg { max-height: 64vh; }
+.rules { display: grid; gap: 2vw; }
+.rules li { border-left: .5vw solid var(--gold); box-shadow: -2px 0 0 var(--ink); padding: .4vw 0 .4vw 1.3vw; font-size: clamp(1.2rem, 1.95vw, 2.35rem); line-height: 1.28; }
+.rules b { display: block; font-weight: 850; font-size: 1.12em; letter-spacing: -.02em; }
+
+/* 25. Three pages of the book */
+.pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6vw; }
+.pages li { display: grid; gap: 1.2vw; align-content: start; }
+.pages svg { width: 100%; }
+.pages p { font-size: clamp(1.15rem, 1.9vw, 2.3rem); line-height: 1.22; font-weight: 600; }
+.pages p b { font-weight: 850; }
+.finish code { font-weight: 700; }
+
+/* 26. The call */
+.called { --words: 37%; }
+.called .scene { --scene: 76vh; }
+.slide .stack > .takeaway.big-line { font-size: clamp(1.7rem, 3.1vw, 3.8rem); line-height: 1.06; color: var(--gold); }
+.tonight { display: flex; gap: .8em; align-items: center; border-top: 2px solid var(--line); padding-top: 1.7vw; }
+.tonight svg { width: 2.1em; flex: none; }
+
+/* The trusted route draws itself once. */
+@media (prefers-reduced-motion: no-preference) {
+    .slide.active .road.win > path { stroke-dasharray: 1 1; animation: draw .55s .35s ease-out both; }
+    .slide.active .road.win > .later { animation-delay: .95s; }
+    @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+}
+
+@media (max-width: 760px) {
+    .slide, .slide.gold, .slide.dark { background-size: 14px auto, 120px auto; }
+    .slide .content { gap: 1.25rem; }
+    .slide .brand { top: 1.35rem; }
+    .slide .line { display: inline; }
+    .title-slide .content > h1 { max-width: none; font-size: clamp(2.7rem, 13vw, 3.6rem); }
+    .title-slide .content > .lede { max-width: none; }
+    .title-slide .lede .line { display: block; }
+    .title-slide .title-art { margin: 0 -1.25rem; width: calc(100% + 2.5rem); aspect-ratio: 1; mask-image: linear-gradient(90deg, transparent, black 10%), linear-gradient(transparent, black 7% 90%, transparent); }
+    .title-slide .title-art img { object-position: 88% center; }
+
+    .beside, .bench, .slide .question, .terms, .dark .terms, .beats .terms, .pair, .decide, .signs, .versus, .judged, .stacked, .rights { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .slide .question { min-height: 0; }
+    .slide .question > .stack { padding-top: 0; }
+    .slide .beside .stack, .two-ways, .rules { gap: 1.1rem; }
+    .terms { gap: .6rem; }
+    .beside > svg, .question > svg, .question > .wide-art > svg { max-height: none; }
+    .slide .wide-art > svg, .slide .question > .wide-art > svg { width: var(--drawing-width, 40rem); max-width: none; max-height: none; }
+    .private, .doors, .second, .eyes, .makelie { --drawing-width: 35rem; }
+    .settings { --drawing-width: 31rem; }
+    .finish { flex-wrap: wrap; gap: .5rem 1.2rem; padding-top: 1rem; }
+    .steps-card { padding: 1.1rem; gap: 1rem; }
+    .steps-card li { --node: 1.9em; }
+
+    .write { padding-top: 1rem; }
+    .write svg { width: 15rem; margin-top: .6rem; }
+    .trail .levels { display: grid; grid-template-rows: none; gap: .8rem; }
+    .slide .inout { padding-block: 1rem; }
+    .inout { gap: .7rem; }
+    .broker .scene, .passkey .scene, .called .scene { --scene: 100%; }
+    .steps-strip { width: 100%; gap: 1.5rem; }
+    .steps-strip li:not(:last-child)::after { left: calc(100% + .35rem); width: .85rem; height: .85rem; }
+    .rights { padding-top: 1rem; }
+    .rights ul { flex-wrap: wrap; gap: .6rem; }
+    .rights li { border-width: 2px; box-shadow: 0 3px 0 var(--ink); }
+
+    .roads { grid-template-columns: minmax(0, 1fr); }
+    .roads > .meet { display: none; }
+    .roads ol { grid-template-rows: none; }
+    .roads li { grid-template-columns: 4.2rem 4rem minmax(0, 1fr); gap: .5rem .9rem; padding: .9rem 0; }
+    .roads li > svg { max-height: 6.4rem; }
+    .roads li > svg:first-child { grid-row: span 2; }
+    .roads li p:not(.name) { grid-column: 2 / 4; grid-row: 2; }
+    .roads li .name { grid-column: 3; grid-row: 1; }
+    .roads li + li::before { inset: 0 0 auto 0; }
+    .tag { white-space: normal; font-size: .92em; }
+    .phone { border-width: 9px 9px 0; outline-width: 2px; border-radius: 1.8rem 1.8rem 0 0; padding: .9rem .9rem 1.1rem; clip-path: none; }
+    .phone figcaption { margin-bottom: .8rem; }
+    .phone .fake-mark { top: .95rem; font-size: 1.25rem; }
+    .sms { border-radius: 1rem 1rem 1rem .2rem; padding: .8rem .9rem; min-height: 0; }
+    .act { display: grid; gap: .9rem; justify-items: start; }
+    .signs > svg { grid-row: 1; }
+    .signs ol { grid-template-rows: none; gap: .7rem; counter-reset: sign; }
+    .signs li { display: flex; gap: .6rem; align-items: baseline; }
+    .signs li { counter-increment: sign; }
+    .signs li::before { content: counter(sign) "."; flex: none; color: var(--danger); font-weight: 850; }
+    .mine { display: grid; gap: .8rem; padding: 1rem; }
+    .mine ul { gap: .9rem; justify-content: space-between; }
+    .onpaper { padding-top: 1rem; }
+
+    .openbook { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 1rem; }
+    .openbook::after, .rings, .stubs { display: none; }
+    .openbook::before { grid-area: 1 / 1; margin: -.35rem; background: var(--white); border: 3px solid var(--ink); border-left: 14px solid var(--blue); border-radius: .8rem; }
+    .asks, .slide .openbook .answer { grid-area: auto; grid-template-rows: none; padding: .4rem 1rem .4rem 1.6rem; }
+    .asks { grid-area: 1 / 1; }
+    .asks li { padding-block: .8rem; }
+    .openbook .reveal { grid-area: auto; }
+    .slide .openbook .answer { padding: 0; gap: .7rem; }
+    .openbook .answer li { border-width: 2px; border-radius: .6rem; padding: .7rem .9rem; margin: 0; }
+
+    .two-ways > div { gap: .8rem; padding-bottom: 1.1rem; }
+    .two-ways svg { width: 100%; }
+    .stacked ol { grid-template-rows: none; gap: .8rem; padding-top: 0; }
+    .versus { gap: 1.4rem; }
+    .versus > div + div { border-left: 0; border-top: 2px solid var(--line); margin: 0; padding: 1.2rem 0 0; }
+    .versus h3 { margin-bottom: .6rem; }
+    .versus svg { max-height: none; }
+    .three, .pages { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .three li { grid-template-rows: none; grid-row: auto; gap: .7rem; border-bottom: 2px solid var(--line); padding-bottom: 1.5rem; }
+    .three li:last-child { border: 0; padding: 0; }
+    .three .down { width: 2rem; }
+    .three svg:not(.down) { max-height: none; width: 80%; }
+    .makelie .screen ol { gap: 1rem; padding: 1rem; }
+    .pages svg { width: 82%; }
+    .makelie code { white-space: normal; overflow-wrap: anywhere; }
+    .rules li { border-left-width: 6px; padding: .3rem 0 .3rem .9rem; }
+    .pages li { gap: .7rem; }
+    .finish code { overflow-wrap: anywhere; }
+    .tonight { padding-top: 1rem; }
+}
