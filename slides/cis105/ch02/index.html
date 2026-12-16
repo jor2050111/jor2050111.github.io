@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#002e5d">
+    <meta name="description" content="CIS105 Chapter 2 at Phoenix College. Follow a page to your screen, check a claim and put your findings in a Word memo.">
+    <title>CIS105: The Web at Work: Search, Communication, and E-commerce</title>
+    <link rel="stylesheet" href="../../shared/deck.css">
+    <link rel="stylesheet" href="../course.css">
+    <link rel="stylesheet" href="chapter.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22rotate(35%2020%2020)%22%20stroke%3D%22%23002e5d%22%20stroke-width%3D%222.6%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2220%22%20rx%3D%2213.6%22%20ry%3D%2218.4%22%20fill%3D%22%23ffc845%22%2F%3E%3Cpath%20d%3D%22M20%202C8%2020%2032%2020%2020%2038%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+</head>
+<body data-deck-title="CIS105: The Web at Work: Search, Communication, and E-commerce" data-course="cis105" data-chapter="ch02" data-palette="golden-hour">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="bean" viewBox="0 0 120 120">
+            <g class="pen" transform="rotate(36 60 60)">
+                <ellipse cx="60" cy="60" rx="38" ry="54" fill="var(--bean, var(--blue))" stroke="var(--seam, var(--navy))"/>
+                <path d="M61 6C25 54 95 66 59 114" stroke="var(--seam, var(--canvas))" stroke-width="6"/>
+                <path d="M35 36Q37 29 44 23" stroke="var(--canvas)"/>
+            </g>
+        </symbol>
+        <symbol id="briefing" viewBox="0 0 250 275">
+            <g class="pen">
+                <rect x="19" y="10" width="212" height="255" rx="9" class="paper"/>
+                <g stroke="#8793a0" stroke-width="5">
+                    <path d="M50 42H147" stroke-width="10"/>
+                    <path d="M50 72H193M50 84H200M50 96H183M50 108H128M50 137H200M50 149H193M50 161H196M50 173H156M50 202H175M50 214H198M50 226H146"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="sack" viewBox="0 0 320 308" preserveAspectRatio="none">
+            <g class="pen">
+                <path d="M28 39H292L314 110V299H6V110Z" class="kraft"/>
+                <path d="M28 39V275L6 299M292 39V275L314 299M6 110L28 130M314 110L292 130" stroke-width="2"/>
+                <path d="M28 39H292V275H28Z" class="cream"/>
+                <path d="M28 275H292L314 299H6Z" class="kraft"/>
+                <rect x="16" y="7" width="288" height="57" rx="6" class="paper"/>
+                <path d="M28 16H292M28 54H292" stroke="var(--blue)" stroke-dasharray="4 5" stroke-width="2"/>
+            </g>
+        </symbol>
+        <symbol id="laptop" viewBox="0 0 160 120">
+            <g class="pen">
+                <rect class="paper" x="12" y="8" width="136" height="92" rx="8"/>
+                <rect class="pale" x="19" y="16" width="122" height="75" rx="3"/>
+                <path class="paper" d="M3 100H157L148 112H12Z"/>
+                <path d="M65 104H95"/>
+                <rect x="31" y="28" width="98" height="14" rx="6" class="paper"/>
+                <path d="M41 35H91M97 31V39M78 58L92 72H84V82H78Z" class="ink" stroke-width="2"/>
+            </g>
+        </symbol>
+        <symbol id="home" viewBox="0 0 160 120">
+            <g class="pen">
+                <rect class="paper" x="8" y="5" width="144" height="110" rx="8"/>
+                <path d="M9 27H151M19 16H20M28 16H29M37 16H38M54 16H136"/>
+                <path class="cream" d="M24 63L52 39L80 63H74V96H31V63Z"/>
+                <path d="M46 94V74H59V94M94 56H135M94 69H127M94 82H114"/>
+            </g>
+        </symbol>
+        <symbol id="directory" viewBox="0 0 140 120">
+            <g class="pen">
+                <path class="pale" d="M5 25H135V109H5Z"/>
+                <path class="paper" d="M9 13Q45 5 70 19Q95 5 131 13V99Q95 91 70 105Q45 91 9 99Z"/>
+                <path d="M70 19V105M23 60H53M23 72H45M23 84H49M85 33H117M85 46H106M85 59H115M85 72H109M85 85H98"/>
+                <circle cx="37" cy="35" r="13" class="cream"/><path d="M46 44L55 53" stroke-width="5"/>
+            </g>
+        </symbol>
+        <symbol id="server" viewBox="0 0 130 120">
+            <g class="pen">
+                <g transform="translate(8 8)"><rect width="114" height="34" rx="5" class="paper"/><path d="M12 12H69M12 21H49"/><circle cx="95" cy="17" r="6" class="pale"/></g>
+                <g transform="translate(8 42)"><rect width="114" height="34" rx="5" class="paper"/><path d="M12 12H69M12 21H49"/><circle cx="95" cy="17" r="6" class="pale"/></g>
+                <g transform="translate(8 76)"><rect width="114" height="34" rx="5" class="paper"/><path d="M12 12H69M12 21H49"/><circle cx="95" cy="17" r="6" class="pale"/></g>
+            </g>
+        </symbol>
+        <symbol id="sheet" viewBox="0 0 120 120">
+            <g class="pen">
+                <path class="paper" d="M22 6H77L98 27V114H22Z"/>
+                <path class="pale" d="M77 6V27H98Z"/>
+                <path d="M36 30H57M36 51H84M36 63H78M36 75H82M36 87H64"/>
+            </g>
+        </symbol>
+        <symbol id="fleet" viewBox="0 0 1200 226">
+            <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M4 129H1196M4 170H1196M4 221H1196"/>
+                <path d="M81 149H1155" stroke-dasharray="41 83"/>
+                <path d="M4 185H228Q250 185 264 195T300 205H773Q790 205 803 195T836 185H1196M4 205H219Q241 205 258 195T294 185H770Q792 185 808 195T846 205H1196" stroke="var(--navy-300)" stroke-width="6"/>
+                <path d="M4 195H1196" stroke-dasharray="7 10"/>
+                <g class="pen" stroke-width="4">
+                    <rect class="paper" stroke="white" x="19" y="12" width="135" height="91" rx="8"/>
+                    <path class="paper" stroke="white" d="M158 39H190L217 77V103H158Z"/>
+                    <path class="ink" d="M169 50H185L202 75H169Z"/>
+                    <rect x="41" y="29" width="88" height="55" rx="4"/><path d="M41 44H129M55 57H112M55 70H89"/>
+                </g>
+                <path d="M275 102V74L288 31H397L426 71L443 82V102ZM386 39V71H415L393 39Z"/>
+                <rect x="305" y="45" width="55" height="38" rx="3"/><path d="M305 45L332 66L360 45"/>
+                <path d="M498 103V27Q498 14 511 14H663Q685 14 693 38L701 64V103ZM653 25V61H687L678 34Q675 25 666 25Z"/>
+                <path d="M567 34L599 55L567 75ZM517 34H542M517 47H537M517 60H533"/>
+                <path d="M751 101L764 70H794L818 43H873L902 71L933 80L938 101ZM810 71L824 52H843V71ZM853 52H869L889 71H853Z"/>
+                <path d="M1018 103V30H1136L1151 61L1183 78V103ZM1115 40H1129L1140 62H1115Z"/>
+                <rect x="1039" y="42" width="16" height="15" rx="3"/><rect x="1064" y="42" width="16" height="15" rx="3"/><rect x="1039" y="65" width="16" height="15" rx="3"/><rect x="1064" y="65" width="16" height="15" rx="3"/>
+                <circle cx="59" cy="108" r="17" fill="var(--navy)"/><circle cx="59" cy="108" r="5"/>
+                <circle cx="180" cy="108" r="17" fill="var(--navy)"/><circle cx="180" cy="108" r="5"/>
+                <circle cx="310" cy="108" r="17" fill="var(--navy)"/><circle cx="310" cy="108" r="5"/>
+                <circle cx="408" cy="108" r="17" fill="var(--navy)"/><circle cx="408" cy="108" r="5"/>
+                <circle cx="536" cy="108" r="17" fill="var(--navy)"/><circle cx="536" cy="108" r="5"/>
+                <circle cx="657" cy="108" r="17" fill="var(--navy)"/><circle cx="657" cy="108" r="5"/>
+                <circle cx="790" cy="108" r="17" fill="var(--navy)"/><circle cx="790" cy="108" r="5"/>
+                <circle cx="899" cy="108" r="17" fill="var(--navy)"/><circle cx="899" cy="108" r="5"/>
+                <circle cx="1054" cy="108" r="17" fill="var(--navy)"/><circle cx="1054" cy="108" r="5"/>
+                <circle cx="1152" cy="108" r="17" fill="var(--navy)"/><circle cx="1152" cy="108" r="5"/>
+            </g>
+        </symbol>
+        <symbol id="window" viewBox="0 0 360 185">
+            <g class="pen">
+                <rect x="4" y="5" width="352" height="175" rx="10" class="paper"/>
+                <path d="M4 32H356M19 19H20M29 19H30M39 19H40"/>
+                <rect x="67" y="12" width="266" height="13" rx="6" class="cream" stroke-width="2"/>
+            </g>
+        </symbol>
+        <symbol id="search" viewBox="0 0 360 185">
+            <use href="#window"/>
+            <g class="pen">
+                <g transform="translate(27 43)"><path d="M0 0H63L72 9L63 18H0Z" class="ink"/><circle fill="white" cx="60" cy="9" r="3" stroke="none"/><path d="M90 4H221" stroke="var(--blue)" stroke-width="5"/><path d="M90 14H300" stroke="var(--navy-400)" stroke-width="2.5"/></g>
+                <g transform="translate(27 69)"><path d="M0 0H63L72 9L63 18H0Z" class="ink"/><circle fill="white" cx="60" cy="9" r="3" stroke="none"/><path d="M90 4H259" stroke="var(--blue)" stroke-width="5"/><path d="M90 14H282" stroke="var(--navy-400)" stroke-width="2.5"/></g>
+                <g transform="translate(27 95)"><path d="M0 0H63L72 9L63 18H0Z" class="ink"/><circle fill="white" cx="60" cy="9" r="3" stroke="none"/><path d="M90 4H191" stroke="var(--blue)" stroke-width="5"/><path d="M90 14H305" stroke="var(--navy-400)" stroke-width="2.5"/></g>
+                <g transform="translate(27 121)"><path d="M0 0H63L72 9L63 18H0Z" class="ink"/><circle fill="white" cx="60" cy="9" r="3" stroke="none"/><path d="M90 4H237" stroke="var(--blue)" stroke-width="5"/><path d="M90 14H265" stroke="var(--navy-400)" stroke-width="2.5"/></g>
+                <g transform="translate(27 147)"><path d="M0 0H63L72 9L63 18H0Z" class="ink"/><circle fill="white" cx="60" cy="9" r="3" stroke="none"/><path d="M90 4H203" stroke="var(--blue)" stroke-width="5"/><path d="M90 14H294" stroke="var(--navy-400)" stroke-width="2.5"/></g>
+            </g>
+        </symbol>
+        <symbol id="engine" viewBox="0 0 360 185">
+            <use href="#window"/>
+            <g class="pen">
+                <path d="M28 53H306M28 67H331M28 81H302M28 95H322M28 109H283M28 123H186" stroke-width="5" stroke="var(--blue)"/>
+                <path d="M28 144H91L100 153L91 162H28Z" class="pale" stroke="var(--navy-400)"/>
+                <circle cx="87" cy="153" r="3" class="paper" stroke="none"/>
+            </g>
+        </symbol>
+        <symbol id="register" viewBox="0 0 180 144">
+            <g class="pen">
+                <rect x="9" y="83" width="159" height="51" rx="6" class="pale"/>
+                <path d="M9 106L30 49H134L168 106Z" class="paper"/>
+                <path class="ink" d="M27 95L37 65H88V95Z"/>
+                <path d="M34 75H86M31 85H86M51 65L48 95M70 65L69 95" stroke="white" stroke-width="2.5"/>
+                <rect x="19" y="14" width="81" height="36" rx="6" class="paper"/>
+                <path d="M34 26H87V37H34ZM64 119H108M107 80H151"/>
+                <path class="paper" d="M111 79L117 9L125 15L133 9L141 15L149 9L143 79Z"/>
+                <path d="M123 28H140M122 38H137M121 48H138M120 65H132" stroke-width="2.5"/>
+            </g>
+        </symbol>
+        <symbol id="pause" viewBox="0 0 120 120">
+            <g class="pen"><circle cx="60" cy="60" r="49" class="paper"/><path d="M39 35H52V85H39ZM68 35H81V85H68Z" class="ink"/></g>
+        </symbol>
+        <symbol id="isolate" viewBox="0 0 120 120">
+            <g class="pen"><rect x="8" y="18" width="104" height="84" rx="5" class="paper"/><path d="M24 32H79M24 42H94M24 82H95M24 92H64"/><rect x="16" y="52" width="88" height="19" rx="4" fill="var(--gold)"/><path d="M25 61H79"/></g>
+        </symbol>
+        <symbol id="tabs" viewBox="0 0 120 120">
+            <g class="pen"><path class="paper" d="M5 99V20H34L42 33H114V99Z"/><path d="M5 40H114M48 28V20H73L79 28M85 28V20H105L111 28"/>
+                <circle cx="53" cy="65" r="16"/><path d="M66 77L80 90" stroke-width="6"/>
+            </g>
+        </symbol>
+        <symbol id="mail" viewBox="0 0 120 120">
+            <g class="pen"><rect class="paper" x="6" y="21" width="108" height="78" rx="7"/>
+                <path d="M9 95L45 59M111 95L75 59"/><path class="pale" d="M9 25L60 72L111 25Z"/>
+            </g>
+        </symbol>
+        <symbol id="open-eye" viewBox="0 0 90 60">
+            <g class="pen"><path d="M5 30Q45 -15 85 30Q45 75 5 30Z"/><circle class="pale" cx="45" cy="30" r="15"/><circle cx="45" cy="30" r="6" class="ink"/></g>
+        </symbol>
+        <symbol id="closed-eye" viewBox="0 0 90 60">
+            <g class="pen"><path d="M5 15Q45 60 85 15M15 25L6 35M29 34L24 46M45 38V51M61 34L66 46M75 25L84 35"/></g>
+        </symbol>
+        <symbol id="addresses" viewBox="0 0 124 78">
+            <g class="pen" stroke-width="3">
+                <g transform="translate(4 4)"><rect x="0" y="0" rx="8" width="98" height="49" class="paper"/><circle cx="21" cy="19" r="6"/><path d="M11 35Q21 22 31 35"/></g>
+                <g transform="translate(13 14)"><rect x="0" y="0" rx="8" width="98" height="49" class="paper"/><circle cx="21" cy="19" r="6"/><path d="M11 35Q21 22 31 35"/></g>
+                <g transform="translate(22 24)"><rect x="0" y="0" rx="8" width="98" height="49" class="pale"/><circle cx="21" cy="19" r="6"/><path d="M11 35Q21 22 31 35"/></g>
+            </g>
+        </symbol>
+        <symbol id="chat" viewBox="0 0 120 120">
+            <g class="pen"><path class="paper" d="M20 20H100Q112 20 112 32V75Q112 87 100 87H55L33 105V87H20Q8 87 8 75V32Q8 20 20 20Z"/>
+                <circle class="ink" cx="36" cy="53" r="4"/><circle class="ink" cx="60" cy="53" r="4"/><circle class="ink" cx="84" cy="53" r="4"/>
+            </g>
+        </symbol>
+        <symbol id="video" viewBox="0 0 120 120">
+            <g class="pen"><rect class="paper" x="6" y="25" width="77" height="70" rx="10"/>
+                <path class="pale" d="M83 48L113 30V90L83 72Z"/>
+                <circle class="pale" cx="44" cy="52" r="12"/><path d="M22 82Q44 55 66 82"/>
+            </g>
+        </symbol>
+        <symbol id="memo" viewBox="0 0 120 120">
+            <g class="pen"><rect class="paper" x="16" y="3" width="88" height="114" rx="5"/>
+                <path d="M28 15H51M28 23H65M28 31H88M28 96H91M28 104H68"/>
+                <rect class="pale" x="28" y="41" width="64" height="12" rx="1"/>
+                <path d="M28 61H92V87H28ZM28 73H92M49 61V87M70 61V87" stroke-width="2.4"/>
+            </g>
+        </symbol>
+        <symbol id="lock" viewBox="0 0 120 120">
+            <g class="pen" stroke-width="7"><path d="M32 51V36C32 0 88 0 88 36V51"/><rect x="18" y="48" width="84" height="61" rx="9"/><circle cx="60" cy="74" r="6" class="ink"/><path d="M60 74V88"/></g>
+        </symbol>
+        <symbol id="settings" viewBox="0 0 120 120">
+            <g class="pen" stroke-width="7"><path d="M12 37H107M12 83H107"/><circle class="paper" cx="39" cy="37" r="15"/><circle class="paper" cx="83" cy="83" r="15"/></g>
+        </symbol>
+        <symbol id="shop" viewBox="0 0 172 140">
+            <g class="pen">
+                <path class="paper" d="M17 43H155V130H17Z"/>
+                <path class="pale" d="M29 73H91V113H29ZM105 73H139V130H105Z"/>
+                <path d="M113 102V105M8 130H164M47 99L60 86M59 102L70 91"/>
+                <path d="M23 13H41L31 46Q20 68 9 46Z" class="awning"/>
+                <path d="M41 13H59L53 46Q42 68 31 46Z" class="cream"/>
+                <path d="M59 13H77L75 46Q64 68 53 46Z" class="awning"/>
+                <path d="M77 13H95L97 46Q86 68 75 46Z" class="cream"/>
+                <path d="M95 13H113L119 46Q108 68 97 46Z" class="awning"/>
+                <path d="M113 13H131L141 46Q130 68 119 46Z" class="cream"/>
+                <path d="M131 13H149L163 46Q152 68 141 46Z" class="awning"/>
+                <path class="paper" d="M21 6H151V17H21Z"/>
+            </g>
+        </symbol>
+        <symbol id="phone" viewBox="0 0 120 148">
+            <g class="pen">
+                <rect x="21" y="5" width="78" height="138" rx="13" class="paper"/>
+                <rect x="27" y="20" width="66" height="107" rx="4" class="pale"/>
+                <path d="M54 13H66M50 135H70"/>
+                <rect x="33" y="52" width="54" height="36" rx="4" class="paper"/>
+                <path class="ink" d="M34 59H86V66H34Z"/>
+                <path d="M41 80H51M73 79H78"/>
+            </g>
+        </symbol>
+        <symbol id="code-tag" viewBox="0 0 142 120">
+            <g class="pen">
+                <path class="paper" d="M6 19H95L135 60L95 101H6Z"/>
+                <circle class="pale" cx="113" cy="60" r="6"/>
+                <path d="M23 40V80M31 40V80M55 40V80M70 40V80M88 40V80M95 40V80"/>
+                <path d="M42 42V78M79 42V78" stroke-width="7"/>
+            </g>
+        </symbol>
+        <symbol id="processor" viewBox="0 0 150 140">
+            <g class="pen">
+                <path class="paper" d="M6 38L75 5L144 38V47H6Z"/><circle cx="75" cy="29" r="8" class="pale"/>
+                <path class="paper" d="M16 47H35V115H16ZM49 47H68V115H49ZM82 47H101V115H82ZM115 47H134V115H115Z"/>
+                <path class="pale" d="M4 133V124H11V115H139V124H146V133Z"/>
+                <path d="M11 124H139"/>
+            </g>
+        </symbol>
+        <symbol id="proof" viewBox="0 0 130 125">
+            <g class="pen">
+                <path class="paper" d="M8 10H94V98H8Z"/>
+                <path d="M9 37H93M36 11V97M65 11V97M9 67H93"/>
+                <circle cx="79" cy="72" r="29" class="cream"/>
+                <path d="M64 72L75 82L94 60M100 94L120 114" stroke-width="7"/>
+            </g>
+        </symbol>
+        <symbol id="unfold" viewBox="0 0 900 300" preserveAspectRatio="none">
+            <g class="pen">
+                <path class="kraft" d="M7 32L278 32L314 8H852L893 44V264L854 290H320L278 266H7Z"/>
+                <path class="cream" d="M278 32L313 57H850L893 44V264L850 245H314L278 266Z"/>
+                <path d="M278 32V266M314 57V245M850 57V245M315 10V32M852 10V36" stroke-dasharray="6 7" opacity=".65"/>
+                <path class="paper" d="M5 23H278V68H5Z"/>
+                <path d="M20 34H263M20 56H263" stroke="var(--blue)" stroke-dasharray="4 5" stroke-width="2"/>
+                <path d="M17 244H263" stroke-width="2"/>
+            </g>
+        </symbol>
+        <symbol id="stamp" viewBox="0 0 136 102">
+            <g class="pen">
+                <path class="canyon" d="M37 21C37 -2 99 -2 99 21C99 36 77 38 77 58V65H59V58C59 38 37 36 37 21Z"/>
+                <path class="paper" d="M13 77Q13 62 28 62H108Q123 62 123 77V86H13Z"/>
+                <rect x="8" y="86" width="120" height="10" rx="3" class="ink"/>
+                <path d="M48 21Q49 14 60 13" stroke="var(--canvas)"/>
+            </g>
+        </symbol>
+    </svg>
+    <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Maya's back. You fixed up her letter, and now she's thinking bigger. She wants to sell her beans across the whole country. Selling online is called e-commerce, the last word in our title. So she asked an AI assistant how selling online works, and eleven seconds later she had a briefing. It's neat, it's organized, and it sounds sure of itself. Some of it is wrong, and she can't tell which parts. By the end of today, you'll know how to find out.&#10;&#10;Time: 0-2 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">Phoenix College · CIS105</div>
+            <div class="content">
+                <div class="eyebrow">Chapter 2</div>
+                <h1>The Web at Work: <span>Search, Communication, and E-commerce</span></h1>
+                <p class="lede">Eleven seconds to write. Beautiful to read. Wrong in places. <strong>How would you know?</strong></p>
+            </div>
+            <figure class="title-art"><img src="assets/ch02-title-bean-bag.webp" alt="A neat coffee bag with one side cut open. Small gray pebbles are mixed in with the beans."></figure>
+        </section>
+
+        <section class="slide commit" data-notes="Pick one and write it in your notes. I'm not going to tell you yet. Think about what you do now, on a normal day, when something online sounds a little off. Do you read it again? Do you go with your gut? Plenty of smart people do. Hold on to your letter, and in about twenty minutes we'll see what people who check facts for a living do. First, let's see how that page got to you at all.&#10;&#10;Time: 2-5 minutes.">
+            <div class="brand">CIS105 · Chapter 2</div>
+            <div class="content">
+                <h2>Maya can't tell which parts are wrong. <span class="line">What should she do?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">The briefing sounds sure of itself. Maya should:</p>
+                        <ul class="choices">
+                            <li><b>A.</b> Read it again, slowly</li>
+                            <li><b>B.</b> Trust the parts that sound certain</li>
+                            <li><b>C.</b> Leave it and see what others say</li>
+                        </ul>
+                        <p class="takeaway"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg> Write your letter down.</p>
+                    </div>
+                    <svg viewBox="0 0 250 275" class="report" role="img" aria-label="A neatly typeset page without marks."><use href="#briefing"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide targets" data-notes="Last week you learned the six parts. This week we take one of them, connectivity, and follow it out the door. Today has two pieces: how a page reaches your screen, and how to tell if you should believe it. Next time we write it down so somebody can use it, and then we go shopping. You don't need to have built a website, and you won't build one here. You only need to have visited one.&#10;&#10;Time: 5-6 minutes.">
+            <div class="brand">CIS105 · Chapter 2</div>
+            <div class="content">
+                <h2>Today you check a claim. <span class="line">Next time, you put it on the record.</span></h2>
+                <ol class="shelf">
+                    <li>
+                        <svg viewBox="0 0 320 308" preserveAspectRatio="none" aria-hidden="true"><use href="#sack"/></svg>
+                        <b>Today</b>
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg>
+                        <strong>Explain how a web page gets to you</strong>
+                        <span>Objective 2.1</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 320 308" preserveAspectRatio="none" aria-hidden="true"><use href="#sack"/></svg>
+                        <b>Today</b>
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg>
+                        <strong>Check a claim you found online</strong>
+                        <span>Objective 2.2</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 320 308" preserveAspectRatio="none" aria-hidden="true"><use href="#sack"/></svg>
+                        <b>Next time</b>
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg>
+                        <strong>Report it in a Word memo</strong>
+                        <span>Objective 2.3</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="slide dark road" data-notes="People use these two words like they're the same. Think of a road. The road is the Internet: cables, cell towers, buildings full of servers. Cars, buses, and bikes all use it. The web is one kind of vehicle. Your email is another, and so is the show you streamed last night. Here's the odd part. Nobody owns the whole road. Lots of companies own pieces, and they all agree on the rules. Nobody checks what gets published, either.&#10;&#10;Time: 6-9 minutes.">
+            <div class="brand">CIS105 · 2.1</div>
+            <div class="content">
+                <h2>The Internet is the road. <span class="line">The web is some of the traffic.</span></h2>
+                <div class="split">
+                    <p><strong>Internet</strong>: the cables, towers, and devices all linked together</p>
+                    <p><strong>Web</strong>: linked pages that travel over it</p>
+                </div>
+                <div class="cutaway wide-art" tabindex="0" role="group" aria-label="Traffic sharing the Internet">
+                    <div class="street">
+                        <div><b>Web pages</b><span>Email</span><span>Streaming</span><span>Games</span><span>Apps</span></div>
+                        <svg viewBox="0 0 1200 226" role="img" aria-label="A solid web truck and four outlined vehicles share one road. Cables run beneath all five."><use href="#fleet"/></svg>
+                    </div>
+                    <p class="takeaway">The Internet</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide url" data-notes="We look at these all day and never read them. Start in the middle. That's the site, the name you'd know. The front piece is the rules, and we'll get to that next time. The last piece is one page inside the site. So what happens if you chop it off? Guess first. That's a handy trick when somebody sends you a dead link. Cut it back to the site name and look around from there.&#10;&#10;Time: 9-12 minutes.">
+            <div class="brand">CIS105 · 2.1</div>
+            <div class="content">
+                <h2>The link is broken. <span class="line">Can you still get to the site?</span></h2>
+                <div class="cutaway parts">
+                    <div class="address" role="img" aria-label="https://www.phoenixcollege.edu/academics"><code>https://</code><code>www.phoenixcollege.edu</code><code class="path">/academics</code></div>
+                    <div class="labels">
+                        <p><code>https://</code> the rules for the trip</p>
+                        <p><code>www.phoenixcollege.edu</code> which site</p>
+                        <p><code>/academics</code> which page</p>
+                    </div>
+                </div>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">The whole thing is a <strong>URL</strong>. Delete <code>/academics</code> and press Enter. What loads?</p>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer" aria-live="polite">The site's front door. You kept the site and dropped the page.</div>
+                    </div>
+                    <svg viewBox="0 0 160 120" class="on-open" role="img" aria-label="The browser now shows the home page."><use href="#home"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark trip" data-notes="A browser is the program you read the web with: Chrome, Edge, Safari, or Firefox. A web server is the computer that holds the site and answers when somebody asks. Number two is the one nobody's heard of. Computers find each other by number, and people remember names. So a directory does the lookup, like the contacts list in your phone. You tap a name and it dials the number. All five steps, about one second.&#10;&#10;Time: 12-15 minutes.">
+            <div class="brand">CIS105 · 2.1</div>
+            <div class="content">
+                <h2>You press Enter. <span class="line">Five things happen in about a second.</span></h2>
+                <div class="round-trip">
+                    <ol class="trace">
+                        <li><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#laptop"/></svg><span>You type the address</span></li>
+                        <li><svg viewBox="0 0 140 120" aria-hidden="true"><use href="#directory"/></svg><span>A directory finds the site's number</span></li>
+                        <li><svg viewBox="0 0 130 120" aria-hidden="true"><use href="#server"/></svg><span>Your <strong>browser</strong> asks that <strong>web server</strong> for the page</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sheet"/></svg><span>The server sends files back</span></li>
+                        <li><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#home"/></svg><span>The browser draws the page</span></li>
+                    </ol>
+                    <div class="return" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sheet"/></svg></div>
+                </div>
+                <p class="takeaway">Page won't load? One of the five broke.</p>
+            </div>
+        </section>
+
+        <section class="slide html-page" data-notes="You don't have to write this, so relax. I only want you to recognize it. The words in pointy brackets are labels. This one says, treat me like a big heading. This one says, I'm a paragraph. Your browser reads the labels and draws what you see. Every page you've ever visited works this way. Want to see it yourself? Right-click an empty part of any page and choose View Page Source. It looks scary, and it's only labels and sentences.&#10;&#10;Time: 15-17 minutes.">
+            <div class="brand">CIS105 · 2.1</div>
+            <div class="content">
+                <h2>The server sends labeled text. <span class="line">Your browser draws the page.</span></h2>
+                <div class="markup cutaway">
+                    <div>
+                        <h3>What arrives</h3>
+                        <pre class="code" tabindex="0" aria-label="HTML source"><code><span class="keyword" id="tag-title">&lt;h1&gt;</span>Desert Bloom Coffee<span class="keyword">&lt;/h1&gt;</span>
+<span class="para" id="tag-para">&lt;p&gt;</span>Order ahead with <span class="bold-tag" id="tag-bold">&lt;strong&gt;</span>Bloom Ahead<span class="bold-tag">&lt;/strong&gt;</span>,
+our mobile app.<span class="para">&lt;/p&gt;</span></code></pre>
+                    </div>
+                    <div>
+                        <h3>What you see</h3>
+                        <div class="web-view">
+                            <h3 id="result-title">Desert Bloom Coffee</h3>
+                            <p><span id="result-para">Order ahead with</span> <strong id="result-bold">Bloom Ahead</strong>, our mobile app.</p>
+                        </div>
+                    </div>
+                    <svg class="joins" aria-hidden="true"><path/><path/><path/></svg>
+                </div>
+                <p class="takeaway">The labels are written in <strong>HTML</strong>.</p>
+            </div>
+        </section>
+
+        <section class="slide engines" data-notes="You've used both, maybe without noticing. A search engine, like Google or Bing, gives you a list and lets you judge. First place on the list means it scored well. It doesn't mean it's true. An answer engine is AI that writes the answer for you. Sometimes it's a box at the top of your search, and sometimes it's a chat tool. Both are useful. If you want a quick picture, ask for the answer. If you need to know who said it, go get the page.&#10;&#10;Time: 17-20 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>One hands you pages. <span class="line">The other writes you an answer.</span></h2>
+                <div class="trade">
+                    <div>
+                        <svg viewBox="0 0 360 185" role="img" aria-label="Five results, each with a source tag."><use href="#search"/></svg>
+                        <div><h3>Search engine</h3><p>A ranked list of pages. Good for finding the source</p></div>
+                        <p class="cost"><strong>What it costs you:</strong> you do the reading</p>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 360 185" role="img" aria-label="One block of text and a faint source tag at the bottom."><use href="#engine"/></svg>
+                        <div><h3>Answer engine</h3><p>An answer in sentences. Good for a quick picture</p></div>
+                        <p class="cost"><strong>What it costs you:</strong> the source is harder to see</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold pastry" data-notes="Under an answer engine there's a large language model. It learned from an enormous pile of text, and it builds a sentence by predicting what word should come next. It's good at that, so the sentence comes out smooth. Read it with each of the three words. They all work, don't they? That's the trouble. When it's right and when it's wrong, it sounds the same. You can't hear the difference. You have to go check with whoever has the record.&#10;&#10;Time: 20-23 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>It picks the next likely word. <span class="line">All three sound fine.</span></h2>
+                <div class="words">
+                    <div class="line-up">
+                        <p>Made-up example</p>
+                        <div class="sentence"><span>Desert</span> <span>Bloom's</span> <span>best-selling</span> <span>pastry</span> <span>is</span> <span>the</span> <span class="slot">____</span>.</div>
+                    </div>
+                    <div class="candidates"><span>scone</span><span>muffin</span><span>croissant</span></div>
+                    <svg viewBox="0 0 180 144" class="on-open" role="img" aria-label="A cash register and its paper record sit apart from the word tiles."><use href="#register"/></svg>
+                </div>
+                <div class="predict stack">
+                    <p class="lede"><strong>Which one is true?</strong> <span>A. Scone.</span> <span>B. Croissant.</span> <span>C. You can't tell from here.</span></p>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                    <div class="answer" aria-live="polite"><b>C.</b> Every choice reads well. Only the shop's sales records know. A smooth, false answer is called a <strong>hallucination</strong>.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark neighbors" data-notes="Who wrote C? Good. If you wrote A, you're in good company, because it feels like the careful thing to do. Here's the problem. Everything on that page was put there by whoever made it. If they want to fool you, reading it twice gives them two chances. Professional fact-checkers spend almost no time on the page itself. They open new tabs and ask around. Lateral means sideways, so that's all it is. You read sideways.&#10;&#10;Time: 23-26 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>Fact-checkers don't read harder. They leave.</h2>
+                <div class="split">
+                    <div class="stack">
+                        <p class="takeaway">Back to your letter: it's C.</p>
+                        <p class="lede"><strong>Lateral reading</strong>: leave the page, open new tabs, and see what others say about the claim and who made it.</p>
+                    </div>
+                    <figure class="scene"><img src="assets/ch02-turn-around.webp" alt="One person studies a shiny shop window with a magnifying glass. Another has turned away from it to talk with three neighbors in their doorways."><figcaption>A liar controls the page. A liar doesn't control the neighbors.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide milk" data-notes="Say you see this in a post. Pause before you share it. Say the claim in one sentence. Now leave, and look for who counted. Keep going until you hit the primary source, the original record. Here it's one shop, mornings only. Confirmed means the evidence backs it up. Refuted means the evidence knocks it down. Unverified means you can't settle it yet. Is the post a lie? Maybe not. But nobody showed us every coffee shop, so unverified is the honest, professional answer.&#10;&#10;Time: 26-30 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>Five steps, one claim about milk</h2>
+                <div class="post claim"><span>Made-up post</span><strong>Coffee shops now sell twice as much oat milk as whole milk.</strong></div>
+                <div class="check-claim">
+                    <ol class="trace">
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#pause"/></svg><span><b>Pause:</b> don't share it yet</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#isolate"/></svg><span><b>Isolate:</b> which shops? When?</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tabs"/></svg><span><b>Leave:</b> search the claim and who said it</span></li>
+                        <li><div class="record"><span><strong>Primary source:</strong> one shop's sales records</span></div><span><b>Favor accountable sources:</b> who counted?</span></li>
+                        <li><div class="stamps"><span>Confirmed</span><span>Refuted</span><span>Unverified</span></div><span><b>Verdict</b></span></li>
+                    </ol>
+                    <i class="travel claim" aria-hidden="true"></i>
+                </div>
+                <div class="stack">
+                    <p>You trace it to one shop's register, before 9 a.m. Your verdict on “coffee shops”? Confirmed, refuted, or unverified?</p>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                    <div class="answer" aria-live="polite"><b>Unverified.</b> One shop's mornings can't speak for every shop.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold exercise" data-notes="Pick something you'd be fine reading out loud. Sports, food, money, a health tip, whatever crossed your screen this week. No feed? Search a question you care about and use a claim from the AI answer. Write your gut call before you check. Then open new tabs and go ask the neighbors. Two sources that don't belong to each other is the goal. Your first one will take longer than ninety seconds. That's normal. It speeds up after a few.&#10;&#10;Time: 30-40 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>Your turn: the ninety-second fact-check</h2>
+                <div class="your-turn">
+                    <div class="stack">
+                        <p class="timer">10 minutes</p>
+                        <ol class="steps">
+                            <li><span><b>Predict (2 min).</b> Pick one claim from your feed. Write your gut verdict and how sure you are, 1 to 5.</span></li>
+                            <li><span><b>Run (5 min).</b> Do the five steps. Look for two unrelated sources.</span></li>
+                            <li><span><b>Explain (3 min).</b> Did your verdict change? Which step did it?</span></li>
+                        </ol>
+                    </div>
+                    <div class="browser" role="img" aria-label="A browser with one claim tab open and three empty tabs beside it.">
+                        <div class="tab-strip"><b class="claim">The claim</b><i></i><i></i><i></i></div>
+                        <div class="chrome"><i></i></div>
+                        <div class="web-post"><i class="claim"></i><i></i><i></i><i></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark exit" data-notes="Be honest on this one, because there's no wrong answer. For a lot of people it's the first step. We see something, we feel something, and we hit share. Write down the step you skip and hand it to me on your way out. Before next class, catch yourself once. You'll be scrolling, something will sound a little too good, and you'll think, wait, who counted? That's the whole habit. See you next time.&#10;&#10;Time: 40-42 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>Which of the five steps do you skip?</h2>
+                <ol class="beans">
+                    <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><span>Pause.</span></li>
+                    <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><span>Isolate.</span></li>
+                    <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><span>Leave.</span></li>
+                    <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><span>Favor accountable sources.</span></li>
+                    <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><span>Verdict.</span></li>
+                </ol>
+                <div class="ring" aria-hidden="true"></div>
+                <p class="takeaway">Exit ticket: which one do you skip most often? What did it cost you today?</p>
+                <p class="lede">Next time: how to tell Maya what you found.</p>
+            </div>
+        </section>
+
+        <section class="slide gold sort" data-notes="Welcome back. Notes closed for one minute. Which comes first? If you got pause at the front and verdict at the back, the middle usually falls into place. Why isolate before you leave? Because you can't search for something you haven't said clearly. Who caught themselves since last time? What was the claim? Today we take what you found and get it to the right person, and then we follow Maya's beans to the checkout.&#10;&#10;Time: 0-3 minutes.">
+            <div class="brand">CIS105 · 2.2</div>
+            <div class="content">
+                <h2>Somebody scrambled the five steps. <span class="line">Put them back.</span></h2>
+                <p class="lede">Number them 1 to 5 from memory.</p>
+                <ul class="cards on-close">
+                    <li>Verdict</li>
+                    <li>Leave the page</li>
+                    <li>Pause</li>
+                    <li>Favor accountable sources</li>
+                    <li>Isolate the claim</li>
+                </ul>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer" aria-live="polite"><ol class="cards">
+                    <li style="--from: 2"><b>1.</b> Pause.</li>
+                    <li style="--from: 3"><b>2.</b> Isolate the claim.</li>
+                    <li style="--from: -1"><b>3.</b> Leave the page.</li>
+                    <li style="--from: 0"><b>4.</b> Favor accountable sources.</li>
+                    <li style="--from: -4"><b>5.</b> Verdict.</li>
+                </ol></div>
+            </div>
+        </section>
+
+        <section class="slide inbox" data-notes="Picture your boss with a full inbox. Which one gets opened? The second line tells them what it's about, what you need, and when. They could say yes without opening it. Then do the same thing inside. First sentence, what you need. Details after. And remember that email sticks around. People save it, search it, and forward it. So don't write anything you wouldn't want read back to you later. Try it the next time you email me.&#10;&#10;Time: 3-5 minutes.">
+            <div class="brand">CIS105 · 2.3</div>
+            <div class="content">
+                <h2>“Question” gets buried. <span class="line">This one gets an answer.</span></h2>
+                <div class="cutaway mail-list">
+                    <div class="weak"><svg viewBox="0 0 120 120" role="img" aria-label="Unread email."><use href="#mail"/></svg><p>Question</p></div>
+                    <div class="strong">
+                        <svg viewBox="0 0 120 120" role="img" aria-label="Unread email."><use href="#mail"/></svg>
+                        <div class="subject"><b>Bean supplier contract:</b> <b>signature needed</b> <b>by Friday</b></div>
+                        <div class="subject-labels"><span>What it's about</span><span>What you need</span><span>By when</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold recipients" data-notes="To means I need you to do something. CC means heads up, no action needed. BCC hides the names. So which one for a big customer list? If you put them in To, every customer now has every other customer's address. People get upset about that, and they should. One warning. BCC is great for a list and bad for sneaking your boss into an argument. People find out. The same goes for Reply All. Ask who needs your answer before you hit it.&#10;&#10;Time: 5-8 minutes.">
+            <div class="brand">CIS105 · 2.3</div>
+            <div class="content">
+                <h2>A long list of customers. <span class="line">Which box do they go in?</span></h2>
+                <div class="compose">
+                    <div class="fields">
+                        <div><p><b>To</b>: people you expect to act</p><svg viewBox="0 0 90 60" role="img" aria-label="Visible."><use href="#open-eye"/></svg></div>
+                        <div><p><b>CC</b>: people who should know. Everyone sees them</p><svg viewBox="0 0 90 60" role="img" aria-label="Visible."><use href="#open-eye"/></svg></div>
+                        <div><p><b>BCC</b>: people nobody else can see</p><svg viewBox="0 0 90 60" role="img" aria-label="Hidden."><use href="#closed-eye"/></svg><svg viewBox="0 0 124 78" class="tags" role="img" aria-label="A bundle of blank address tags."><use href="#addresses"/></svg></div>
+                    </div>
+                </div>
+                <div class="stack">
+                    <p class="lede">Maya's emailing a long list of customers who don't know each other. Which box?</p>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                    <div class="answer" aria-live="polite"><strong>BCC.</strong> It keeps strangers from seeing each other's addresses.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide channels" data-notes="Nobody writes a memo to say the coffee machine's running late. And nobody should put a big finding in a text, where it's gone by lunch. So ask yourself, who needs this next month? If the answer is nobody, send a message. If somebody will look it up later, write it down where they can find it. Quick tip for video calls: test your sound before it starts, and stay muted when you're not talking. Your dog has opinions, and we'll all hear them.&#10;&#10;Time: 8-11 minutes.">
+            <div class="brand">CIS105 · 2.3</div>
+            <div class="content">
+                <h2>Pick the channel by how long it has to last</h2>
+                <div class="distance">
+                    <div><span>Quick</span><i aria-hidden="true"></i><span>Lasting</span></div>
+                    <ol>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#chat"/></svg><span><b>Message:</b> a quick question to people you know</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#video"/></svg><span><b>Video call:</b> a topic that needs talking through</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mail"/></svg><span><b>Email:</b> formal, or needs a record</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#memo"/></svg><span><b>Memo:</b> findings that stand on their own</span></li>
+                    </ol>
+                </div>
+                <p class="takeaway">Telling staff the launch date is a message. “Here's what I checked” is a memo.</p>
+            </div>
+        </section>
+
+        <section class="slide answer-first" data-notes="This is last time's milk claim, written up. A letter goes outside the company. A memo stays inside. See where the answer is? It's at the top. You might've been taught to build up to your conclusion. Work writing flips that, because the person reading is between two meetings. Give them the answer, then how you know, then what you'd do. “I checked, here's what I found, and here's how I know.” That sentence will get you listened to anywhere.&#10;&#10;Time: 11-14 minutes.">
+            <div class="brand">CIS105 · 2.3</div>
+            <div class="content">
+                <h2>A memo puts the answer first</h2>
+                <p class="lede"><strong>Memo</strong>: a short document that puts findings on the record</p>
+                <div class="cutaway memo">
+                    <dl>
+                        <div><dt>Who and what about</dt><dd><b>TO / FROM / DATE / RE:</b> The oat milk post</dd></div>
+                        <div><dt>The answer</dt><dd><b>SUMMARY:</b> The claim is unverified. It comes from one shop's mornings.</dd></div>
+                        <div><dt>How you know</dt><dd><b>FINDINGS:</b> Claim, verdict, source</dd></div>
+                        <div><dt>What to do</dt><dd><b>RECOMMENDATION:</b> Plan the milk order from our own register.</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide insert" data-notes="If you've never made a table, here it is. Columns go across, rows go down. Each row is one claim, and everything about it sits on that line. Maya can run a finger across and see what you decided and why. Make the top row bold so she knows what she's looking at. Count wrong and need another row? Click in the last box and press Tab. It adds one for you. Try it right now in a blank document if you've got one open.&#10;&#10;Time: 14-16 minutes.">
+            <div class="brand">CIS105 · 2.3</div>
+            <div class="content">
+                <h2>A table lets Maya check your work at a glance</h2>
+                <div class="screen">
+                    <div class="bar">Word</div>
+                    <div class="work">
+                        <div class="ribbon"><span>Home</span><b>Insert</b></div>
+                        <div class="table-picker" role="img" aria-label="The first three columns across and two rows down are selected.">
+                            <strong>Table</strong>
+                            <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <ol>
+                            <li>Click where the table should go</li>
+                            <li><b>Insert &gt; Table</b></li>
+                            <li>Point across the grid for columns and down for rows, then click</li>
+                            <li><span>Type the top row and make it bold: <b>Home &gt; Bold</b></span></li>
+                        </ol>
+                    </div>
+                    <table aria-label="One finding from the oat milk memo">
+                        <thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th><th scope="col">Source</th></tr></thead>
+                        <tbody><tr><td>Coffee shops sell twice as much oat milk as whole milk</td><td>Unverified</td><td>One shop's register, before 9 a.m.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark market" data-notes="Back to the beans. To sell them online, Maya has a choice to make. She can sell from her own site. It's all hers, and nobody knows it's there. Or she can rent a spot in a big marketplace. There's a crowd, and there are fees and rules she doesn't get to write. Which would you pick if you were selling beans? Lots of small shops end up doing both. There's no right answer. There's only what you're willing to pay for.&#10;&#10;Time: 16-19 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 2.4</div>
+            <div class="content">
+                <h2>Your own shop, or a stall <span class="line">in somebody else's market?</span></h2>
+                <figure class="scene"><img src="assets/ch02-shop-or-stall.webp" alt="Left, a small shop alone on a quiet street. Right, a small bean stall in a crowded market where a manager collects a fee."><figcaption>Control on one side. Crowds on the other.</figcaption></figure>
+                <div class="trade">
+                    <div>
+                        <p><strong>Storefront</strong>: your own site or app</p>
+                        <h3>You control it</h3>
+                        <p class="cost"><b>What it costs you:</b> you build it and find the customers</p>
+                    </div>
+                    <div>
+                        <p><strong>Online marketplace</strong>: many sellers, like Etsy</p>
+                        <h3>The crowd's already there</h3>
+                        <p class="cost"><b>What it costs you:</b> fees, and their rules</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold inspect" data-notes="Guess first and write it down. Then go to any big store you know and look right beside the web address. You might see a padlock, or a little settings icon. It depends on your browser. Click it and read what comes up. You're not buying anything, so don't type in a card number or sign in. After that, go hunting. How fast can you find the return policy? Is there a street address or a phone number? Notice how long it takes you.&#10;&#10;Time: 19-28 minutes.">
+            <div class="brand">CIS105 · 2.4</div>
+            <div class="content">
+                <h2>Your turn: ask the browser <span class="line">what it knows about a shop</span></h2>
+                <div class="your-turn">
+                    <div class="stack">
+                        <p class="timer">9 minutes</p>
+                        <ol class="steps">
+                            <li><span><b>Predict (1 min).</b> Click the icon beside the address. What will the browser vouch for: the connection, the company's honesty, both, or neither?</span></li>
+                            <li><span><b>Run (5 min).</b> Try it on a big shopping site. Then find the return policy and a way to contact them.</span></li>
+                            <li><span><b>Explain (3 min).</b> What did the icon tell you? What didn't it?</span></li>
+                        </ol>
+                    </div>
+                    <figure class="address-demo">
+                        <div class="location">
+                            <div><svg viewBox="0 0 120 120" role="img" aria-label="Padlock."><use href="#lock"/></svg><svg viewBox="0 0 120 120" role="img" aria-label="Settings icon."><use href="#settings"/></svg></div>
+                            <i aria-hidden="true"></i>
+                        </div>
+                        <figcaption>Yours may look like either one</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide scramble" data-notes="What did your browser say? Read me the words on your screen. Anybody get something different? Most of them talk about the connection. Remember the front piece of the web address, the rules for the trip? This is it. The S in HTTPS stands for secure. Think of a sealed envelope. Nobody can read it on the way, and that's worth having. You don't want your card number going out on a postcard.&#10;&#10;Time: 28-31 minutes.">
+            <div class="brand">CIS105 · 2.4</div>
+            <div class="content">
+                <h2>What did your browser tell you?</h2>
+                <p class="lede">Read yours out loud. What did it say about the connection?</p>
+                <div class="cutaway tube">
+                    <svg viewBox="0 0 160 120" role="img" aria-label="Laptop."><use href="#laptop"/></svg>
+                    <div class="pipe" role="img" aria-label="Scrambled shapes travel through a tube between the laptop and the shop.">
+                        <div class="inside-pipe" aria-hidden="true"><i class="shape-2"></i><i class="shape-0"></i><i class="shape-3"></i><i class="shape-1"></i><i class="shape-3"></i><i class="shape-2"></i><i class="shape-1"></i><i class="shape-0"></i><i class="shape-1"></i><i class="shape-2"></i><i class="shape-3"></i><i class="shape-0"></i></div>
+                        <b>Scrambled on the way</b>
+                    </div>
+                    <svg viewBox="0 0 172 140" role="img" aria-label="Shop."><use href="#shop"/></svg>
+                </div>
+                <p class="takeaway"><strong>HTTPS</strong> uses <strong>encryption</strong> to scramble what you send, so nobody can listen in on the way.</p>
+            </div>
+        </section>
+
+        <section class="slide dark payment" data-notes="When you pay with your phone, the shop doesn't get your card number. Your phone sends a code that works once. A company called a payment processor does the money part and tells the shop it's paid. No phone wallet? If you type your card into a good checkout, a processor still handles it, and the shop doesn't keep the full number. That's good for you. It's good for the shop too, because nobody can steal a number the shop never kept.&#10;&#10;Time: 31-34 minutes.">
+            <div class="brand">CIS105 · 2.4</div>
+            <div class="content">
+                <h2>A good checkout doesn't leave <span class="line">your card with the shop</span></h2>
+                <div class="pay-route">
+                    <ol class="trace">
+                        <li><svg viewBox="0 0 120 148" role="img" aria-label="The card stays inside the phone."><use href="#phone"/></svg><span>You tap to pay</span></li>
+                        <li><svg viewBox="0 0 142 120" role="img" aria-label="The wallet sends a code tag."><use href="#code-tag"/></svg><span>Your <strong>digital wallet</strong> sends a one-time code</span></li>
+                        <li><svg viewBox="0 0 150 140" role="img" aria-label="Payment processor."><use href="#processor"/></svg><span>A <strong>payment processor</strong> handles the charge</span></li>
+                        <li><svg viewBox="0 0 172 140" role="img" aria-label="The shop receives the payment confirmation."><use href="#shop"/></svg><span>The shop hears: paid <b class="paid">Paid</b></span></li>
+                    </ol>
+                    <svg viewBox="0 0 142 120" class="token" aria-hidden="true"><use href="#code-tag"/></svg>
+                </div>
+                <p class="takeaway">Keep the confirmation email. It's your receipt.</p>
+            </div>
+        </section>
+
+        <section class="slide gold bait" data-notes="Hands up for buy. Hands up for stop. What bothered you? The reviews should make you squint, because AI can write a thousand of them overnight. But the payment settles it. Wire, gift cards, or crypto to a stranger, and you'll probably never see that money again. A card gives you a way to argue. And look at the middle check. Leave the page, search the seller's name, see what others say. You already know how. It works on people selling things, too.&#10;&#10;Time: 34-37 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 2.4</div>
+            <div class="content">
+                <h2>Great price, glowing reviews, <span class="line">wire transfer only. Buy it?</span></h2>
+                <div class="question">
+                    <div class="stack">
+                        <p class="lede">You've never heard of this shop. The reviews are all new. <span class="line">Buy or stop?</span></p>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                        <div class="answer" aria-live="polite"><b>Stop.</b> You usually can't get a wire transfer back. One failed check is enough.</div>
+                        <ul class="check-it on-open">
+                            <li><span><b>Price:</b> is it far below everyone else's?</span></li>
+                            <li><span><b>Seller:</b> what do other sites say about them?</span></li>
+                            <li><span><b>Payment:</b> can you dispute it later? <strong>Stop</strong></span></li>
+                        </ul>
+                    </div>
+                    <figure class="scene"><div class="bait-window on-close" role="img" aria-label="A shiny bag of coffee tied with a ribbon."></div><img class="on-open" src="assets/ch02-bait-bag.webp" alt="A shiny bag of coffee sits under a crate propped up by a stick and string, like a trap. A shopper has stopped to look at the string."><figcaption class="on-open">Too good is a warning.</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide lab" data-notes="The briefing has eight claims and you choose five. Your job isn't to beat up on the machine, and it isn't to defend it. It's to say what holds up and show how you know. “We talked about it in class” isn't a source, and neither am I. Confirmed or refuted takes two good sources that don't belong to each other. Can't settle one? Say unverified and mean it. You can do this whole lab without an AI account. Write the summary last.&#10;&#10;Time: 37-40 minutes.">
+            <div class="brand">CIS105 · Lab 2A</div>
+            <div class="content">
+                <h2>Skills Lab 2A: fact-check the machine</h2>
+                <p class="lede">Before Maya spends money, she needs to know what to believe.</p>
+                <div class="lab-line">
+                    <svg viewBox="0 0 250 275" role="img" aria-label="Maya’s briefing."><use href="#briefing"/></svg>
+                    <ol class="trace">
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sheet"/></svg><span><b>Set up:</b> a memo in Word</span></li>
+                        <li><svg viewBox="0 0 130 125" aria-hidden="true"><use href="#proof"/></svg><span><b>Check:</b> five claims, with your evidence in a table</span></li>
+                        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#chat"/></svg><span><b>Advise:</b> what Maya should do next</span></li>
+                    </ol>
+                    <svg viewBox="0 0 120 120" role="img" aria-label="Finished memo with a summary and a table."><use href="#memo"/></svg>
+                </div>
+                <p class="takeaway">Hand in: your Word file and a PDF</p>
+                <p class="files"><b>Files:</b> the data pack link in Canvas</p>
+            </div>
+        </section>
+
+        <section class="slide dark closing" data-notes="We started with a page that sounded sure of itself. Now you know how it got to the screen, why it sounds so smooth, and what to do about it. You don't stare at it. You leave, you ask who counted, and you say what you found. It works on a post, a price, a seller, and an AI answer. Tell me one thing you're going to check this week. Next week we open up the apps themselves and pick the right one for the job.&#10;&#10;Time: 40-42 minutes.">
+            <div class="brand">CIS105 · Chapter 2</div>
+            <div class="content">
+                <h2>She can't find the mistakes by reading harder</h2>
+                <p class="lede">How would Maya find out? She'd leave the page and ask who counted.</p>
+                <div class="cutaway opened-bag">
+                    <svg viewBox="0 0 900 300" preserveAspectRatio="none" role="img" aria-label="The coffee bag opens flat. The claim was on the front. A record and a verdict stamp are inside."><use href="#unfold"/></svg>
+                    <div class="front claim"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bean"/></svg><b>A claim</b></div>
+                    <div class="source-card"><i aria-hidden="true"></i><b>A source</b><i aria-hidden="true"></i></div>
+                    <div class="verdict"><svg viewBox="0 0 136 102" aria-hidden="true"><use href="#stamp"/></svg><b>A verdict</b></div>
+                </div>
+                <p class="takeaway">Before you go: one thing online you'll check this week.</p>
+                <p>Chapter 3: so many apps. Which one fits the job?</p>
+            </div>
+        </section>
+    </main>
+    <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+        <h2>Presenter notes</h2>
+        <p id="notes-content"></p>
+    </div>
+    <nav class="nav" aria-label="Presentation controls">
+        <button type="button" id="previous" aria-label="Previous slide">←</button>
+        <button type="button" id="toggle-notes" aria-label="Show presenter notes" aria-controls="notes" aria-pressed="false">N</button>
+        <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+    <script src="../../shared/deck.js"></script>
+    <script>
+        // Long activities on a phone can leave the next slide scrolled past its title.
+        const change = new MutationObserver(() => window.scrollTo(0, 0));
+        for (const slide of document.querySelectorAll(".slide")) {
+            change.observe(slide, { attributeFilter: ["class"] });
+        }
+
+        // Run each leader through the space between text lines. The browser
+        // measures the actual fonts so the ends stay clear of the words.
+        const markup = document.querySelector(".markup");
+        const joins = markup.querySelector(".joins");
+        const connectLabels = () => {
+            if (!joins.clientWidth) return;
+            const frame = joins.getBoundingClientRect();
+            const source = markup.querySelector("pre").getBoundingClientRect();
+            const gap = markup.querySelector(".web-view").getBoundingClientRect().left - source.right;
+            ["title", "para", "bold"].forEach((part, index) => {
+                const a = document.getElementById("tag-" + part).getBoundingClientRect();
+                const b = document.getElementById("result-" + part).getBoundingClientRect();
+                const x = a.left + a.width / 2 - frame.left;
+                const start = (index === 2 ? a.bottom + 3 : a.top - 3) - frame.top;
+                const y = start + (index === 2 ? 1 : -1) * a.height * .36;
+                const turn = source.right - frame.left + gap * (index === 2 ? .67 : .36);
+                const end = b.top + b.height / 2 - frame.top;
+                const finish = b.left - frame.left - 6;
+                joins.children[index].setAttribute("d",
+                    `M${x} ${start}V${y}H${turn}V${end}H${finish}`);
+            });
+        };
+        new ResizeObserver(connectLabels).observe(markup);
+        document.fonts.ready.then(connectLabels);
+    </script>
+</body>
+</html>
