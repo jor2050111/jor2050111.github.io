@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 10 classroom presentation: Data Storytelling and Narrative Design.">
+  <meta name="theme-color" content="#002E5D">
+  <title>CIS360: Data Storytelling and Narrative Design</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23ffc845'/%3E%3Cpolygon points='26,18 38,18 52,50 12,50' fill='%23002e5d'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Data Storytelling and Narrative Design" data-course="cis360"
+  data-chapter="ch10" data-palette="golden-hour">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="You did the analysis. You've got a folder of good charts about the support center. She won't remember a violin plot. She'll remember one sentence if you hand her a good one, and she'll say it again in the budget meeting when you're not in the room. So who writes that sentence? You do, or she makes one up.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Editorial course illustration created for this deck.">
+      <div class="title-art">
+        <img src="assets/title-follow-spot.png" alt="A spotlight picks out one wooden block on a dark stage full of them.">
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 10</div>
+        <h1>Data Storytelling and Narrative Design</h1>
+        <p class="lede">You have ten minutes with a vice president. What's the one sentence she repeats after you leave?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Tell, stage 9 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li aria-current="step">Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-notes="Every chart in that stack is right. Email them to her like that and nothing happens. She'd have to work out which one matters and what to do about it. That's your job, because you know the data. This week you'll write the sentence, pick the chart, and check that neither one bends the truth.&#10;&#10;Time: 2-4 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>Four true charts, and still no decision</h2>
+        <div class="s02-grid">
+          <div class="s02-stack" role="img" aria-label="Four separate context-colored thumbnails with nothing linking them to the decision: two-wave histogram, channel violins, satisfaction slope, and weekday heatmap.">
+            <div class="s02-thumb">
+              <span>Two-wave histogram</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true">
+                <line x1="14" y1="80" x2="206" y2="80" stroke="#7d7560" stroke-width="2"/>
+                <g fill="#b3a98f" stroke="#7d7560" stroke-width="1.4">
+                  <rect x="20" y="24" width="16" height="56"/>
+                  <rect x="38" y="14" width="16" height="66"/>
+                  <rect x="56" y="42" width="16" height="38"/>
+                  <rect x="74" y="64" width="16" height="16"/>
+                  <rect x="92" y="70" width="16" height="10"/>
+                  <rect x="110" y="56" width="16" height="24"/>
+                  <rect x="128" y="34" width="16" height="46"/>
+                  <rect x="146" y="28" width="16" height="52"/>
+                  <rect x="164" y="48" width="16" height="32"/>
+                  <rect x="182" y="68" width="16" height="12"/>
+                </g>
+              </svg>
+            </div>
+            <div class="s02-thumb">
+              <span>Channel violins</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true">
+                <line x1="14" y1="80" x2="206" y2="80" stroke="#7d7560" stroke-width="2"/>
+                <path d="M52,76 C36,68 38,54 52,46 C66,54 68,68 52,76 Z" fill="#b3a98f" stroke="#7d7560" stroke-width="1.6"/>
+                <path d="M110,74 C94,64 96,42 110,30 C124,42 126,64 110,74 Z" fill="#b3a98f" stroke="#7d7560" stroke-width="1.6"/>
+                <path d="M168,76 C150,64 158,48 164,38 C152,28 156,16 168,10 C180,16 184,28 172,38 C178,48 186,64 168,76 Z" fill="#b3a98f" stroke="#7d7560" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="s02-thumb">
+              <span>Satisfaction slope</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true">
+                <line x1="20" y1="12" x2="20" y2="80" stroke="#7d7560" stroke-width="2"/>
+                <line x1="20" y1="80" x2="204" y2="80" stroke="#7d7560" stroke-width="2"/>
+                <g fill="#b3a98f" stroke="#7d7560" stroke-width="1.2">
+                  <circle cx="42" cy="24" r="6"/><circle cx="62" cy="28" r="5"/>
+                  <circle cx="88" cy="36" r="5"/><circle cx="116" cy="44" r="4"/>
+                  <circle cx="144" cy="54" r="5"/><circle cx="168" cy="62" r="6"/>
+                  <circle cx="190" cy="68" r="5"/>
+                </g>
+                <line x1="34" y1="22" x2="196" y2="70" stroke="#7d7560" stroke-width="2.4"/>
+              </svg>
+            </div>
+            <div class="s02-thumb">
+              <span>Weekday heatmap</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true">
+                <g stroke="#fff" stroke-width="1.5">
+                  <rect x="18" y="14" width="26" height="20" fill="#7d7560"/>
+                  <rect x="44" y="14" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="70" y="14" width="26" height="20" fill="#9a917a"/>
+                  <rect x="96" y="14" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="122" y="14" width="26" height="20" fill="#9a917a"/>
+                  <rect x="148" y="14" width="26" height="20" fill="#ece6d6"/>
+                  <rect x="174" y="14" width="26" height="20" fill="#ece6d6"/>
+                  <rect x="18" y="34" width="26" height="20" fill="#9a917a"/>
+                  <rect x="44" y="34" width="26" height="20" fill="#d9d1bd"/>
+                  <rect x="70" y="34" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="96" y="34" width="26" height="20" fill="#d9d1bd"/>
+                  <rect x="122" y="34" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="148" y="34" width="26" height="20" fill="#f5efe0"/>
+                  <rect x="174" y="34" width="26" height="20" fill="#f5efe0"/>
+                  <rect x="18" y="54" width="26" height="20" fill="#7d7560"/>
+                  <rect x="44" y="54" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="70" y="54" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="96" y="54" width="26" height="20" fill="#d9d1bd"/>
+                  <rect x="122" y="54" width="26" height="20" fill="#b3a98f"/>
+                  <rect x="148" y="54" width="26" height="20" fill="#ece6d6"/>
+                  <rect x="174" y="54" width="26" height="20" fill="#f5efe0"/>
+                </g>
+              </svg>
+            </div>
+            <p class="s02-gap-note">All four are accurate. None of them connects to the choice yet.</p>
+          </div>
+
+          <dl class="decision">
+            <dt>Who decides</dt>
+            <dd>the vice president of customer experience.</dd>
+            <dt>What she decides</dt>
+            <dd>whether to add overnight email coverage before November.</dd>
+            <dt>What she needs</dt>
+            <dd>how slow tickets score, how many there are, and what we still don't know.</dd>
+          </dl>
+        </div>
+        <p class="field-note">A chart answers a question. A story changes a decision.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide dark" data-notes="Movies run on this. Set the scene, raise the problem, resolve it. Context should be boring. If somebody argues with your opening fact, pick another one. Tension isn't drama you add. It's the true thing they don't know yet. And the last beat is an ask, small enough that she can say yes or no.&#10;&#10;Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>Every good readout has three beats</h2>
+        <div class="s03-arc-wrap wide-art" tabindex="0" role="group" aria-label="Narrative arc diagram from left to right">
+          <svg viewBox="0 0 1120 250" role="img" aria-label="Left to right narrative arc. First, Context sits flat: We handled 2,136 tickets in 2025. Second, Tension climbs to the peak: Satisfaction drops as the wait grows. Third, Call to action lands forward: Add overnight email coverage before November.">
+            <line x1="40" y1="205" x2="1080" y2="205" stroke="#bcd0e6" stroke-opacity=".28" stroke-width="2"/>
+            <!-- Context segment -->
+            <path d="M55,190 L290,190" fill="none" stroke="#bcd0e6" stroke-width="6" stroke-linecap="round"/>
+            <!-- Tension climb -->
+            <path d="M290,190 C400,190 450,58 560,58" fill="none" stroke="#ffc845" stroke-width="7" stroke-linecap="round"/>
+            <!-- Call to action landing -->
+            <path d="M560,58 C680,58 750,152 870,152 L1022,152" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="1020,141 1044,152 1020,163" fill="#ffffff"/>
+
+            <!-- Beat nodes -->
+            <circle cx="170" cy="190" r="11" fill="#002e5d" stroke="#bcd0e6" stroke-width="4"/>
+            <circle cx="560" cy="58" r="13" fill="#ffc845" stroke="#001a36" stroke-width="3"/>
+            <circle cx="900" cy="152" r="11" fill="#ffffff" stroke="#001a36" stroke-width="3"/>
+
+            <!-- Context pill -->
+            <rect x="60" y="120" width="220" height="44" rx="6" fill="#001a36" stroke="#bcd0e6" stroke-width="2"/>
+            <text x="170" y="149" text-anchor="middle" fill="#bcd0e6" font-size="20" font-weight="700">1. Context</text>
+
+            <!-- Tension pill -->
+            <rect x="488" y="92" width="144" height="42" rx="6" fill="#ffc845"/>
+            <text x="560" y="119" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800">2. Tension</text>
+
+            <!-- Call to action pill -->
+            <rect x="772" y="80" width="268" height="44" rx="6" fill="#ffffff"/>
+            <text x="906" y="109" text-anchor="middle" fill="#001a36" font-size="20" font-weight="800">3. Call to action →</text>
+
+            <text x="560" y="236" text-anchor="middle" fill="#bcd0e6" font-size="17" font-weight="600">Narrative arc: set the scene, raise the gap, land on the ask</text>
+          </svg>
+        </div>
+        <div class="s03-beats">
+          <div class="s03-beat context">
+            <span class="beat-tag context">Context</span>
+            <p>A fact the room already accepts.</p>
+            <p class="s03-quote">"We handled 2,136 tickets in 2025."</p>
+          </div>
+          <div class="s03-beat tension">
+            <span class="beat-tag tension">Tension</span>
+            <p>Something true they haven't seen.</p>
+            <p class="s03-quote">"Satisfaction drops as the wait grows."</p>
+          </div>
+          <div class="s03-beat cta">
+            <span class="beat-tag cta">Call to action</span>
+            <p>The specific thing you want them to do.</p>
+            <p class="s03-quote">"Add overnight email coverage before November."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide gold s04" data-notes="You've sat through this meeting. Twelve slides, all accurate, and you walked out wondering why you went. Decide which beat is gone before I show it. Then notice the second one in the answer. A lecture has a problem and no ask. People leave worried and do nothing, which is worse than bored.&#10;&#10;Time: 7-9 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>Commit: which beat went missing?</h2>
+        <div class="s04-split">
+          <div class="stack">
+            <p class="s04-quote">A colleague opens with: "Here is everything we measured this quarter." That's all context. Which beat does the room need next and never get, and what did the readout turn into?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <span class="beat-tag ok">Missing: Tension</span>
+              <p>The tension. Nothing is at stake, so it's a status update. Keep the tension and skip the call to action, and it becomes a lecture.</p>
+            </div>
+          </div>
+
+          <div class="s04-diagram wide-art" tabindex="0" role="group" aria-label="Narrative arc with a missing beat">
+            <svg viewBox="0 0 580 315" role="img"
+              aria-label="A narrative arc starts flat at Context, then continues as a dotted flat line where the middle beat is missing."
+              data-revealed-label="Top arc stays flat with no tension peak and is labeled Status update. Bottom arc climbs to Tension then stops with no landing and is labeled Lecture.">
+              <g class="s04-top">
+              <!-- Top arc: flattened peak -->
+              <line x1="28" y1="128" x2="552" y2="128" stroke="#d9d1bd" stroke-width="2"/>
+              <path d="M40,115 L175,115" stroke="#7d7560" stroke-width="5" stroke-linecap="round"/>
+              <path d="M175,115 L420,115" stroke="#7c3626" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+              <path d="M420,115 L525,115" stroke="#002e5d" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="95" cy="115" r="8" fill="#fbf9f3" stroke="#7d7560" stroke-width="3"/>
+              <text x="95" y="152" text-anchor="middle" fill="#001a36" font-size="16" font-weight="700">Context</text>
+
+              <!-- Pre-reveal question mark in the flat middle -->
+              <g class="pre-reveal-only">
+                <rect x="218" y="42" width="164" height="44" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="300" y="70" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800">Missing beat?</text>
+              </g>
+
+              <!-- Reveal label for top arc -->
+              <g class="reveal-only">
+                <rect x="192" y="38" width="216" height="44" rx="6" fill="#7c3626"/>
+                <text x="300" y="67" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">Status update</text>
+              </g>
+
+              </g>
+              <!-- Bottom arc: only shown on reveal (Lecture) -->
+              <g class="reveal-only">
+                <line x1="28" y1="292" x2="552" y2="292" stroke="#d9d1bd" stroke-width="2"/>
+                <path d="M40,278 L160,278" stroke="#7d7560" stroke-width="5" stroke-linecap="round"/>
+                <path d="M160,278 C230,278 255,204 320,204" fill="none" stroke="#7c3626" stroke-width="6" stroke-linecap="round"/>
+                <path d="M320,204 L465,204" stroke="#7c3626" stroke-width="4" stroke-dasharray="8 8"/>
+                <circle cx="320" cy="204" r="9" fill="#7c3626"/>
+                <text x="95" y="264" text-anchor="middle" fill="#001a36" font-size="16" font-weight="700">Context</text>
+                <text x="320" y="186" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800">Tension</text>
+                <rect x="386" y="232" width="156" height="44" rx="6" fill="#002e5d"/>
+                <text x="464" y="261" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">Lecture</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-notes="The dashboard's average hid this, so it's news to the room. That's what makes it tension. Now be picky with me. It'd be easy to say 42 percent waited more than a day. It sounds better and it's false. That band starts at 18 hours. If she checks one number and it's off, she stops believing the other ones too.&#10;&#10;Time: 9-12 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>The tension is already in your data</h2>
+        <div class="s05-top">
+          <figure class="run s05-run">
+            <span class="run-label">Run · 655 email tickets</span>
+            <pre class="code" aria-label="Python">late_wave = ((email_hours &gt;= 18)
+             &amp; (email_hours &lt; 34)).<span class="function">mean</span>()
+<span class="function">print</span>(<span class="string">f'{late_wave:.0%}'</span>)   <span class="comment"># 42%</span>
+full_day = (email_hours &gt;= 24).<span class="function">mean</span>()
+<span class="function">print</span>(<span class="string">f'{full_day:.0%}'</span>)    <span class="comment"># 29%</span></pre>
+            <figcaption><strong>So</strong> 42% of email tickets took 18 to 34 hours. 29% took a full day or more.</figcaption>
+          </figure>
+
+          <div class="s05-bar-card">
+            <svg viewBox="0 0 580 272" role="img" aria-label="All 655 email tickets sorted by wait time from 0% to 100%. The 18 to 34 hour band spans 55.4% to 97.4%, covering 42% or 275 tickets. The 24 hour or more band spans 71.1% to 100%, covering 29% or 189 tickets. They overlap on 172 tickets.">
+              <text x="290" y="24" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800">655 email tickets, sorted by wait hours</text>
+
+              <!-- Top bracket: 42% (55.4% to 97.4%) -> x=40+277=317 to x=40+487=527 -->
+              <path d="M317,96 V72 H527 V96" fill="none" stroke="#7c3626" stroke-width="3"/>
+              <text x="422" y="60" text-anchor="middle" fill="#7c3626" font-size="18" font-weight="800">18 to 34 h: 42% (275)</text>
+
+              <!-- Base full bar 0% to 100% (x=40..540, w=500) -->
+              <rect x="40" y="102" width="500" height="56" rx="4" fill="#ece6d6" stroke="#7d7560" stroke-width="2"/>
+              <!-- 18-24h only (55.4% to 71.1%): x=317 to 395.5 -->
+              <rect x="317" y="102" width="78.5" height="56" fill="#ffe3a3" stroke="#7c3626" stroke-width="2"/>
+              <!-- Overlap 24-34h (71.1% to 97.4%): x=395.5 to 527 -->
+              <rect x="395.5" y="102" width="131.5" height="56" fill="#7c3626"/>
+              <!-- 34h+ (97.4% to 100%): x=527 to 540 -->
+              <rect x="527" y="102" width="13" height="56" fill="#002e5d"/>
+
+              <text x="178" y="137" text-anchor="middle" fill="#001a36" font-size="18" font-weight="700">Under 18 h</text>
+              <text x="461" y="137" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">172 overlap</text>
+
+              <!-- Scale labels -->
+              <text x="40" y="182" text-anchor="start" fill="#001a36" font-size="17" font-weight="700">0%</text>
+              <text x="317" y="182" text-anchor="middle" fill="#7c3626" font-size="17" font-weight="700">55.4%</text>
+              <text x="540" y="182" text-anchor="end" fill="#001a36" font-size="17" font-weight="700">100%</text>
+
+              <!-- Bottom bracket: 29% (71.1% to 100%) -> x=395.5 to 540 -->
+              <path d="M395.5,194 V218 H540 V194" fill="none" stroke="#002e5d" stroke-width="3"/>
+              <text x="467" y="248" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800">24+ h: 29% (189)</text>
+            </svg>
+          </div>
+        </div>
+        <p class="limit"><strong>Watch the band:</strong> 42% isn't the share that waited over a day. Say the band you measured.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide dark" data-notes="Read it once. Now read it again and look for the beats. Knaflic says to write this before you open a slide, and I agree. If it won't come out in one sentence, you don't know your story yet, and no template fixes that. One more thing. &quot;Costing us&quot; is a claim about cause, and &quot;will deepen&quot; is a forecast. We measured neither. Hang on to that, because on Thursday we'll check it like a skeptic.&#10;&#10;Time: 12-15 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>One sentence carries the whole arc</h2>
+        <div class="s06-key" aria-label="Story beat color and label key">
+          <span class="beat-tag context">Context</span>
+          <span class="beat-tag tension">Tension</span>
+          <span class="beat-tag cta">Call to action</span>
+        </div>
+        <blockquote class="s06-sentence">
+          “Slow <span class="s06-phrase context">email resolution</span> <span class="s06-phrase tension">is costing us customer satisfaction</span>, and <span class="s06-phrase tension">the holiday surge will deepen the loss</span> unless we <span class="s06-phrase cta">add overnight email coverage before November</span>.”
+        </blockquote>
+        <div class="s06-checks">
+          <p class="s06-check">Takes a position.</p>
+          <p class="s06-check">Says what's at stake.</p>
+          <p class="s06-check">Stands as a complete sentence.</p>
+        </div>
+        <div class="s06-foot">
+          <p class="limit"><strong>What the file can't tell you:</strong> that the wait causes the low scores, or that these emails sit overnight.</p>
+          <p class="s06-credit">Big Idea: Cole Nussbaumer Knaflic, <em>Storytelling with Data</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide gold s07" data-notes="Yes, it's a trick, and B catches most people. It sounds like a point of view. Try approving it. Approving what? A is the analyst's favorite, because it's all true. C is the boss's favorite. A good Big Idea makes somebody able to say yes, and tells them why they should. When you write yours in a minute, hold it up to these three.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>Commit: which of these is a Big Idea?</h2>
+        <p class="lede">Pick one, or none.</p>
+        <div class="s07-strips">
+          <div class="s07-strip">
+            <p><strong>A.</strong> "Support handled 2,136 tickets in 2025, and volume jumped 41% in November and December."</p>
+            <div class="s07-lights">
+              <span class="s07-lamp" data-state="on"><i aria-hidden="true"></i>Context</span>
+              <span class="s07-lamp" data-state="on"><i aria-hidden="true"></i>Tension</span>
+              <span class="s07-lamp" data-state="off"><i aria-hidden="true"></i>Call</span>
+            </div>
+          </div>
+          <div class="s07-strip">
+            <p><strong>B.</strong> "Email wait times are a serious problem, and we need to address them."</p>
+            <div class="s07-lights">
+              <span class="s07-lamp" data-state="on"><i aria-hidden="true"></i>Context</span>
+              <span class="s07-lamp" data-state="dim"><i aria-hidden="true"></i>Tension<span class="vague-note"> · vague</span></span>
+              <span class="s07-lamp" data-state="off"><i aria-hidden="true"></i>Call</span>
+            </div>
+          </div>
+          <div class="s07-strip">
+            <p><strong>C.</strong> "Add overnight email coverage before November."</p>
+            <div class="s07-lights">
+              <span class="s07-lamp" data-state="off"><i aria-hidden="true"></i>Context</span>
+              <span class="s07-lamp" data-state="off"><i aria-hidden="true"></i>Tension</span>
+              <span class="s07-lamp" data-state="on"><i aria-hidden="true"></i>Call</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <span class="beat-tag ok">None of them</span>
+          <p>None of them. A has facts and no ask. B worries and never says what to do. C gives an order and no reason.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-notes="Three boxes on scrap paper. Draw them badly. If the order feels wrong, erase and swap. It takes ten seconds, and moving a finished chart takes an afternoon. Then say the story to yourself with no slides. If you can do it, your slides are backing up a story. If you can't, they're standing in for one. This is how you'll plan your final deck too.&#10;&#10;Time: 18-20 minutes.&#10;Visual: Editorial course illustration created for this deck.">
+      <div class="brand">CIS360 · 10.1</div>
+      <div class="content">
+        <h2>Sketch the story before you build a chart</h2>
+        <div class="s08-grid">
+          <div class="stack">
+            <p class="lede"><strong>Storyboard</strong> it: three boxes, pencil, no software.</p>
+            <ol class="s08-steps">
+              <li class="s08-step">
+                <b>1. Context</b>
+                <p>The fact we share</p>
+              </li>
+              <li class="s08-step tension">
+                <b>2. Tension</b>
+                <p>The chart that shows the tension</p>
+              </li>
+              <li class="s08-step cta">
+                <b>3. Call to action</b>
+                <p>The ask</p>
+              </li>
+            </ol>
+            <p class="s08-elevator"><strong>Elevator test:</strong> could you tell it in three minutes with no slides?</p>
+          </div>
+          <figure class="visual-art print-frame">
+            <img src="assets/pencil-storyboard.png" alt="Hands erase and redraw the middle of three rough pencil sketches while a laptop sits closed nearby.">
+            <figcaption>An eraser is cheaper than rebuilding a figure.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide gold" data-notes="Open a notebook, one Markdown cell. Look at that 57 before you use it. Over a year it sounds huge. On an actual Monday it's about one ticket at two o'clock. The daily total is the stronger fact. You don't have evidence for what Mondays cost, so be careful how you word the stake. Then trade. Mark the beats in your neighbor's sentence, and be honest if one's not there.&#10;&#10;Time: 20-31 minutes.">
+      <div class="brand">CIS360 · Try It 10.1</div>
+      <div class="content">
+        <h2>Your turn: write the Big Idea for Mondays</h2>
+        <div class="tiy-grid">
+          <div class="tiy-steps">
+            <div class="tiy-card">
+              <span class="time-chip">Predict · 2 min</span>
+              A staffing manager needs to hear this one. What do you want them to do?
+            </div>
+            <div class="tiy-card facts">
+              <span class="time-chip">Your facts</span>
+              Monday had 458 of 2,136 tickets. Wednesday came next, with 354. Monday at 2 PM added up to 57 tickets over the whole year, about one per Monday.
+            </div>
+            <div class="tiy-card">
+              <span class="time-chip">Write · 5 min</span>
+              One sentence in a Markdown cell. Take a position, say what's at stake, name the act.
+            </div>
+            <div class="tiy-card">
+              <span class="time-chip">Explain · 4 min</span>
+              Trade with a neighbor. Mark the context, the tension, and the call to action in theirs. Missing one? Send it back.
+            </div>
+          </div>
+
+          <div class="nb-mock" role="img" aria-label="An empty Markdown notebook cell with three beat tags waiting below: Context, Tension, and Call to action.">
+            <div class="nb-bar">
+              <span>[ ] Markdown</span>
+              <span>Try It 10.1 · 11 min</span>
+            </div>
+            <div class="nb-md-area">
+              <span class="caret" aria-hidden="true"></span>
+              <span>Write one complete sentence here...</span>
+            </div>
+            <div class="nb-waiting">
+              <span class="beat-tag context">Context</span>
+              <span class="beat-tag tension">Tension</span>
+              <span class="beat-tag cta">Call to action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide dark" data-notes="This is the most common way a true finding dies. You say &quot;bimodal&quot; because you've been saying it all week, and you've lost half the room. You're not talking down to anybody by explaining it. Find one person who doesn't know your project and tell them your sentence. Where they squint is where you need to rewrite. That works better than rereading it yourself.&#10;&#10;Time: 31-34 minutes.&#10;Visual: Editorial course illustration created for this deck.">
+      <div class="brand">CIS360 · 10.2</div>
+      <div class="content">
+        <h2>You know too much</h2>
+        <div class="s10-grid">
+          <div class="stack">
+            <div class="s10-time-box" role="img" aria-label="Time contrast bars, not to scale. You spend a full week inside the pipeline, shown as a full bar. Your reader has three minutes, shown as a thin sliver.">
+              <div class="s10-bar-row">
+                <span>You: a week inside the pipeline.</span>
+                <div class="s10-track"><div class="s10-fill-week"></div></div>
+              </div>
+              <div class="s10-bar-row">
+                <span>Your reader: three minutes.</span>
+                <div class="s10-track"><div class="s10-fill-min"></div></div>
+              </div>
+              <span class="s10-scale-note">not to scale</span>
+            </div>
+            <p class="s10-def">The <strong>curse of knowledge</strong> is forgetting what it was like not to know.</p>
+            <p class="s10-def">The fix is <strong>audience analysis</strong>. Ask what this room has to do with the result: trust it, or act on it?</p>
+          </div>
+          <figure class="visual-art s10-art">
+            <img src="assets/curse-of-knowledge.png" alt="An analyst deep in a maze of pipes points to one valve while a visitor at the door can't tell where to look.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide gold s11" data-notes="Match them up before I do. Then argue the other side for a second. What happens if you give the data team only the two bars? They'll ask what you left out, and they should. What happens if the VP gets the scatter? She spends your ten minutes asking what the dots are. Neither chart is the better chart. Each one's better for somebody.&#10;&#10;Time: 34-37 minutes.">
+      <div class="brand">CIS360 · 10.2</div>
+      <div class="content">
+        <h2>Commit: who gets which chart?</h2>
+        <p class="lede">One finding, two objects. Who gets the scatter with r = -0.63, and who gets two bars?</p>
+        <div class="s11-match-wrap wide-art" tabindex="0" role="group" aria-label="Audience to chart matching diagram">
+          <svg viewBox="0 0 960 275" role="img"
+            aria-label="Two reader cards on the left: Data team who has to trust the result, and Vice president who has to act on it. Two chart outlines on the right: a scatter plot and two bars. No lines connect them yet."
+            data-revealed-label="Data team connects to the scatter plot to verify spread and fit. Vice president connects to the two bars to see the gap fast.">
+            <!-- Left card 1: Data team -->
+            <rect x="20" y="20" width="320" height="96" rx="8" fill="#fbf9f3" stroke="#002e5d" stroke-width="2.5"/>
+            <text x="42" y="56" fill="#002e5d" font-size="22" font-weight="800">Data team</text>
+            <text x="42" y="88" fill="#001a36" font-size="18" font-weight="600">has to trust the result.</text>
+
+            <!-- Left card 2: Vice president -->
+            <rect x="20" y="156" width="320" height="96" rx="8" fill="#fbf9f3" stroke="#7c3626" stroke-width="2.5"/>
+            <text x="42" y="192" fill="#7c3626" font-size="22" font-weight="800">Vice president</text>
+            <text x="42" y="224" fill="#001a36" font-size="18" font-weight="600">has to act on it.</text>
+
+            <!-- Right card 1: Scatter outline -->
+            <rect x="620" y="20" width="320" height="96" rx="8" fill="#fbf9f3" stroke="#7d7560" stroke-width="2.5"/>
+            <g transform="translate(642, 34)">
+              <line x1="0" y1="64" x2="90" y2="64" stroke="#7d7560" stroke-width="2"/>
+              <line x1="0" y1="6" x2="0" y2="64" stroke="#7d7560" stroke-width="2"/>
+              <circle cx="14" cy="16" r="4" fill="#7d7560"/><circle cx="24" cy="24" r="5" fill="#7d7560"/>
+              <circle cx="38" cy="28" r="4" fill="#7d7560"/><circle cx="52" cy="40" r="5" fill="#7d7560"/>
+              <circle cx="66" cy="48" r="4" fill="#7d7560"/><circle cx="80" cy="54" r="4" fill="#7d7560"/>
+              <line x1="8" y1="14" x2="86" y2="56" stroke="#002e5d" stroke-width="2.2" stroke-dasharray="4 3"/>
+            </g>
+            <text x="752" y="62" fill="#001a36" font-size="20" font-weight="800">Scatter plot</text>
+            <text x="752" y="88" fill="#001a36" font-size="16" font-weight="600">r = -0.63</text>
+
+            <!-- Right card 2: Two bars outline -->
+            <rect x="620" y="156" width="320" height="96" rx="8" fill="#fbf9f3" stroke="#7d7560" stroke-width="2.5"/>
+            <g transform="translate(642, 170)">
+              <line x1="0" y1="64" x2="90" y2="64" stroke="#7d7560" stroke-width="2"/>
+              <rect x="14" y="14" width="24" height="50" fill="none" stroke="#7d7560" stroke-width="2.4"/>
+              <rect x="52" y="34" width="24" height="30" fill="none" stroke="#7d7560" stroke-width="2.4"/>
+            </g>
+            <text x="752" y="198" fill="#001a36" font-size="20" font-weight="800">Two bars</text>
+            <text x="752" y="224" fill="#001a36" font-size="16" font-weight="600">one comparison</text>
+
+            <!-- Pre-reveal center cue -->
+            <g class="pre-reveal-only">
+              <rect x="404" y="114" width="152" height="46" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="480" y="143" text-anchor="middle" fill="#001a36" font-size="18" font-weight="800">Match them</text>
+            </g>
+
+            <!-- Revealed connecting arrows -->
+            <g class="reveal-only">
+              <line x1="344" y1="68" x2="604" y2="68" stroke="#002e5d" stroke-width="4"/>
+              <polygon points="602,59 618,68 602,77" fill="#002e5d"/>
+              <rect x="384" y="34" width="188" height="30" rx="5" fill="#002e5d"/>
+              <text x="478" y="55" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">check spread &amp; fit</text>
+
+              <line x1="344" y1="204" x2="604" y2="204" stroke="#7c3626" stroke-width="4"/>
+              <polygon points="602,195 618,204 602,213" fill="#7c3626"/>
+              <rect x="384" y="170" width="188" height="30" rx="5" fill="#7c3626"/>
+              <text x="478" y="191" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">see the gap fast</text>
+            </g>
+          </svg>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <span class="beat-tag ok">Match by job</span>
+          <p>Scatter for the data team. It shows every ticket, the spread, and the fit, so they can challenge it. Two bars for the VP. She sees the size of the gap without decoding anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide" data-notes="Same file, and both are honest. The bars are 1,236 fast tickets against 189 slow ones. A sharp person will say, hold on, all the slow ones are email, so maybe people just like chat better. Good question. Look inside email alone and the gap's still there: 4.60 for fast email and 3.13 for slow. That answers the channel question. It doesn't prove the wait caused the score. Keep both points in your appendix, ready.&#10;&#10;Time: 37-42 minutes.">
+      <div class="brand">CIS360 · 10.2</div>
+      <div class="content">
+        <h2>Same truth, two objects</h2>
+        <div class="s12-pair">
+          <div class="s12-panel">
+            <div class="s12-head">
+              <span class="s12-audience">For the data team</span>
+              <span class="s12-stat">r = -0.63, 2,136 tickets</span>
+            </div>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Data team scatter bubble plot">
+            <svg viewBox="0 0 580 300" role="img" aria-label="Bubble grid of 2,136 tickets by satisfaction score 2 to 5 and wait time from 0 to 42 hours. Largest clusters sit at 0 to 4 hours with scores 5 (735 tickets) and 4 (470 tickets). Longer waits cluster at scores 3 and 2. Fitted line slopes down as score = 4.67 minus 0.055 times hours, r = -0.63.">
+              <!-- Gridlines -->
+              <g stroke="#ece6d6" stroke-width="1.5">
+                <line x1="74" y1="42" x2="546" y2="42"/>
+                <line x1="74" y1="104" x2="546" y2="104"/>
+                <line x1="74" y1="166" x2="546" y2="166"/>
+                <line x1="74" y1="228" x2="546" y2="228"/>
+              </g>
+              <!-- Axes -->
+              <line x1="74" y1="22" x2="74" y2="250" stroke="#002e5d" stroke-width="2.2"/>
+              <line x1="74" y1="250" x2="546" y2="250" stroke="#002e5d" stroke-width="2.2"/>
+
+              <!-- Y labels (score 5..2) -->
+              <g fill="#001a36" font-size="16" font-weight="700" text-anchor="end">
+                <text x="62" y="48">5</text>
+                <text x="62" y="110">4</text>
+                <text x="62" y="172">3</text>
+                <text x="62" y="234">2</text>
+              </g>
+              <text x="20" y="142" fill="#001a36" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(-90 20 142)">Score</text>
+
+              <!-- X labels (wait bands, hours) -->
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="104" y="274">0-4</text>
+                <text x="192" y="274">8-12</text>
+                <text x="313" y="274">18-24</text>
+                <text x="478" y="274">30-42 h</text>
+              </g>
+
+              <!-- Bubbles from Table T1 (x=82 + h*11; y=42 + (5-s)*62) -->
+              <g fill="#002e5d" fill-opacity=".35" stroke="#002e5d" stroke-width="1.6">
+                <!-- Score 5: 735, 194, 31, 2, 1, 1 -->
+                <circle cx="104" cy="42" r="24"/>
+                <circle cx="148" cy="42" r="14"/>
+                <circle cx="192" cy="42" r="7"/>
+                <circle cx="247" cy="42" r="3.5"/>
+                <circle cx="313" cy="42" r="3"/>
+                <circle cx="379" cy="42" r="3"/>
+                <!-- Score 4: 470, 247, 59, 20, 50, 41, 9 -->
+                <circle cx="104" cy="104" r="20"/>
+                <circle cx="148" cy="104" r="15.5"/>
+                <circle cx="192" cy="104" r="9"/>
+                <circle cx="247" cy="104" r="6"/>
+                <circle cx="313" cy="104" r="8.5"/>
+                <circle cx="379" cy="104" r="8"/>
+                <circle cx="478" cy="104" r="5"/>
+                <!-- Score 3: 31, 32, 12, 10, 48, 71, 39 -->
+                <circle cx="104" cy="166" r="7"/>
+                <circle cx="148" cy="166" r="7"/>
+                <circle cx="192" cy="166" r="5.5"/>
+                <circle cx="247" cy="166" r="5"/>
+                <circle cx="313" cy="166" r="8.4"/>
+                <circle cx="379" cy="166" r="10"/>
+                <circle cx="478" cy="166" r="7.8"/>
+                <!-- Score 2: 0, 0, 0, 0, 5, 14, 14 -->
+                <circle cx="313" cy="228" r="4.5"/>
+                <circle cx="379" cy="228" r="6"/>
+                <circle cx="478" cy="228" r="6"/>
+              </g>
+
+              <!-- Fitted line: score = 4.67 - 0.055 * hours -->
+              <line x1="82" y1="62.5" x2="522" y2="198.9" stroke="#7c3626" stroke-width="3.6" stroke-linecap="round"/>
+              <rect x="330" y="20" width="212" height="32" rx="5" fill="#fff0cf" stroke="#7c3626" stroke-width="1.6"/>
+              <text x="436" y="42" text-anchor="middle" fill="#7c3626" font-size="15" font-weight="800">4.67 - 0.055 × hours</text>
+            </svg>
+            </div>
+          </div>
+
+          <div class="s12-panel vp">
+            <div class="s12-head">
+              <span class="s12-audience">For the vice president</span>
+            </div>
+            <h3>Fast tickets score 1.4 points higher</h3>
+            <svg viewBox="0 0 430 270" role="img" aria-label="Two bars on a zero to 5 satisfaction scale. Under 4 hours averages 4.57. 24 hours or more averages 3.13, a 1.4 point drop.">
+              <!-- Baseline 0 to 5: y=218 (0) to y=38 (5), 36px per unit -->
+              <g stroke="#ece6d6" stroke-width="1.5">
+                <line x1="48" y1="38" x2="404" y2="38"/>
+                <line x1="48" y1="128" x2="404" y2="128"/>
+              </g>
+              <line x1="48" y1="218" x2="404" y2="218" stroke="#002e5d" stroke-width="2.4"/>
+              <g fill="#001a36" font-size="16" font-weight="700" text-anchor="end">
+                <text x="38" y="44">5</text>
+                <text x="38" y="134">2.5</text>
+                <text x="38" y="224">0</text>
+              </g>
+              <!-- Bar 1: Under 4 hours = 4.57 (h=164.5, y=53.5) -->
+              <rect x="86" y="53.5" width="110" height="164.5" rx="3" fill="#7d7560"/>
+              <text class="halo" x="141" y="45" text-anchor="middle" fill="#001a36" font-size="22" font-weight="800">4.57</text>
+              <text x="141" y="246" text-anchor="middle" fill="#001a36" font-size="16" font-weight="700">Under 4 hours</text>
+
+              <!-- Bar 2: 24 hours or more = 3.13 (h=112.7, y=105.3) -->
+              <rect x="248" y="105.3" width="110" height="112.7" rx="3" fill="#7c3626"/>
+              <text x="303" y="94" text-anchor="middle" fill="#7c3626" font-size="22" font-weight="800">3.13</text>
+              <text x="303" y="246" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800">24 hours or more</text>
+            </svg>
+          </div>
+        </div>
+        <p class="limit"><strong>What the bars leave out:</strong> The bars skip 711 tickets in between, and every slow ticket is an email. Say so when you show them.</p>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-notes="You found the answer last, so you want to say it last. She needs it first. She might get pulled out of the meeting at minute two, and then at least she's heard the ask. Nothing gets thrown away. The r-value moves to the report, where the next analyst will want it. So when you cut a detail, ask where it lives now. Tonight, do the two-sentence rewrite. It's Try It Yourself 10.2.&#10;&#10;Time: 42-47 minutes.">
+      <div class="brand">CIS360 · 10.2</div>
+      <div class="content">
+        <h2>Lead with the answer</h2>
+        <div class="s13-flow">
+          <div class="s13-stack">
+            <h3>How you worked</h3>
+            <div class="s13-block">1. Pulled 2025 tickets.</div>
+            <div class="s13-block">2. Compared channels.</div>
+            <div class="s13-block">3. Tested satisfaction against wait.</div>
+            <div class="s13-block">4. Found r = -0.63.</div>
+            <div class="s13-block ask">5. Recommend trying overnight email coverage.</div>
+          </div>
+          <span class="s13-arrow" aria-hidden="true">→</span>
+          <div class="s13-stack">
+            <h3>How she reads · BLUF: bottom line up front</h3>
+            <div class="s13-block ask">1. The ask: try overnight email coverage before November.</div>
+            <div class="s13-block facts">2. Two or three facts: 4.57 vs 3.13, 41% holiday surge.</div>
+            <div class="s13-appendix">
+              <span>Appendix (method kept, not deleted)</span>
+              <div class="s13-block">Pulled 2025 tickets · channels · r = -0.63</div>
+            </div>
+          </div>
+        </div>
+        <div class="s13-docs">
+          <div class="s13-doc">
+            <strong>Executive summary:</strong> half a page, leads with the action.
+          </div>
+          <div class="s13-doc report">
+            <strong>Insight report:</strong> keeps the method, the sample, and the caveats.
+          </div>
+        </div>
+        <p class="field-note">Try tonight: "Rewrite the left stack as two sentences for the VP."</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide dark" data-notes="Try the exit ticket with the sentence you wrote. Your ask will change, and probably the stake too, because what matters to a manager isn't what matters to the person answering tickets. The facts can't change. If they do, you're telling two people two different truths, and they talk to each other. Thursday we fix charts, and then we break one on purpose.&#10;&#10;Time: 47-50 minutes.">
+      <div class="brand">CIS360 · 10.1-10.2</div>
+      <div class="content">
+        <h2>Find out who's in the room first</h2>
+        <div class="s14-stage wide-art" tabindex="0" role="group" aria-label="One sentence strip under a spotlight with two chairs beside it">
+          <svg viewBox="0 0 980 220" role="img" aria-label="A single golden light cone shines down onto one sentence strip in the center, while two empty audience chairs sit on either side representing different readers.">
+            <!-- Soft follow-spot cone -->
+            <polygon points="462,8 518,8 690,206 290,206" fill="#ffc845" fill-opacity=".18"/>
+            <rect x="466" y="4" width="48" height="14" rx="4" fill="#fff0cf"/>
+
+            <!-- Left empty chair -->
+            <g transform="translate(150, 118)" fill="none" stroke="#bcd0e6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="-34" y="-44" width="68" height="42" rx="6" fill="#001a36"/>
+              <path d="M-40,4 H40 M-32,4 V52 M32,4 V52"/>
+              <text x="0" y="78" text-anchor="middle" fill="#bcd0e6" stroke="none" font-size="16" font-weight="700">Reader A</text>
+            </g>
+
+            <!-- Center lit sentence strip -->
+            <rect x="318" y="88" width="344" height="72" rx="8" fill="#001a36" stroke="#ffc845" stroke-width="3"/>
+            <text x="490" y="120" text-anchor="middle" fill="#ffc845" font-size="19" font-weight="800">One true sentence</text>
+            <text x="490" y="146" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="600">Facts hold · chart and order fit the room</text>
+
+            <!-- Right empty chair -->
+            <g transform="translate(830, 118)" fill="none" stroke="#bcd0e6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="-34" y="-44" width="68" height="42" rx="6" fill="#001a36"/>
+              <path d="M-40,4 H40 M-32,4 V52 M32,4 V52"/>
+              <text x="0" y="78" text-anchor="middle" fill="#bcd0e6" stroke="none" font-size="16" font-weight="700">Reader B</text>
+            </g>
+          </svg>
+        </div>
+        <p class="field-note">Hang on to this: write the sentence, then pick the chart, the order, and the length for the person reading it.</p>
+        <p class="s14-exit"><strong>Exit ticket:</strong> Copy your Monday sentence. Now change the reader to the support team who works Mondays. What changes? What has to stay the same?</p>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide dark s15" data-notes="Write first, then compare with the person next to you. If you said beginning, middle, and end for number one, you're close, but you lost the part that matters. The middle has to be something they didn't know, and the end has to be something they can approve. Anybody get a good two-sentence rewrite for the VP? Read me the first sentence only.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 10.1-10.2</div>
+      <div class="content">
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Tell, stage 9 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li aria-current="step">Tell</li><li>Deliver</li>
+        </ol>
+        <h2>Say it back in one sentence</h2>
+        <p class="lede">No notes. Two minutes.</p>
+        <ol class="s15-rules">
+          <li class="s15-row">
+            <span class="s15-q">1. Name the three beats of a story.</span>
+            <div class="s15-line">
+              <span class="s15-blank-hint">Write from memory</span>
+              <span class="s15-ans-text">
+                <span class="beat-tag context">Context</span>
+                <span class="beat-tag tension">Tension</span>
+                <span class="beat-tag cta">Call to action</span>
+              </span>
+            </div>
+          </li>
+          <li class="s15-row">
+            <span class="s15-q">2. What does BLUF move to the top?</span>
+            <div class="s15-line">
+              <span class="s15-blank-hint">Write from memory</span>
+              <span class="s15-ans-text">
+                <span class="beat-tag cta">The recommendation</span>
+              </span>
+            </div>
+          </li>
+          <li class="s15-row">
+            <span class="s15-q">3. Who gets the scatter, who gets the bars, and why?</span>
+            <div class="s15-line">
+              <span class="s15-blank-hint">Write from memory</span>
+              <span class="s15-ans-text">
+                <span class="beat-tag context">Data team to check it</span>
+                <span class="beat-tag tension">VP to act on it</span>
+              </span>
+            </div>
+          </li>
+        </ol>
+        <button type="button" class="reveal" aria-expanded="false" data-open-label="Hide answers">Show answers</button>
+        <div class="answer">
+          Context, tension, call to action. The recommendation. Data team to check it, VP to act on it.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide" data-notes="Look at the chart once and read the three titles. Only one tells you what to think. That doesn't make the other two wrong. In your own notebook, descriptive is fine, because you're still looking. The claim is for the moment you know. And check the claim against the numbers. 9.9 over 1.5 is 6.6, so &quot;more than six times&quot; holds.&#10;&#10;Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 10.3</div>
+      <div class="content">
+        <h2>Pick a side in the title</h2>
+        <div class="s16-wrap">
+          <div class="s16-titles">
+            <div class="s16-tcard">
+              <h3>Descriptive</h3>
+              <p class="s16-quote">“Resolution time by channel”</p>
+              <p class="s16-use">Use it when the reader is exploring.</p>
+            </div>
+            <div class="s16-tcard">
+              <h3>Question</h3>
+              <p class="s16-quote">“Which channel resolves slowest?”</p>
+              <p class="s16-use">Use it to set up the next chart.</p>
+            </div>
+            <div class="s16-tcard claim">
+              <h3>Claim</h3>
+              <p class="s16-quote">“Email takes more than six times as long as chat”</p>
+              <p class="s16-use">Use it when you want one takeaway.</p>
+            </div>
+          </div>
+
+          <div class="s16-chart-box wide-art" tabindex="0" role="group" aria-label="Median resolution hours by channel">
+            <svg viewBox="0 0 920 198" role="img" aria-label="Horizontal bar chart of median resolution hours from zero to 12. Chat is 1.5 hours, Phone is 3.5 hours, and Email is 9.9 hours, more than six times as long as chat. A connector links the Claim title above to the Email bar.">
+              <!-- Axis line -->
+              <line x1="130" y1="22" x2="130" y2="176" stroke="#002e5d" stroke-width="2.4"/>
+              <g stroke="#ece6d6" stroke-width="1.5">
+                <line x1="320" y1="22" x2="320" y2="176"/>
+                <line x1="510" y1="22" x2="510" y2="176"/>
+                <line x1="700" y1="22" x2="700" y2="176"/>
+              </g>
+              <!-- Scale: 0..12h over 760px -> 63.33px/h (x=130 at 0) -->
+              <!-- Chat: 1.5h -> w=95 -->
+              <text x="116" y="54" text-anchor="end" fill="#001a36" font-size="18" font-weight="700">Chat</text>
+              <rect x="130" y="30" width="95" height="34" rx="3" fill="#7d7560"/>
+              <text x="238" y="54" fill="#001a36" font-size="18" font-weight="700">1.5 h</text>
+
+              <!-- Phone: 3.5h -> w=221.7 -->
+              <text x="116" y="106" text-anchor="end" fill="#001a36" font-size="18" font-weight="700">Phone</text>
+              <rect x="130" y="82" width="222" height="34" rx="3" fill="#7d7560"/>
+              <text x="365" y="106" fill="#001a36" font-size="18" font-weight="700">3.5 h</text>
+
+              <!-- Email: 9.9h -> w=627 -->
+              <text x="116" y="158" text-anchor="end" fill="#7c3626" font-size="18" font-weight="800">Email</text>
+              <rect x="130" y="134" width="627" height="34" rx="3" fill="#7c3626"/>
+              <text x="770" y="158" fill="#7c3626" font-size="19" font-weight="800">9.9 h</text>
+
+              <!-- Connector from Claim title above down to Email bar -->
+              <path d="M748,8 V126" fill="none" stroke="#7c3626" stroke-width="3" stroke-dasharray="6 4"/>
+              <polygon points="740,122 748,134 756,122" fill="#7c3626"/>
+              <rect x="532" y="24" width="204" height="36" rx="5" fill="#fff0cf" stroke="#7c3626" stroke-width="2"/>
+              <text x="634" y="48" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800">Claim points here</text>
+
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="130" y="194">0 h</text>
+                <text x="320" y="194">3 h</text>
+                <text x="510" y="194">6 h</text>
+                <text x="700" y="194">9 h</text>
+              </g>
+            </svg>
+          </div>
+          <p class="small-note">Medians: email 9.9 hours, chat 1.5.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide dark" data-notes="Test three does most of the work. Picture the scatter sloping up instead of down. &quot;Satisfaction by resolution time&quot; would still fit, so it never said anything. Now yours. Pull up any chart from your chapter 9 lab and read its title out loud. Would it survive if the data went the other way? If so, fix it before you touch a single color.&#10;&#10;Time: 7-10 minutes.">
+      <div class="brand">CIS360 · 10.3</div>
+      <div class="content">
+        <h2>Would your title fit on another chart?</h2>
+        <div class="s17-gates">
+          <div class="s17-gate"><b>Test 1</b>It has a subject and a verb.</div>
+          <div class="s17-gate"><b>Test 2</b>Somebody could disagree with it.</div>
+          <div class="s17-gate"><b>Test 3</b>It wouldn't fit any other chart of the same columns.</div>
+        </div>
+        <div class="s17-ladder-box wide-art" tabindex="0" role="group" aria-label="Two titles tested through three gates">
+          <svg viewBox="0 0 1080 265" role="img" aria-label="Two title strips go through three tests. First, Satisfaction by resolution time stops at Test 1 with no verb, labeled Axis label. Second, Satisfaction falls as the wait grows passes Test 1, Test 2, and Test 3 with check marks and is labeled Claim.">
+            <!-- Vertical gate dividers -->
+            <g stroke="#bcd0e6" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 5">
+              <line x1="460" y1="44" x2="460" y2="252"/>
+              <line x1="650" y1="44" x2="650" y2="252"/>
+              <line x1="840" y1="44" x2="840" y2="74"/>
+              <line x1="840" y1="112" x2="840" y2="252"/>
+            </g>
+            <g fill="#bcd0e6" font-size="16" font-weight="700" text-anchor="middle">
+              <text x="460" y="32">Test 1: verb</text>
+              <text x="650" y="32">Test 2: arguable</text>
+              <text x="840" y="32">Test 3: chart-specific</text>
+            </g>
+
+            <!-- Row 1: Axis label (stops at gate 1) -->
+            <rect x="20" y="64" width="388" height="58" rx="7" fill="#001a36" stroke="#bcd0e6" stroke-width="2.2"/>
+            <text x="214" y="100" text-anchor="middle" fill="#bcd0e6" font-size="18" font-weight="700">“Satisfaction by resolution time”</text>
+            <line x1="408" y1="93" x2="444" y2="93" stroke="#bcd0e6" stroke-width="4"/>
+            <!-- Stop barrier at Gate 1 -->
+            <line x1="460" y1="64" x2="460" y2="122" stroke="#ffc845" stroke-width="6"/>
+            <rect x="484" y="68" width="218" height="50" rx="6" fill="#fff0cf"/>
+            <text x="593" y="99" text-anchor="middle" fill="#001a36" font-size="17" font-weight="800">Stops here · Axis label</text>
+            <text x="722" y="99" fill="#bcd0e6" font-size="16" font-weight="600">No verb · fits any chart</text>
+
+            <!-- Row 2: Claim (passes all three gates) -->
+            <rect x="20" y="164" width="388" height="58" rx="7" fill="#001a36" stroke="#ffc845" stroke-width="2.6"/>
+            <text x="214" y="200" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">“Satisfaction falls as the wait grows”</text>
+            <line x1="408" y1="193" x2="906" y2="193" stroke="#ffc845" stroke-width="4.5"/>
+            <polygon points="902,184 918,193 902,202" fill="#ffc845"/>
+
+            <!-- Check circles at Gates 1, 2, 3 -->
+            <circle cx="460" cy="193" r="18" fill="#2f7d54" stroke="#ffffff" stroke-width="2"/>
+            <text x="460" y="200" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">✓</text>
+            <circle cx="650" cy="193" r="18" fill="#2f7d54" stroke="#ffffff" stroke-width="2"/>
+            <text x="650" y="200" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">✓</text>
+            <circle cx="840" cy="193" r="18" fill="#2f7d54" stroke="#ffffff" stroke-width="2"/>
+            <text x="840" y="200" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="900">✓</text>
+
+            <!-- Final Claim pill -->
+            <rect x="926" y="168" width="134" height="50" rx="6" fill="#ffc845"/>
+            <text x="993" y="199" text-anchor="middle" fill="#001a36" font-size="19" font-weight="900">Claim</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide" data-notes="Count to two in your head, then look at me. What's it about? Right. You had to go hunting. Now call out what's in the way. Borders. Grid. Dates turned sideways so you have to tilt your head. Every bar the same loud blue. And a title that says &quot;monthly&quot; and &quot;by month&quot;. Nothing here is wrong. It's just asking you to do all the work.&#10;&#10;Time: 10-12 minutes.">
+      <div class="brand">CIS360 · 10.3</div>
+      <div class="content">
+        <h2>Where does your eye go first?</h2>
+        <div class="s18-grid">
+          <div class="s18-chart-frame wide-art" tabindex="0" role="group" aria-label="Cluttered default bar chart of monthly ticket volume">
+            <svg viewBox="0 0 740 430" role="img" aria-label="Default cluttered bar chart titled Monthly ticket volume by month for the year 2025. Twelve identical blue bars with black borders, dark gridlines, and rotated full-date labels from 2025-01-31 to 2025-12-31, values 167, 181, 169, 160, 162, 149, 178, 174, 163, 162, 192, and 279.">
+              <text x="385" y="28" text-anchor="middle" fill="#111111" font-size="18" font-weight="700">Monthly ticket volume by month for the year 2025</text>
+
+              <!-- Heavy plot frame + dense gridlines (y=304 at 0, y=54 at 300 -> 0.833px/ticket) -->
+              <rect x="70" y="54" width="644" height="250" fill="#fafafa" stroke="#222222" stroke-width="2"/>
+              <g stroke="#888888" stroke-width="1.2">
+                <line x1="70" y1="95.7" x2="714" y2="95.7"/>
+                <line x1="70" y1="137.3" x2="714" y2="137.3"/>
+                <line x1="70" y1="179.0" x2="714" y2="179.0"/>
+                <line x1="70" y1="220.7" x2="714" y2="220.7"/>
+                <line x1="70" y1="262.3" x2="714" y2="262.3"/>
+              </g>
+              <!-- Vertical gridlines too for deliberate default clutter -->
+              <g stroke="#bbbbbb" stroke-width="1">
+                <line x1="124" y1="54" x2="124" y2="304"/><line x1="177" y1="54" x2="177" y2="304"/>
+                <line x1="231" y1="54" x2="231" y2="304"/><line x1="285" y1="54" x2="285" y2="304"/>
+                <line x1="338" y1="54" x2="338" y2="304"/><line x1="392" y1="54" x2="392" y2="304"/>
+                <line x1="446" y1="54" x2="446" y2="304"/><line x1="499" y1="54" x2="499" y2="304"/>
+                <line x1="553" y1="54" x2="553" y2="304"/><line x1="607" y1="54" x2="607" y2="304"/>
+                <line x1="660" y1="54" x2="660" y2="304"/>
+              </g>
+
+              <!-- Y ticks -->
+              <g fill="#111111" font-size="14" font-weight="600" text-anchor="end">
+                <text x="60" y="59">300</text>
+                <text x="60" y="101">250</text>
+                <text x="60" y="142">200</text>
+                <text x="60" y="184">150</text>
+                <text x="60" y="226">100</text>
+                <text x="60" y="267">50</text>
+                <text x="60" y="309">0</text>
+              </g>
+
+              <!-- 12 identical loud blue bars with thick black borders -->
+              <g fill="#1f77b4" stroke="#000000" stroke-width="2">
+                <rect x="82" y="164.8" width="34" height="139.2"/>
+                <rect x="135" y="153.2" width="34" height="150.8"/>
+                <rect x="188" y="163.2" width="34" height="140.8"/>
+                <rect x="241" y="170.7" width="34" height="133.3"/>
+                <rect x="294" y="169.0" width="34" height="135.0"/>
+                <rect x="347" y="179.8" width="34" height="124.2"/>
+                <rect x="400" y="155.7" width="34" height="148.3"/>
+                <rect x="453" y="159.0" width="34" height="145.0"/>
+                <rect x="506" y="168.2" width="34" height="135.8"/>
+                <rect x="559" y="169.0" width="34" height="135.0"/>
+                <rect x="612" y="144.0" width="34" height="160.0"/>
+                <rect x="665" y="71.5" width="34" height="232.5"/>
+              </g>
+
+              <!-- Vertical full-date labels rotated -90deg -->
+              <g fill="#111111" font-size="14" font-family="SFMono-Regular, Menlo, monospace" text-anchor="end">
+                <text x="103" y="316" transform="rotate(-90 103 316)">2025-01-31</text>
+                <text x="156" y="316" transform="rotate(-90 156 316)">2025-02-28</text>
+                <text x="209" y="316" transform="rotate(-90 209 316)">2025-03-31</text>
+                <text x="262" y="316" transform="rotate(-90 262 316)">2025-04-30</text>
+                <text x="315" y="316" transform="rotate(-90 315 316)">2025-05-31</text>
+                <text x="368" y="316" transform="rotate(-90 368 316)">2025-06-30</text>
+                <text x="421" y="316" transform="rotate(-90 421 316)">2025-07-31</text>
+                <text x="474" y="316" transform="rotate(-90 474 316)">2025-08-31</text>
+                <text x="527" y="316" transform="rotate(-90 527 316)">2025-09-30</text>
+                <text x="580" y="316" transform="rotate(-90 580 316)">2025-10-31</text>
+                <text x="633" y="316" transform="rotate(-90 633 316)">2025-11-30</text>
+                <text x="686" y="316" transform="rotate(-90 686 316)">2025-12-31</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="s18-prompts">
+            <p class="s18-prompt-card">Two seconds. What's the point of this chart?</p>
+            <p class="s18-prompt-card">Now list everything competing for your eye.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide" data-notes="Nobody touched the data. Same twelve counts. Color is a preattentive attribute, which means your eye catches it before you've had a thought. So when ten bars go quiet, the other two get loud for free. Work in this order: write the claim, cut what doesn't help, then aim the color. If you start with color, you'll decorate.&#10;&#10;Time: 12-16 minutes.">
+      <div class="brand">CIS360 · 10.3</div>
+      <div class="content">
+        <h2>Same twelve numbers, one clear point</h2>
+        <div class="s19-grid">
+          <div class="s19-chart-card">
+            <p class="s19-chart-title">Support volume jumped 41% in November and December</p>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Redesigned monthly ticket volume chart highlighting November and December">
+            <svg viewBox="0 0 720 340" role="img" aria-label="Monthly ticket counts from January to December 2025 on a zero to 300 axis. January through October are muted gray between 149 and 181. November (192) and December (279) are highlighted in canyon red, with an arrow pointing to December labeled 279 tickets in December. A faint ghost thumbnail of the cluttered before chart sits in the upper left corner.">
+              <!-- Faint ghost of before chart in top-left corner -->
+              <g opacity=".36" aria-hidden="true">
+                <rect x="64" y="10" width="130" height="78" rx="4" fill="#fafafa" stroke="#7d7560" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <g fill="#1f77b4" stroke="#000" stroke-width=".6">
+                  <rect x="72" y="45" width="7" height="35"/><rect x="82" y="42" width="7" height="38"/>
+                  <rect x="92" y="45" width="7" height="35"/><rect x="102" y="47" width="7" height="33"/>
+                  <rect x="112" y="46" width="7" height="34"/><rect x="122" y="49" width="7" height="31"/>
+                  <rect x="132" y="43" width="7" height="37"/><rect x="142" y="44" width="7" height="36"/>
+                  <rect x="152" y="46" width="7" height="34"/><rect x="162" y="46" width="7" height="34"/>
+                  <rect x="172" y="40" width="7" height="40"/><rect x="182" y="22" width="7" height="58"/>
+                </g>
+              </g>
+
+              <!-- Minimal baseline & quiet Y ticks (y=292 at 0, y=52 at 300 -> 0.8px/ticket) -->
+              <line x1="56" y1="292" x2="704" y2="292" stroke="#002e5d" stroke-width="2.2"/>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="end">
+                <text x="46" y="58">300</text>
+                <text x="46" y="138">200</text>
+                <text x="46" y="218">100</text>
+                <text x="46" y="298">0</text>
+              </g>
+
+              <!-- Jan-Oct context bars (#7d7560) -->
+              <g fill="#7d7560">
+                <rect x="68" y="158.4" width="36" height="133.6" rx="2"/>
+                <rect x="121" y="147.2" width="36" height="144.8" rx="2"/>
+                <rect x="174" y="156.8" width="36" height="135.2" rx="2"/>
+                <rect x="227" y="164.0" width="36" height="128.0" rx="2"/>
+                <rect x="280" y="162.4" width="36" height="129.6" rx="2"/>
+                <rect x="333" y="172.8" width="36" height="119.2" rx="2"/>
+                <rect x="386" y="149.6" width="36" height="142.4" rx="2"/>
+                <rect x="439" y="152.8" width="36" height="139.2" rx="2"/>
+                <rect x="492" y="161.6" width="36" height="130.4" rx="2"/>
+                <rect x="545" y="162.4" width="36" height="129.6" rx="2"/>
+              </g>
+              <!-- Nov & Dec tension bars (#7c3626) -->
+              <g fill="#7c3626">
+                <rect x="598" y="138.4" width="36" height="153.6" rx="2"/>
+                <rect x="651" y="68.8" width="36" height="223.2" rx="2"/>
+              </g>
+
+              <!-- Direct callout & arrow to December -->
+              <rect x="366" y="28" width="244" height="36" rx="5" fill="#fff0cf" stroke="#7c3626" stroke-width="2"/>
+              <text x="488" y="52" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800">279 tickets in December</text>
+              <path d="M610,48 Q640,48 656,64" fill="none" stroke="#7c3626" stroke-width="3"/>
+              <polygon points="648,66 661,68 658,55" fill="#7c3626"/>
+
+              <!-- Short horizontal month labels -->
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="86" y="318">Jan</text><text x="139" y="318">Feb</text>
+                <text x="192" y="318">Mar</text><text x="245" y="318">Apr</text>
+                <text x="298" y="318">May</text><text x="351" y="318">Jun</text>
+                <text x="404" y="318">Jul</text><text x="457" y="318">Aug</text>
+                <text x="510" y="318">Sep</text><text x="563" y="318">Oct</text>
+                <text x="616" y="318" fill="#7c3626" font-weight="800">Nov</text>
+                <text x="669" y="318" fill="#7c3626" font-weight="800">Dec</text>
+              </g>
+            </svg>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="s19-moves">
+              <p class="s19-move"><strong>Claim:</strong> the title says what happened.</p>
+              <p class="s19-move cut"><strong>Cut:</strong> borders, gridlines, and full dates are gone.</p>
+              <p class="s19-move focus"><strong>Focus:</strong> ten bars went gray so two could speak.</p>
+            </div>
+            <pre class="code s19-code" aria-label="Python">bar_colors = [<span class="string">'#b0b0b0'</span>] * 10 + [<span class="string">'#c0392b'</span>] * 2</pre>
+            <p class="small-note">November and December average 235.5. February to October averages 166.4. That's 41% more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide gold s20" data-notes="Vote with your fingers, one, two, or three. This looks small and it's where a lot of good charts fall apart. The title says one thing and the color says another, so the reader stops trusting both. Whenever you rewrite a title, go back and look at your colors. They're one decision, made in two places.&#10;&#10;Time: 16-18 minutes.">
+      <div class="brand">CIS360 · 10.3</div>
+      <div class="content">
+        <h2>Commit: the title changed. Which bars change color?</h2>
+        <div class="s20-grid">
+          <div class="s20-chart-box">
+            <p class="s19-chart-title">New title: “December was the busiest month of 2025, at 279 tickets.”</p>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Monthly ticket chart awaiting color selection">
+            <svg viewBox="0 0 680 305" role="img"
+              aria-label="Twelve monthly bars from January to December 2025 all drawn in neutral gray under the new title December was the busiest month of 2025, at 279 tickets."
+              data-revealed-label="Eleven monthly bars including November at 192 stay neutral gray. Only December is highlighted in canyon red with the direct label 279.">
+              <line x1="50" y1="262" x2="660" y2="262" stroke="#002e5d" stroke-width="2.2"/>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="end">
+                <text x="42" y="50">300</text>
+                <text x="42" y="156">150</text>
+                <text x="42" y="268">0</text>
+              </g>
+              <!-- Scale: 0..300 -> 216px (0.72px/ticket, y=262 at 0) -->
+              <g fill="#7d7560">
+                <rect x="62" y="141.8" width="34" height="120.2" rx="2"/>
+                <rect x="112" y="131.7" width="34" height="130.3" rx="2"/>
+                <rect x="162" y="140.3" width="34" height="121.7" rx="2"/>
+                <rect x="212" y="146.8" width="34" height="115.2" rx="2"/>
+                <rect x="262" y="145.4" width="34" height="116.6" rx="2"/>
+                <rect x="312" y="154.7" width="34" height="107.3" rx="2"/>
+                <rect x="362" y="133.8" width="34" height="128.2" rx="2"/>
+                <rect x="412" y="136.7" width="34" height="125.3" rx="2"/>
+                <rect x="462" y="144.6" width="34" height="117.4" rx="2"/>
+                <rect x="512" y="145.4" width="34" height="116.6" rx="2"/>
+                <rect x="562" y="123.8" width="34" height="138.2" rx="2"/>
+                <rect x="612" y="61.1" width="34" height="200.9" rx="2"/>
+              </g>
+
+              <!-- Revealed highlight on December ONLY -->
+              <g class="reveal-only">
+                <rect x="612" y="61.1" width="34" height="200.9" rx="2" fill="#7c3626"/>
+                <text x="629" y="48" text-anchor="middle" fill="#7c3626" font-size="18" font-weight="900">279</text>
+                <text x="579" y="112" text-anchor="middle" fill="#001a36" font-size="16" font-weight="700">192</text>
+              </g>
+
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="79" y="288">Jan</text><text x="129" y="288">Feb</text>
+                <text x="179" y="288">Mar</text><text x="229" y="288">Apr</text>
+                <text x="279" y="288">May</text><text x="329" y="288">Jun</text>
+                <text x="379" y="288">Jul</text><text x="429" y="288">Aug</text>
+                <text x="479" y="288">Sep</text><text x="529" y="288">Oct</text>
+                <text x="579" y="288">Nov</text><text x="629" y="288">Dec</text>
+              </g>
+            </svg>
+            </div>
+          </div>
+
+          <div class="stack">
+            <p class="lede">Which bars get the color now?</p>
+            <ol class="s20-opts">
+              <li class="s20-opt">1. November and December</li>
+              <li class="s20-opt correct">2. December only</li>
+              <li class="s20-opt">3. All twelve</li>
+            </ol>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <span class="beat-tag ok">December only</span>
+              <p>December only. Color points at whatever the title claims. Leave November lit and the reader asks what it's doing there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide gold s21" data-notes="Commit to a number first. Then do the math with me. Take three off both bars and look at what's left: 1.57 and 0.13. That's what your eye compares, because with a bar you read the height. So bars start at zero, even on a survey that starts at one. The book's version also swaps the title to &quot;Slow resolution destroys satisfaction&quot;. Same push, done with a verb.&#10;&#10;Time: 18-22 minutes.">
+      <div class="brand">CIS360 · 10.4</div>
+      <div class="content">
+        <h2>Commit: what does moving the floor do?</h2>
+        <div class="s21-grid">
+          <div class="stack">
+            <p class="lede">Two bars, 4.57 and 3.13. The fast one is 1.46 times the slow one. Start the axis at 3.0. How many times taller does it look now?</p>
+            <div class="s21-opts" aria-label="Answer choices">
+              <span class="s21-chip">2</span>
+              <span class="s21-chip">5</span>
+              <span class="s21-chip correct">12</span>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <span class="beat-tag ok">About 12 times</span>
+              <p>About 12 times. No number changed. The picture did.</p>
+              <figure class="run s21-run">
+                <pre class="code" aria-label="Python">floor = 3.0
+(fast - floor) / (slow - floor)   <span class="comment"># 12.4</span></pre>
+              </figure>
+            </div>
+          </div>
+
+          <div class="s21-charts">
+            <div class="s21-panel">
+              <span class="beat-tag context">Axis starts at 0</span>
+              <svg viewBox="0 0 280 265" role="img" aria-label="Honest bar chart on a zero to 5 axis. Under 4 hours is 4.57 and 24 hours or more is 3.13, a 1.46 to 1 height ratio.">
+                <!-- 0..5 over 180px (y=216 at 0, y=36 at 5 -> 36px/pt) -->
+                <line x1="42" y1="36" x2="42" y2="216" stroke="#002e5d" stroke-width="2.2"/>
+                <line x1="42" y1="216" x2="262" y2="216" stroke="#002e5d" stroke-width="2.2"/>
+                <g fill="#001a36" font-size="16" font-weight="700" text-anchor="end">
+                  <text x="34" y="42">5</text>
+                  <text x="34" y="126">2.5</text>
+                  <text x="34" y="222">0</text>
+                </g>
+                <rect x="66" y="51.5" width="72" height="164.5" rx="3" fill="#7d7560"/>
+                <text x="102" y="40" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800">4.57</text>
+                <text x="102" y="244" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700">&lt; 4 h</text>
+
+                <rect x="166" y="103.3" width="72" height="112.7" rx="3" fill="#7c3626"/>
+                <text x="202" y="92" text-anchor="middle" fill="#7c3626" font-size="19" font-weight="800">3.13</text>
+                <text x="202" y="244" text-anchor="middle" fill="#7c3626" font-size="15" font-weight="800">24+ h</text>
+              </svg>
+            </div>
+
+            <div class="s21-veil pre-reveal-only" aria-hidden="true">
+              <span>Axis starts at 3.0<br>Pick 2, 5, or 12 first</span>
+            </div>
+
+            <div class="s21-panel distorted reveal-only">
+              <span class="beat-tag distort">Axis starts at 3.0</span>
+              <svg viewBox="0 0 280 265" role="img" aria-label="Distorted bar chart of the same two values, 4.57 and 3.13, on a truncated axis from 3.0 to 4.7 with a danger red break mark. The fast bar looks 12.4 times taller than the slow bar.">
+                <!-- 3.0..4.7 over 180px (y=216 at 3.0, y=36 at 4.7 -> 105.88px/pt) -->
+                <line x1="48" y1="36" x2="48" y2="188" stroke="#a6321f" stroke-width="2.4"/>
+                <!-- Danger red axis break zigzag -->
+                <path d="M40,192 L56,198 L40,204 L56,210" fill="none" stroke="#a6321f" stroke-width="3"/>
+                <line x1="48" y1="216" x2="262" y2="216" stroke="#a6321f" stroke-width="2.4"/>
+                <g fill="#a6321f" font-size="15" font-weight="800" text-anchor="end">
+                  <text x="38" y="42">4.7</text>
+                  <text x="38" y="116">4.0</text>
+                  <text x="38" y="222">3.0</text>
+                </g>
+                <!-- 4.57 -> h=166.2, y=49.8 -->
+                <rect x="70" y="49.8" width="72" height="166.2" rx="3" fill="#7d7560"/>
+                <text x="106" y="38" text-anchor="middle" fill="#001a36" font-size="19" font-weight="800">4.57</text>
+                <text x="106" y="244" text-anchor="middle" fill="#001a36" font-size="15" font-weight="700">&lt; 4 h</text>
+
+                <!-- 3.13 -> h=13.8, y=202.2 -->
+                <rect x="170" y="202.2" width="72" height="13.8" rx="2" fill="#a6321f"/>
+                <text x="206" y="188" text-anchor="middle" fill="#a6321f" font-size="19" font-weight="800">3.13</text>
+                <text x="206" y="244" text-anchor="middle" fill="#a6321f" font-size="15" font-weight="800">24+ h</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide dark" data-notes="From where you sit, these feel the same. You're excited, you want people to see it, so you push. Here's how you tell. Graying ten bars, they can still read every one. Hiding ten bars, they can't. Any of these can happen by accident. Some software picks the axis for you. So check on purpose, every time, right before you send it.&#10;&#10;Time: 22-25 minutes.&#10;Visual: Editorial course illustration created for this deck.">
+      <div class="brand">CIS360 · 10.4</div>
+      <div class="content">
+        <h2>Aim the light. Don't bend the set.</h2>
+        <div class="s22-top">
+          <div class="s22-defs">
+            <p class="s22-def"><strong>Focus</strong> changes where the reader looks first.</p>
+            <p class="s22-def distort"><strong>Distortion</strong> changes what the data appears to say.</p>
+          </div>
+          <figure class="visual-art s22-art">
+            <img src="assets/aim-or-bend.png" alt="One stagehand aims a lamp at a column while another saws a column short.">
+          </figure>
+        </div>
+        <p class="s22-more">Three more to watch for:</p>
+        <div class="s22-watch-row">
+          <div class="s22-watch">
+            <svg class="s22-warn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12,2 23,21 1,21" fill="#a6321f"/>
+              <rect x="11" y="9" width="2" height="6" fill="#ffffff"/>
+              <circle cx="12" cy="18" r="1.3" fill="#ffffff"/>
+            </svg>
+            <span>Showing the two months that fit and hiding the ten that don't.</span>
+          </div>
+          <div class="s22-watch">
+            <svg class="s22-warn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12,2 23,21 1,21" fill="#a6321f"/>
+              <rect x="11" y="9" width="2" height="6" fill="#ffffff"/>
+              <circle cx="12" cy="18" r="1.3" fill="#ffffff"/>
+            </svg>
+            <span>A second y-axis that makes two lines look connected.</span>
+          </div>
+          <div class="s22-watch">
+            <svg class="s22-warn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12,2 23,21 1,21" fill="#a6321f"/>
+              <rect x="11" y="9" width="2" height="6" fill="#ffffff"/>
+              <circle cx="12" cy="18" r="1.3" fill="#ffffff"/>
+            </svg>
+            <span>Leaving out the test that failed.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide gold" data-notes="You need monthly_tickets first. It's in Section 10.1, so run the load cell and the resample cell, then this one. Put the two charts side by side and cover the axis labels with your hand. Would you guess they're the same year? Then do the writing part. If you finish early, retitle both with a claim and see if you can stand behind the same title on each.&#10;&#10;Time: 25-36 minutes.">
+      <div class="brand">CIS360 · Try It 10.4</div>
+      <div class="content">
+        <h2>Your turn: draw the surge on two floors</h2>
+        <div class="tiy-grid">
+          <div class="tiy-steps">
+            <div class="tiy-card">
+              <span class="time-chip">Predict · 2 min</span>
+              The surge is 41%. Start the axis at 145. What happens to the ten flat months, and to December?
+            </div>
+            <div class="tiy-card facts">
+              <span class="time-chip">Run · 5 min</span>
+              Plot <code>monthly_tickets</code> with floor <code>0</code> on the left and floor <code>145</code> on the right.
+            </div>
+            <div class="tiy-card">
+              <span class="time-chip">Explain · 4 min</span>
+              Your slide is cramped and you have to start at 145. Write the one sentence you'd print under the chart.
+            </div>
+          </div>
+
+          <div class="nb-mock">
+            <div class="nb-bar">
+              <span>In [ ]: Python</span>
+              <span>Try It 10.4 · 11 min</span>
+            </div>
+            <pre class="code" aria-label="Python">fig, axes = plt.<span class="function">subplots</span>(1, 2, figsize=(10, 4))
+<span class="keyword">for</span> ax, floor <span class="keyword">in</span> <span class="function">zip</span>(axes, [0, 145]):
+    ax.<span class="function">plot</span>(monthly_tickets.index,
+            monthly_tickets.values)
+    ax.<span class="function">set_ylim</span>(floor, 285)
+    ax.<span class="function">set_title</span>(<span class="string">f'Axis starts at {floor}'</span>)</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide s24" data-notes="On the left the flat months sit a little past halfway up, and December climbs above them. On the right they're down near the floor and December looks like an emergency. Both came from the same twelve numbers. A 41 percent jump is big enough to stand up straight. Now, a line isn't a bar, and people do start line charts above zero for fair reasons. If you do, say so in print where they'll see it.&#10;&#10;Time: 36-39 minutes.">
+      <div class="brand">CIS360 · Try It 10.4</div>
+      <div class="content">
+        <h2><span class="pre-reveal-only">Same twelve numbers. Same story?</span><span class="reveal-only">The finding was true. The floor oversold it.</span></h2>
+        <p class="lede pre-reveal-only">Say your prediction first.</p>
+        <div class="s24-charts">
+          <div class="s24-card">
+            <span class="beat-tag context">Axis starts at 0</span>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Monthly ticket line chart with axis starting at zero">
+            <svg viewBox="0 0 540 270" role="img" aria-label="Monthly tickets line chart on an axis from 0 to 285. June sits at 149 with a tall vertical drop line to 0. December sits at 279, standing 1.9 times as high as June.">
+              <line x1="56" y1="36" x2="56" y2="228" stroke="#002e5d" stroke-width="2.2"/>
+              <line x1="56" y1="228" x2="520" y2="228" stroke="#002e5d" stroke-width="2.2"/>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="end">
+                <text x="46" y="42">285</text>
+                <text x="46" y="133">150</text>
+                <text x="46" y="234">0</text>
+              </g>
+              <!-- Drop lines to floor y=228 (Jun 149 -> y=128.7; Dec 279 -> y=42.0) -->
+              <line x1="268" y1="128.7" x2="268" y2="228" stroke="#7d7560" stroke-width="3" stroke-dasharray="6 4"/>
+              <line x1="508" y1="42.0" x2="508" y2="228" stroke="#7c3626" stroke-width="3" stroke-dasharray="6 4"/>
+
+              <polyline fill="none" stroke="#002e5d" stroke-width="3.6" stroke-linejoin="round"
+                points="68,116.7 108,107.3 148,115.3 188,121.3 228,120.0 268,128.7 308,109.3 348,112.0 388,119.3 428,120.0 468,100.0 508,42.0"/>
+
+              <circle cx="268" cy="128.7" r="6.5" fill="#7d7560" stroke="#ffffff" stroke-width="2"/>
+              <text x="268" y="96" text-anchor="middle" fill="#001a36" font-size="16" font-weight="800">Jun: 149</text>
+
+              <circle cx="508" cy="42.0" r="7" fill="#7c3626" stroke="#ffffff" stroke-width="2"/>
+              <text x="460" y="34" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="800">Dec: 279</text>
+
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="68" y="254">Jan</text>
+                <text x="268" y="254">Jun</text>
+                <text x="508" y="254">Dec</text>
+              </g>
+            </svg>
+            </div>
+          </div>
+
+          <div class="s24-veil pre-reveal-only" aria-hidden="true">
+            <span>Axis starts at 145<br>Predict how June and December look first</span>
+          </div>
+
+          <div class="s24-card stretched reveal-only">
+            <span class="beat-tag distort">Axis starts at 145</span>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Monthly ticket line chart with axis starting at 145">
+            <svg viewBox="0 0 540 270" role="img" aria-label="The same twelve monthly ticket counts plotted on an axis from 145 to 285 with a danger red axis break. June at 149 sits nearly flat on the floor with a tiny drop line, while December at 279 towers more than 30 times as high above the floor.">
+              <line x1="56" y1="36" x2="56" y2="202" stroke="#a6321f" stroke-width="2.4"/>
+              <path d="M48,205 L64,211 L48,217 L64,223" fill="none" stroke="#a6321f" stroke-width="3"/>
+              <line x1="56" y1="228" x2="520" y2="228" stroke="#a6321f" stroke-width="2.4"/>
+              <g fill="#a6321f" font-size="15" font-weight="800" text-anchor="end">
+                <text x="46" y="42">285</text>
+                <text x="46" y="138">215</text>
+                <text x="46" y="234">145</text>
+              </g>
+              <!-- Drop lines to floor y=228 (Jun 149 -> y=222.6; Dec 279 -> y=46.1) -->
+              <line x1="268" y1="222.6" x2="268" y2="228" stroke="#a6321f" stroke-width="4"/>
+              <line x1="508" y1="46.1" x2="508" y2="228" stroke="#a6321f" stroke-width="3" stroke-dasharray="6 4"/>
+
+              <polyline fill="none" stroke="#a6321f" stroke-width="3.6" stroke-linejoin="round"
+                points="68,198.1 108,179.1 148,195.4 188,207.6 228,204.9 268,222.6 308,183.2 348,188.6 388,203.6 428,204.9 468,164.2 508,46.1"/>
+
+              <circle cx="268" cy="222.6" r="6.5" fill="#a6321f" stroke="#ffffff" stroke-width="2"/>
+              <text x="262" y="170" text-anchor="middle" fill="#a6321f" font-size="16" font-weight="800">Jun: 149</text>
+
+              <circle cx="508" cy="46.1" r="7" fill="#a6321f" stroke="#ffffff" stroke-width="2"/>
+              <text x="458" y="34" text-anchor="middle" fill="#a6321f" font-size="16" font-weight="800">Dec: 279</text>
+
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="68" y="254">Jan</text>
+                <text x="268" y="254">Jun</text>
+                <text x="508" y="254">Dec</text>
+              </g>
+            </svg>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <div class="s24-summary">
+            <div class="s24-sum-item"><strong>Floor at 0:</strong> December stands 1.9 times as high as June.</div>
+            <div class="s24-sum-item danger"><strong>Floor at 145:</strong> December looks more than 30 times as high as June.</div>
+            <div class="s24-sum-item"><strong>True in both:</strong> 279 tickets and 149 tickets.</div>
+          </div>
+          <p>Can't start at zero? Print it: "Axis starts at 145, not zero."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide gold s25" data-notes="Number two gets everybody. It feels true, because busy should mean slow. The file says December looks like most months. More tickets came in, so more people hit a long wait, and that's number three. See how close those two sound? Four is our whole recommendation, and we can't prove it from here. The file doesn't say why those emails waited. So don't hide that. Say it, and ask for the trial.&#10;&#10;Time: 39-42 minutes.">
+      <div class="brand">CIS360 · 10.4</div>
+      <div class="content">
+        <h2>Commit: which lines can the file back up?</h2>
+        <p class="lede">Backed, not backed, or can't tell?</p>
+        <div class="s25-strips">
+          <div class="s25-strip">
+            <p>1. “December brought the most tickets.”</p>
+            <div class="s25-chips">
+              <span class="s25-vchip hit backed">✓ Backed</span>
+              <span class="s25-vchip">✕ Not backed</span>
+              <span class="s25-vchip">? Can't tell</span>
+            </div>
+          </div>
+          <div class="s25-strip">
+            <p>2. “Customers wait longest in December.”</p>
+            <div class="s25-chips">
+              <span class="s25-vchip">✓ Backed</span>
+              <span class="s25-vchip hit not-backed">✕ Not backed</span>
+              <span class="s25-vchip">? Can't tell</span>
+            </div>
+          </div>
+          <div class="s25-strip">
+            <p>3. “More tickets took a full day in December than in any other month.”</p>
+            <div class="s25-chips">
+              <span class="s25-vchip hit backed">✓ Backed</span>
+              <span class="s25-vchip">✕ Not backed</span>
+              <span class="s25-vchip">? Can't tell</span>
+            </div>
+          </div>
+          <div class="s25-strip">
+            <p>4. “Overnight coverage will raise satisfaction.”</p>
+            <div class="s25-chips">
+              <span class="s25-vchip">✓ Backed</span>
+              <span class="s25-vchip">✕ Not backed</span>
+              <span class="s25-vchip hit cant-tell">? Can't tell</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false" data-open-label="Hide answers">Reveal answers</button>
+        <div class="answer s25-explain">
+          <p><strong>1. Backed,</strong> 279. <strong>2. Not backed.</strong> December averaged 6.8 hours, February 7.4, and the whole year 6.6. <strong>3. Backed,</strong> 28 tickets. <strong>4. Can't tell.</strong> We watched, we didn't run a test.</p>
+          <p class="limit"><strong>An ask the file can support:</strong> try overnight coverage on some email tickets, and compare their scores with the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide" data-notes="Your final is a deck for a board of directors, with the words you'd say written under each slide. You won't present it in class. So the notes are the talk. Write them the way you speak. Then read it out loud at home, once. Anywhere you trip, the sentence is too long. And if your notes repeat the slide, one of them isn't doing its job.&#10;&#10;Time: 42-45 minutes.">
+      <div class="brand">CIS360 · 10.2-10.3</div>
+      <div class="content">
+        <h2>Write the words that go with the slide</h2>
+        <div class="s26-grid">
+          <div class="s26-window">
+            <div class="s26-chrome">
+              <span class="s26-dot gold" aria-hidden="true"></span>
+              <span class="s26-dot" aria-hidden="true"></span>
+              <span class="s26-dot" aria-hidden="true"></span>
+              <span>Presentation window · Slide + Speaker notes</span>
+            </div>
+            <div class="wide-art" tabindex="0" role="group" aria-label="Presentation window showing slide pane on top and speaker notes pane underneath">
+            <svg viewBox="0 0 680 392" role="img" aria-label="Presentation window with two panes. Top pane, What they see, shows the monthly ticket volume chart titled Support volume jumped 41% in November and December with December highlighted at 279. Bottom pane, What you'd say, holds the speaker notes, with a connector pointing from 279 in the notes up to December's bar.">
+              <!-- Top pane: What they see -->
+              <rect x="16" y="14" width="648" height="202" rx="6" fill="#fff0cf" stroke="#d9d1bd" stroke-width="1.8"/>
+              <rect x="28" y="22" width="154" height="28" rx="4" fill="#002e5d"/>
+              <text x="105" y="42" text-anchor="middle" fill="#ffc845" font-size="14" font-weight="800">What they see</text>
+              <text x="196" y="42" fill="#002e5d" font-size="16" font-weight="800">Support volume jumped 41% in Nov and Dec</text>
+
+              <!-- Mini hero bar chart inside slide pane -->
+              <line x1="48" y1="184" x2="620" y2="184" stroke="#002e5d" stroke-width="2"/>
+              <g fill="#7d7560">
+                <rect x="60" y="122" width="32" height="62" rx="2"/>
+                <rect x="106" y="116" width="32" height="68" rx="2"/>
+                <rect x="152" y="121" width="32" height="63" rx="2"/>
+                <rect x="198" y="124" width="32" height="60" rx="2"/>
+                <rect x="244" y="123" width="32" height="61" rx="2"/>
+                <rect x="290" y="128" width="32" height="56" rx="2"/>
+                <rect x="336" y="117" width="32" height="67" rx="2"/>
+                <rect x="382" y="119" width="32" height="65" rx="2"/>
+                <rect x="428" y="123" width="32" height="61" rx="2"/>
+                <rect x="474" y="123" width="32" height="61" rx="2"/>
+              </g>
+              <g fill="#7c3626">
+                <rect x="520" y="112" width="32" height="72" rx="2"/>
+                <rect x="566" y="79" width="32" height="105" rx="2"/>
+              </g>
+              <rect x="559" y="51" width="46" height="26" rx="4" fill="#ffe3a3" stroke="#7c3626" stroke-width="1.8"/>
+              <text x="582" y="70" text-anchor="middle" fill="#7c3626" font-size="16" font-weight="900">279</text>
+              <text x="582" y="204" text-anchor="middle" fill="#7c3626" font-size="14" font-weight="800">Dec</text>
+
+              <!-- Bottom pane: What you'd say (Speaker notes) -->
+              <rect x="16" y="232" width="648" height="146" rx="6" fill="#fbf9f3" stroke="#002e5d" stroke-width="2"/>
+              <rect x="28" y="242" width="168" height="28" rx="4" fill="#7c3626"/>
+              <text x="112" y="262" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">What you'd say</text>
+
+              <!-- Highlight pill behind 279 (drawn with path so it doesn't wrap whole text line) -->
+              <path d="M229,302 h38 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-38 a4,4 0 0 1 -4,-4 v-18 a4,4 0 0 1 4,-4 z" fill="#ffe3a3" stroke="#7c3626" stroke-width="1.8"/>
+
+              <g fill="#001a36" font-size="16" font-weight="600">
+                <text x="32" y="294">“November and December ran 41 percent above a normal month.</text>
+                <text x="32" y="321">December alone brought <tspan dx="8" fill="#7c3626" font-weight="900">279</tspan><tspan dx="10"> tickets.</tspan> If this year runs the same</text>
+                <text x="32" y="348">way, we have until November to decide on coverage.”</text>
+              </g>
+
+            </svg>
+            </div>
+          </div>
+
+          <div class="stack">
+            <p class="lede">Three rules for speaker notes:</p>
+            <ol class="s26-rules">
+              <li class="s26-rule">1. Don't read the title back to them.</li>
+              <li class="s26-rule">2. Say the number, then say why it matters.</li>
+              <li class="s26-rule">3. Finish on the ask.</li>
+            </ol>
+            <p class="s26-final"><strong>Your final works like this:</strong> a deck for a board that answers your research question, with your words in the notes of every slide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide" data-notes="Same tickets file, so you can reuse your chapter 9 figures. Write your own Big Idea. You've seen the book's version, so don't hand me that one back. Start with the sentence, because everything else in the lab hangs off it. When you build the VP chart, keep a list of what you cut and why. That list is worth more than the chart. Then try to poke holes in it before I do.&#10;&#10;Time: 45-48 minutes.">
+      <div class="brand">CIS360 · Lab 10A</div>
+      <div class="content">
+        <h2><span class="keep">Skills Lab 10A:</span> the vice president's readout</h2>
+        <p class="lede"><strong>Why:</strong> good analysis gets ignored when nobody can repeat it.</p>
+        <div class="s27-map wide-art" tabindex="0" role="group" aria-label="One Big Idea branching into two deliverables">
+          <svg viewBox="0 0 980 156" role="img" aria-label="One Big Idea strip at the top splits into two paths below: VP gets one chart and five sentences, and Data team gets full detail and caveats.">
+            <rect x="290" y="10" width="400" height="44" rx="6" fill="#002e5d"/>
+            <text x="490" y="38" text-anchor="middle" fill="#ffc845" font-size="19" font-weight="800">One Big Idea (your own sentence)</text>
+
+            <!-- Branching arrows -->
+            <path d="M410,54 V78 H250 V94" fill="none" stroke="#7c3626" stroke-width="3.2"/>
+            <polygon points="242,90 250,102 258,90" fill="#7c3626"/>
+            <path d="M570,54 V78 H730 V94" fill="none" stroke="#002e5d" stroke-width="3.2"/>
+            <polygon points="722,90 730,102 738,90" fill="#002e5d"/>
+
+            <rect x="70" y="102" width="360" height="44" rx="6" fill="#fff0cf" stroke="#7c3626" stroke-width="2.4"/>
+            <text x="250" y="130" text-anchor="middle" fill="#7c3626" font-size="18" font-weight="800">VP: one chart, five sentences</text>
+
+            <rect x="550" y="102" width="360" height="44" rx="6" fill="#e3ecf5" stroke="#002e5d" stroke-width="2.4"/>
+            <text x="730" y="130" text-anchor="middle" fill="#002e5d" font-size="18" font-weight="800">Data team: full detail, caveats</text>
+          </svg>
+        </div>
+        <ol class="s27-parts">
+          <li class="s27-part">
+            <b>Part 1</b>
+            <p>Recompute your three beats and write your own Big Idea.</p>
+          </li>
+          <li class="s27-part">
+            <b>Part 2</b>
+            <p>Pick one chart for the VP, build it for two audiences, and write a five-sentence summary.</p>
+          </li>
+          <li class="s27-part">
+            <b>Part 3</b>
+            <p>Run the design pass, check it for honesty, and write the insight report for the data team.</p>
+          </li>
+        </ol>
+        <p class="field-note">Every sentence has a number behind it, and every number has a cell.</p>
+      </div>
+    </section>
+
+    <!-- Slide 28 -->
+    <section class="slide dark" data-notes="Back to the question from Tuesday. She repeats the sentence you wrote, if you wrote a good one. You pick which true thing goes first. That's persuasion and it's fair. For the exit prompt, use the dataset you want for your final. That sentence is the short answer to your research question, so a rough one is fine today. Next week some readers want to ask their own questions, so we'll build them a dashboard.&#10;&#10;Time: 48-50 minutes.">
+      <div class="brand">CIS360 · Chapter 10</div>
+      <div class="content">
+        <h2>What will she repeat?</h2>
+        <div class="s28-cone-box">
+          <p>One sentence, if it passes three tests.</p>
+        </div>
+        <div class="s28-tests">
+          <div class="s28-test context">
+            <b><span class="s28-check" aria-hidden="true">✓</span> It has all three beats.</b>
+            <p>Context, tension, and an ask she can approve.</p>
+          </div>
+          <div class="s28-test tension">
+            <b><span class="s28-check" aria-hidden="true">✓</span> The chart points at the same thing.</b>
+            <p>Title and color agree.</p>
+          </div>
+          <div class="s28-test cta">
+            <b><span class="s28-check" aria-hidden="true">✓</span> It holds up.</b>
+            <p>A skeptic can check it and still believe you.</p>
+          </div>
+        </div>
+        <p class="s28-exit"><strong>Exit prompt:</strong> Write the one sentence you want somebody to repeat about your own project.</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Tell, stage 9 of 10. Next stage: Deliver, stage 10 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li class="done">Test</li><li class="done">Model</li><li class="done">Visualize</li><li aria-current="step">Tell</li><li class="next"><small>Next</small>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    const onSlideChange = new MutationObserver(() => {
+      if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+      onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    for (const button of document.querySelectorAll(".reveal")) {
+      const diagram = button.closest(".slide").querySelector("[data-revealed-label]");
+      const prompt = diagram?.getAttribute("aria-label");
+      const openText = button.dataset.openLabel || "Hide answer";
+      const closedText = button.textContent;
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.textContent = open ? openText : closedText;
+        if (diagram) {
+          diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompt);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
