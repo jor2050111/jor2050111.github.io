@@ -807,6 +807,7 @@
         font: 750 var(--tag)/1.2 var(--code);
         color: var(--navy);
     }
+    .dark .wide-art::after { color: var(--mist); }
 }
 
 /* Inline code uses the deck's code face on every slide. */

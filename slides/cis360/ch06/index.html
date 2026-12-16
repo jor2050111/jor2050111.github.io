@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 6 classroom presentation: Statistical Analysis and Time Series.">
+  <meta name="theme-color" content="#001a36">
+  <title>CIS360: Statistical Analysis and Time Series</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23001a36'/%3E%3Crect x='13' y='16' width='22' height='32' rx='4' transform='rotate(-12 24 32)' fill='%231d5ea3' stroke='%23e3ecf5' stroke-width='2.5'/%3E%3Crect x='29' y='15' width='22' height='32' rx='4' transform='rotate(10 40 31)' fill='%23ffd573' stroke='%23001a36' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Statistical Analysis and Time Series" data-course="cis360"
+  data-chapter="ch06" data-palette="midnight-gold">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="You have one slide in the vice president's meeting. You show that the new checkout is 20 seconds faster. And then you get asked the question on this screen. What would you say? Don't reach for a formula. Say it in plain words to the person beside you. Now think about a deck of cards. Shuffle it, deal two piles, and they never match. So how different is too different?&#10;&#10;Time: 0-2 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="title-art">
+        <svg viewBox="0 0 720 520" role="img" aria-label="A person shuffles blue and gold cards at a lamplit table. Two dealt piles in front of them are not the same height.">
+          <defs>
+            <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd573" stop-opacity=".42"/>
+              <stop offset="55%" stop-color="#ffd573" stop-opacity=".14"/>
+              <stop offset="100%" stop-color="#ffd573" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#033a72"/>
+              <stop offset="100%" stop-color="#001a36"/>
+            </linearGradient>
+          </defs>
+          <!-- Night room backdrop -->
+          <rect width="720" height="520" fill="#001a36"/>
+          <!-- Lamp cord and shade -->
+          <line x1="418" y1="0" x2="418" y2="62" stroke="#bcd0e6" stroke-width="3.5"/>
+          <path d="M358 102 L386 62 L450 62 L478 102 Z" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2.5"/>
+          <ellipse cx="418" cy="102" rx="60" ry="11" fill="#ffd573"/>
+          <!-- Warm lamp cone between the two piles -->
+          <polygon points="358,104 478,104 615,435 220,435" fill="url(#lampGlow)"/>
+          <!-- Long dark table -->
+          <polygon points="88,332 690,332 720,468 55,468" fill="url(#tableTop)" stroke="#1d5ea3" stroke-width="2.5"/>
+          <rect x="55" y="468" width="665" height="22" fill="#002e5d"/>
+          <!-- Pool of light on table between piles -->
+          <ellipse cx="418" cy="398" rx="145" ry="34" fill="#ffd573" fill-opacity=".19"/>
+          <!-- Person silhouette behind table (flat editorial shapes, no facial details) -->
+          <path d="M298 332 C302 260 342 224 418 224 C494 224 534 260 538 332 Z" fill="#033a72" stroke="#1d5ea3" stroke-width="2.5"/>
+          <path d="M350 242 L418 278 L486 242 L472 332 L364 332 Z" fill="#002e5d"/>
+          <circle cx="418" cy="176" r="36" fill="#e3ecf5"/>
+          <path d="M382 172 C382 144 402 136 420 136 C444 136 456 150 455 174 C446 158 430 154 412 156 C398 158 389 164 382 172 Z" fill="#001a36"/>
+          <!-- Left and right hands shuffling -->
+          <path d="M306 296 C322 284 344 282 356 292 L352 316 L300 318 Z" fill="#e3ecf5"/>
+          <path d="M530 296 C514 284 492 282 480 292 L484 316 L536 318 Z" fill="#e3ecf5"/>
+          <!-- Shuffled arc of plain blue and gold cards caught in mid-air -->
+          <g stroke="#001a36" stroke-width="2.2">
+            <rect x="318" y="258" width="38" height="52" rx="4" transform="rotate(-26 337 284)" fill="#1d5ea3"/>
+            <rect x="336" y="236" width="38" height="52" rx="4" transform="rotate(-17 355 262)" fill="#ffd573"/>
+            <rect x="360" y="218" width="38" height="52" rx="4" transform="rotate(-9 379 244)" fill="#1d5ea3"/>
+            <rect x="386" y="207" width="38" height="52" rx="4" transform="rotate(-2 405 233)" fill="#ffd573"/>
+            <rect x="412" y="208" width="38" height="52" rx="4" transform="rotate(6 431 234)" fill="#1d5ea3"/>
+            <rect x="438" y="218" width="38" height="52" rx="4" transform="rotate(14 457 244)" fill="#ffd573"/>
+            <rect x="462" y="236" width="38" height="52" rx="4" transform="rotate(22 481 262)" fill="#1d5ea3"/>
+            <rect x="480" y="258" width="38" height="52" rx="4" transform="rotate(30 499 284)" fill="#ffd573"/>
+          </g>
+          <!-- Subtle inner trim on plain card backs (no suits/numbers) -->
+          <rect x="392" y="213" width="26" height="40" rx="2" transform="rotate(-2 405 233)" fill="none" stroke="#001a36" stroke-width="1.3" stroke-opacity=".5"/>
+          <rect x="418" y="214" width="26" height="40" rx="2" transform="rotate(6 431 234)" fill="none" stroke="#e3ecf5" stroke-width="1.3" stroke-opacity=".55"/>
+          <!-- Left dealt pile (taller, mostly blue-backed with mixed edges) -->
+          <g>
+            <ellipse cx="286" cy="422" rx="70" ry="15" fill="#001a36" fill-opacity=".55"/>
+            <polygon points="222,408 350,408 336,422 236,422" fill="#002e5d" stroke="#bcd0e6" stroke-width="1.5"/>
+            <rect x="224" y="399" width="124" height="10" rx="2" fill="#1d5ea3" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="225" y="390" width="124" height="10" rx="2" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="223" y="381" width="124" height="10" rx="2" fill="#1d5ea3" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="226" y="372" width="124" height="10" rx="2" fill="#1d5ea3" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="224" y="363" width="124" height="10" rx="2" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="225" y="354" width="124" height="10" rx="2" fill="#1d5ea3" stroke="#001a36" stroke-width="1.5"/>
+            <polygon points="238,340 338,340 350,356 226,356" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
+            <polygon points="246,344 330,344 338,352 238,352" fill="none" stroke="#bcd0e6" stroke-width="1.2"/>
+          </g>
+          <!-- Right dealt pile (shorter, gold-topped with mixed edges) -->
+          <g>
+            <ellipse cx="552" cy="422" rx="70" ry="15" fill="#001a36" fill-opacity=".55"/>
+            <polygon points="488,408 616,408 602,422 502,422" fill="#002e5d" stroke="#bcd0e6" stroke-width="1.5"/>
+            <rect x="490" y="399" width="124" height="10" rx="2" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="488" y="390" width="124" height="10" rx="2" fill="#1d5ea3" stroke="#001a36" stroke-width="1.5"/>
+            <rect x="491" y="381" width="124" height="10" rx="2" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+            <polygon points="504,367 604,367 616,383 492,383" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+            <polygon points="512,371 596,371 604,379 504,379" fill="none" stroke="#001a36" stroke-width="1.2" stroke-opacity=".55"/>
+          </g>
+          <!-- Quiet horizontal height comparison ticks in light -->
+          <line x1="358" y1="348" x2="404" y2="348" stroke="#bcd0e6" stroke-width="1.8" stroke-dasharray="5 5"/>
+          <line x1="432" y1="375" x2="482" y2="375" stroke="#ffd573" stroke-width="1.8" stroke-dasharray="5 5"/>
+        </svg>
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 6</div>
+        <h1>Statistical Analysis and Time Series</h1>
+        <p class="lede">The new checkout is 20 seconds faster. Could that just be luck?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Test, stage 6 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li aria-current="step">Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide slide-02" data-notes="The company ran 2,400 sessions in March and split them at random. Here's the output you already know how to make. Three columns, three jobs. The mean gives you the gap. The standard deviation tells you how much single sessions bounce around, and that's over 40 seconds. The count tells you how much evidence you've got. A 20-second gap with a 40-second bounce. Is that a lot? You can't tell yet.&#10;&#10;Time: 2-4 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>The gap is a fact. What it means is the question.</h2>
+        <div class="decision-run">
+          <dl class="decision">
+            <dt>Who decides:</dt><dd>the vice president of e-commerce</dd>
+            <dt>What:</dt><dd>ship the redesign, or keep the old checkout</dd>
+            <dt>Evidence needed:</dt><dd>is the gap more than chance, and is it big enough to matter?</dd>
+          </dl>
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">df_sessions.<span class="function">groupby</span>(<span class="string">'variant'</span>)[
+    <span class="string">'checkout_seconds'</span>].<span class="function">agg</span>(
+        [<span class="string">'mean'</span>, <span class="string">'std'</span>, <span class="string">'count'</span>]).<span class="function">round</span>(<span class="keyword">1</span>)</pre>
+            <div class="run-table-wrap">
+              <div class="gap-table-grid">
+                <table class="data-table gap-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">variant</th>
+                      <th scope="col">mean<small>the gap</small></th>
+                      <th scope="col">std<small>the noise</small></th>
+                      <th scope="col">count<small>how much evidence</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-control">
+                      <th scope="row">control</th>
+                      <td>208.4</td>
+                      <td>41.3</td>
+                      <td>1200</td>
+                    </tr>
+                    <tr class="row-redesign">
+                      <th scope="row">redesign</th>
+                      <td>188.2</td>
+                      <td>43.1</td>
+                      <td>1200</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="gap-bracket" aria-label="Difference between 208.4 and 188.2 is about 20 seconds."><span>208.4 − 188.2:</span> about 20 seconds</div>
+              </div>
+            </div>
+            <figcaption><strong>So</strong> mean: the gap. std: the noise. count: how much evidence.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide slide-03" data-notes="Three targets. Today is about chance: how much it moves your numbers and how you judge a gap against it. Next time we pick tests for other kinds of questions, and then we bring time back in. There's one sentence to listen for all week, and it's the one you write when a test finds nothing.&#10;&#10;Time: 4-5 minutes.">
+      <div class="brand">CIS360 · Chapter 6</div>
+      <div class="content">
+        <h2>Three things you'll be able to do</h2>
+        <ol class="targets-list">
+          <li>
+            <span class="monogram" aria-hidden="true">6.1</span>
+            <p><strong>6.1 Apply:</strong> Put a margin around an estimate.</p>
+          </li>
+          <li>
+            <span class="monogram" aria-hidden="true">6.2</span>
+            <p><strong>6.2 Evaluate:</strong> Pick a test, then judge if the gap is real and if it's big.</p>
+          </li>
+          <li>
+            <span class="monogram" aria-hidden="true">6.3</span>
+            <p><strong>6.3 Create:</strong> Put the dates back and find out when it changed.</p>
+          </li>
+        </ol>
+        <p class="field-note">Today: 6.1 and 6.2. Next meeting: more tests, the calendar, and the lab.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide gold slide-04" data-notes="Write down a number, not just a direction. Now look. With 30 sessions each, the gap jumps to 36 seconds. If you'd stopped the test there, you'd have promised the vice president almost double. And it could've gone the other way just as easily. Nobody made a mistake. Small samples wobble. Every number you report from now on is one draw out of many you could've gotten.&#10;&#10;Time: 5-8 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>Check: what do only 30 sessions per design show?</h2>
+        <div class="check-split">
+          <div class="stack">
+            <p class="lede">All 1,200 sessions per design show a gap of about 20 seconds. Take only the first 30 of each. Will the gap be smaller, about the same, bigger, or can't you know? Commit, and write a number.</p>
+            <div class="notebook">
+              <span aria-hidden="true">In [ ]:</span>
+              <pre class="code" aria-label="Python">first_30 = df_sessions.<span class="function">groupby</span>(
+    <span class="string">'variant'</span>).<span class="function">head</span>(<span class="keyword">30</span>)
+<span class="function">print</span>(first_30.<span class="function">groupby</span>(<span class="string">'variant'</span>)[
+    <span class="string">'checkout_seconds'</span>].<span class="function">mean</span>().<span class="function">round</span>(<span class="keyword">1</span>))</pre>
+            </div>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">
+              <div class="answer-out"><span class="out-ctrl">control 213.5</span><span class="out-red">redesign 177.2</span></div>
+              <p>You can't know. This slice gave 36.3 seconds, and another would give something else. With 30 sessions, chance moves the gap a lot.</p>
+              <p class="term-def"><strong>Sampling variation:</strong> how much an estimate moves from sample to sample.</p>
+            </div>
+          </div>
+          <div class="check-card">
+            <svg viewBox="0 0 560 270" role="img"
+              aria-label="Dot axis from 170 to 220 seconds. Bottom pair for all 1,200 sessions each shows redesign at 188.2 seconds and control at 208.4 seconds, a gap of about 20 seconds. Top pair for the first 30 each is hidden until revealed."
+              data-revealed-label="Dot axis from 170 to 220 seconds. Top pair for the first 30 sessions each shows redesign at 177.2 seconds and control at 213.5 seconds, a 36.3 second gap. Bottom pair for all 1,200 each shows 188.2 and 208.4, a gap of about 20 seconds.">
+              <!-- Grid lines -->
+              <g stroke="#bcd0e6" stroke-width="1.2">
+                <line x1="40" y1="36" x2="40" y2="225"/>
+                <line x1="136" y1="36" x2="136" y2="225"/>
+                <line x1="232" y1="36" x2="232" y2="225"/>
+                <line x1="328" y1="36" x2="328" y2="225"/>
+                <line x1="424" y1="36" x2="424" y2="225"/>
+                <line x1="520" y1="36" x2="520" y2="225"/>
+              </g>
+              <!-- Axis baseline -->
+              <line x1="40" y1="225" x2="520" y2="225" stroke="#001a36" stroke-width="2.5"/>
+              <g fill="#001a36" font-size="16" font-weight="700" text-anchor="middle">
+                <text x="40" y="248">170</text>
+                <text x="136" y="248">180</text>
+                <text x="232" y="248">190</text>
+                <text x="328" y="248">200</text>
+                <text x="424" y="248">210</text>
+                <text x="520" y="248">220</text>
+                <text x="280" y="266" font-size="15">seconds</text>
+              </g>
+              <!-- Top pair: first 30 each -->
+              <text x="40" y="54" fill="#001a36" font-size="17" font-weight="800">first 30 each</text>
+              <g class="pre-reveal-only">
+                <line x1="76" y1="90" x2="484" y2="90" stroke="#1d5ea3" stroke-width="2.5" stroke-dasharray="7 7"/>
+                <rect x="242" y="72" width="76" height="34" rx="6" fill="#e3ecf5" stroke="#001a36" stroke-width="2"/>
+                <text x="280" y="96" fill="#001a36" font-size="20" font-weight="800" text-anchor="middle">?</text>
+              </g>
+              <g class="reveal-only">
+                <line x1="109.1" y1="90" x2="457.6" y2="90" stroke="#001a36" stroke-width="4"/>
+                <rect x="243" y="60" width="80" height="24" rx="4" fill="#001a36"/>
+                <text x="283" y="77" fill="#ffd573" font-size="16" font-weight="800" text-anchor="middle">36.3</text>
+                <circle cx="109.1" cy="90" r="10.5" fill="#ffd573" stroke="#001a36" stroke-width="2.8"/>
+                <text x="109.1" y="121" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">177.2</text>
+                <circle cx="457.6" cy="90" r="10.5" fill="#1d5ea3" stroke="#001a36" stroke-width="2.2"/>
+                <text x="457.6" y="121" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">213.5</text>
+              </g>
+              <!-- Bottom pair: all 1,200 each -->
+              <text x="40" y="156" fill="#001a36" font-size="17" font-weight="800">all 1,200 each</text>
+              <line x1="214.7" y1="186" x2="408.6" y2="186" stroke="#001a36" stroke-width="4"/>
+              <text x="311.7" y="173" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">about 20</text>
+              <circle cx="214.7" cy="186" r="10.5" fill="#ffd573" stroke="#001a36" stroke-width="2.8"/>
+              <text x="214.7" y="213" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">188.2</text>
+              <circle cx="408.6" cy="186" r="10.5" fill="#1d5ea3" stroke="#001a36" stroke-width="2.2"/>
+              <text x="408.6" y="213" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">208.4</text>
+              <!-- Legend -->
+              <circle cx="348" cy="22" r="7" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+              <text x="361" y="27" fill="#001a36" font-size="15" font-weight="700">redesign</text>
+              <circle cx="448" cy="22" r="7" fill="#1d5ea3"/>
+              <text x="461" y="27" fill="#001a36" font-size="15" font-weight="700">control</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide slide-05" data-notes="Start with a matrix where you already know the answer. Order value is made of quantity and price, so it had better move with both. It does, at 0.60 and 0.72. Quantity and price sit at about zero. That's information too. In this file, people don't buy fewer of the pricey things, at least not in a straight line. Now, what can r never tell you? Why. It has no idea why.&#10;&#10;Time: 8-11 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>r tells you two columns move together. It stops there.</h2>
+        <div class="corr-layout">
+          <div>
+            <table class="data-table corr-table">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">quantity</th>
+                  <th scope="col">unit_<wbr>price</th>
+                  <th scope="col">order_<wbr>value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">quantity</th>
+                  <td class="diag">1.00</td>
+                  <td class="zero-corr">-0.01</td>
+                  <td class="hi-corr">0.60</td>
+                </tr>
+                <tr>
+                  <th scope="row">unit_<wbr>price</th>
+                  <td class="zero-corr">-0.01</td>
+                  <td class="diag">1.00</td>
+                  <td class="hi-corr">0.72</td>
+                </tr>
+                <tr>
+                  <th scope="row">order_<wbr>value</th>
+                  <td class="hi-corr">0.60</td>
+                  <td class="hi-corr">0.72</td>
+                  <td class="diag">1.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="corr-scale-wrap">
+              <svg viewBox="0 0 600 104" role="img" aria-label="Correlation scale from minus 1 to 1 showing three markers: minus 0.01 near zero, 0.60, and 0.72.">
+                <line x1="50" y1="60" x2="550" y2="60" stroke="#001a36" stroke-width="3"/>
+                <line x1="50" y1="50" x2="50" y2="70" stroke="#001a36" stroke-width="2.5"/>
+                <line x1="300" y1="46" x2="300" y2="74" stroke="#1d5ea3" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <line x1="550" y1="50" x2="550" y2="70" stroke="#001a36" stroke-width="2.5"/>
+                <g fill="#001a36" font-size="16" font-weight="700" text-anchor="middle">
+                  <text x="50" y="92">-1</text>
+                  <text x="300" y="92">0</text>
+                  <text x="550" y="92">+1</text>
+                </g>
+                <!-- Markers: -0.01 (297.5), 0.60 (450), 0.72 (480) -->
+                <circle cx="297.5" cy="60" r="8.5" fill="#bcd0e6" stroke="#001a36" stroke-width="2.5"/>
+                <text x="297.5" y="34" fill="#001a36" font-size="17" font-weight="800" text-anchor="middle">-0.01</text>
+                <circle cx="450" cy="60" r="8.5" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+                <text x="434" y="34" fill="#001a36" font-size="17" font-weight="800" text-anchor="middle">0.60</text>
+                <circle cx="480" cy="60" r="8.5" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+                <text x="498" y="34" fill="#001a36" font-size="17" font-weight="800" text-anchor="middle">0.72</text>
+              </svg>
+            </div>
+          </div>
+          <div class="corr-notes">
+            <pre class="code" aria-label="Python">df_retail[[
+    <span class="string">'quantity'</span>, <span class="string">'unit_price'</span>,
+    <span class="string">'order_value'</span>]].<span class="function">corr</span>().<span class="function">round</span>(<span class="keyword">2</span>)</pre>
+            <p class="corr-point gold-edge"><strong>0.60 and 0.72:</strong> an order's value is quantity times price, so of course.</p>
+            <p class="corr-point"><strong>-0.01:</strong> no straight-line pattern between how many and how pricey.</p>
+          </div>
+        </div>
+        <p class="limit"><strong>What r can't tell you:</strong> which one drives the other, or whether a third thing drives both.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide dark slide-06" data-notes="Why do we get to say &quot;caused&quot; for the checkout and not for the retail data? One thing: who picked. In the experiment, chance decided who saw which page. So fast shoppers didn't all end up on one side. In the retail file, nobody assigned a thing. Prices changed, seasons changed, people changed. So before you get excited about any r, ask who picked. If the answer is nobody, keep &quot;because&quot; out of your sentence.&#10;&#10;Time: 11-13 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>Random assignment buys the word &quot;because&quot;</h2>
+        <div class="visual-split">
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 420 520" role="img" aria-label="A spinning coin hangs over a gate. Shoppers pass through it into two lanes, and each lane has the same mix of people.">
+              <rect width="420" height="520" fill="#001a36"/>
+              <!-- Forked path: top single entry lane splitting into two lanes below -->
+              <path d="M168 0 L252 0 L252 175 L395 520 L255 520 L210 300 L165 520 L25 520 L168 175 Z" fill="#033a72"/>
+              <!-- Lane edge accents: left blue, right gold -->
+              <path d="M168 175 L25 520" stroke="#1d5ea3" stroke-width="6"/>
+              <path d="M210 300 L165 520" stroke="#1d5ea3" stroke-width="4" stroke-dasharray="10 8"/>
+              <path d="M252 175 L395 520" stroke="#ffd573" stroke-width="6"/>
+              <path d="M210 300 L255 520" stroke="#ffd573" stroke-width="4" stroke-dasharray="10 8"/>
+              <!-- Swinging gate at fork -->
+              <rect x="150" y="176" width="12" height="44" rx="3" fill="#bcd0e6"/>
+              <rect x="258" y="176" width="12" height="44" rx="3" fill="#bcd0e6"/>
+              <line x1="210" y1="215" x2="174" y2="180" stroke="#ffd573" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="210" cy="215" r="9" fill="#e3ecf5" stroke="#001a36" stroke-width="3"/>
+              <!-- Spinning coin above gate -->
+              <ellipse cx="210" cy="116" rx="46" ry="18" fill="none" stroke="#ffd573" stroke-width="2" stroke-dasharray="5 5" stroke-opacity=".6"/>
+              <ellipse cx="210" cy="116" rx="22" ry="38" fill="#ffd573" stroke="#001a36" stroke-width="3"/>
+              <ellipse cx="210" cy="116" rx="13" ry="27" fill="none" stroke="#001a36" stroke-width="2" stroke-opacity=".5"/>
+              <path d="M168 88 C158 100 158 130 168 142" fill="none" stroke="#e3ecf5" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M252 88 C262 100 262 130 252 142" fill="none" stroke="#e3ecf5" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Incoming mixed shoppers at top -->
+              <g>
+                <!-- Shopper 1 (tall, bag) -->
+                <circle cx="195" cy="24" r="9" fill="#e3ecf5"/>
+                <rect x="186" y="35" width="18" height="24" rx="5" fill="#1d5ea3"/>
+                <rect x="206" y="45" width="10" height="12" rx="2" fill="#ffd573"/>
+                <!-- Shopper 2 (shorter, cart) -->
+                <circle cx="228" cy="40" r="8" fill="#ffd573"/>
+                <rect x="220" y="50" width="16" height="20" rx="5" fill="#bcd0e6"/>
+              </g>
+              <!-- Left lane shoppers (balanced mix: tall + cart + bag) -->
+              <g>
+                <!-- Tall with bag -->
+                <circle cx="136" cy="300" r="11" fill="#e3ecf5"/>
+                <rect x="124" y="314" width="24" height="34" rx="7" fill="#1d5ea3"/>
+                <rect x="150" y="328" width="13" height="16" rx="2" fill="#ffd573"/>
+                <!-- Shorter with cart -->
+                <circle cx="96" cy="382" r="10" fill="#ffd573"/>
+                <rect x="86" y="395" width="20" height="28" rx="6" fill="#bcd0e6"/>
+                <path d="M110 402 L134 402 L130 420 L112 420 Z" fill="none" stroke="#e3ecf5" stroke-width="2.5"/>
+                <circle cx="115" cy="425" r="3" fill="#e3ecf5"/><circle cx="127" cy="425" r="3" fill="#e3ecf5"/>
+                <!-- Medium shopper -->
+                <circle cx="134" cy="450" r="10" fill="#e3ecf5"/>
+                <rect x="123" y="463" width="22" height="31" rx="6" fill="#002e5d" stroke="#bcd0e6" stroke-width="2"/>
+              </g>
+              <!-- Right lane shoppers (same balanced mix: tall + cart + bag) -->
+              <g>
+                <!-- Tall with bag -->
+                <circle cx="284" cy="300" r="11" fill="#e3ecf5"/>
+                <rect x="272" y="314" width="24" height="34" rx="7" fill="#1d5ea3"/>
+                <rect x="298" y="328" width="13" height="16" rx="2" fill="#ffd573"/>
+                <!-- Shorter with cart -->
+                <circle cx="322" cy="382" r="10" fill="#ffd573"/>
+                <rect x="312" y="395" width="20" height="28" rx="6" fill="#bcd0e6"/>
+                <path d="M286 402 L310 402 L306 420 L288 420 Z" fill="none" stroke="#e3ecf5" stroke-width="2.5"/>
+                <circle cx="291" cy="425" r="3" fill="#e3ecf5"/><circle cx="303" cy="425" r="3" fill="#e3ecf5"/>
+                <!-- Medium shopper -->
+                <circle cx="288" cy="450" r="10" fill="#e3ecf5"/>
+                <rect x="277" y="463" width="22" height="31" rx="6" fill="#002e5d" stroke="#bcd0e6" stroke-width="2"/>
+              </g>
+            </svg>
+            <figcaption>Chance picked the lane, so nothing else did.</figcaption>
+          </figure>
+          <div class="compare-cards">
+            <div class="compare-item">
+              <span class="role-pill redesign">assigned</span>
+              <p><strong>Checkout sessions:</strong> each one got its design at random. If the gap beats luck, you can say the redesign caused it.</p>
+            </div>
+            <div class="compare-item recorded">
+              <span class="role-pill chance">recorded</span>
+              <p><strong>Retail file:</strong> nobody assigned anything. You can say two things moved together.</p>
+            </div>
+            <p class="field-note">Look for random assignment before you look at the size of r.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide slide-07" data-notes="This is the first time scipy shows up, and the split is easy to remember. pandas shapes the data and scipy runs the test. Look at the four arguments. The one that does the work is scale, the standard error. It's how much the average would wobble if you ran March again. Then say it out loud with me: 198.3 seconds, with an interval from 196.6 to 200.0. Don't let that average leave the building alone.&#10;&#10;Time: 13-16 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>198.3 seconds, give or take</h2>
+        <div class="ci-layout">
+          <div>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">seconds = df_sessions[<span class="string">'checkout_seconds'</span>]
+low, high = stats.t.<span class="function">interval</span>(
+    <span class="keyword">0.95</span>, df=<span class="function">len</span>(seconds) - <span class="keyword">1</span>,
+    loc=seconds.<span class="function">mean</span>(), scale=stats.<span class="function">sem</span>(seconds))
+<span class="function">print</span>(<span class="string">f"{seconds.mean():.1f}  [{low:.1f}, {high:.1f}]"</span>)</pre>
+              <pre class="output" aria-label="Output">198.3  [196.6, 200.0]</pre>
+            </figure>
+            <div class="arg-grid">
+              <div class="arg-chip"><code>0.95</code> how often the method catches the truth</div>
+              <div class="arg-chip"><code>df</code> sample size minus one</div>
+              <div class="arg-chip"><code>loc</code> center</div>
+              <div class="arg-chip key-arg"><code>scale</code> wobble of the mean</div>
+            </div>
+          </div>
+          <div class="ci-visual-card">
+            <svg viewBox="0 0 460 155" role="img" aria-label="Number line from 195 to 202 seconds with a point at 198.3 and a 95 percent interval bar from 196.6 to 200.0.">
+              <line x1="35" y1="98" x2="425" y2="98" stroke="#001a36" stroke-width="2.5"/>
+              <g stroke="#001a36" stroke-width="2">
+                <line x1="35" y1="91" x2="35" y2="105"/>
+                <line x1="90.7" y1="93" x2="90.7" y2="103"/>
+                <line x1="146.4" y1="93" x2="146.4" y2="103"/>
+                <line x1="202.1" y1="93" x2="202.1" y2="103"/>
+                <line x1="257.9" y1="93" x2="257.9" y2="103"/>
+                <line x1="313.6" y1="91" x2="313.6" y2="105"/>
+                <line x1="369.3" y1="93" x2="369.3" y2="103"/>
+                <line x1="425" y1="91" x2="425" y2="105"/>
+              </g>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="35" y="128">195</text>
+                <text x="146.4" y="128">197</text>
+                <text x="257.9" y="128">199</text>
+                <text x="369.3" y="128">201</text>
+                <text x="230" y="149" font-size="14">seconds</text>
+              </g>
+              <!-- Interval bar 196.6 (124.1) to 200.0 (313.6) -->
+              <line x1="124.1" y1="62" x2="313.6" y2="62" stroke="#1d5ea3" stroke-width="9" stroke-linecap="round"/>
+              <line x1="124.1" y1="50" x2="124.1" y2="74" stroke="#001a36" stroke-width="3"/>
+              <line x1="313.6" y1="50" x2="313.6" y2="74" stroke="#001a36" stroke-width="3"/>
+              <!-- Center 198.3 (218.9) -->
+              <circle cx="218.9" cy="62" r="10" fill="#001a36" stroke="#ffd573" stroke-width="3.5"/>
+              <text x="124.1" y="38" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">196.6</text>
+              <text x="218.9" y="28" fill="#001a36" font-size="19" font-weight="800" text-anchor="middle">198.3</text>
+              <text x="313.6" y="38" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">200.0</text>
+            </svg>
+            <p class="term-def"><strong>Standard error:</strong> how much the mean itself typically moves from sample to sample.</p>
+          </div>
+        </div>
+        <p class="field-note">Say both: 198.3 seconds on average, with a 95% interval from 196.6 to 200.0.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide dark slide-08" data-notes="Let's cheat. Say we know the truth, 198.3. Now draw 60 sessions and build an interval, 20 times over. Nineteen of them cross the line and one doesn't. Keep going to 100 and 98 catch it. It won't land on 95 every time, and that's chance again. Here's the hard part. If you're holding the gold one, nothing tells you. So we don't promise anything about a single interval. We vouch for the method.&#10;&#10;Time: 16-20 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>The 95% describes the method, not this one interval</h2>
+        <p class="lede">Pretend the 2,400 sessions are everybody. Draw 60 of them, build an interval, and do it 20 times.</p>
+        <div class="ci20-layout">
+          <div class="ci20-chart">
+            <svg viewBox="0 0 700 475" role="img" aria-label="Twenty 95 percent confidence intervals from samples of 60 sessions plotted from 175 to 230 seconds. Nineteen pale blue intervals cross the vertical true average line at 198.3 seconds. One gold interval from 201.9 to 222.8 seconds misses the line.">
+              <!-- True average line at 198.3 -> x=302.7 -->
+              <line x1="302.7" y1="30" x2="302.7" y2="438" stroke="#ffd573" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <rect x="220" y="6" width="166" height="24" rx="4" fill="#ffd573"/>
+              <text x="303" y="23" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">true average: 198.3</text>
+              <!-- 20 intervals in exact order -->
+              <line x1="152.7" y1="48.0" x2="424.4" y2="48.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="288.5" cy="48.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="214.7" y1="67.5" x2="454.8" y2="67.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="334.8" cy="67.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="185.4" y1="87.0" x2="445.8" y2="87.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="315.6" cy="87.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="174.1" y1="106.5" x2="451.5" y2="106.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="312.8" cy="106.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="201.2" y1="126.0" x2="490.9" y2="126.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="346.0" cy="126.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="179.8" y1="145.5" x2="425.5" y2="145.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="302.6" cy="145.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="213.6" y1="165.0" x2="443.6" y2="165.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="328.6" cy="165.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="144.8" y1="184.5" x2="424.4" y2="184.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="284.6" cy="184.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="176.4" y1="204.0" x2="488.7" y2="204.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="332.6" cy="204.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="176.4" y1="223.5" x2="425.5" y2="223.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="300.9" cy="223.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="257.6" y1="243.0" x2="494.3" y2="243.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="376.0" cy="243.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="157.2" y1="262.5" x2="389.5" y2="262.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="273.4" cy="262.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="134.7" y1="282.0" x2="375.9" y2="282.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="255.3" cy="282.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="281.2" y1="301.5" x2="537.1" y2="301.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="409.1" cy="301.5" r="3.2" fill="#e3ecf5"/>
+              <!-- Row 15: missed (201.9 to 222.8) -->
+              <line x1="343.2" y1="321.0" x2="578.8" y2="321.0" stroke="#ffd573" stroke-width="5.5" stroke-linecap="round"/><circle cx="461.0" cy="321.0" r="5.5" fill="#ffd573"/><text x="589" y="326.5" fill="#ffd573" font-size="18" font-weight="800">missed</text>
+              <line x1="213.6" y1="340.5" x2="431.2" y2="340.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="322.4" cy="340.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="263.2" y1="360.0" x2="499.9" y2="360.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="381.5" cy="360.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="104.3" y1="379.5" x2="387.2" y2="379.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="245.8" cy="379.5" r="3.2" fill="#e3ecf5"/>
+              <line x1="217.0" y1="399.0" x2="493.2" y2="399.0" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="355.1" cy="399.0" r="3.2" fill="#e3ecf5"/>
+              <line x1="221.5" y1="418.5" x2="436.8" y2="418.5" stroke="#bcd0e6" stroke-width="2.6"/><circle cx="329.1" cy="418.5" r="3.2" fill="#e3ecf5"/>
+              <!-- X axis -->
+              <line x1="40" y1="438" x2="660" y2="438" stroke="#bcd0e6" stroke-width="2"/>
+              <g fill="#e3ecf5" font-size="16" font-weight="700" text-anchor="middle">
+                <text x="40" y="462">175</text>
+                <text x="152.7" y="462">185</text>
+                <text x="265.5" y="462">195</text>
+                <text x="378.2" y="462">205</text>
+                <text x="490.9" y="462">215</text>
+                <text x="603.6" y="462">225</text>
+              </g>
+            </svg>
+          </div>
+          <div class="stack">
+            <p>19 of these 20 caught the true 198.3. One missed. From the inside, the one that missed looks like all the others.</p>
+            <div class="say-box do-say">
+              <strong>Say</strong>
+              <p>We built this with a method that catches the truth 95% of the time.</p>
+            </div>
+            <div class="say-box dont-say">
+              <strong>Don't say</strong>
+              <p>There's a 95% chance the truth is in this one.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide slide-09" data-notes="Write your prediction down first. Then open a notebook, bring over the code from two slides ago, and change one line. Measure the width of both intervals so you can compare them. When you have the two widths, look at the sample sizes and look for the square root. The Explain question is the one your boss will ask: can't you just tighten that up? Talk about what that would take.&#10;&#10;Time: 20-29 minutes.">
+      <div class="brand">CIS360 · 6.1</div>
+      <div class="content">
+        <h2>Your turn: what does precision cost?</h2>
+        <div class="workbench">
+          <div class="stack">
+            <p class="timer">Try It Yourself 6.1 · Nine minutes, your own notebook.</p>
+            <ol class="step-rows">
+              <li><span class="time-chip">Predict (1 min)</span> Rebuild the interval from the first 600 sessions, a quarter of the data. Will it be half as wide, twice as wide, or four times as wide?</li>
+              <li><span class="time-chip">Run (5 min)</span> Swap in <code>df_sessions['checkout_seconds']<wbr>.head(600)</code> and measure <code>high - low</code>.</li>
+              <li><span class="time-chip">Explain (3 min)</span> What would it cost to make an interval half as wide?</li>
+            </ol>
+          </div>
+          <div class="notebook-stack">
+            <div class="notebook">
+              <span aria-hidden="true">In [1]:</span>
+              <pre class="code" aria-label="Python"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">from</span> scipy <span class="keyword">import</span> stats
+df_sessions = pd.<span class="function">read_csv</span>(
+    <span class="string">'assets/code/chapter-06/checkout_sessions.csv'</span>)
+seconds = df_sessions[
+    <span class="string">'checkout_seconds'</span>].<span class="function">head</span>(<span class="keyword">600</span>)</pre>
+            </div>
+            <div class="notebook-empty" aria-hidden="true">
+              <span>In [2]:</span>
+              <span class="caret"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide slide-10" data-notes="&quot;Did it work?&quot; is a yes or no question, and it's a weak one. Look at number one. It names what we measure, for whom, when, and the decision it feeds. Then the null, which is the boring story: nothing changed. Then your bar. We use 0.05, mostly because everybody does. Write all three before the data comes in. Once you see a result, you don't get to go back up and edit. You can still be wrong, in two ways. The test manages that risk. It can't erase it.&#10;&#10;Time: 29-32 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>Set the bar before you look</h2>
+        <div class="bar-layout">
+          <div class="pre-steps">
+            <div class="pre-step"><strong>1. Question.</strong> To what extent does the redesign change checkout time for March 2026 sessions, so we can decide whether to ship it?</div>
+            <div class="pre-step"><strong>2. Null.</strong> The design makes no difference. <strong>Alternative.</strong> It does.</div>
+            <div class="pre-step"><strong>3. Alpha.</strong> 0.05, our bar for surprise. A convention, not a law.</div>
+            <div class="lock-line">nothing above this line changes after you see results</div>
+            <div class="pre-step step-four">
+              <span><strong>4. Then</strong> run the test.</span>
+              <span class="facedown-card" aria-hidden="true"></span>
+            </div>
+          </div>
+          <aside class="wrong-ways">
+            <h3>Two ways to be wrong.</h3>
+            <p><strong>A false alarm:</strong> you reject a null that's true.</p>
+            <p><strong>A miss:</strong> you fail to reject a null that's false.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide gold slide-11" data-notes="Forget formulas for a minute. If the design doesn't matter, then &quot;control&quot; and &quot;redesign&quot; are just stickers on sessions. Shuffle the stickers and measure the gap. Do it a thousand times and you've drawn what luck looks like. Commit to one of the three. Now look where the real one sits. Luck topped out around 7 seconds. We saw 20. That picture is the whole idea of a p-value. The t-test gets there with math and skips the shuffling.&#10;&#10;Time: 32-36 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>Check: shuffle the labels 1,000 times. How big a gap does luck make?</h2>
+        <div class="shuffle-top">
+          <div class="stack">
+            <p>If the design made no difference, the labels are just stickers. So peel them off, shuffle them, and measure the gap again. Do that 1,000 times. What's the biggest gap you'd expect from luck alone: 2 seconds, 7 seconds, or 20?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">About 7 seconds. The real gap is about 20. Not one shuffle in 1,000 came close.</div>
+          </div>
+          <div class="shuffle-strip">
+            <svg viewBox="0 0 470 114" role="img" aria-label="Blue and gold cards go into a shuffle and come out as two mixed piles labeled control question mark and redesign question mark.">
+              <!-- Left pile: blue + gold separate -->
+              <rect x="14" y="20" width="28" height="40" rx="4" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="1.8"/>
+              <rect x="24" y="28" width="28" height="40" rx="4" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="1.8"/>
+              <rect x="64" y="20" width="28" height="40" rx="4" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+              <rect x="74" y="28" width="28" height="40" rx="4" fill="#ffd573" stroke="#001a36" stroke-width="1.8"/>
+              <!-- Arrow 1 -->
+              <path d="M116 48 H148 M140 40 L150 48 L140 56" fill="none" stroke="#ffd573" stroke-width="3" stroke-linecap="round"/>
+              <!-- Shuffle fan -->
+              <g stroke="#001a36" stroke-width="1.6">
+                <rect x="166" y="26" width="24" height="36" rx="3" transform="rotate(-18 178 44)" fill="#1d5ea3"/>
+                <rect x="180" y="20" width="24" height="36" rx="3" transform="rotate(-5 192 38)" fill="#ffd573"/>
+                <rect x="195" y="20" width="24" height="36" rx="3" transform="rotate(8 207 38)" fill="#1d5ea3"/>
+                <rect x="208" y="27" width="24" height="36" rx="3" transform="rotate(20 220 45)" fill="#ffd573"/>
+              </g>
+              <text x="198" y="97" fill="#bcd0e6" font-size="14" font-weight="700" text-anchor="middle">shuffle x 1,000</text>
+              <!-- Arrow 2 -->
+              <path d="M244 48 H276 M268 40 L278 48 L268 56" fill="none" stroke="#ffd573" stroke-width="3" stroke-linecap="round"/>
+              <!-- Mixed piles with generous horizontal spacing -->
+              <rect x="292" y="20" width="26" height="38" rx="3" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="1.5"/>
+              <rect x="302" y="26" width="26" height="38" rx="3" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+              <rect x="312" y="32" width="26" height="38" rx="3" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="1.5"/>
+              <text x="316" y="97" fill="#e3ecf5" font-size="14" font-weight="800" text-anchor="middle">control?</text>
+              <rect x="386" y="20" width="26" height="38" rx="3" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+              <rect x="396" y="26" width="26" height="38" rx="3" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="1.5"/>
+              <rect x="406" y="32" width="26" height="38" rx="3" fill="#ffd573" stroke="#001a36" stroke-width="1.5"/>
+              <text x="412" y="97" fill="#ffd573" font-size="14" font-weight="800" text-anchor="middle">redesign?</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hist-table wide-art" tabindex="0" role="group" aria-label="Histogram of shuffled gaps">
+          <svg viewBox="0 0 920 250" role="img"
+            aria-label="Histogram of 1,000 shuffled gaps in seconds showing a centered pale blue chance distribution. Axis numbers and the real gap are hidden until revealed."
+            data-revealed-label="Histogram of 1,000 shuffled gaps from minus 5 to 8 seconds peaking at 229 near zero. A gold line far to the right at 20.2 seconds marks what we saw, well past every shuffle.">
+            <defs>
+              <pattern id="chanceDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="6" height="6" fill="#bcd0e6"/>
+                <circle cx="2" cy="2" r="1" fill="#1d5ea3" fill-opacity=".45"/>
+              </pattern>
+            </defs>
+            <!-- Y axis -->
+            <line x1="75" y1="30" x2="75" y2="200" stroke="#bcd0e6" stroke-width="2"/>
+            <line x1="75" y1="200" x2="875" y2="200" stroke="#bcd0e6" stroke-width="2"/>
+            <g fill="#bcd0e6" font-size="15" font-weight="700" text-anchor="end">
+              <text x="65" y="205">0</text>
+              <text x="65" y="139">100</text>
+              <text x="65" y="73">200</text>
+            </g>
+            <text x="24" y="118" fill="#e3ecf5" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(-90 24 118)">Shuffles</text>
+            <!-- 13 one-second bars (-5 to 8) -->
+            <rect x="189.3" y="195.4" width="21.3" height="4.6" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="212.1" y="175.6" width="21.3" height="24.4" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="235.0" y="141.9" width="21.3" height="58.1" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="257.9" y="103.0" width="21.3" height="97.0" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="280.7" y="48.9" width="21.3" height="151.1" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="303.6" y="64.7" width="21.3" height="135.3" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="326.4" y="92.4" width="21.3" height="107.6" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="349.3" y="147.9" width="21.3" height="52.1" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="372.1" y="181.5" width="21.3" height="18.5" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="395.0" y="193.4" width="21.3" height="6.6" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="417.9" y="196.0" width="21.3" height="4.0" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <rect x="463.6" y="198.0" width="21.3" height="2.0" fill="url(#chanceDots)" stroke="#bcd0e6" stroke-width="1"/>
+            <text x="304" y="34" fill="#bcd0e6" font-size="17" font-weight="800" text-anchor="middle">chance (1,000 shuffles)</text>
+            <!-- Revealed x-axis numbers and gold line at 20.2 -->
+            <g class="reveal-only">
+              <g fill="#e3ecf5" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="75" y="222">-10</text>
+                <text x="189.3" y="222">-5</text>
+                <text x="303.6" y="222">0</text>
+                <text x="417.9" y="222">5</text>
+                <text x="532.1" y="222">10</text>
+                <text x="646.4" y="222">15</text>
+                <text x="760.7" y="222">20</text>
+                <text x="875" y="222">25</text>
+              </g>
+              <line x1="765.3" y1="42" x2="765.3" y2="200" stroke="#ffd573" stroke-width="4"/>
+              <rect x="669" y="12" width="192" height="30" rx="5" fill="#ffd573"/>
+              <text x="765" y="33" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">what we saw: 20.2</text>
+            </g>
+            <text x="475" y="244" fill="#e3ecf5" font-size="16" font-weight="700" text-anchor="middle">Gap in seconds</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide dark slide-12" data-notes="One line of scipy gives you what the thousand shuffles showed. The e minus 31 means 30 zeros after the decimal point before you reach the 8. Now read the definition with me, and lean on the if. We assumed nothing changed, and then asked how strange our data would be. So p talks about the data. It never tells you the chance that the null is true. Those two crossed-out lines sound right, and they're both wrong.&#10;&#10;Time: 36-39 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>Read the p-value slowly. Don't skip the &quot;<em>if.</em>&quot;</h2>
+        <div class="p-top">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">t_stat, p_value = stats.<span class="function">ttest_ind</span>(
+    control, redesign)
+<span class="function">print</span>(<span class="string">f"t = {t_stat:.2f}   p = {p_value:.2e}"</span>)</pre>
+            <pre class="output" aria-label="Output">t = 11.70   p = 8.68e-31</pre>
+          </figure>
+          <p class="p-def">The probability of a gap at least this big, in either direction, <em>if</em> the null were true.</p>
+        </div>
+        <div class="p-bottom">
+          <div class="p-tails-box">
+            <svg viewBox="0 0 580 160" role="img" aria-label="Two-tailed view of the chance histogram from minus 25 to 25 seconds. Both outer tails past minus 20.2 and plus 20.2 are shaded gold and labeled p lives out here.">
+              <!-- Left and right shaded tail regions past -20.2 (88) and +20.2 (492) -->
+              <rect x="40" y="34" width="48" height="88" fill="#ffd573" fill-opacity=".22"/>
+              <rect x="492" y="34" width="48" height="88" fill="#ffd573" fill-opacity=".22"/>
+              <line x1="88" y1="30" x2="88" y2="122" stroke="#ffd573" stroke-width="2.5"/>
+              <line x1="492" y1="30" x2="492" y2="122" stroke="#ffd573" stroke-width="2.5"/>
+              <!-- Center bars -->
+              <rect x="240" y="119.7" width="8.8" height="2.3" fill="#bcd0e6"/>
+              <rect x="250" y="109.9" width="8.8" height="12.1" fill="#bcd0e6"/>
+              <rect x="260" y="93.1" width="8.8" height="28.9" fill="#bcd0e6"/>
+              <rect x="270" y="73.8" width="8.8" height="48.2" fill="#bcd0e6"/>
+              <rect x="280" y="46.9" width="8.8" height="75.1" fill="#bcd0e6"/>
+              <rect x="290" y="54.8" width="8.8" height="67.2" fill="#bcd0e6"/>
+              <rect x="300" y="68.5" width="8.8" height="53.5" fill="#bcd0e6"/>
+              <rect x="310" y="96.1" width="8.8" height="25.9" fill="#bcd0e6"/>
+              <rect x="320" y="112.8" width="8.8" height="9.2" fill="#bcd0e6"/>
+              <rect x="330" y="118.7" width="8.8" height="3.3" fill="#bcd0e6"/>
+              <rect x="340" y="120.0" width="8.8" height="2.0" fill="#bcd0e6"/>
+              <rect x="360" y="120.5" width="8.8" height="1.5" fill="#bcd0e6"/>
+              <!-- Axis -->
+              <line x1="40" y1="122" x2="540" y2="122" stroke="#bcd0e6" stroke-width="2"/>
+              <g fill="#e3ecf5" font-size="14" font-weight="700" text-anchor="middle">
+                <text x="40" y="144">-25</text>
+                <text x="88" y="144" fill="#ffd573">-20.2</text>
+                <text x="290" y="144">0</text>
+                <text x="492" y="144" fill="#ffd573">20.2</text>
+                <text x="540" y="144">25</text>
+              </g>
+              <text x="108" y="22" fill="#ffd573" font-size="15" font-weight="800" text-anchor="middle">p lives out here</text>
+              <text x="472" y="22" fill="#ffd573" font-size="15" font-weight="800" text-anchor="middle">p lives out here</text>
+            </svg>
+          </div>
+          <div class="crossed-list">
+            <div class="crossed-item"><span>Not this</span><p>The chance the null is true.</p></div>
+            <div class="crossed-item"><span>Not this</span><p>The chance our result is a fluke.</p></div>
+          </div>
+        </div>
+        <p class="field-note">Far below 0.05, so we reject the null. This gap isn't plausibly luck.</p>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide slide-13" data-notes="Back in Chapter 1 we saw order values go up after the loyalty program, and the book told you to wait. Here's the answer. If nothing had changed, you'd see a gap at least this big about once in 75 billion tries. So it's not luck. Can we say the program did it? Go back to the gate. Nobody randomized July. A price change could've done it, or the season. The test took one explanation off the table. The others are still sitting there.&#10;&#10;Time: 39-42 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>The question Chapter 1 left open</h2>
+        <p class="lede">Did order values change after the July 2024 loyalty launch?</p>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Claim</span>
+            <p>A $30 rise isn't plausibly luck.</p>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">t_stat, p_value = stats.<span class="function">ttest_ind</span>(
+    before, after)
+<span class="function">print</span>(<span class="string">f"t = {t_stat:.2f}   p = {p_value:.2e}"</span>)</pre>
+              <pre class="output" aria-label="Output">t = -6.77   p = 1.34e-11</pre>
+            </figure>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="axis-card">
+              <svg viewBox="0 0 540 162" role="img" aria-label="Dollar axis from 330 to 370 dollars showing before launch at 335.80 dollars in blue and after launch at 366.07 dollars in gold, a gap of 30.27 dollars.">
+                <line x1="45" y1="108" x2="495" y2="108" stroke="#001a36" stroke-width="2.5"/>
+                <g stroke="#001a36" stroke-width="2">
+                  <line x1="45" y1="101" x2="45" y2="115"/>
+                  <line x1="157.5" y1="101" x2="157.5" y2="115"/>
+                  <line x1="270" y1="101" x2="270" y2="115"/>
+                  <line x1="382.5" y1="101" x2="382.5" y2="115"/>
+                  <line x1="495" y1="101" x2="495" y2="115"/>
+                </g>
+                <g fill="#001a36" font-size="16" font-weight="700" text-anchor="middle">
+                  <text x="45" y="138">$330</text>
+                  <text x="157.5" y="138">$340</text>
+                  <text x="270" y="138">$350</text>
+                  <text x="382.5" y="138">$360</text>
+                  <text x="495" y="138">$370</text>
+                </g>
+                <!-- Before $335.80 (110.3) and After $366.07 (450.8) -->
+                <line x1="110.3" y1="68" x2="450.8" y2="68" stroke="#001a36" stroke-width="4"/>
+                <rect x="234" y="34" width="94" height="28" rx="4" fill="#001a36"/>
+                <text x="281" y="54" fill="#ffd573" font-size="17" font-weight="800" text-anchor="middle">$30.27</text>
+                <circle cx="110.3" cy="68" r="11" fill="#1d5ea3" stroke="#001a36" stroke-width="2.2"/>
+                <text x="110.3" y="45" fill="#1d5ea3" font-size="17" font-weight="800" text-anchor="middle">before: $335.80</text>
+                <circle cx="450.8" cy="68" r="11" fill="#ffd573" stroke="#001a36" stroke-width="2.8"/>
+                <text x="450.8" y="45" fill="#001a36" font-size="17" font-weight="800" text-anchor="middle">after: $366.07</text>
+              </svg>
+              <p class="small-note"><strong>Before:</strong> $335.80 across 7,379 orders. <strong>After:</strong> $366.07 across 7,356 orders.</p>
+            </div>
+          </div>
+        </div>
+        <div class="limit-with-tiles">
+          <p class="limit"><strong>What this can't tell you:</strong> that the program caused it. Nobody randomized July 2024.</p>
+          <div class="q-tiles" aria-label="Unruled explanations">
+            <span>a price change?</span>
+            <span>the season?</span>
+            <span>a competitor closing?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide gold slide-14" data-notes="Pick a letter before you talk. A is the tempting one, because it sounds confident. But you didn't prove anything. You looked, and you didn't find it. Those are different. Think of looking for your keys in one room. B is the misreading from two slides ago. C sounds like a lawyer wrote it, and that's on purpose. In the checkout experiment, order value comes back at p = 0.518. You'll write that sentence yourself in the lab, and the wording counts.&#10;&#10;Time: 42-46 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>Check: the test found nothing. What can you write?</h2>
+        <div class="slide-14-top">
+          <div class="stack">
+            <p>Do checkout times differ between two regions? Southeast averages 199.3 seconds (480 sessions). West averages 196.8 (475).</p>
+            <div class="judged" aria-label="Test output: t equals 0.88, p equals 0.381">t = 0.88 &nbsp;&nbsp; p = 0.381</div>
+          </div>
+          <div class="check-card">
+            <svg viewBox="0 0 460 134" role="img" aria-label="Dot axis from 195 to 202 seconds showing West at 196.8 seconds and Southeast at 199.3 seconds, a gap of 2.5 seconds.">
+              <line x1="35" y1="98" x2="425" y2="98" stroke="#001a36" stroke-width="2.5"/>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="35" y="124">195</text>
+                <text x="146.4" y="124">197</text>
+                <text x="257.9" y="124">199</text>
+                <text x="369.3" y="124">201</text>
+              </g>
+              <line x1="135.3" y1="48" x2="274.6" y2="48" stroke="#001a36" stroke-width="4"/>
+              <text x="205" y="34" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">2.5 seconds</text>
+              <circle cx="135.3" cy="48" r="9.5" fill="#1d5ea3" stroke="#001a36" stroke-width="2"/>
+              <text x="115" y="80" fill="#1d5ea3" font-size="15" font-weight="800" text-anchor="middle">West 196.8</text>
+              <circle cx="274.6" cy="48" r="9.5" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+              <text x="315" y="80" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">Southeast 199.3</text>
+            </svg>
+          </div>
+        </div>
+        <p><strong>Which sentence can you defend?</strong></p>
+        <div class="sentence-cards">
+          <div class="sentence-card wrong-choice">
+            <p><b>A.</b> We proved the two regions take the same time.</p>
+            <span class="verdict-tag">proved?</span>
+          </div>
+          <div class="sentence-card wrong-choice">
+            <p><b>B.</b> There's a 38% chance the regions are the same.</p>
+            <span class="verdict-tag">misread</span>
+          </div>
+          <div class="sentence-card right-choice">
+            <p><b>C.</b> We fail to reject the null. This sample gives no evidence that the regions differ.</p>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer"><b>C.</b> A gap at least this big shows up in about 38% of samples even when nothing is going on. Finding no evidence isn't the same as proving there's no difference.</div>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide dark slide-15" data-notes="Both p-values are tiny. Now look at the curves. The loyalty ones are almost on top of each other. With more than 7,000 orders on each side, even a small shift looks shocking to a p-value. So you report the size too. Cohen's d counts the gap in standard deviations. Neither number knows your budget, and that part's on you. Before you leave, write one sentence about the loyalty launch with p, d, and dollars in it.&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>Surprising is one question. Big is another.</h2>
+        <div class="d-top">
+          <div class="stack">
+            <pre class="code" aria-label="Python"><span class="keyword">def</span> <span class="function">cohens_d</span>(a, b):
+    <span class="string">"""Gap between means, in standard deviations."""</span>
+    pooled_sd = np.<span class="function">sqrt</span>((a.<span class="function">var</span>() + b.<span class="function">var</span>()) / <span class="keyword">2</span>)
+    <span class="keyword">return</span> (b.<span class="function">mean</span>() - a.<span class="function">mean</span>()) / pooled_sd</pre>
+            <p class="small-note">Call it as <code>cohens_d(redesign, control)</code>. Swap the order and only the sign flips.</p>
+          </div>
+          <div class="bell-rows">
+            <div class="bell-row">
+              <h3>Loyalty launch</h3>
+              <svg viewBox="0 0 280 102" role="img" aria-label="Sketch of two bell curves offset by 0.11 standard deviations, nearly on top of each other.">
+                <path d="M20,78 L20,77.8 L26,77.7 L32,77.5 L38,77.1 L44,76.6 L50,75.7 L56,74.4 L62,72.6 L68,70.1 L74,66.8 L80,62.7 L86,57.6 L92,51.7 L98,45.1 L104,38.1 L110,31.1 L116,24.6 L122,19.0 L128,14.8 L134,12.5 L140,12.1 L146,13.8 L152,17.3 L158,22.4 L164,28.6 L170,35.5 L176,42.5 L182,49.3 L188,55.5 L194,60.9 L200,65.4 L206,69.0 L212,71.8 L218,73.8 L224,75.3 L230,76.3 L236,77.0 L242,77.4 L248,77.6 L254,77.8 L260,77.9 L260,78 Z" fill="#1d5ea3" fill-opacity=".42" stroke="#bcd0e6" stroke-width="2"/>
+                <path d="M20,78 L20,77.9 L26,77.8 L32,77.6 L38,77.4 L44,77.0 L50,76.3 L56,75.3 L62,73.8 L68,71.8 L74,69.0 L80,65.4 L86,60.9 L92,55.5 L98,49.3 L104,42.5 L110,35.5 L116,28.6 L122,22.4 L128,17.3 L134,13.8 L140,12.1 L146,12.5 L152,14.8 L158,19.0 L164,24.6 L170,31.1 L176,38.1 L182,45.1 L188,51.7 L194,57.6 L200,62.7 L206,66.8 L212,70.1 L218,72.6 L224,74.4 L230,75.7 L236,76.6 L242,77.1 L248,77.5 L254,77.7 L260,77.8 L260,78 Z" fill="#ffd573" fill-opacity=".35" stroke="#ffd573" stroke-width="2.2"/>
+                <line x1="16" y1="78" x2="264" y2="78" stroke="#bcd0e6" stroke-width="1.4"/>
+                <text x="140" y="93" fill="#ffd573" font-size="14" font-weight="800" text-anchor="middle">d = 0.11</text>
+              </svg>
+              <span class="bell-p">p = 1.34e-11</span>
+            </div>
+            <div class="bell-row">
+              <h3>Checkout speed</h3>
+              <svg viewBox="0 0 280 102" role="img" aria-label="Sketch of two bell curves offset by 0.48 standard deviations, visibly separated.">
+                <path d="M20,78 L20,77.7 L26,77.5 L32,77.1 L38,76.5 L44,75.6 L50,74.3 L56,72.5 L62,70.0 L68,66.7 L74,62.4 L80,57.3 L86,51.4 L92,44.7 L98,37.7 L104,30.8 L110,24.3 L116,18.8 L122,14.7 L128,12.4 L134,12.1 L140,13.9 L146,17.5 L152,22.7 L158,29.0 L164,35.9 L170,42.9 L176,49.6 L182,55.8 L188,61.2 L194,65.6 L200,69.2 L206,71.9 L212,73.9 L218,75.3 L224,76.3 L230,77.0 L236,77.4 L242,77.7 L248,77.8 L254,77.9 L260,77.9 L260,78 Z" fill="#1d5ea3" fill-opacity=".42" stroke="#bcd0e6" stroke-width="2"/>
+                <path d="M20,78 L20,77.9 L26,77.9 L32,77.8 L38,77.7 L44,77.4 L50,77.0 L56,76.3 L62,75.3 L68,73.9 L74,71.9 L80,69.2 L86,65.6 L92,61.2 L98,55.8 L104,49.6 L110,42.9 L116,35.9 L122,29.0 L128,22.7 L134,17.5 L140,13.9 L146,12.1 L152,12.4 L158,14.7 L164,18.8 L170,24.3 L176,30.8 L182,37.7 L188,44.7 L194,51.4 L200,57.3 L206,62.4 L212,66.7 L218,70.0 L224,72.5 L230,74.3 L236,75.6 L242,76.5 L248,77.1 L254,77.5 L260,77.7 L260,78 Z" fill="#ffd573" fill-opacity=".35" stroke="#ffd573" stroke-width="2.2"/>
+                <line x1="16" y1="78" x2="264" y2="78" stroke="#bcd0e6" stroke-width="1.4"/>
+                <text x="140" y="93" fill="#ffd573" font-size="14" font-weight="800" text-anchor="middle">d = 0.48</text>
+              </svg>
+              <span class="bell-p">p = 8.68e-31</span>
+            </div>
+            <p class="small-note">Sketch of d, not the recorded values.</p>
+          </div>
+        </div>
+        <div class="pd-compare">
+          <p><strong>p</strong> asks: is it more than luck? When an effect exists, p shrinks as your sample grows.</p>
+          <p><strong>d</strong> asks: how big is it? Sample size doesn't inflate it.</p>
+        </div>
+        <p class="field-note">Write one sentence with both numbers for the loyalty launch.</p>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide slide-16" data-notes="Everything closed, pencil out. Finish all three before I show any of them. If you wrote &quot;proved&quot; anywhere in number two, cross it out and fix it now, while it's cheap. Number three is the one that fools companies with a lot of data. Today we've got two new questions. What if the answer is yes or no? And what if you want to know when something changed?&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · 6.2</div>
+      <div class="content">
+        <h2>From memory: what did each number tell you?</h2>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Test, stage 6 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li aria-current="step">Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+        <p class="lede">Notes closed. Finish each sentence.</p>
+        <div class="recall-rows">
+          <div class="recall-row">
+            <p class="prompt-text">1. A p-value is the probability of a gap at least this big, if...</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">...the null were true.</div>
+          </div>
+          <div class="recall-row">
+            <p class="prompt-text">2. <span class="num-pill">p = 0.40</span> with alpha at <span class="num-pill">0.05</span>. You write...</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">...we fail to reject the null. We found no evidence of a difference.</div>
+          </div>
+          <div class="recall-row">
+            <p class="prompt-text">3. <span class="num-pill">p</span> is tiny and <span class="num-pill">d = 0.05</span>. The effect is...</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">...more than luck, and small. A huge sample can do that.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide slide-17" data-notes="You don't memorize tests. You look at the columns. Is the outcome a number or a category? If it's a number, how many groups? That gets you there. Try the Chapter 4 one. We had blank GPAs and we wondered if the blanks followed the group. GPA is a number, so it's tempting to say t-test. But the question is about blank or not blank, and that's a category. Watch what the question measures, not what the column holds.&#10;&#10;Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 6.3</div>
+      <div class="content">
+        <h2>The shape of the question picks the test</h2>
+        <div class="ladder-wrap">
+          <div class="decision-tree">
+            <div class="tree-root">Is the outcome a number or a category?</div>
+            <div class="tree-branches">
+              <div class="tree-branch cat-branch">
+                <span class="branch-tag">Category</span>
+                <div class="end-card">
+                  <strong>Chi-square.</strong>
+                  <p>Does completing depend on the design?</p>
+                </div>
+              </div>
+              <div class="tree-branch num-branch">
+                <span class="branch-tag">Number</span>
+                <div class="tree-sub-q">How many groups?</div>
+                <div class="tree-sub-pair">
+                  <div class="end-card">
+                    <span class="branch-tag">Two</span>
+                    <strong>t-test.</strong>
+                    <p>Checkout seconds, old against new.</p>
+                  </div>
+                  <div class="end-card">
+                    <span class="branch-tag">Three or more</span>
+                    <strong>ANOVA.</strong>
+                    <p>Checkout seconds across three devices.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="try-strip">
+            <p><strong>Try one:</strong> Chapter 4 asked if missing GPAs follow the student's group. Which test?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Chi-square. Missing or not is a category, and so is the group.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide gold slide-18" data-notes="Don't overthink this one. If the design doesn't matter, the 717 splits evenly, so 358 and a half each. Half a session isn't a thing, but it's fine for an expected count. Now compare. Control came in about 40 under and the redesign about 40 over. Chi-square adds up those misses and asks if luck could do it. Here, hardly ever. And since we randomized, we get to use the word &quot;because.&quot;&#10;&#10;Time: 7-11 minutes.">
+      <div class="brand">CIS360 · 6.3</div>
+      <div class="content">
+        <h2>Check: if the design didn't matter, what would this table say?</h2>
+        <div class="chi-grid">
+          <div class="stack">
+            <p>717 of the 2,400 sessions finished checkout. Each design had 1,200 sessions. If the design made no difference, how many would you expect to finish in each?</p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">358.5 each, about 30%. We saw 318 for control and 399 for redesign.</div>
+            <div class="chi-tables">
+              <table class="data-table">
+                <caption>Expected by chance</caption>
+                <thead>
+                  <tr><th scope="col"></th><th scope="col">didn't finish</th><th scope="col">finished</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">control</th>
+                    <td><span class="mask-val">?</span><span class="reveal-val">841.5</span></td>
+                    <td><span class="mask-val">?</span><span class="reveal-val">358.5</span></td>
+                  </tr>
+                  <tr class="row-redesign">
+                    <th scope="row">redesign</th>
+                    <td><span class="mask-val">?</span><span class="reveal-val">841.5</span></td>
+                    <td><span class="mask-val">?</span><span class="reveal-val">358.5</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="data-table">
+                <caption>Observed</caption>
+                <thead>
+                  <tr><th scope="col"></th><th scope="col">didn't finish</th><th scope="col">finished</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">control</th>
+                    <td><span class="mask-val">?</span><span class="reveal-val">882</span></td>
+                    <td><span class="mask-val">?</span><span class="reveal-val">318<span class="diff-tag">-40.5</span></span></td>
+                  </tr>
+                  <tr class="row-redesign">
+                    <th scope="row">redesign</th>
+                    <td><span class="mask-val">?</span><span class="reveal-val">801</span></td>
+                    <td><span class="mask-val">?</span><span class="reveal-val">399<span class="diff-tag">+40.5</span></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="stack chi-run">
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">observed = pd.<span class="function">crosstab</span>(
+    df_sessions[<span class="string">'variant'</span>],
+    df_sessions[<span class="string">'completed'</span>])
+chi2, p, dof, expected = stats.<span class="function">chi2_contingency</span>(
+    observed)</pre>
+              <pre class="output" aria-label="Output">chi-square = 12.73  dof = 1  p = 0.0004</pre>
+              <figcaption><strong>So</strong> Completing depends on the design. If it didn't, luck would make a table at least this lopsided about 4 times in 10,000.</figcaption>
+            </figure>
+            <p class="small-note">By hand you'd get 13.05. scipy applies the Yates correction to a 2 by 2 table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide slide-19" data-notes="Three devices, so why not three t-tests? Because every test is another chance at a false alarm, and they add up. ANOVA asks once. F compares how far apart the groups are with how messy each group is inside. A big F means the groups stand apart. Then your manager says, great, which device? Look at what the test gave you. One number for the whole set. So put the averages beside it, and run a follow-up if the decision needs one.&#10;&#10;Time: 11-14 minutes.">
+      <div class="brand">CIS360 · 6.3</div>
+      <div class="content">
+        <h2>ANOVA says somebody's different. It won't say who.</h2>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Claim</span>
+            <p>At least one device has a different average.</p>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">groups = [grp <span class="keyword">for</span> _, grp <span class="keyword">in</span>
+    df_sessions.<span class="function">groupby</span>(<span class="string">'device'</span>)[
+        <span class="string">'checkout_seconds'</span>]]
+f_stat, p_value = stats.<span class="function">f_oneway</span>(*groups)</pre>
+              <pre class="output" aria-label="Output">F = 186.8   p = 3.96e-76</pre>
+            </figure>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="anova-right">
+              <div class="axis-card">
+                <svg viewBox="0 0 520 132" role="img" aria-label="Dot axis from 170 to 220 seconds showing desktop at 176.8 seconds, tablet at 194.7 seconds, and mobile at 211.7 seconds.">
+                  <line x1="40" y1="88" x2="480" y2="88" stroke="#001a36" stroke-width="2.5"/>
+                  <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                    <text x="40" y="116">170</text>
+                    <text x="128" y="116">180</text>
+                    <text x="216" y="116">190</text>
+                    <text x="304" y="116">200</text>
+                    <text x="392" y="116">210</text>
+                    <text x="480" y="116">220</text>
+                  </g>
+                  <line x1="99.8" y1="54" x2="407.0" y2="54" stroke="#bcd0e6" stroke-width="4"/>
+                  <!-- desktop 176.8 (99.8), tablet 194.7 (257.4), mobile 211.7 (407.0) -->
+                  <circle cx="99.8" cy="54" r="10.5" fill="#1d5ea3" stroke="#001a36" stroke-width="2.2"/>
+                  <text x="99.8" y="30" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">desktop 176.8</text>
+                  <circle cx="257.4" cy="54" r="10.5" fill="#bcd0e6" stroke="#001a36" stroke-width="2.5"/>
+                  <text x="257.4" y="30" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">tablet 194.7</text>
+                  <circle cx="407.0" cy="54" r="10.5" fill="#ffd573" stroke="#001a36" stroke-width="2.8"/>
+                  <text x="407.0" y="30" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">mobile 211.7</text>
+                </svg>
+                <p class="small-note">desktop 176.8, tablet 194.7, mobile 211.7 seconds.</p>
+              </div>
+              <div class="f-fraction" aria-label="F equals spread between the groups divided by spread inside the groups">
+                <strong>F =</strong>
+                <div class="frac">
+                  <span>spread between the groups</span>
+                  <span>spread inside the groups</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> which pairs differ, or by how much. Show the averages next to it.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide dark slide-20" data-notes="Here's some bad behavior to learn from. Run a test nobody planned, completing by region, and you get 0.017. That clears the bar. And it's wrong. We know it's wrong because this data was built for class, and region was handed out at random. At your job, nobody will tell you that. Your protection is the plan. The lab names four tests up front. You report all four, whatever they say.&#10;&#10;Time: 14-16 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="brand">CIS360 · 6.3</div>
+      <div class="content">
+        <h2>Go fishing long enough and you'll catch something</h2>
+        <div class="visual-split">
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 400 520" role="img" aria-label="A person on a pier holds many fishing lines. Every hook is empty except one, which has caught an old boot.">
+              <defs>
+                <radialGradient id="bootGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffd573" stop-opacity=".55"/>
+                  <stop offset="100%" stop-color="#ffd573" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Night sky -->
+              <rect width="400" height="235" fill="#001a36"/>
+              <!-- Calm dark water -->
+              <rect y="235" width="400" height="285" fill="#033a72"/>
+              <line x1="0" y1="235" x2="400" y2="235" stroke="#bcd0e6" stroke-width="2.5"/>
+              <!-- Subtle water ripples -->
+              <g stroke="#1d5ea3" stroke-width="2" stroke-linecap="round">
+                <line x1="30" y1="268" x2="110" y2="268"/>
+                <line x1="210" y1="292" x2="340" y2="292"/>
+                <line x1="65" y1="348" x2="155" y2="348"/>
+                <line x1="250" y1="455" x2="365" y2="455"/>
+              </g>
+              <!-- Wooden pier on left -->
+              <rect x="0" y="198" width="166" height="18" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
+              <rect x="26" y="216" width="18" height="150" fill="#002e5d" stroke="#1d5ea3" stroke-width="2"/>
+              <rect x="118" y="216" width="18" height="150" fill="#002e5d" stroke="#1d5ea3" stroke-width="2"/>
+              <!-- Seated person silhouette on pier -->
+              <circle cx="116" cy="112" r="20" fill="#e3ecf5"/>
+              <path d="M98 108 C102 90 124 88 136 102 L144 106 L96 108 Z" fill="#1d5ea3"/>
+              <path d="M90 134 C90 134 114 132 132 142 L148 198 L82 198 Z" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
+              <path d="M134 198 L168 198 L168 232 L152 232 L152 212 L134 212 Z" fill="#002e5d"/>
+              <!-- Wide fan of fishing rods / lines from hands (144,162) -->
+              <g stroke="#bcd0e6" stroke-width="1.5" fill="none">
+                <path d="M144 162 Q178 132 184 316"/>
+                <path d="M144 162 Q196 124 212 370"/>
+                <path d="M144 162 Q216 116 242 332"/>
+                <path d="M144 162 Q238 112 272 414"/>
+                <path d="M144 162 Q262 110 308 352"/>
+                <path d="M144 162 Q290 112 342 318"/>
+                <path d="M144 162 Q314 120 370 388"/>
+              </g>
+              <!-- Highlighted line snagging the old boot -->
+              <path d="M144 162 Q252 110 272 414" fill="none" stroke="#ffd573" stroke-width="2.6"/>
+              <!-- Bare hooks on the other lines -->
+              <g fill="none" stroke="#e3ecf5" stroke-width="2.4" stroke-linecap="round">
+                <path d="M184 316 v12 a6 6 0 0 1 -10 2"/>
+                <path d="M212 370 v12 a6 6 0 0 1 -10 2"/>
+                <path d="M242 332 v12 a6 6 0 0 1 -10 2"/>
+                <path d="M308 352 v12 a6 6 0 0 1 -10 2"/>
+                <path d="M342 318 v12 a6 6 0 0 1 -10 2"/>
+                <path d="M370 388 v12 a6 6 0 0 1 -10 2"/>
+              </g>
+              <!-- Glow and old boot caught on the gold line -->
+              <circle cx="270" cy="436" r="56" fill="url(#bootGlow)"/>
+              <g transform="translate(236, 404) rotate(-12)">
+                <path d="M24 6 L48 6 L48 44 L66 48 C72 50 74 56 72 62 L18 62 L18 46 L24 42 Z" fill="#ffd573" stroke="#001a36" stroke-width="3"/>
+                <rect x="16" y="58" width="58" height="8" rx="3" fill="#001a36"/>
+                <line x1="28" y1="20" x2="40" y2="20" stroke="#001a36" stroke-width="2.2"/>
+                <line x1="28" y1="30" x2="40" y2="30" stroke="#001a36" stroke-width="2.2"/>
+              </g>
+            </svg>
+          </figure>
+          <div class="stack">
+            <p class="lede">Nobody planned a test of completing by region. Run it anyway: <strong>p = 0.017</strong>. Publish it?</p>
+            <div class="fish-grid-box">
+              <div class="dot-matrix" role="img" aria-label="Twenty circles in a 5 by 4 grid: nineteen pale blue circles and one gold circle, showing about 1 in 20 clears the bar by luck.">
+                <i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i class="hit"></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="stack">
+                <div class="judged">p = 0.017</div>
+                <p class="small-note">about 1 in 20 clears the bar by luck</p>
+              </div>
+            </div>
+            <p>This practice data was built with region assigned at random. It has nothing to do with completing. The p-value is a false alarm.</p>
+            <p>Test 20 things that are pure noise at 0.05, and expect about one to look real. That's <strong>p-hacking</strong> when you report only that one.</p>
+            <p class="field-note">Plan the tests. Report all of them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide slide-21" data-notes="This is the test I'd run before any of the others. Everything we said about &quot;because&quot; leans on that random split. So check it. Predict first, both parts. Then build the table and run chi-square, the same two lines from a few slides ago. The Explain question is the important one. Suppose one design got most of the phones. What happens to your speed result? Talk it through with a neighbor and write two sentences.&#10;&#10;Time: 16-26 minutes.">
+      <div class="brand">CIS360 · 6.3</div>
+      <div class="content">
+        <h2>Your turn: was the coin flip fair?</h2>
+        <div class="workbench">
+          <div class="stack">
+            <p class="timer">Try It Yourself 6.3 · Ten minutes, your own notebook.</p>
+            <ol class="step-rows">
+              <li><span class="time-chip">Predict (2 min)</span> If sessions were assigned at random, device and design should have nothing to do with each other. Do you expect a small p or a large one? How many degrees of freedom for a 3 by 2 table?</li>
+              <li><span class="time-chip">Run (4 min)</span> Build <code>pd.crosstab(df_sessions['device'], df_sessions['variant'])</code> and test it.</li>
+              <li><span class="time-chip">Explain (4 min)</span> Why would a small p here worry you more than a large one?</li>
+            </ol>
+          </div>
+          <div class="audit-table-box">
+            <table class="data-table empty-crosstab">
+              <caption>device x variant (3 by 2)</caption>
+              <thead>
+                <tr><th scope="col">device</th><th scope="col">control</th><th scope="col">redesign</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">desktop</th><td>?</td><td>?</td></tr>
+                <tr><th scope="row">mobile</th><td>?</td><td>?</td></tr>
+                <tr><th scope="row">tablet</th><td>?</td><td>?</td></tr>
+              </tbody>
+            </table>
+            <p class="field-note"><code>dof = (rows - 1) x (columns - 1)</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide slide-22" data-notes="A before-and-after test cuts the calendar into two piles. It can tell you the piles differ. It can't tell you when. So make the date your index, and resample works like groupby for time. D is daily, ME is month end. Operations wants days and executives want months. Then look at cumsum. It keeps adding, so day four shows the whole year so far. Always save the daily version. You can roll it up any time. You can't unroll it.&#10;&#10;Time: 26-29 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Put the dates back, then pick your grain</h2>
+        <div class="grain-layout">
+          <div>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">daily = (df_retail.<span class="function">set_index</span>(<span class="string">'date'</span>)[
+    <span class="string">'order_value'</span>].<span class="function">resample</span>(<span class="string">'D'</span>).<span class="function">sum</span>())
+monthly = daily.<span class="function">resample</span>(<span class="string">'ME'</span>).<span class="function">sum</span>()
+year_to_date = daily.loc[<span class="string">'2025'</span>].<span class="function">cumsum</span>()</pre>
+              <pre class="output" aria-label="Output">1,096 days. 36 months.</pre>
+            </figure>
+            <div class="grain-lines">
+              <p><strong>Daily:</strong> how was Tuesday?</p>
+              <p><strong>Monthly:</strong> how was the month?</p>
+              <p><strong>Running total:</strong> where does the year stand?</p>
+            </div>
+          </div>
+          <div class="grain-charts">
+            <div class="grain-card">
+              <svg viewBox="0 0 520 82" role="img" aria-label="One-way arrow showing 1,096 thin daily ticks rolling up into 36 monthly blocks.">
+                <text x="108" y="18" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">1,096 days</text>
+                <!-- Dense daily ticks -->
+                <g stroke="#1d5ea3" stroke-width="2">
+                  <line x1="16" y1="28" x2="16" y2="66"/><line x1="22" y1="28" x2="22" y2="66"/><line x1="28" y1="28" x2="28" y2="66"/>
+                  <line x1="34" y1="28" x2="34" y2="66"/><line x1="40" y1="28" x2="40" y2="66"/><line x1="46" y1="28" x2="46" y2="66"/>
+                  <line x1="52" y1="28" x2="52" y2="66"/><line x1="58" y1="28" x2="58" y2="66"/><line x1="64" y1="28" x2="64" y2="66"/>
+                  <line x1="70" y1="28" x2="70" y2="66"/><line x1="76" y1="28" x2="76" y2="66"/><line x1="82" y1="28" x2="82" y2="66"/>
+                  <line x1="88" y1="28" x2="88" y2="66"/><line x1="94" y1="28" x2="94" y2="66"/><line x1="100" y1="28" x2="100" y2="66"/>
+                  <line x1="106" y1="28" x2="106" y2="66"/><line x1="112" y1="28" x2="112" y2="66"/><line x1="118" y1="28" x2="118" y2="66"/>
+                  <line x1="124" y1="28" x2="124" y2="66"/><line x1="130" y1="28" x2="130" y2="66"/><line x1="136" y1="28" x2="136" y2="66"/>
+                  <line x1="142" y1="28" x2="142" y2="66"/><line x1="148" y1="28" x2="148" y2="66"/><line x1="154" y1="28" x2="154" y2="66"/>
+                  <line x1="160" y1="28" x2="160" y2="66"/><line x1="166" y1="28" x2="166" y2="66"/><line x1="172" y1="28" x2="172" y2="66"/>
+                  <line x1="178" y1="28" x2="178" y2="66"/><line x1="184" y1="28" x2="184" y2="66"/><line x1="190" y1="28" x2="190" y2="66"/>
+                  <line x1="196" y1="28" x2="196" y2="66"/><line x1="202" y1="28" x2="202" y2="66"/>
+                </g>
+                <!-- One-way arrow -->
+                <path d="M222 47 H282 M272 37 L284 47 L272 57" fill="none" stroke="#001a36" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="252" y="74" fill="#001a36" font-size="13" font-weight="800" text-anchor="middle">one way</text>
+                <!-- 36 monthly blocks (3 rows of 12) -->
+                <text x="404" y="18" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">36 months</text>
+                <g fill="#ffd573" stroke="#001a36" stroke-width="1.2">
+                  <rect x="304" y="28" width="14" height="10"/><rect x="321" y="28" width="14" height="10"/><rect x="338" y="28" width="14" height="10"/><rect x="355" y="28" width="14" height="10"/><rect x="372" y="28" width="14" height="10"/><rect x="389" y="28" width="14" height="10"/><rect x="406" y="28" width="14" height="10"/><rect x="423" y="28" width="14" height="10"/><rect x="440" y="28" width="14" height="10"/><rect x="457" y="28" width="14" height="10"/><rect x="474" y="28" width="14" height="10"/><rect x="491" y="28" width="14" height="10"/>
+                  <rect x="304" y="42" width="14" height="10"/><rect x="321" y="42" width="14" height="10"/><rect x="338" y="42" width="14" height="10"/><rect x="355" y="42" width="14" height="10"/><rect x="372" y="42" width="14" height="10"/><rect x="389" y="42" width="14" height="10"/><rect x="406" y="42" width="14" height="10"/><rect x="423" y="42" width="14" height="10"/><rect x="440" y="42" width="14" height="10"/><rect x="457" y="42" width="14" height="10"/><rect x="474" y="42" width="14" height="10"/><rect x="491" y="42" width="14" height="10"/>
+                  <rect x="304" y="56" width="14" height="10"/><rect x="321" y="56" width="14" height="10"/><rect x="338" y="56" width="14" height="10"/><rect x="355" y="56" width="14" height="10"/><rect x="372" y="56" width="14" height="10"/><rect x="389" y="56" width="14" height="10"/><rect x="406" y="56" width="14" height="10"/><rect x="423" y="56" width="14" height="10"/><rect x="440" y="56" width="14" height="10"/><rect x="457" y="56" width="14" height="10"/><rect x="474" y="56" width="14" height="10"/><rect x="491" y="56" width="14" height="10"/>
+                </g>
+              </svg>
+            </div>
+            <div class="grain-card">
+              <svg viewBox="0 0 520 222" role="img" aria-label="First four days of 2025 from a zero baseline in dollars. Daily bars are 3,046, 5,944, 3,212, and 4,720 dollars. The running total steps up above them: 3,046, 8,990, 12,202, and 16,922 dollars.">
+                <!-- Y axis zero baseline: y0=186, yTop=24 ($18,000 -> 0.009 px/$) -->
+                <line x1="64" y1="24" x2="64" y2="186" stroke="#001a36" stroke-width="2"/>
+                <line x1="64" y1="186" x2="496" y2="186" stroke="#001a36" stroke-width="2"/>
+                <g fill="#001a36" font-size="13" font-weight="700" text-anchor="end">
+                  <text x="56" y="190">$0</text>
+                  <text x="56" y="109">$9k</text>
+                  <text x="56" y="29">$18k</text>
+                </g>
+                <!-- Daily bars (blue) -->
+                <rect x="96" y="158.6" width="52" height="27.4" fill="#1d5ea3"/>
+                <rect x="200" y="132.5" width="52" height="53.5" fill="#1d5ea3"/>
+                <rect x="304" y="157.1" width="52" height="28.9" fill="#1d5ea3"/>
+                <rect x="408" y="143.5" width="52" height="42.5" fill="#1d5ea3"/>
+                <!-- Direct labels for daily bars -->
+                <g fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">
+                  <text x="122" y="177">3,046</text>
+                  <text x="226" y="164">5,944</text>
+                  <text x="330" y="177">3,212</text>
+                  <text x="434" y="170">4,720</text>
+                </g>
+                <!-- Running total stepped line (gold/navy) -->
+                <polyline points="122,158.6 226,105.1 330,76.2 434,33.7" fill="none" stroke="#001a36" stroke-width="4.5"/>
+                <polyline points="122,158.6 226,105.1 330,76.2 434,33.7" fill="none" stroke="#ffd573" stroke-width="2.5"/>
+                <circle cx="122" cy="158.6" r="6" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+                <circle cx="226" cy="105.1" r="6" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+                <circle cx="330" cy="76.2" r="6" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+                <circle cx="434" cy="33.7" r="6" fill="#ffd573" stroke="#001a36" stroke-width="2.2"/>
+                <!-- Direct labels for running total -->
+                <g fill="#001a36" font-size="14" font-weight="800" text-anchor="middle">
+                  <text x="122" y="144">3,046</text>
+                  <text x="226" y="91">8,990</text>
+                  <text x="330" y="62">12,202</text>
+                  <text x="434" y="20">16,922</text>
+                </g>
+                <!-- Day labels -->
+                <g fill="#001a36" font-size="14" font-weight="700" text-anchor="middle">
+                  <text x="122" y="208">Jan 1</text>
+                  <text x="226" y="208">Jan 2</text>
+                  <text x="330" y="208">Jan 3</text>
+                  <text x="434" y="208">Jan 4</text>
+                </g>
+                <!-- Legend -->
+                <rect x="78" y="10" width="12" height="12" fill="#1d5ea3"/>
+                <text x="96" y="21" fill="#001a36" font-size="13" font-weight="700">daily</text>
+                <circle cx="154" cy="16" r="5" fill="#ffd573" stroke="#001a36" stroke-width="2"/>
+                <text x="165" y="21" fill="#001a36" font-size="13" font-weight="700">running total</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Days add up to a month. A month won't split back into days.</p>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide dark slide-23" data-notes="Pick one date, June 30, 2024. Ask for the rolling average and you get three different answers, all correct. One big Tuesday landed that week, over nine thousand dollars. It's one day out of seven in the short window, so it yanks the average up. It's one out of 28 in the middle one, so it barely shows. Do you want to hear about the loud day, or about the usual level? You choose the window, so you owe a reason for it.&#10;&#10;Time: 29-32 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Same Sunday, three windows, three answers</h2>
+        <pre class="code rolling-code" aria-label="Python">daily.<span class="function">rolling</span>(window=<span class="keyword">28</span>).<span class="function">mean</span>()<wbr>.loc[<span class="string">'2024-06-30'</span>]</pre>
+        <div class="rolling-chart wide-art" tabindex="0" role="group" aria-label="Daily sales with rolling averages">
+          <svg viewBox="0 0 960 266" role="img" aria-label="Twenty-eight daily revenue bars from June 3 to June 30, 2024 on a zero to 10,000 dollar baseline. June 25 stands out in gold at 9,019 dollars. Three window brackets ending on June 30 read 7 days: 5,878 dollars, 28 days: 4,569 dollars, and 90 days extending off the left edge: 4,526 dollars.">
+            <!-- Y axis -->
+            <line x1="60" y1="28" x2="60" y2="176" stroke="#bcd0e6" stroke-width="2"/>
+            <line x1="60" y1="176" x2="932" y2="176" stroke="#bcd0e6" stroke-width="2"/>
+            <g fill="#bcd0e6" font-size="14" font-weight="700" text-anchor="end">
+              <text x="52" y="180">$0</text>
+              <text x="52" y="108">$5k</text>
+              <text x="52" y="36">$10k</text>
+            </g>
+            <!-- 28 exact daily bars -->
+            <rect x="64" y="128.6" width="22" height="47.4" fill="#bcd0e6"/>
+            <rect x="95" y="129.3" width="22" height="46.7" fill="#bcd0e6"/>
+            <rect x="126" y="102.3" width="22" height="73.7" fill="#bcd0e6"/>
+            <rect x="157" y="126.4" width="22" height="49.6" fill="#bcd0e6"/>
+            <rect x="188" y="119.5" width="22" height="56.5" fill="#bcd0e6"/>
+            <rect x="219" y="144.6" width="22" height="31.4" fill="#bcd0e6"/>
+            <rect x="250" y="126.7" width="22" height="49.3" fill="#bcd0e6"/>
+            <rect x="281" y="102.1" width="22" height="73.9" fill="#bcd0e6"/>
+            <rect x="312" y="103.7" width="22" height="72.3" fill="#bcd0e6"/>
+            <rect x="343" y="106.7" width="22" height="69.3" fill="#bcd0e6"/>
+            <rect x="374" y="122.1" width="22" height="53.9" fill="#bcd0e6"/>
+            <rect x="405" y="97.8" width="22" height="78.2" fill="#bcd0e6"/>
+            <rect x="436" y="109.3" width="22" height="66.7" fill="#bcd0e6"/>
+            <rect x="467" y="124.1" width="22" height="51.9" fill="#bcd0e6"/>
+            <rect x="498" y="90.4" width="22" height="85.6" fill="#bcd0e6"/>
+            <rect x="529" y="124.3" width="22" height="51.7" fill="#bcd0e6"/>
+            <rect x="560" y="126.8" width="22" height="49.2" fill="#bcd0e6"/>
+            <rect x="591" y="107.5" width="22" height="68.5" fill="#bcd0e6"/>
+            <rect x="622" y="127.1" width="22" height="48.9" fill="#bcd0e6"/>
+            <rect x="653" y="138.9" width="22" height="37.1" fill="#bcd0e6"/>
+            <rect x="684" y="87.9" width="22" height="88.1" fill="#bcd0e6"/>
+            <rect x="715" y="84.3" width="22" height="91.7" fill="#bcd0e6"/>
+            <rect x="746" y="46.1" width="22" height="129.9" fill="#ffd573"/>
+            <rect x="777" y="64.5" width="22" height="111.5" fill="#bcd0e6"/>
+            <rect x="808" y="111.5" width="22" height="64.5" fill="#bcd0e6"/>
+            <rect x="839" y="117.3" width="22" height="58.7" fill="#bcd0e6"/>
+            <rect x="870" y="83.3" width="22" height="92.7" fill="#bcd0e6"/>
+            <rect x="901" y="132.5" width="22" height="43.5" fill="#bcd0e6"/>
+            <!-- June 25 direct callout -->
+            <text x="757" y="34" fill="#ffd573" font-size="16" font-weight="800" text-anchor="middle">Jun 25: $9,019</text>
+            <!-- Date ends -->
+            <text x="75" y="194" fill="#bcd0e6" font-size="13" font-weight="700">Jun 3</text>
+            <text x="923" y="194" fill="#ffd573" font-size="13" font-weight="800" text-anchor="end">Jun 30</text>
+            <!-- 7-day bracket (bars 22..28: x=715..923) -->
+            <path d="M715 198 V208 H923 V198" fill="none" stroke="#ffd573" stroke-width="2.5"/>
+            <text x="819" y="224" fill="#ffd573" font-size="15" font-weight="800" text-anchor="middle">7 days: $5,878</text>
+            <!-- 28-day bracket (bars 1..28: x=64..923) -->
+            <path d="M64 214 V228 H923 V214" fill="none" stroke="#bcd0e6" stroke-width="2.2"/>
+            <text x="410" y="223" fill="#e3ecf5" font-size="15" font-weight="800" text-anchor="middle">28 days: $4,569</text>
+            <!-- 90-day bracket running off left edge -->
+            <path d="M8 254 H923 V241 M18 248 L6 254 L18 260" fill="none" stroke="#86a8d1" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="150" y="245" fill="#bcd0e6" font-size="14" font-weight="700">90 days (extends left): $4,526</text>
+          </svg>
+        </div>
+        <div class="window-rows">
+          <div class="window-row win-7"><strong>7 days: $5,878.</strong> Jumps at every big day.</div>
+          <div class="window-row win-28"><strong>28 days: $4,569.</strong> Smooths out the week and still follows a lasting change.</div>
+          <div class="window-row"><strong>90 days: $4,526.</strong> Steady, and slow to notice.</div>
+        </div>
+        <p class="small-note">One $9,019 Tuesday on June 25 sits inside all three. Only the short window feels it much. <strong>Rolling window:</strong> each day becomes the average of itself and the days just before it.</p>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide gold slide-24" data-notes="We already know order values rose. So if you look at revenue, it should go up too, right? Commit to both, one, or neither. Now look. Revenue dipped, and order value climbed. Nobody entered bad data. I'm not going to tell you why yet, because the lab asks you to. Here's where to start. Go back to how small the effect was, and then ask what else goes into a day's revenue besides the size of each order.&#10;&#10;Time: 32-36 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Check: two lenses on one launch. Which one moves?</h2>
+        <p>The loyalty program launched July 1, 2024. Same 28-day window, two series: revenue per day, and average order value. Read each just before the launch and a month later. Which one goes up? Both, one, or neither?</p>
+        <div class="lenses-grid">
+          <div class="lens-frame">
+            <h3>Revenue per day</h3>
+            <svg viewBox="0 0 380 165" role="img"
+              aria-label="Revenue per day lens showing June 30 at 4,569 dollars. July 31 is hidden until revealed."
+              data-revealed-label="Revenue per day lens from 4,400 to 4,700 dollars showing a slight dip from 4,569 dollars on June 30 to 4,528 dollars on July 31.">
+              <line x1="68" y1="22" x2="68" y2="128" stroke="#001a36" stroke-width="2"/>
+              <line x1="68" y1="128" x2="340" y2="128" stroke="#001a36" stroke-width="2"/>
+              <g fill="#001a36" font-size="14" font-weight="700" text-anchor="end">
+                <text x="60" y="132">$4,400</text>
+                <text x="60" y="79">$4,550</text>
+                <text x="60" y="27">$4,700</text>
+              </g>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="130" y="152">Jun 30</text>
+                <text x="290" y="152">Jul 31</text>
+              </g>
+              <!-- June 30: $4,569 -> y=68.3 -->
+              <circle cx="130" cy="68.3" r="8" fill="#1d5ea3"/>
+              <text x="130" y="52" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">$4,569</text>
+              <g class="pre-reveal-only">
+                <line x1="138" y1="68.3" x2="280" y2="68.3" stroke="#1d5ea3" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <text x="290" y="74" fill="#001a36" font-size="22" font-weight="800" text-anchor="middle">?</text>
+              </g>
+              <g class="reveal-only">
+                <!-- July 31: $4,528 -> y=82.8 -->
+                <line x1="130" y1="68.3" x2="290" y2="82.8" stroke="#1d5ea3" stroke-width="4.5"/>
+                <circle cx="290" cy="82.8" r="8" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+                <text x="290" y="67" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">$4,528</text>
+              </g>
+            </svg>
+          </div>
+          <div class="lens-frame">
+            <h3>Average order value</h3>
+            <svg viewBox="0 0 380 165" role="img"
+              aria-label="Average order value lens showing June 30 at 340.65 dollars. July 31 is hidden until revealed."
+              data-revealed-label="Average order value lens from 330 to 360 dollars showing a climb from 340.65 dollars on June 30 to 353.98 dollars on July 31.">
+              <line x1="68" y1="22" x2="68" y2="128" stroke="#001a36" stroke-width="2"/>
+              <line x1="68" y1="128" x2="340" y2="128" stroke="#001a36" stroke-width="2"/>
+              <g fill="#001a36" font-size="14" font-weight="700" text-anchor="end">
+                <text x="60" y="132">$330</text>
+                <text x="60" y="79">$345</text>
+                <text x="60" y="27">$360</text>
+              </g>
+              <g fill="#001a36" font-size="15" font-weight="700" text-anchor="middle">
+                <text x="130" y="152">Jun 30</text>
+                <text x="290" y="152">Jul 31</text>
+              </g>
+              <!-- June 30: $340.65 -> y=90.4 -->
+              <circle cx="130" cy="90.4" r="8" fill="#1d5ea3"/>
+              <text x="130" y="114" fill="#1d5ea3" font-size="16" font-weight="800" text-anchor="middle">$340.65</text>
+              <g class="pre-reveal-only">
+                <line x1="138" y1="90.4" x2="280" y2="90.4" stroke="#1d5ea3" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <text x="290" y="96" fill="#001a36" font-size="22" font-weight="800" text-anchor="middle">?</text>
+              </g>
+              <g class="reveal-only">
+                <!-- July 31: $353.98 -> y=43.3 -->
+                <line x1="130" y1="90.4" x2="290" y2="43.3" stroke="#001a36" stroke-width="4.5"/>
+                <circle cx="290" cy="43.3" r="8" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+                <text x="290" y="30" fill="#001a36" font-size="16" font-weight="800" text-anchor="middle">$353.98</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="small-note">Different units, so compare direction, not height.</p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <p><strong>Revenue per day:</strong> $4,569 to $4,528. Down a little. <strong>Average order value:</strong> $340.65 to $353.98. Up.</p>
+          <p>Same retailer, same month. Why do they disagree? Your hint is d = 0.11. You'll explain it in the lab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide slide-25" data-notes="The t-test told us before and after differ. This tells us when. Eighteen month-ends before the launch, and not one got past $352.82. Then July clears it, and so does every month through December. Is that proof the program did it? No, same limit as before. And don't celebrate too long. By the end of 2025, it's back under that mark. So if you write &quot;order values are higher since the launch&quot; with no date, your reader pictures today, and today looks different.&#10;&#10;Time: 36-39 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Now the change has a date on it</h2>
+        <div class="timeline-layout">
+          <div class="month-run">
+            <div class="month-run-head">28-day average order value, read at each month-end</div>
+            <div class="month-body">
+              <ul class="month-list">
+                <li class="before"><span>Apr</span><span>352.15</span></li>
+                <li class="before"><span>May</span><span>318.20</span></li>
+                <li class="before"><span>Jun</span><span>340.65</span></li>
+                <li class="launch-rule">July 1 launch</li>
+                <li class="after"><span>Jul</span><span>353.98</span></li>
+                <li class="after"><span>Aug</span><span>383.39</span></li>
+                <li class="after"><span>Sep</span><span>366.65</span></li>
+                <li class="after"><span>Oct</span><span>398.43</span></li>
+                <li class="after"><span>Nov</span><span>417.44</span></li>
+              </ul>
+              <div class="peak-marker">
+                <strong>$352.82</strong>
+                highest before launch
+              </div>
+            </div>
+          </div>
+          <div class="stack">
+            <p class="lede">Highest of the 18 readings before launch: <strong>$352.82</strong>. Every reading from July through December 2024 is above it.</p>
+            <p><strong>December 2025:</strong> $327.66. Back below it.</p>
+            <p class="field-note">Put a date on it: 'through December 2024.'</p>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> what else changed that July.</p>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide gold slide-26" data-notes="Your dashboard says revenue fell twelve percent. Your phone's in your hand. What do you check first? Write it down. The dull answer wins here. February is three days short, so a total over the month starts out almost ten percent behind. Divide by days and the drop is about three percent. So there's still a little something, and it's no emergency. Look for the boring reason first: a short month, a gap in the data, a changed definition. You'll hunt for one of these in the lab.&#10;&#10;Time: 39-42 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Check: revenue fell 12.3% in one month. Do you sound the alarm?</h2>
+        <p>Revenue, January 2023: <strong>$147,476</strong>. February 2023: <strong>$129,318</strong>. <code>pct_change()</code> says <strong>-12.3%</strong>. Before you call anyone, what would you check?</p>
+        <div class="cal-split">
+          <div class="cal-card">
+            <svg viewBox="0 0 600 220" role="img"
+              aria-label="Bar chart from a zero dollar baseline comparing January revenue of 147,476 dollars and February revenue of 129,318 dollars. The 28-day pace bar and split percentages appear on reveal."
+              data-revealed-label="Three bars from zero dollars: January at 147,476 dollars, January daily pace for 28 days at 133,204 dollars showing shorter month minus 9.7 percent, and February at 129,318 dollars showing everything else minus 2.9 percent.">
+              <line x1="68" y1="24" x2="68" y2="174" stroke="#001a36" stroke-width="2"/>
+              <line x1="68" y1="174" x2="582" y2="174" stroke="#001a36" stroke-width="2"/>
+              <g fill="#001a36" font-size="13" font-weight="700" text-anchor="end">
+                <text x="60" y="178">$0</text>
+                <text x="60" y="106">$80k</text>
+                <text x="60" y="34">$160k</text>
+              </g>
+              <!-- Bar 1: January 147,476 -> h=133.6, y=40.4 -->
+              <rect x="92" y="40.4" width="84" height="133.6" fill="#1d5ea3"/>
+              <text x="134" y="32" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">$147,476</text>
+              <text x="134" y="196" fill="#001a36" font-size="14" font-weight="800" text-anchor="middle">January</text>
+              <!-- Bar 2 (revealed): Jan daily pace for 28 days 133,204 -> h=120.7, y=53.3 -->
+              <g class="reveal-only">
+                <rect x="278" y="53.3" width="84" height="120.7" fill="#bcd0e6" stroke="#001a36" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="320" y="45" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">$133,204</text>
+                <text x="320" y="194" fill="#001a36" font-size="13" font-weight="800" text-anchor="middle">Jan pace</text>
+                <text x="320" y="210" fill="#001a36" font-size="13" font-weight="700" text-anchor="middle">(28 days)</text>
+                <!-- Drop 1 annotation centered in 102px gap (176..278 -> mid 227) -->
+                <line x1="176" y1="40.4" x2="274" y2="40.4" stroke="#001a36" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <text x="227" y="92" fill="#1d5ea3" font-size="13" font-weight="800" text-anchor="middle">shorter</text>
+                <text x="227" y="108" fill="#1d5ea3" font-size="13" font-weight="800" text-anchor="middle">month</text>
+                <text x="227" y="126" fill="#001a36" font-size="14" font-weight="800" text-anchor="middle">-9.7%</text>
+                <!-- Drop 2 annotation centered in 106px gap (362..468 -> mid 415) -->
+                <text x="415" y="92" fill="#001a36" font-size="13" font-weight="800" text-anchor="middle">everything</text>
+                <text x="415" y="108" fill="#001a36" font-size="13" font-weight="800" text-anchor="middle">else</text>
+                <text x="415" y="126" fill="#001a36" font-size="14" font-weight="800" text-anchor="middle">-2.9%</text>
+              </g>
+              <!-- Bar 3: February 129,318 -> h=117.2, y=56.8 -->
+              <rect x="468" y="56.8" width="84" height="117.2" fill="#ffd573" stroke="#001a36" stroke-width="2.5"/>
+              <text x="510" y="48" fill="#001a36" font-size="15" font-weight="800" text-anchor="middle">$129,318</text>
+              <text x="510" y="196" fill="#001a36" font-size="14" font-weight="800" text-anchor="middle">February</text>
+            </svg>
+          </div>
+          <div class="cal-card reveal-only">
+            <svg viewBox="0 0 300 205" role="img" aria-label="Two calendar sheets: January has 31 filled day squares, and February has 28 filled squares with 3 empty dashed squares missing.">
+              <!-- Jan sheet -->
+              <rect x="8" y="8" width="134" height="186" rx="6" fill="#e3ecf5" stroke="#001a36" stroke-width="2"/>
+              <rect x="8" y="8" width="134" height="30" rx="6" fill="#1d5ea3"/>
+              <text x="75" y="29" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Jan · 31 days</text>
+              <g fill="#1d5ea3">
+                <rect x="18" y="48" width="13" height="22"/><rect x="35" y="48" width="13" height="22"/><rect x="52" y="48" width="13" height="22"/><rect x="69" y="48" width="13" height="22"/><rect x="86" y="48" width="13" height="22"/><rect x="103" y="48" width="13" height="22"/><rect x="120" y="48" width="13" height="22"/>
+                <rect x="18" y="76" width="13" height="22"/><rect x="35" y="76" width="13" height="22"/><rect x="52" y="76" width="13" height="22"/><rect x="69" y="76" width="13" height="22"/><rect x="86" y="76" width="13" height="22"/><rect x="103" y="76" width="13" height="22"/><rect x="120" y="76" width="13" height="22"/>
+                <rect x="18" y="104" width="13" height="22"/><rect x="35" y="104" width="13" height="22"/><rect x="52" y="104" width="13" height="22"/><rect x="69" y="104" width="13" height="22"/><rect x="86" y="104" width="13" height="22"/><rect x="103" y="104" width="13" height="22"/><rect x="120" y="104" width="13" height="22"/>
+                <rect x="18" y="132" width="13" height="22"/><rect x="35" y="132" width="13" height="22"/><rect x="52" y="132" width="13" height="22"/><rect x="69" y="132" width="13" height="22"/><rect x="86" y="132" width="13" height="22"/><rect x="103" y="132" width="13" height="22"/><rect x="120" y="132" width="13" height="22"/>
+                <rect x="18" y="160" width="13" height="22"/><rect x="35" y="160" width="13" height="22"/><rect x="52" y="160" width="13" height="22"/>
+              </g>
+              <!-- Feb sheet -->
+              <rect x="158" y="8" width="134" height="186" rx="6" fill="#e3ecf5" stroke="#001a36" stroke-width="2"/>
+              <rect x="158" y="8" width="134" height="30" rx="6" fill="#001a36"/>
+              <text x="225" y="29" fill="#ffd573" font-size="15" font-weight="800" text-anchor="middle">Feb · 28 days</text>
+              <g fill="#ffd573" stroke="#001a36" stroke-width="1">
+                <rect x="168" y="48" width="13" height="22"/><rect x="185" y="48" width="13" height="22"/><rect x="202" y="48" width="13" height="22"/><rect x="219" y="48" width="13" height="22"/><rect x="236" y="48" width="13" height="22"/><rect x="253" y="48" width="13" height="22"/><rect x="270" y="48" width="13" height="22"/>
+                <rect x="168" y="76" width="13" height="22"/><rect x="185" y="76" width="13" height="22"/><rect x="202" y="76" width="13" height="22"/><rect x="219" y="76" width="13" height="22"/><rect x="236" y="76" width="13" height="22"/><rect x="253" y="76" width="13" height="22"/><rect x="270" y="76" width="13" height="22"/>
+                <rect x="168" y="104" width="13" height="22"/><rect x="185" y="104" width="13" height="22"/><rect x="202" y="104" width="13" height="22"/><rect x="219" y="104" width="13" height="22"/><rect x="236" y="104" width="13" height="22"/><rect x="253" y="104" width="13" height="22"/><rect x="270" y="104" width="13" height="22"/>
+                <rect x="168" y="132" width="13" height="22"/><rect x="185" y="132" width="13" height="22"/><rect x="202" y="132" width="13" height="22"/><rect x="219" y="132" width="13" height="22"/><rect x="236" y="132" width="13" height="22"/><rect x="253" y="132" width="13" height="22"/><rect x="270" y="132" width="13" height="22"/>
+              </g>
+              <!-- 3 missing squares -->
+              <g fill="none" stroke="#001a36" stroke-width="1.8" stroke-dasharray="3 2">
+                <rect x="168" y="160" width="13" height="22"/>
+                <rect x="185" y="160" width="13" height="22"/>
+                <rect x="202" y="160" width="13" height="22"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <p>The number of days. January has 31 and February has 28. That alone takes off 9.7%. Per day: $4,757 in January, $4,619 in February. Down 2.9%.</p>
+          <p><strong>The number was right. The alarm would've been wrong.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide slide-27" data-notes="Copy these five down. They're your checklist for the lab memo. Each one has an example you've already seen this week. Look at them and find the one you'd skip on a busy day. For me it's the interval, because the average looks so neat by itself. Circle yours. People will spend money and change their plans because of what you write. The caution isn't decoration. It's part of the finding.&#10;&#10;Time: 42-45 minutes.">
+      <div class="brand">CIS360 · 6.4</div>
+      <div class="content">
+        <h2>Five habits that make a result safe to act on</h2>
+        <ol class="habits-list">
+          <li>
+            <span class="habit-name">1. Test and size together.</span>
+            <span class="habit-ex ex-1">p = 1.34e-11, d = 0.11</span>
+          </li>
+          <li>
+            <span class="habit-name">2. Estimate and interval together.</span>
+            <span class="habit-ex ex-2">198.3, from 196.6 to 200.0</span>
+          </li>
+          <li>
+            <span class="habit-name">3. Say 'fail to reject' when that's what happened.</span>
+            <span class="habit-ex ex-3">Southeast and West, p = 0.381</span>
+          </li>
+          <li>
+            <span class="habit-name">4. Date the claim.</span>
+            <span class="habit-ex ex-4">Through December 2024.</span>
+          </li>
+          <li>
+            <span class="habit-name">5. Check the dull explanation first.</span>
+            <span class="habit-ex ex-5">February has 28 days.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 28 -->
+    <section class="slide dark slide-28" data-notes="On Tuesday you got asked if it could be luck. Finish the sentence on the screen and you've answered it for speed. Now the vice president wants the full readout. Part 1 describes, Part 2 runs the four planned tests, and Part 3 is the memo. Write the memo for somebody who never took this class. You'll get one result that finds nothing, and it stays in the report. Use your five habits. I'm happy to read a draft of that sentence with you.&#10;&#10;Time: 45-50 minutes.">
+      <div class="brand">CIS360 · Lab 6A</div>
+      <div class="content">
+        <h2>Skills Lab 6A: The Redesign Readout</h2>
+        <p class="lede">'Could that just be luck?' You have a way to answer now: plan it, test it, size it, date it.</p>
+        <div class="lab-stages">
+          <div class="stage-card">
+            <strong>Part 1: Describe.</strong>
+            <p>Both designs, with intervals.</p>
+          </div>
+          <div class="stage-card">
+            <strong>Part 2: Test.</strong>
+            <p>Four planned tests, two effect sizes, one chart for the VP.</p>
+          </div>
+          <div class="stage-card">
+            <strong>Part 3: Write.</strong>
+            <p>Put the launch on a timeline, then write a one-page memo the VP can act on.</p>
+          </div>
+          <div class="memo-card">
+            <div class="memo-to">To: VP of e-commerce</div>
+            <p>The memo is the heart of it. Your wording counts as much as your code.</p>
+            <span class="submit-chip">skills_lab_6a_lastname.ipynb</span>
+          </div>
+        </div>
+        <div class="exit-row">
+          <p class="exit-prompt"><strong>Finish this:</strong> 'The 20-second gap isn't plausibly luck, because...'</p>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Test, stage 6 of 10. Next stage: Model, stage 7 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li><li class="done">Transform</li>
+          <li aria-current="step">Test</li><li class="next"><small>Next</small>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+        <p class="field-note">Chapter 7 asks how much, per unit of what.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    // Start each phone slide at its title after scrolling a long slide.
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    // Keep revealed diagram descriptions synchronized with reveal toggles.
+    for (const button of document.querySelectorAll(".reveal")) {
+        const diagrams = button.closest(".slide").querySelectorAll("[data-revealed-label]");
+        const prompts = [...diagrams].map((d) => d.getAttribute("aria-label"));
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            diagrams.forEach((diagram, idx) => {
+                diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompts[idx]);
+            });
+        });
+    }
+  </script>
+</body>
+</html>
