@@ -3,9 +3,10 @@
 [One paragraph: what this project analyzes, for whom, and why it
 matters. Write it for a reader who has never seen your data.]
 
-## Analysis Question
+## Research Question
 
-[Your question, in one sentence.]
+[Your research question, in one sentence. Nobody can answer it
+yes or no.]
 
 ## Data Sources
 
