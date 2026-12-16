@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Phoenix College CIS105 Chapter 5. Open a laptop, read a listing and explain which number matters to a customer.">
+    <meta name="theme-color" content="#001a36">
+    <title>CIS105: Processors, Memory, and the AI PC</title>
+    <link rel="stylesheet" href="../../shared/deck.css">
+    <link rel="stylesheet" href="../course.css">
+    <link rel="stylesheet" href="chapter.css">
+    <link rel="icon" href="assets/screw.svg">
+</head>
+<body data-deck-title="CIS105: Processors, Memory, and the AI PC" data-course="cis105" data-chapter="ch05" data-palette="midnight-gold">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="bolt" viewBox="0 0 36 36">
+            <g class="draw"><circle cx="18" cy="18" r="16" class="m"/><path d="M18 10V26M10 18H26" class="" /></g>
+        </symbol>
+        <symbol id="ram" viewBox="0 0 146 54">
+            <g class="draw"><rect x="3" y="3" width="140" height="41" rx="4" class="b" /><path d="M10 44V51H63V46H71V51H136V44" class="y" /><rect x="12" y="11" width="21" height="23" rx="2" class="n" /><rect x="37" y="11" width="21" height="23" rx="2" class="n" /><rect x="62" y="11" width="21" height="23" rx="2" class="n" /><rect x="87" y="11" width="21" height="23" rx="2" class="n" /><rect x="112" y="11" width="21" height="23" rx="2" class="n" /><path d="M14 45v4" class="thin" /><path d="M24 45v4" class="thin" /><path d="M34 45v4" class="thin" /><path d="M44 45v4" class="thin" /><path d="M54 45v4" class="thin" /><path d="M71 45v4" class="thin" /><path d="M81 45v4" class="thin" /><path d="M91 45v4" class="thin" /><path d="M101 45v4" class="thin" /><path d="M111 45v4" class="thin" /><path d="M121 45v4" class="thin" /><path d="M131 45v4" class="thin" /></g>
+        </symbol>
+        <symbol id="disk" viewBox="0 0 145 70">
+            <g class="draw"><rect x="3" y="3" width="139" height="64" rx="7" class="n" /><rect x="16" y="14" width="67" height="42" rx="3" class="m" /><path d="M25 25H72M25 33H57M25 42H66" class="thin" /><path d="M130 17h9" class="pins" /><path d="M130 24h9" class="pins" /><path d="M130 31h9" class="pins" /><path d="M130 38h9" class="pins" /><path d="M130 45h9" class="pins" /><path d="M130 52h9" class="pins" /><circle cx="111" cy="35" r="7" class="w"/></g>
+        </symbol>
+        <symbol id="chip" viewBox="0 0 120 120">
+            <g class="draw"><g transform="rotate(0 60 60)"><rect x="21" y="4" width="6" height="15" rx="1" class="y" /><rect x="31" y="4" width="6" height="15" rx="1" class="y" /><rect x="41" y="4" width="6" height="15" rx="1" class="y" /><rect x="51" y="4" width="6" height="15" rx="1" class="y" /><rect x="61" y="4" width="6" height="15" rx="1" class="y" /><rect x="71" y="4" width="6" height="15" rx="1" class="y" /><rect x="81" y="4" width="6" height="15" rx="1" class="y" /><rect x="91" y="4" width="6" height="15" rx="1" class="y" /></g><g transform="rotate(90 60 60)"><rect x="21" y="4" width="6" height="15" rx="1" class="y" /><rect x="31" y="4" width="6" height="15" rx="1" class="y" /><rect x="41" y="4" width="6" height="15" rx="1" class="y" /><rect x="51" y="4" width="6" height="15" rx="1" class="y" /><rect x="61" y="4" width="6" height="15" rx="1" class="y" /><rect x="71" y="4" width="6" height="15" rx="1" class="y" /><rect x="81" y="4" width="6" height="15" rx="1" class="y" /><rect x="91" y="4" width="6" height="15" rx="1" class="y" /></g><g transform="rotate(180 60 60)"><rect x="21" y="4" width="6" height="15" rx="1" class="y" /><rect x="31" y="4" width="6" height="15" rx="1" class="y" /><rect x="41" y="4" width="6" height="15" rx="1" class="y" /><rect x="51" y="4" width="6" height="15" rx="1" class="y" /><rect x="61" y="4" width="6" height="15" rx="1" class="y" /><rect x="71" y="4" width="6" height="15" rx="1" class="y" /><rect x="81" y="4" width="6" height="15" rx="1" class="y" /><rect x="91" y="4" width="6" height="15" rx="1" class="y" /></g><g transform="rotate(270 60 60)"><rect x="21" y="4" width="6" height="15" rx="1" class="y" /><rect x="31" y="4" width="6" height="15" rx="1" class="y" /><rect x="41" y="4" width="6" height="15" rx="1" class="y" /><rect x="51" y="4" width="6" height="15" rx="1" class="y" /><rect x="61" y="4" width="6" height="15" rx="1" class="y" /><rect x="71" y="4" width="6" height="15" rx="1" class="y" /><rect x="81" y="4" width="6" height="15" rx="1" class="y" /><rect x="91" y="4" width="6" height="15" rx="1" class="y" /></g><rect x="15" y="15" width="90" height="90" rx="9" class="b" /><rect x="26" y="26" width="68" height="68" rx="6" class="w" /><path d="M36 48V36H48M72 84H84V72" class="thin" /></g>
+        </symbol>
+        <symbol id="battery" viewBox="0 0 128 62">
+            <g class="draw"><rect x="111" y="21" width="14" height="20" rx="2" class="m" /><rect x="3" y="4" width="111" height="54" rx="6" class="w" /><rect x="12" y="12" width="20" height="38" rx="2" class="b" /><rect x="36" y="12" width="20" height="38" rx="2" class="b" /><rect x="60" y="12" width="20" height="38" rx="2" class="b" /><rect x="84" y="12" width="20" height="38" rx="2" class="b" /></g>
+        </symbol>
+        <symbol id="usb" viewBox="0 0 132 54">
+            <g class="draw"><rect x="3" y="4" width="126" height="46" rx="23" class="n" /><rect x="15" y="13" width="102" height="28" rx="14" class="w" /><path d="M31 27H101" class="heavy" /></g>
+        </symbol>
+        <symbol id="fan" viewBox="0 0 110 110">
+            <g class="draw"><circle cx="55" cy="55" r="52" class="n"/><path transform="rotate(0 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(36 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(72 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(108 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(144 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(180 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(216 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(252 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(288 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><path transform="rotate(324 55 55)" class="m" d="M55 55Q21 21 54 8L65 9Q39 26 60 50Z"/><circle cx="55" cy="55" r="13" class="w"/></g>
+        </symbol>
+        <symbol id="phone" viewBox="0 0 124 210">
+            <g class="draw"><rect x="4" y="4" width="116" height="202" rx="19" class="n" /><rect x="11" y="12" width="102" height="186" rx="14" class="m" /><rect x="44" y="14" width="36" height="6" rx="3" class="n" /><path d="M42 190H82" class="" /></g>
+        </symbol>
+        <symbol id="laptop" viewBox="0 0 300 200">
+            <g class="draw"><rect x="26" y="8" width="248" height="166" rx="12" class="n" /><rect x="35" y="17" width="230" height="150" rx="5" class="pale" /><circle cx="150" cy="12" r="2" class="m"/><path d="M26 171H274L296 185Q296 195 284 195H16Q4 195 4 185Z" class="m" /><path d="M6 184H294M121 174H179L184 180H116Z" class="w" /></g>
+        </symbol>
+        <symbol id="mountain" viewBox="0 0 140 90">
+            <g class="draw"><circle cx="97" cy="20" r="16" class="y"/><path d="M3 81L50 19L77 54L90 40L136 81Z" class="b" /><path d="M34 40L50 19L65 39L53 35L48 42L42 36Z" class="w" /></g>
+        </symbol>
+        <symbol id="tower" viewBox="0 0 230 196">
+            <g class="draw"><rect x="13" y="7" width="204" height="182" rx="9" class="m" /><rect x="26" y="20" width="165" height="156" rx="6" class="w" /><path d="M42 40h47M42 50h47M42 60h47M206 142v19M206 113v19" class="" /><circle cx="205" cy="32" r="6" class="w"/><use href="#bolt" x="161" y="25" width="24" height="24"/><use href="#bolt" x="31" y="146" width="24" height="24"/></g>
+        </symbol>
+        <symbol id="soc" viewBox="0 0 118 112">
+            <g class="draw"><rect x="4" y="4" width="110" height="104" rx="10" class="n" /><rect x="11" y="11" width="51" height="50" rx="4" class="pale" /><rect x="67" y="11" width="40" height="50" rx="4" class="w" /><rect x="17" y="19" width="8" height="32" rx="1" class="b" /><rect x="31" y="19" width="8" height="32" rx="1" class="b" /><rect x="45" y="19" width="8" height="32" rx="1" class="b" /><circle cx="76" cy="23" r="3" class="n"/><circle cx="87" cy="23" r="3" class="n"/><circle cx="98" cy="23" r="3" class="n"/><circle cx="76" cy="35" r="3" class="n"/><circle cx="87" cy="35" r="3" class="n"/><circle cx="98" cy="35" r="3" class="n"/><circle cx="76" cy="47" r="3" class="n"/><circle cx="87" cy="47" r="3" class="n"/><circle cx="98" cy="47" r="3" class="n"/><rect x="11" y="66" width="35" height="35" rx="4" class="y" /><path d="M20 88L27 75L34 90H21" class="" /><rect x="51" y="66" width="56" height="35" rx="2" class="b" /><rect x="56" y="71" width="13" height="25" rx="1" class="n" /><rect x="72" y="71" width="13" height="25" rx="1" class="n" /><rect x="88" y="71" width="13" height="25" rx="1" class="n" /></g>
+        </symbol>
+        <symbol id="worker" viewBox="0 0 100 100">
+            <g class="draw"><path d="M23 73V57Q23 43 43 40L53 50L62 40Q80 43 80 57V73Z" class="b" /><path d="M36 20Q34 4 53 4Q69 4 68 23V29Q66 46 52 46Q36 44 36 27Z" class="y" /><path d="M34 23Q26 16 35 9Q43 -1 54 5Q77 -1 69 25L58 14L41 21Z" class="n" /><rect x="10" y="66" width="80" height="11" rx="3" class="m" /><path d="M16 78V94M84 78V94M28 78V94M72 78V94" class="" /><rect x="37" y="48" width="32" height="21" rx="4" class="w" /><circle cx="53" cy="59" r="2" class="n"/><circle cx="29" cy="62" r="5" class="y"/><circle cx="76" cy="62" r="5" class="y"/></g>
+        </symbol>
+        <symbol id="display" viewBox="0 0 440 330">
+            <g class="draw"><path d="M189 238L180 305L140 312V322H300V312L260 305L251 238" class="m" /><rect x="4" y="6" width="432" height="276" rx="16" class="m" /><rect x="16" y="19" width="408" height="240" rx="8" class="w" /><circle cx="220" cy="270" r="4" class="n"/></g>
+        </symbol>
+        <symbol id="mic" viewBox="0 0 70 100">
+            <g class="draw"><rect x="18" y="5" width="34" height="59" rx="17" class="w" /><path d="M6 45C6 90 64 90 64 45M35 79V94M17 94H53M28 21H42M28 32H42M28 43H42" class="heavy" /></g>
+        </symbol>
+        <symbol id="servers" viewBox="0 0 166 155">
+            <g class="draw"><path d="M15 146V29L83 4L151 29V146Z" class="m" /><path d="M3 147H163" class="" /><rect x="32" y="40" width="102" height="26" rx="3" class="w" /><circle cx="48" cy="53" r="4" class="b"/><path d="M65 53h53" class="heavy" /><rect x="32" y="74" width="102" height="26" rx="3" class="w" /><circle cx="48" cy="87" r="4" class="b"/><path d="M65 87h53" class="heavy" /><rect x="32" y="108" width="102" height="26" rx="3" class="w" /><circle cx="48" cy="121" r="4" class="b"/><path d="M65 121h53" class="heavy" /></g>
+        </symbol>
+        <symbol id="tray" viewBox="0 0 150 150">
+            <g class="draw"><circle cx="75" cy="75" r="71" class="pale"/><circle cx="75" cy="75" r="60" class="m"/><path d="M29 66Q38 25 76 27" class="white-edge" /><path d="M122 84Q116 121 78 123" class="thin" /></g>
+        </symbol>
+        <symbol id="print" viewBox="0 0 120 95">
+            <g class="draw"><rect x="3" y="3" width="114" height="89" rx="4" class="w" /><rect x="10" y="10" width="100" height="66" rx="3" class="pale" /><use href="#mountain" x="13" y="13" width="95" height="64"/></g>
+        </symbol>
+        <symbol id="photos" viewBox="0 0 230 184">
+            <g class="draw"><rect x="22" y="34" width="186" height="131" rx="5" class="y" /><use href="#print" x="29" y="4" width="116" height="92"/><use href="#print" x="90" y="15" width="100" height="79"/><use href="#print" x="48" y="27" width="135" height="107"/><path d="M8 69H222L207 174H23Z" class="y" /><rect x="76" y="91" width="78" height="36" rx="4" class="w" /><path d="M90 109H140" class="" /></g>
+        </symbol>
+        <symbol id="cabinet" viewBox="0 0 150 184">
+            <g class="draw"><rect x="17" y="3" width="116" height="178" rx="6" class="n" /><rect x="24" y="74" width="102" height="44" rx="3" class="m" /><rect x="54" y="84" width="42" height="15" rx="3" class="w" /><rect x="24" y="126" width="102" height="44" rx="3" class="m" /><rect x="54" y="136" width="42" height="15" rx="3" class="w" /><rect x="24" y="10" width="102" height="57" rx="4" class="m" /><path d="M31 19h25l5 6h57v30H31Z" class="y" /><path d="M27 26h25l5 6h65v30H27Z" class="y" /><path d="M23 33h25l5 6h73v30H23Z" class="y" /><path d="M19 40h25l5 6h81v30H19Z" class="y" /><path d="M15 47h25l5 6h89v30H15Z" class="y" /><rect x="9" y="63" width="132" height="42" rx="4" class="b" /><rect x="55" y="75" width="40" height="14" rx="4" class="w" /></g>
+        </symbol>
+        <symbol id="desk" viewBox="0 0 220 116">
+            <g class="draw"><rect x="14" y="24" width="14" height="88" rx="3" class="b" /><rect x="144" y="21" width="62" height="91" rx="3" class="b" /><rect x="4" y="6" width="212" height="21" rx="4" class="b" /><path d="M146 56H204M146 83H204" class="" /><path d="M168 42H182M168 69H182M168 96H182" class="white-edge" /></g>
+        </symbol>
+        <symbol id="monitor" viewBox="0 0 112 85">
+            <g class="draw"><path d="M48 61V76H29V81H83V76H64V61Z" class="m" /><rect x="3" y="3" width="106" height="63" rx="5" class="n" /><rect x="10" y="10" width="92" height="49" rx="2" class="w" /><path d="M18 19H93M18 28H62M18 37H75" class="road" /></g>
+        </symbol>
+        <symbol id="papers" viewBox="0 0 80 70">
+            <g class="draw"><rect x="3" y="52" width="60" height="11" rx="2" class="w" /><rect x="10" y="43" width="60" height="11" rx="2" class="m" /><rect x="4" y="34" width="60" height="11" rx="2" class="w" /><rect x="11" y="25" width="60" height="11" rx="2" class="m" /><rect x="5" y="16" width="60" height="11" rx="2" class="w" /><rect x="12" y="7" width="60" height="11" rx="2" class="m" /></g>
+        </symbol>
+        <symbol id="busy" viewBox="0 0 250 211">
+            <g class="draw"><use href="#monitor" x="61" y="15" width="94" height="74"/><use href="#papers" x="3" y="18" width="80" height="71"/><use href="#papers" x="150" y="4" width="97" height="85"/><use href="#papers" x="79" y="47" width="49" height="43"/><use href="#desk" x="13" y="79" width="224" height="118"/></g>
+        </symbol>
+        <symbol id="file" viewBox="0 0 84 104">
+            <g class="draw"><path d="M6 3H53L78 28V100H6Z" class="w" /><path d="M53 4V29H78" class="m" /><path d="M21 42H62M21 55H62M21 69H50" class="thin" /></g>
+        </symbol>
+    </svg>
+    <main class="deck" id="presentation" aria-live="polite">
+        <section class="slide dark active title-slide" data-notes="Welcome back. Last week was the software that runs your device. This week we take the lid off. If you've never seen the inside of a computer, you're in good company, and nothing in there bites. Amir Haddad owns a repair shop called Cactus Wren Repair, and people walk in every day with the question on this slide. By the end of the week, you can answer it.&#10;&#10;Time: 0-1 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">Phoenix College · CIS105</div>
+            <div class="content">
+                <div class="eyebrow">Chapter 5</div>
+                <h1>Processors, <span>Memory, and</span> the AI PC</h1>
+                <p class="lede">Just tell me: is this laptop good?</p>
+            </div>
+            <figure class="title-art"><img src="assets/ch05-title-open-laptop.webp" width="1672" height="941" alt="A laptop with its bottom cover off, light rising from the parts inside, next to a round dish of tiny screws."></figure>
+        </section>
+
+        <section class="slide first-read" data-notes="This is a laptop for sale at Amir's shop. Count the lines you could explain out loud. Two? Zero? Any number is fine, and please write it down, because we'll count again next time. By then you'll know what each part does, you'll match it to a person, and you'll make a slide that shows it to a customer. Is it a good laptop? Hold your answer. I don't think we can say yet.&#10;&#10;Time: 1-4 minutes.">
+            <div class="brand">CIS105 · Chapter 5</div>
+            <div class="content">
+                <h2>Amir reads this in ten seconds. <span class="line">How many lines can you read?</span></h2>
+                <div class="pair">
+                    <div class="listing"><div class="spec s0"><span>Desert Falcon 15 (refurbished)</span></div>
+                    <div class="spec s1"><span>8-core CPU, up to 4.2 GHz</span></div>
+                    <div class="spec s2"><span>NPU rated at 45 TOPS</span></div>
+                    <div class="spec s3"><span>16 GB RAM</span></div>
+                    <div class="spec s4"><span>512 GB SSD storage</span></div>
+                    <div class="spec s5"><span>15-inch display, 1920 x 1200</span></div>
+                    <div class="spec s6"><span>2 x USB-C (one Thunderbolt), 1 x USB-A, HDMI</span></div>
+                    <div class="spec s7"><span>Battery: up to 14 hours. Weight: 1.7 kg</span></div>
+                    <div class="spec s8"><span>$679</span></div></div>
+                    <div class="stack"><p class="lede">Count the lines you could explain to a friend.</p><p class="takeaway"><b>By next class:</b> the parts, the numbers, and who should buy it.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide inside" data-notes="Start in the middle. The processor does the thinking. Memory holds what you're working on this minute. Storage keeps everything else. Ports are the holes on the outside where you plug things in. All of it rides on one big board, like buildings on a city grid, and the data travels on roads called the bus. You'll never shop for a bus. You feel it, though, because a computer can only go as fast as its slowest busy road.&#10;&#10;Time: 4-7 minutes.">
+            <div class="brand">CIS105 · 5.1</div>
+            <div class="content">
+                <h2>Every computer has the same four things inside</h2>
+                <div class="cutaway board">
+                    <svg viewBox="0 0 616 456" role="img" aria-label="Processor, memory, storage and ports sit on the system board. Bus paths run between the processor and each of the other parts."><g class="draw"><rect x="10" y="10" width="520" height="438" rx="23" class="m" /><rect x="30" y="29" width="478" height="399" rx="14" class="w" /><rect x="52" y="48" width="434" height="360" rx="10" class="pale" /><use href="#bolt" x="60" y="56" width="28" height="28"/><use href="#bolt" x="60" y="372" width="28" height="28"/><path d="M231 221V116H335M260 230H312V290H365M237 240V355H423" class="road" /><path d="M240 221V108H335M260 239H321V298H365M246 240V364H423" class="road" /><path d="M249 221V100H335M260 248H330V306H365M255 240V373H423" class="road" /><use href="#fan" x="80" y="89" width="106" height="106"/><use href="#chip" x="176" y="145" width="140" height="140"/><use href="#ram" x="310" y="83" width="150" height="60"/><use href="#disk" x="333" y="246" width="138" height="68"/><use href="#usb" x="354" y="349" width="120" height="48"/><rect x="80" y="285" width="130" height="57" rx="12" class="w" /><text x="145" y="323" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">Bus</text><path d="M210 314H247" /><circle cx="247" cy="314" r="6" class="n"/><text x="202" y="80" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="28" font-weight="750">System board</text><g class="leader"><path d="M259 201L288 172V110L330 70H545L558 57H616M446 127H536L580 171H616M463 285H616M463 375H532L556 399H616" /><circle cx="259" cy="201" r="6" class="n"/><circle cx="446" cy="127" r="6" class="w"/><circle cx="463" cy="285" r="6" class="w"/><circle cx="463" cy="375" r="6" class="w"/></g><g class="mobile-key"><circle cx="177" cy="184" r="21" class="w"/><text x="177" y="194" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="28" font-weight="750">1</text><circle cx="323" cy="97" r="21" class="w"/><text x="323" y="107" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="28" font-weight="750">2</text><circle cx="356" cy="269" r="21" class="w"/><text x="356" y="279" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="28" font-weight="750">3</text><circle cx="355" cy="380" r="21" class="w"/><text x="355" y="390" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="28" font-weight="750">4</text></g></g></svg>
+                    <dl><div><dt>Processor:</dt><dd>thinks</dd></div><div><dt>Memory:</dt><dd>holds what you're doing now</dd></div><div><dt>Storage:</dt><dd>keeps everything else</dd></div><div><dt>Ports:</dt><dd>connect to the world</dd></div></dl>
+                </div>
+                <p class="lede">The board decides where everything sits. The roads between parts are the <b>bus.</b></p>
+                <p class="takeaway">Phone, laptop, or watch: same recipe.</p>
+            </div>
+        </section>
+
+        <section class="slide gold cases" data-notes="Guess first, all four. Here's the pattern. In a desktop, parts snap into sockets, so you can swap them years later. In a laptop, a lot of parts are soldered, which means melted into place with metal. In a phone or a watch, the processor, the graphics, and more are made together as one chip. That's why it fits in your pocket, and it's why you can't upgrade it. So the less you can change later, the more it matters what you buy on day one.&#10;&#10;Time: 7-11 minutes.">
+            <div class="brand">CIS105 · 5.1</div>
+            <div class="content">
+                <h2>In three years you want more memory. <span class="line">Who can add it?</span></h2>
+                <p class="lede">Write one word for each: usually, rarely, or never.</p>
+                <div class="devices"><figure><svg viewBox="0 0 300 200" role="img" data-open-label="Four separate parts in sockets." aria-label="Closed desktop."><g class="draw"><g class="on-close"><use href="#tower" x="35" y="1" width="230" height="196"/></g><g class="on-open"><g transform="translate(35 1)"><rect x="13" y="7" width="204" height="182" rx="9" class="m" /><rect x="26" y="20" width="178" height="156" rx="5" class="w" /><use href="#chip" x="34" y="26" width="78" height="78"/><use href="#fan" x="118" y="33" width="65" height="65"/><use href="#ram" x="34" y="108" width="86" height="43"/><use href="#disk" x="126" y="104" width="70" height="48"/><path d="M32 155H119M128 155H194" /></g></g></g></svg><figcaption>Desktop</figcaption></figure>
+                    <figure><svg viewBox="0 0 300 200" role="img" data-open-label="The memory shares a border with the board. The drive and battery are separate." aria-label="Closed laptop."><g class="draw"><g class="on-close"><use href="#laptop" x="0" y="0" width="300" height="200"/><use href="#mountain" x="90" y="55" width="120" height="78"/></g><g class="on-open"><use href="#laptop" x="0" y="0" width="300" height="200"/><rect x="39" y="22" width="222" height="139" rx="8" class="w" /><rect x="47" y="30" width="206" height="63" rx="6" class="n" /><use href="#chip" x="52" y="31" width="58" height="58"/><use href="#ram" x="113" y="35" width="133" height="52"/><use href="#battery" x="47" y="99" width="106" height="52"/><use href="#disk" x="158" y="99" width="93" height="52"/></g></g></svg><figcaption>Laptop</figcaption></figure>
+                    <figure><svg viewBox="0 0 300 200" role="img" data-open-label="The processor, graphics and AI hardware share one chip. Memory is fused alongside." aria-label="Closed phone."><g class="draw"><use href="#phone" x="91" y="0" width="118" height="200"/><g class="on-close"><use href="#mountain" x="107" y="65" width="86" height="58"/></g><g class="on-open"><use href="#soc" x="101" y="25" width="98" height="94"/><use href="#battery" x="107" y="123" width="86" height="43"/></g></g></svg><figcaption>Phone</figcaption></figure>
+                    <figure><svg viewBox="0 0 300 200" role="img" data-open-label="The same arrangement, sealed into a smaller case." aria-label="Closed watch."><g class="draw"><rect x="110" y="3" width="80" height="194" rx="10" class="b" /><rect x="83" y="40" width="134" height="120" rx="22" class="n" /><rect x="216" y="75" width="9" height="23" rx="4" class="m" /><rect x="90" y="47" width="120" height="106" rx="16" class="pale" /><g class="on-close"><circle cx="150" cy="100" r="39" class="w"/><path d="M150 70V100L170 110" /><circle cx="150" cy="100" r="5" class="n"/></g><g class="on-open"><use href="#soc" x="101" y="55" width="98" height="90"/></g></g></svg><figcaption>Watch</figcaption></figure>
+                <b class="on-open soc-label">System on a chip</b></div>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">Desktop, usually. Laptop, rarely. Phone and watch, never. Most of their parts are one chip: a system on a chip.</div>
+            </div>
+        </section>
+
+        <section class="slide ports" data-notes="Look at the edge of your own device for a second. The small oval that goes in either way is USB-C. It charges, it moves files, and it can run a monitor. Here's the catch. These two ovals look the same, and one is much faster. Thunderbolt is the label for the fastest kind. So if your monitor works in one port and not its twin, you didn't do anything wrong. And that's one line of the listing you can read now.&#10;&#10;Time: 11-14 minutes.">
+            <div class="brand">CIS105 · 5.1</div>
+            <div class="content">
+                <h2>Same plug, different powers</h2>
+                <div class="reading"><b>From the listing</b><span>2 x USB-C (one Thunderbolt), <span class="nowrap">1 x USB-A, HDMI</span></span></div>
+                <div class="connectors"><figure><svg viewBox="0 0 200 203" role="img" aria-label="A thin pipe feeds an oval USB-C port."><g class="draw"><path d="M81 14V143H119V14" class="b" /><path d="M83 14H117" class="b" /><path d="M100 35V115M91 105L100 115L109 105" class="white-edge" /><rect x="-12" y="117" width="224" height="84" rx="0" class="m" /><path d="M0 125H200" class="white-edge" /><use href="#usb" x="42" y="135" width="116" height="48"/></g></svg><figcaption>USB-C</figcaption></figure><figure><svg viewBox="0 0 200 203" role="img" aria-label="A much wider pipe feeds the same oval."><g class="draw"><path d="M32 14V143H168V14Z" class="b" /><path d="M52 35v80l-9 -10m9 10l9 -10" class="white-edge" /><path d="M84 35v80l-9 -10m9 10l9 -10" class="white-edge" /><path d="M116 35v80l-9 -10m9 10l9 -10" class="white-edge" /><path d="M148 35v80l-9 -10m9 10l9 -10" class="white-edge" /><rect x="-12" y="117" width="224" height="84" rx="0" class="m" /><path d="M0 125H200" class="white-edge" /><use href="#usb" x="42" y="135" width="116" height="48"/></g></svg><figcaption><b>USB-C with Thunderbolt:</b> the fastest kind</figcaption></figure><figure><svg viewBox="0 0 200 203" role="img" aria-label="A wide rectangular port."><g class="draw"><rect x="-12" y="117" width="224" height="84" rx="0" class="m" /><path d="M0 125H200" class="white-edge" /><rect x="34" y="131" width="132" height="56" rx="4" class="n" /><rect x="43" y="139" width="114" height="40" rx="1" class="w" /><rect x="49" y="143" width="102" height="13" rx="1" class="b" /></g></svg><figcaption><b>USB-A:</b> the classic rectangle</figcaption></figure><figure><svg viewBox="0 0 200 203" role="img" aria-label="A trapezoid with clipped lower corners."><g class="draw"><rect x="-12" y="117" width="224" height="84" rx="0" class="m" /><path d="M0 125H200" class="white-edge" /><path d="M25 137H175V165L156 182H44L25 165Z" class="n" /><path d="M34 145H166V160L151 173H49L34 160Z" class="w" /><path d="M51 155H149" class="heavy" /></g></svg><figcaption><b>HDMI:</b> displays and projectors</figcaption></figure></div>
+                <p class="takeaway"><b>USB-C is a shape, not a speed.</b> Read the sheet, not the plug.</p>
+            </div>
+        </section>
+
+        <section class="slide gold heat" data-notes="Commit to a letter. A and B are fair guesses, since that's what most of us blame first. But nothing about the laptop changed. Only the blanket did. Chips turn electricity into work and heat, and when the heat can't get out, the chip slows itself down on purpose. So if your laptop drags tonight, try a hard, flat surface before you spend any money. And if the fan gets loud during a big job, let it. That's the machine cooling itself.&#10;&#10;Time: 14-17 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 5.1</div>
+            <div class="content">
+                <h2>It flies on the desk and <span class="line">crawls on the blanket. Why?</span></h2>
+                <div class="question">
+                    <div class="stack"><p class="lede">Same laptop, same work. Pick one:</p><ul class="choices"><li><b>A.</b> <span>It's getting old</span></li><li><b>B.</b> <span>It has a virus</span></li><li><b>C.</b> <span>It's too hot</span></li></ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">C. The blanket sealed the vents. A hot chip slows down to protect itself. That's thermal throttling.</div>
+                    </div>
+                    <figure class="scene"><div class="comparison">
+                            <img class="on-close" width="1448" height="1086" src="assets/ch05-blanket-before.webp" alt="Two identical laptops, one on a desk and one on a blanket.">
+                            <img class="on-open" width="1448" height="1086" src="assets/ch05-blanket-laptop.webp" alt="The same laptop in two places. On a desk, warm air escapes its vents. On a thick blanket, the vents are covered and the heat is trapped.">
+                        </div>
+                        <figcaption class="on-open">Clear the vents before you blame the computer.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide workers" data-notes="CPU stands for central processing unit. It runs your apps and handles whatever the day brings. Think of a small crew of strong workers who can do any job. Eight cores means eight workers. Gigahertz, or GHz, is their pace. More workers help when the job can be split up, like exporting a video. When it can't be split, seven of them stand around. So is a bigger number always better? Let's test that.&#10;&#10;Time: 17-19 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>The CPU is a few strong workers</h2>
+                <div class="chip-reading linked">
+                    <svg class="links" aria-hidden="true">
+                        <path data-from=".reading span span:first-child" data-to=".crew figure:first-child b"/>
+                        <path data-from=".reading span span:last-child" data-to=".crew figure:nth-child(2) b"/>
+                    </svg>
+                    <div class="reading"><b>From the listing</b><span><span>8-core CPU,</span> <span>up to 4.2 GHz</span></span></div>
+                <div class="crew">
+                    <figure><svg viewBox="0 0 540 380" role="img" aria-label="Eight workers at eight benches under the raised cover of one CPU."><g class="draw"><rect x="75" y="76" width="13" height="296" rx="2" class="y" /><rect x="107" y="76" width="13" height="296" rx="2" class="y" /><rect x="139" y="76" width="13" height="296" rx="2" class="y" /><rect x="171" y="76" width="13" height="296" rx="2" class="y" /><rect x="203" y="76" width="13" height="296" rx="2" class="y" /><rect x="235" y="76" width="13" height="296" rx="2" class="y" /><rect x="267" y="76" width="13" height="296" rx="2" class="y" /><rect x="299" y="76" width="13" height="296" rx="2" class="y" /><rect x="331" y="76" width="13" height="296" rx="2" class="y" /><rect x="363" y="76" width="13" height="296" rx="2" class="y" /><rect x="395" y="76" width="13" height="296" rx="2" class="y" /><rect x="427" y="76" width="13" height="296" rx="2" class="y" /><rect x="33" y="119" width="450" height="12" rx="2" class="y" /><rect x="33" y="153" width="450" height="12" rx="2" class="y" /><rect x="33" y="187" width="450" height="12" rx="2" class="y" /><rect x="33" y="221" width="450" height="12" rx="2" class="y" /><rect x="33" y="255" width="450" height="12" rx="2" class="y" /><rect x="33" y="289" width="450" height="12" rx="2" class="y" /><rect x="33" y="323" width="450" height="12" rx="2" class="y" /><rect x="49" y="86" width="420" height="276" rx="20" class="b" /><rect x="66" y="102" width="386" height="244" rx="12" class="pale" /><use href="#worker" x="72" y="117" width="91" height="91"/><use href="#worker" x="166" y="117" width="91" height="91"/><use href="#worker" x="260" y="117" width="91" height="91"/><use href="#worker" x="354" y="117" width="91" height="91"/><use href="#worker" x="72" y="232" width="91" height="91"/><use href="#worker" x="166" y="232" width="91" height="91"/><use href="#worker" x="260" y="232" width="91" height="91"/><use href="#worker" x="354" y="232" width="91" height="91"/><path d="M51 81L15 36Q11 28 26 28H409Q423 28 427 36L461 81Z" class="m" /><path d="M56 69H433L407 41H34Z" class="w" /><path d="M15 36V46L43 81M485 108H508V343H485M508 222H524" class="heavy" /></g></svg><figcaption><b>8-core</b></figcaption></figure>
+                    <figure><svg viewBox="0 0 266 295" role="img" aria-label="A dial shows the speed of one core."><g class="draw"><circle cx="133" cy="155" r="113" class="n"/><circle cx="133" cy="155" r="101" class="w"/><g transform="rotate(-125 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(-100 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(-75 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(-50 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(-25 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(0 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(25 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(50 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(75 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(100 133 155)"><path d="M133 67V82" class="heavy" /></g><g transform="rotate(125 133 155)"><path d="M133 67V82" class="heavy" /></g><path d="M126 151L198 100L139 162Z" class="y" /><circle cx="133" cy="155" r="11" class="b"/><path d="M77 200L94 183H172L189 200" class="m" /><path d="M86 204H181" class="heavy" /></g></svg><figcaption><b>up to 4.2 GHz</b></figcaption></figure>
+                    <p><b>Core:</b> one worker inside the chip.</p><p><b>Clock speed:</b> how many billion work cycles a core runs each second.</p>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold race" data-notes="This one catches a lot of smart shoppers. The new chip can win with the smaller number, because each of its cycles gets more done. So don't ask how many gigahertz. Ask how old the chip is. Then do the thirty-second lookup. A benchmark is the same test run on every machine, like two runners on the same course. Pick a known testing site, the way we did in Chapter 2. You never have to memorize chip names.&#10;&#10;Time: 19-22 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>New chip at 3.8&nbsp;GHz, old chip at 4.4. <span class="line">Which is faster?</span></h2>
+                <div class="question">
+                    <div class="stack"><ul class="choices"><li><b>A.</b> <span>The old one. 4.4 is bigger</span></li><li><b>B.</b> <span>They're about the same</span></li><li><b>C.</b> <span>You can't tell from GHz alone</span></li></ul>
+                        <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">C. A newer core often does more in each cycle. GHz compares fairly only within one generation.</div>
+                        <ul class="check-it on-open"><li><span>Search the chip's name plus “benchmark.”</span></li></ul>
+                    </div>
+                    <div class="bench"><figure>
+                        <svg viewBox="0 0 160 125" aria-hidden="true"><g class="draw"><use href="#chip" x="20" y="2" width="120" height="120"/></g></svg><figcaption>New, 3.8 GHz</figcaption>
+                        <div class="on-open"><svg viewBox="0 0 300 108" role="img" aria-label="Three full crates travel along the belt."><g class="draw"><rect x="5" y="67" width="290" height="32" rx="16" class="m" /><circle cx="23" cy="83" r="9" class="w"/><circle cx="51" cy="83" r="9" class="w"/><circle cx="79" cy="83" r="9" class="w"/><circle cx="107" cy="83" r="9" class="w"/><circle cx="135" cy="83" r="9" class="w"/><circle cx="163" cy="83" r="9" class="w"/><circle cx="191" cy="83" r="9" class="w"/><circle cx="219" cy="83" r="9" class="w"/><circle cx="247" cy="83" r="9" class="w"/><circle cx="275" cy="83" r="9" class="w"/><g transform="translate(56 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="12" width="37" height="46" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(126 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="12" width="37" height="46" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(196 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="12" width="37" height="46" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g></g></svg><b>More work per cycle</b></div>
+                    </figure><figure>
+                        <svg viewBox="0 0 160 125" aria-hidden="true"><g class="draw"><use href="#chip" x="20" y="2" width="120" height="120"/></g></svg><figcaption>Older, 4.4 GHz</figcaption>
+                        <div class="on-open"><svg viewBox="0 0 300 108" role="img" aria-label="Five half-full crates travel along the belt."><g class="draw"><rect x="5" y="67" width="290" height="32" rx="16" class="m" /><circle cx="23" cy="83" r="9" class="w"/><circle cx="51" cy="83" r="9" class="w"/><circle cx="79" cy="83" r="9" class="w"/><circle cx="107" cy="83" r="9" class="w"/><circle cx="135" cy="83" r="9" class="w"/><circle cx="163" cy="83" r="9" class="w"/><circle cx="191" cy="83" r="9" class="w"/><circle cx="219" cy="83" r="9" class="w"/><circle cx="247" cy="83" r="9" class="w"/><circle cx="275" cy="83" r="9" class="w"/><g transform="translate(15 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="35" width="37" height="23" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(71 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="35" width="37" height="23" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(127 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="35" width="37" height="23" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(183 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="35" width="37" height="23" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g><g transform="translate(239 3)"><rect x="0" y="7" width="47" height="56" rx="3" class="w" /><rect x="5" y="35" width="37" height="23" rx="1" class="y" /><path d="M5 23h37M5 35h37M5 47h37" class="thin" /></g></g></svg><b>Less work per cycle</b></div>
+                    </figure></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide dark pixels" data-notes="Your screen is millions of tiny dots, and they get redrawn sixty or more times a second. You don't need a genius for each dot. You need a crowd. That's a GPU, a graphics processing unit. Most laptops have a small one built in, and it's plenty for school and streaming. A discrete GPU is a separate chip, and you pay for it if you game or edit video. One more surprise: training AI is the same kind of crowd work, so data centers are full of GPUs.&#10;&#10;Time: 22-24 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>The GPU is thousands of simple workers</h2>
+                <p class="lede">One small job, done millions of times.</p>
+                <div class="graphics">
+                    <svg viewBox="0 0 440 330" role="img" aria-label="A magnified patch of the display shows a crowd of identical workers. Each fills one square."><g class="draw"><use href="#display" x="0" y="0" width="440" height="330"/><circle cx="33" cy="39" r="9" class="m"/><circle cx="59" cy="39" r="9" class="m"/><circle cx="85" cy="39" r="9" class="m"/><circle cx="111" cy="39" r="9" class="m"/><circle cx="137" cy="39" r="9" class="m"/><circle cx="163" cy="39" r="9" class="m"/><circle cx="33" cy="68" r="9" class="m"/><circle cx="59" cy="68" r="9" class="m"/><circle cx="85" cy="68" r="9" class="m"/><circle cx="111" cy="68" r="9" class="y"/><circle cx="137" cy="68" r="9" class="m"/><circle cx="163" cy="68" r="9" class="m"/><circle cx="33" cy="97" r="9" class="m"/><circle cx="59" cy="97" r="9" class="m"/><circle cx="85" cy="97" r="9" class="y"/><circle cx="111" cy="97" r="9" class="m"/><circle cx="137" cy="97" r="9" class="y"/><circle cx="163" cy="97" r="9" class="m"/><circle cx="33" cy="126" r="9" class="m"/><circle cx="59" cy="126" r="9" class="m"/><circle cx="85" cy="126" r="9" class="m"/><circle cx="111" cy="126" r="9" class="m"/><circle cx="137" cy="126" r="9" class="m"/><circle cx="163" cy="126" r="9" class="m"/><circle cx="33" cy="155" r="9" class="m"/><circle cx="59" cy="155" r="9" class="m"/><circle cx="85" cy="155" r="9" class="m"/><circle cx="111" cy="155" r="9" class="m"/><circle cx="137" cy="155" r="9" class="m"/><circle cx="163" cy="155" r="9" class="m"/><circle cx="33" cy="184" r="9" class="b"/><circle cx="59" cy="184" r="9" class="b"/><circle cx="85" cy="184" r="9" class="b"/><circle cx="111" cy="184" r="9" class="b"/><circle cx="137" cy="184" r="9" class="b"/><circle cx="163" cy="184" r="9" class="b"/><circle cx="33" cy="213" r="9" class="b"/><circle cx="59" cy="213" r="9" class="b"/><circle cx="85" cy="213" r="9" class="b"/><circle cx="111" cy="213" r="9" class="b"/><circle cx="137" cy="213" r="9" class="b"/><circle cx="163" cy="213" r="9" class="b"/><circle cx="33" cy="242" r="9" class="b"/><circle cx="59" cy="242" r="9" class="b"/><circle cx="85" cy="242" r="9" class="b"/><circle cx="111" cy="242" r="9" class="b"/><circle cx="137" cy="242" r="9" class="b"/><circle cx="163" cy="242" r="9" class="b"/><path d="M163 39L187 28M163 242L187 249" class="thin" /><rect x="187" y="27" width="232" height="224" rx="7" class="n" /><g transform="translate(195 34)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(251 34)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(307 34)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(363 34)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(195 87)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(251 87)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(307 87)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(363 87)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(195 140)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(251 140)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(307 140)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(363 140)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(195 193)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(251 193)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(307 193)"><rect x="0" y="0" width="50" height="47" rx="4" class="w" /><use href="#worker" x="4" y="3" width="43" height="43"/></g><g transform="translate(363 193)"><rect x="0" y="0" width="50" height="47" rx="4" class="y" /><use href="#worker" x="4" y="3" width="43" height="43"/></g></g></svg>
+                    <div class="trade"><div><svg viewBox="0 0 312 215" role="img" aria-label="The CPU and GPU share memory in one package."><g class="draw"><rect x="7" y="15" width="298" height="187" rx="13" class="pale" /><rect x="20" y="32" width="120" height="76" rx="9" class="w" /><text x="80" y="81" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">CPU</text><rect x="172" y="32" width="120" height="76" rx="9" class="b" /><text x="232" y="81" text-anchor="middle" stroke="none" fill="white" font-size="30" font-weight="750">GPU</text><rect x="19" y="126" width="274" height="56" rx="5" class="b" /><text x="156" y="162" text-anchor="middle" stroke="none" fill="white" font-size="26" font-weight="750">RAM</text></g></svg><h3>Built in</h3><p class="cost">Screens, office work, streaming</p></div><div><svg viewBox="0 0 312 215" role="img" aria-label="CPU and discrete GPU each have memory."><g class="draw"><rect x="8" y="15" width="144" height="187" rx="13" class="pale" /><rect x="160" y="15" width="144" height="187" rx="13" class="pale" /><rect x="20" y="32" width="120" height="76" rx="9" class="w" /><text x="80" y="81" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">CPU</text><rect x="172" y="32" width="120" height="76" rx="9" class="b" /><text x="232" y="81" text-anchor="middle" stroke="none" fill="white" font-size="30" font-weight="750">GPU</text><rect x="20" y="126" width="120" height="56" rx="5" class="b" /><text x="80" y="162" text-anchor="middle" stroke="none" fill="white" font-size="26" font-weight="750">RAM</text><rect x="172" y="126" width="120" height="56" rx="5" class="b" /><text x="232" y="162" text-anchor="middle" stroke="none" fill="white" font-size="26" font-weight="750">RAM</text></g></svg><h3>Separate chip (discrete GPU)</h3><p class="cost">Gaming, video editing, 3D</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide specialist" data-notes="You've met the idea of an AI PC already. Here's the part that makes it one. An NPU, or neural processing unit, runs AI jobs on your device without draining the battery. TOPS counts its speed in trillions of operations per second. Now the part a sales tag might skip. If your laptop doesn't have one, you aren't locked out of AI. A chatbot runs on somebody else's computer, so any browser will do. Don't pay for an NPU until you can name the job you'd give it.&#10;&#10;Time: 24-27 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>The NPU does AI jobs on a sip of battery</h2>
+                <div class="reading"><b>From the listing</b><span>NPU rated at 45 TOPS</span></div>
+                <div class="trade"><div><svg viewBox="0 0 482 252" role="img" aria-label="Speech goes from the microphone through a local NPU to a caption bar."><g class="draw"><use href="#laptop" x="61" y="8" width="360" height="240"/><use href="#mic" x="124" y="57" width="54" height="82"/><use href="#chip" x="238" y="45" width="93" height="93"/><rect x="247" y="65" width="75" height="54" rx="5" class="y" /><text x="284" y="100" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="19" font-weight="750">NPU</text><rect x="140" y="149" width="179" height="36" rx="5" class="w" /><path d="M155 162H215M225 162H300M170 173H251M262 173H296" /><path d="M189 98H226L217 89M226 98L217 107M285 135V147M278 140L285 147L292 140" class="road" /></g></svg>
+                        <h3>With an NPU</h3><p class="cost">Live captions run on your device</p></div><div><svg viewBox="0 0 482 252" role="img" aria-label="A chat request leaves the laptop for a data center. The reply comes back."><g class="draw"><use href="#laptop" x="0" y="42" width="255" height="170"/><use href="#servers" x="325" y="22" width="145" height="135"/><rect x="53" y="85" width="112" height="34" rx="12" class="w" /><rect x="91" y="129" width="106" height="34" rx="12" class="b" /><circle cx="78" cy="102" r="3" class="n"/><circle cx="94" cy="102" r="3" class="n"/><circle cx="110" cy="102" r="3" class="n"/><path d="M110 146H176" class="white-edge" /><path d="M165 102H278V64H329L317 52M329 64L317 76M330 135H285V146H199L211 134M199 146L211 158" class="road" /><text x="394" y="192" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">Data center</text></g></svg>
+                        <h3>Without one</h3><p class="cost">Chatbots still work. They run in a data center</p></div></div>
+                <p class="takeaway">Microsoft's Copilot+ PC label starts at <b>40 TOPS</b>.</p>
+            </div>
+        </section>
+
+        <section class="slide gold dispatch" data-notes="Write four answers, then compare with the person next to you. If you disagree on one, good, talk it out. The question is never which chip is the most powerful. Ask what shape the work has and where it runs. Number three fools people, because ten years of photos sounds huge. But it's AI work, it's on a battery, and it's in no hurry. That's the NPU's kind of night. Which one surprised you? Keep the rule you used, because we need it again next time.&#10;&#10;Time: 27-32 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>Four jobs just came in. Who gets each one?</h2>
+                <p class="lede">Choose for each: CPU, GPU, NPU, or data center.</p>
+                <div class="work-order"><ol class="slips"><li><b>1.</b> <span>An accounting macro recalculates forty worksheets</span></li><li><b>2.</b> <span>Effects smooth out shaky 4K drone video</span></li><li><b>3.</b> <span>A phone groups ten years of photos by face, overnight, on battery</span></li><li><b>4.</b> <span>An AI service in the browser drafts a report</span></li></ol>
+                    <div class="unsorted on-close"><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>GPU</b></div><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>Data center</b></div><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>NPU</b></div><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>CPU</b></div></div>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answers</button>
+                <div class="answer sorted"><div class="arrival"><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>1.</b></div><span><b>CPU:</b> varied steps in order</span></div><div class="arrival"><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>2.</b></div><span><b>GPU:</b> the same small math, millions of times</span></div><div class="arrival"><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>3.</b></div><span><b>NPU:</b> AI on a battery</span></div><div class="arrival"><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>4.</b></div><span><b>Data center:</b> you only see the results</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold settings" data-notes="Use the lab computer, your laptop, or your phone. Guess before you look, even if your guess is “no idea.” To open Task Manager, click Start and type its name. Nothing you click today can break anything. Stuck? Put your hand up, and I'll come to you. When you're done, tell a neighbor which guess missed. Then write your machine's facts down and hang on to them. Next time we'll read its memory.&#10;&#10;Time: 32-42 minutes.">
+            <div class="brand">CIS105 · 5.2</div>
+            <div class="content">
+                <h2>Your turn: meet the chips in front of you</h2>
+                <div class="timer">10 minutes</div>
+                <div class="your-turn">
+                    <ol class="steps"><li><span><b>Predict (2 min).</b> Chip name, number of cores, NPU: <span class="nowrap">yes or no?</span></span></li><li><span><b>Run (5 min).</b> Check all three.</span></li><li><span><b>Explain (3 min).</b> Which guess missed? Where would this machine's AI features run?</span></li></ol>
+                    <div class="screen">
+                        <div class="bar">Windows</div>
+                        <ul><li><span><b>Settings&nbsp;&gt; System&nbsp;&gt; About:</b> the chip</span></li><li><span><b>Task Manager&nbsp;&gt; Performance&nbsp;&gt; CPU:</b> the cores</span></li><li><span><b>Same page, left column:</b> an NPU, if there is one</span></li></ul>
+                    </div>
+                </div>
+                <p class="other-devices"><b>Mac:</b> Apple menu&nbsp;&gt; About This Mac. <b>Phone:</b> find the model in Settings, then look up its chip.</p>
+            </div>
+        </section>
+
+        <section class="slide gold recall" data-notes="Close your notes and write four answers. It's okay if one won't come. Pulling an idea back out of your head is what makes it stick, even when it takes a minute. Here are the answers. If you mixed up the GPU and the NPU, remember the crowd and the specialist. The crowd draws your screen. The specialist runs AI jobs on a sip of power. Today we finish the listing, starting with the two lines people mix up the most.&#10;&#10;Time: 0-3 minutes.">
+            <div class="brand">CIS105 · 5.1 and 5.2</div>
+            <div class="content">
+                <h2>From memory: who does what?</h2>
+                <div class="lids"><div>
+                        <p>1. Who runs your apps?</p>
+                        <div class="cover"><b class="on-open" aria-hidden="true">CPU.</b>
+                            <svg viewBox="0 0 240 156" aria-hidden="true"><g class="draw"><rect x="4" y="4" width="232" height="148" rx="18" class="m" /><path d="M21 24H218M21 130H218" class="white-edge" /><path d="M30 45V75" class="thin" /><path d="M41 45V75" class="thin" /><path d="M52 45V75" class="thin" /><path d="M63 45V75" class="thin" /><use href="#bolt" x="92" y="50" width="56" height="56"/></g></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <p>2. Who draws the screen?</p>
+                        <div class="cover"><b class="on-open" aria-hidden="true">GPU.</b>
+                            <svg viewBox="0 0 240 156" aria-hidden="true"><g class="draw"><rect x="4" y="4" width="232" height="148" rx="18" class="m" /><path d="M21 24H218M21 130H218" class="white-edge" /><path d="M30 45V75" class="thin" /><path d="M41 45V75" class="thin" /><path d="M52 45V75" class="thin" /><path d="M63 45V75" class="thin" /><use href="#bolt" x="92" y="50" width="56" height="56"/></g></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <p>3. Who runs live captions on a battery?</p>
+                        <div class="cover"><b class="on-open" aria-hidden="true">NPU.</b>
+                            <svg viewBox="0 0 240 156" aria-hidden="true"><g class="draw"><rect x="4" y="4" width="232" height="148" rx="18" class="m" /><path d="M21 24H218M21 130H218" class="white-edge" /><path d="M30 45V75" class="thin" /><path d="M41 45V75" class="thin" /><path d="M52 45V75" class="thin" /><path d="M63 45V75" class="thin" /><use href="#bolt" x="92" y="50" width="56" height="56"/></g></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <p>4. Which one can't you upgrade inside: a desktop or a phone?</p>
+                        <div class="cover"><b class="on-open" aria-hidden="true">The phone: its parts are one chip.</b>
+                            <svg viewBox="0 0 240 156" aria-hidden="true"><g class="draw"><rect x="4" y="4" width="232" height="148" rx="18" class="m" /><path d="M21 24H218M21 130H218" class="white-edge" /><path d="M30 45V75" class="thin" /><path d="M41 45V75" class="thin" /><path d="M52 45V75" class="thin" /><path d="M63 45V75" class="thin" /><use href="#bolt" x="92" y="50" width="56" height="56"/></g></svg>
+                        </div>
+                    </div></div>
+                <button class="reveal" type="button" aria-expanded="false">Reveal answers</button>
+                <div class="answer spoken">CPU. GPU. NPU. The phone: its parts are one chip.</div>
+            </div>
+        </section>
+
+        <section class="slide units" data-notes="Everything in a computer is measured in bytes. One byte is about one typed letter. A million of those is a megabyte, which is around a minute of music. A thousand megabytes is a gigabyte, and that's a few hundred pictures on your phone. A thousand of those is a terabyte, and that could hold a family's whole archive. Spec sheets stick to the last two. If you keep one picture in your head, keep the box of photos.&#10;&#10;Time: 3-5 minutes.">
+            <div class="brand">CIS105 · 5.3</div>
+            <div class="content">
+                <h2>One gigabyte holds a few hundred phone photos</h2>
+                <figure>
+                    <div class="sizes"><div class="unit"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="draw"><rect x="5" y="5" width="90" height="90" rx="9" class="w" /><text x="50" y="67" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="57" font-weight="750">a</text></g></svg><p><b>Byte:</b> the letter a</p></div><div class="factor">about a million<span aria-hidden="true"></span></div><div class="unit"><svg viewBox="0 0 130 122" aria-hidden="true"><g class="draw"><rect x="6" y="12" width="118" height="100" rx="8" class="m" /><path d="M49 83V36L95 25V73M49 48L95 37V25L49 36Z" class="n" /><circle cx="38" cy="83" r="11" class="n"/><circle cx="84" cy="73" r="11" class="n"/></g></svg><p><b>Megabyte (MB):</b> a minute of music</p></div><div class="factor">about a thousand<span aria-hidden="true"></span></div><div class="unit"><svg viewBox="0 0 230 184" aria-hidden="true"><g class="draw"><use href="#photos" x="0" y="0" width="230" height="184"/></g></svg><p><b>Gigabyte (GB):</b> a few hundred phone photos</p></div><div class="factor">about a thousand<span aria-hidden="true"></span></div><div class="unit"><svg viewBox="0 0 248 226" aria-hidden="true"><g class="draw"><rect x="6" y="6" width="236" height="214" rx="6" class="m" /><g transform="translate(15 15)"><rect x="0" y="0" width="218" height="60" rx="1" class="n" /><rect x="5" y="14" width="25" height="44" rx="3" class="b" /><circle cx="18" cy="46" r="5" class="m"/><rect x="38" y="6" width="25" height="52" rx="3" class="w" /><circle cx="51" cy="46" r="5" class="m"/><use href="#photos" x="83" y="1" width="65" height="56"/><rect x="153" y="6" width="25" height="52" rx="3" class="w" /><circle cx="166" cy="46" r="5" class="m"/><rect x="186" y="14" width="25" height="44" rx="3" class="b" /><circle cx="199" cy="46" r="5" class="m"/></g><g transform="translate(15 83)"><rect x="0" y="0" width="218" height="60" rx="1" class="n" /><rect x="5" y="14" width="25" height="44" rx="3" class="b" /><circle cx="18" cy="46" r="5" class="m"/><rect x="38" y="6" width="25" height="52" rx="3" class="w" /><circle cx="51" cy="46" r="5" class="m"/><use href="#photos" x="83" y="1" width="65" height="56"/><rect x="153" y="6" width="25" height="52" rx="3" class="w" /><circle cx="166" cy="46" r="5" class="m"/><rect x="186" y="14" width="25" height="44" rx="3" class="b" /><circle cx="199" cy="46" r="5" class="m"/></g><g transform="translate(15 151)"><rect x="0" y="0" width="218" height="60" rx="1" class="n" /><rect x="5" y="14" width="25" height="44" rx="3" class="b" /><circle cx="18" cy="46" r="5" class="m"/><rect x="38" y="6" width="25" height="52" rx="3" class="w" /><circle cx="51" cy="46" r="5" class="m"/><use href="#photos" x="83" y="1" width="65" height="56"/><rect x="153" y="6" width="25" height="52" rx="3" class="w" /><circle cx="166" cy="46" r="5" class="m"/><rect x="186" y="14" width="25" height="44" rx="3" class="b" /><circle cx="199" cy="46" r="5" class="m"/></g></g></svg><p><b>Terabyte (TB):</b> a family's whole digital archive</p></div></div>
+                    <figcaption>Not drawn to scale.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="slide furniture" data-notes="Picture doing homework at a desk. What's spread out in front of you is memory, or RAM. What's put away in the drawers is storage. A bigger desk lets you work on more at once. A bigger cabinet lets you keep more. Turn the power off, and the desk is swept clean. That's why unsaved work disappears and saved work doesn't. People say “memory” when they mean storage all the time, and it can cost them money. From today, you can hear the difference.&#10;&#10;Time: 5-7 minutes.&#10;Illustration generated for this course.">
+            <div class="brand">CIS105 · 5.3</div>
+            <div class="content">
+                <h2>Memory is the desk. <span class="line">Storage is the filing cabinet.</span></h2>
+                <div class="pair">
+                    <figure class="scene">
+                        <div class="study">
+                            <img src="assets/ch05-desk-and-cabinet.webp" alt="A person works at a small desk with a few items out and reaches toward an open drawer in a towering filing cabinet full of folders." width="1448" height="1086">
+                            <b class="ram">16 GB RAM</b><b class="ssd">512 GB SSD storage</b>
+                        </div>
+                        <figcaption>This cabinet holds 32 times what the desk does. It still can't make the desk bigger.</figcaption>
+                    </figure>
+                    <div class="stack">
+                        <div class="reading"><b>From the listing</b><span>16 GB RAM<br>512 GB SSD storage</span></div>
+                        <p><b>RAM, the desk:</b> what's open right now. Cleared at power-off.</p>
+                        <p><b>Storage, the cabinet:</b> everything you keep.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide gold full" data-notes="Pick one before we open them up. The laptop has too much going on right now. Restart it and the desk is clear, for free, until you open all thirty tabs again. The phone can restart all day and it'll still be full, because storage keeps everything on purpose. So when somebody at home says “it's full,” you've got a good first question. Is it slow, or does it refuse to save? Slow points to the desk. Refusing to save points to the cabinet.&#10;&#10;Time: 7-10 minutes.">
+            <div class="brand">CIS105 · 5.3</div>
+            <div class="content">
+                <h2>Both say “full.” <span class="line">Which one is a memory problem?</span></h2>
+                <div class="symptoms"><figure><svg viewBox="0 0 360 236" aria-hidden="true"><g class="draw"><g class="on-close"><use href="#phone" x="112" y="0" width="136" height="228"/><use href="#print" x="131" y="77" width="98" height="80"/></g><g class="on-open"><use href="#cabinet" x="90" y="5" width="180" height="218"/></g></g></svg><figcaption>A. A phone won't take one more photo<b class="on-open">Storage: the cabinet</b></figcaption></figure><figure><svg viewBox="0 0 360 236" aria-hidden="true"><g class="draw"><g class="on-close"><use href="#laptop" x="13" y="5" width="334" height="218"/><rect x="65" y="41" width="40" height="27" rx="4" class="m" /><rect x="95" y="41" width="40" height="27" rx="4" class="m" /><rect x="125" y="41" width="40" height="27" rx="4" class="m" /><rect x="155" y="41" width="40" height="27" rx="4" class="m" /><rect x="185" y="41" width="40" height="27" rx="4" class="m" /><rect x="64" y="58" width="230" height="99" rx="3" class="w" /><path d="M83 78H250M83 93H200M83 108H229" class="road" /></g><g class="on-open"><use href="#busy" x="46" y="6" width="268" height="224"/></g></g></svg><figcaption>B. A laptop stutters with thirty tabs open<b class="on-open">RAM: the desk</b></figcaption></figure></div>
+                <div class="restart"><p class="lede">Which one would a restart help?</p>
+                    <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">B. The tabs filled the desk, and a restart clears it. The phone's cabinet is full. Delete some photos or move them.</div></div>
+            </div>
+        </section>
+
+        <section class="slide dark memory-path" data-notes="Let's follow one tab. You open a recipe, and it sits on the desk in RAM. Then you open twenty more things. The operating system needs room, so it parks the one you haven't touched in storage. Click the recipe again and the computer has to go get it. That pause is the trip downstairs. Your computer isn't old or broken. Its desk is full. The top rung, cache, lives on the processor itself. You'll never shop for it.&#10;&#10;Time: 10-13 minutes.">
+            <div class="brand">CIS105 · 5.3</div>
+            <div class="content">
+                <h2>Follow one browser tab down the ladder</h2>
+                <p class="lede">Closer to the processor: faster and smaller.</p>
+                <div class="path-layout">
+                    <div class="wide-art" tabindex="0" role="group" aria-label="Recipe tab on the memory ladder">
+                        <svg viewBox="0 0 725 494" role="img" aria-label="The recipe opens in RAM at step 1. Tabs crowd it at 2. It moves down to storage at 3 and returns to RAM at 4. A clock marks the wait. Cache sits above RAM on the processor."><g class="draw"><rect x="4" y="5" width="715" height="96" rx="16" class="pale" /><use href="#chip" x="20" y="11" width="83" height="83"/><text x="392" y="63" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="31" font-weight="750">Cache: tiny, fastest, on the chip</text><rect x="4" y="129" width="715" height="175" rx="16" class="b" style="stroke:var(--mist)"/><text x="146" y="169" text-anchor="middle" stroke="none" fill="white" font-size="30" font-weight="750">RAM: the desk</text><rect x="4" y="362" width="715" height="125" rx="16" class="n" style="stroke:var(--mist)"/><text x="232" y="433" text-anchor="middle" stroke="none" fill="white" font-size="26" font-weight="750">Storage: the cabinet, slowest</text><g transform="translate(265 186)"><path d="M0 45V9Q0 1 8 1H50L60 10H141V45Z" class="pale" /></g><g transform="translate(283 175)"><path d="M0 45V9Q0 1 8 1H50L60 10H141V45Z" class="pale" /></g><g transform="translate(301 164)"><path d="M0 45V9Q0 1 8 1H50L60 10H141V45Z" class="pale" /></g><g transform="translate(319 153)"><path d="M0 45V9Q0 1 8 1H50L60 10H141V45Z" class="pale" /></g><path d="M193 246H287L276 236M287 246L276 256M385 265V325H525V391L515 379M525 391L535 379M625 405V273L614 284M625 273L636 284" class="pins" stroke-width="5"/><g transform="translate(36 209)"><path d="M3 57V10Q3 3 9 3H59L69 14H146V57Z" class="y" /><text x="76" y="44" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="25" font-weight="750">Recipe</text><circle cx="10" cy="10" r="20" class="w"/><text x="10" y="18" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">1</text></g><g transform="translate(308 205)"><path d="M3 57V10Q3 3 9 3H59L69 14H146V57Z" class="y" /><text x="76" y="44" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="25" font-weight="750">Recipe</text><circle cx="10" cy="10" r="20" class="w"/><text x="10" y="18" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">2</text></g><g transform="translate(477 403)"><path d="M3 57V10Q3 3 9 3H59L69 14H146V57Z" class="y" /><text x="76" y="44" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="25" font-weight="750">Recipe</text><circle cx="10" cy="10" r="20" class="w"/><text x="10" y="18" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">3</text></g><g transform="translate(539 200)"><path d="M3 57V10Q3 3 9 3H59L69 14H146V57Z" class="y" /><text x="76" y="44" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="25" font-weight="750">Recipe</text><circle cx="10" cy="10" r="20" class="w"/><text x="10" y="18" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4</text></g><circle cx="626" cy="337" r="30" class="w"/><path d="M626 318V337L643 345" class="heavy" /></g></svg>
+                    </div>
+                    <ol class="trace vertical"><li><span>You open a recipe: desk.</span></li><li><span>More tabs. The desk fills.</span></li><li><span>The recipe gets parked in the cabinet.</span></li><li><span>Click it again. You wait.</span></li></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide shop" data-notes="How much is enough? Look at your busiest day, not your average one. If you keep a laptop for years, 16 gigabytes is the safe floor right now. Past enough, extra memory mostly sits there, and your money does more good in a better screen or battery. Now connect it to last time. On a desktop, a low guess can be fixed. On most laptops and every phone, it can't. What's the number on the machine you checked last time? If you don't know, look when we start the hands-on part.&#10;&#10;Time: 13-15 minutes.">
+            <div class="brand">CIS105 · 5.3</div>
+            <div class="content">
+                <h2>Buy the desk for your busiest day</h2>
+                <div class="desks"><figure><svg viewBox="0 0 250 220" aria-hidden="true"><g class="draw"><use href="#monitor" x="78" y="45" width="95" height="77"/><use href="#desk" x="41" y="114" width="168" height="93"/></g></svg><figcaption><b>8 GB:</b> one thing at a time, mostly a browser</figcaption></figure><figure><svg viewBox="0 0 250 220" aria-hidden="true"><g class="draw"><use href="#monitor" x="26" y="32" width="103" height="80"/><use href="#print" x="136" y="59" width="60" height="50"/><use href="#papers" x="154" y="68" width="53" height="44"/><use href="#desk" x="14" y="102" width="222" height="109"/></g></svg><figcaption><b>16 GB:</b> the safe floor for a laptop you'll keep</figcaption></figure><figure><svg viewBox="0 0 250 220" aria-hidden="true"><g class="draw"><use href="#monitor" x="5" y="5" width="110" height="90"/><use href="#monitor" x="117" y="5" width="110" height="90"/><use href="#papers" x="171" y="37" width="68" height="58"/><use href="#desk" x="0" y="82" width="250" height="132"/></g></svg><figcaption><b>32 GB and up:</b> editors and heavy multitaskers</figcaption></figure></div>
+                <div class="packaging">
+                    <figure><svg viewBox="0 0 164 106" role="img" aria-label="A memory module above an open socket."><g class="draw"><use href="#ram" x="10" y="0" width="144" height="54"/><rect x="8" y="77" width="148" height="20" rx="3" class="w" /><path d="M20 87H144M82 55V73L74 65M82 73L90 65" /></g></svg><figcaption>Can change</figcaption></figure>
+                    <figure><svg viewBox="0 0 164 106" role="img" aria-label="The same memory fused to its board."><g class="draw"><rect x="3" y="8" width="158" height="90" rx="8" class="n" /><use href="#ram" x="10" y="20" width="144" height="56"/><path d="M24 73V93M44 73V93M64 73V93M104 73V93M124 73V93M144 73V93" class="white-edge" /></g></svg><figcaption>Can't</figcaption></figure>
+                    <p class="takeaway">Soldered? Day one is your only chance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide listen" data-notes="Read it like a play. Notice that Amir doesn't answer the question. He asks a better one. Then listen for the part that matters. Turning speech into text is AI work, and with no Internet, a data center can't do it. So which line do we read? The NPU. That's the chip that can do it right there on the laptop. This customer can skip the gaming graphics card, too. Task first, then the line that decides, then permission to ignore the rest.&#10;&#10;Time: 15-18 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Amir asks about the day, then reads one line</h2>
+                <div class="pair linked"><svg class="links" aria-hidden="true"><path data-from=".dialogue mark" data-to=".s2"/></svg>
+                    <div class="dialogue"><p><b>Customer:</b> Is this Desert Falcon good?</p>
+                        <p><b>Amir:</b> Good for what?</p>
+                        <p><b>Customer:</b> I record interviews in the field. I need them typed up, <mark>even with no Internet.</mark></p></div>
+                    <div class="listing"><div class="spec s0"><span>Desert Falcon 15 (refurbished)</span></div>
+                    <div class="spec s1"><span>8-core CPU, up to 4.2 GHz</span></div>
+                    <div class="spec s2"><span>NPU rated at 45 TOPS</span></div>
+                    <div class="spec s3"><span>16 GB RAM</span></div>
+                    <div class="spec s4"><span>512 GB SSD storage</span></div>
+                    <div class="spec s5"><span>15-inch display, 1920 x 1200</span></div>
+                    <div class="spec s6"><span>2 x USB-C (one Thunderbolt), 1 x USB-A, HDMI</span></div>
+                    <div class="spec s7"><span>Battery: up to 14 hours. Weight: 1.7 kg</span></div>
+                    <div class="spec s8"><span>$679</span></div></div>
+                </div>
+                <p class="takeaway">Task first. Then the line that decides.</p>
+            </div>
+        </section>
+
+        <section class="slide dark prune" data-notes="People ask Amir this all day, so say he makes a sign for it. Which one could you read from the door? His customers stand about three meters back, so if they have to squint, there's too much on the slide. The other two sizes went into the speaker notes, the same pane you used last week. Here's the test for every line: would it change this person's decision? If it wouldn't, it goes to the notes. And keep the word “floor.” It tells people that more is fine.&#10;&#10;Time: 18-20 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Pick one number and make it enormous</h2>
+                <p class="lede"><b>Customer:</b> How much memory should my next laptop have?</p>
+                <div class="examples">
+                    <figure class="screen">
+                        <div class="bar">Before</div>
+                        <div class="canvas"><ul><li><b>8 GB:</b> tablets, browser-first machines, one task at a time</li><li><b>16 GB:</b> the safe floor for a laptop you'll keep for years</li><li><b>32 GB and up:</b> editors, heavy multitaskers, virtual machines</li></ul></div>
+                        <figcaption><b>Notes</b></figcaption>
+                    </figure>
+                    <figure class="screen">
+                        <div class="bar">After</div>
+                        <div class="canvas big">
+                            <div><strong>16 GB</strong><b>of memory</b></div>
+                            <svg viewBox="0 0 220 116" role="img" aria-label="A blue desk."><g class="draw"><use href="#desk" x="0" y="0" width="220" height="116"/></g></svg>
+                            <p>The safe floor for a laptop you'll keep</p>
+                        </div>
+                        <figcaption><b>Notes</b><ul><li><b>8 GB:</b> tablets, browser-first machines, one task at a time</li><li><b>32 GB and up:</b> editors, heavy multitaskers, virtual machines</li></ul></figcaption>
+                    </figure>
+                </div>
+                <p class="takeaway">The slide holds what they need to remember. The notes hold the rest.</p>
+            </div>
+        </section>
+
+        <section class="slide describe" data-notes="Four steps. Make the number big first, because it does most of the work. The icon helps people get it faster. Then comes alt text, the short description a screen reader says out loud. Last week we met the screen reader as a way in for people who can't see the screen. This is your side of that door. Write it like you're describing the slide to somebody on the phone. If all you write is “icon,” they get nothing. Say what it is, then say the number.&#10;&#10;Time: 20-22 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Add an icon, then describe it <span class="line">for someone who can't see it</span></h2>
+                <div class="pair">
+                    <div class="screen guide">
+                        <div class="bar">PowerPoint</div>
+                        <ol><li><span>Type your number. Make it huge.</span></li><li><span>Insert&nbsp;&gt; Icons, if your version has it. Pick one.</span></li><li><span>Right-click the icon&nbsp;&gt; Edit Alt Text.</span></li><li><span>Say what it shows and the value.</span></li></ol>
+                    </div>
+                    <div class="screen ribbon-demo">
+                        <div class="bar">PowerPoint</div>
+                        <div class="ribbon"><b>Insert</b><span><i>2</i> Icons</span></div>
+                        <div class="editing">
+                            <div class="work-area"><strong>16 GB</strong>
+                                <svg viewBox="0 0 220 116" role="img" aria-label="Blue desk icon"><g class="draw"><use href="#desk" x="0" y="0" width="220" height="116"/></g></svg>
+                                <div class="context"><i>3</i> Edit Alt Text</div>
+                            </div>
+                            <div class="pane"><b><i>4</i> Alt Text</b><p>desk icon, 16 GB of memory, the safe floor</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="examples-alt"><p><b>Not this:</b> icon</p><p><b>This:</b> desk icon, 16 GB of memory, the safe floor</p></div>
+            </div>
+        </section>
+
+        <section class="slide gold honest" data-notes="These two chips are from the same generation, so gigahertz is a fair thing to compare. Both numbers are true. Vote: is the chart honest? Look at where the bars start. They start at 3.6, so a small gap looks like a giant one. Start at zero and the two bars are almost neighbors. So check three things every time. Does it have its right name? Do the bars start at zero? Can you point to it on the sheet? Make it as simple as you like, as long as it stays true.&#10;&#10;Time: 22-24 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Both numbers are right. <span class="line">Is this chart honest?</span></h2>
+                <p class="lede">Same chip generation</p>
+                <div class="plots"><div class="original"><svg viewBox="0 0 536 333" role="img" aria-label="Laptop A at 3.8 GHz and Laptop B at 4.4 GHz. The bottom tick reads 3.6."><g class="draw"><path d="M63 277H527" class="gridline" /><text x="31" y="285" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">3.6</text><path d="M63 233H527" class="gridline" /><text x="31" y="241" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">3.8</text><path d="M63 189H527" class="gridline" /><text x="31" y="197" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4.0</text><path d="M63 145H527" class="gridline" /><text x="31" y="153" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4.2</text><path d="M63 101H527" class="gridline" /><text x="31" y="109" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4.4</text><path d="M63 57H527" class="gridline" /><text x="31" y="65" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4.6</text><path d="M63 57V277H527" /><rect x="111" y="233" width="127" height="44" rx="1" class="n" /><text x="174" y="315" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">Laptop A: 3.8 GHz</text><rect x="343" y="101" width="127" height="176" rx="1" class="b" /><text x="406" y="315" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">Laptop B: 4.4 GHz</text></g></svg></div><div class="on-open"><svg viewBox="0 0 536 333" role="img" aria-label="With a zero baseline, the same 3.8 and 4.4 GHz bars are close in height."><g class="draw"><path d="M63 277H527" class="gridline" /><text x="31" y="285" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">0</text><path d="M63 233H527" class="gridline" /><text x="31" y="241" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">1</text><path d="M63 189H527" class="gridline" /><text x="31" y="197" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">2</text><path d="M63 145H527" class="gridline" /><text x="31" y="153" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">3</text><path d="M63 101H527" class="gridline" /><text x="31" y="109" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">4</text><path d="M63 57H527" class="gridline" /><text x="31" y="65" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">5</text><path d="M63 57V277H527" /><rect x="111" y="109.8" width="127" height="167.2" rx="1" class="n" /><text x="174" y="315" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">Laptop A: 3.8 GHz</text><rect x="343" y="83.4" width="127" height="193.6" rx="1" class="b" /><text x="406" y="315" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="23" font-weight="750">Laptop B: 4.4 GHz</text></g></svg></div></div>
+                <div class="vote"><p>Commit: honest or not?</p><button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
+                <div class="answer">Not honest. The bars start at 3.6, so 4.4 looks four times as tall.</div>
+                    <ul class="check-it on-open"><li><span>Right name? Bars from zero? Can you trace it to the sheet?</span></li></ul></div>
+            </div>
+        </section>
+
+        <section class="slide gold practice" data-notes="Open PowerPoint and start a blank deck. Write your pick on paper first. Then build one slide from the Desert Falcon listing. Don't worry about colors. Big number, plain label, one small line. If you have time, add an icon and its alt text. Then trade seats with a neighbor and read their slide from a step back. Ask them which fact about this customer their number answers. Two people can pick different numbers. What I want to hear is the reason.&#10;&#10;Time: 24-34 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Your turn: one customer, one number</h2>
+                <div class="timer">10 minutes</div>
+                <div class="your-turn">
+                    <div class="stack">
+                        <div class="customer"><p><b>A retired teacher.</b> Wants to video-call the grandkids.<br>Edits nothing.<br>Travels to visit family every month.</p></div>
+                        <ol class="steps"><li><span><b>Predict (2 min).</b> Which spec goes big? Which one gets cut?</span></li><li><span><b>Build (5 min).</b> One slide: big number, label, one small line.</span></li><li><span><b>Defend (3 min).</b> Trade seats. Which fact about the customer does that number answer?</span></li></ol>
+                    </div>
+                    <div class="listing"><div class="spec s0"><span>Desert Falcon 15 (refurbished)</span></div>
+                    <div class="spec s1"><span>8-core CPU, up to 4.2 GHz</span></div>
+                    <div class="spec s2"><span>NPU rated at 45 TOPS</span></div>
+                    <div class="spec s3"><span>16 GB RAM</span></div>
+                    <div class="spec s4"><span>512 GB SSD storage</span></div>
+                    <div class="spec s5"><span>15-inch display, 1920 x 1200</span></div>
+                    <div class="spec s6"><span>2 x USB-C (one Thunderbolt), 1 x USB-A, HDMI</span></div>
+                    <div class="spec s7"><span>Battery: up to 14 hours. Weight: 1.7 kg</span></div>
+                    <div class="spec s8"><span>$679</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide used" data-notes="Everything in our listing is refurbished, and it's one of the quiet good deals in computing. It also keeps a working machine out of the trash. But a stranger saying “works fine” won't help you when it breaks. Ask these five. You already know why each one matters. Batteries wear out. The last owner's files should be gone. Soldered memory stays the size it is. And if updates end in two years, a cheap laptop isn't cheap. Take a picture of this slide and bring it when you shop.&#10;&#10;Time: 34-36 minutes.">
+            <div class="brand">CIS105 · 5.4</div>
+            <div class="content">
+                <h2>Used can be a great buy. <span class="line">Ask five questions first.</span></h2>
+                <p class="lede"><b>Refurbished:</b> used, tested, fixed, wiped, and sold with a warranty.</p>
+                <div class="pair">
+                    <svg viewBox="0 0 590 506" role="img" aria-label="Five tags point to the underside sticker, battery, storage drive, memory and update symbol on the screen, in order."><g class="draw"><rect x="85" y="10" width="420" height="211" rx="16" class="n" /><rect x="97" y="22" width="396" height="187" rx="7" class="pale" /><rect x="93" y="217" width="403" height="15" rx="5" class="b" /><rect x="66" y="234" width="458" height="259" rx="15" class="m" /><rect x="85" y="253" width="422" height="219" rx="12" class="w" /><use href="#fan" x="101" y="270" width="102" height="102"/><use href="#chip" x="209" y="263" width="111" height="111"/><use href="#ram" x="330" y="279" width="153" height="56"/><use href="#disk" x="349" y="381" width="133" height="66"/><use href="#battery" x="111" y="369" width="203" height="87"/><rect x="318" y="344" width="98" height="25" rx="4" class="pale" /><path d="M329 351v12" class="thin" /><path d="M339 351v12" class="thin" /><path d="M349 351v12" class="thin" /><path d="M359 351v12" class="thin" /><path d="M369 351v12" class="thin" /><path d="M379 351v12" class="thin" /><path d="M389 351v12" class="thin" /><path d="M399 351v12" class="thin" /><path d="M277 163A52 52 0 0 1 253 79L266 64M261 85L266 64L244 68M309 65A52 52 0 0 1 331 151L318 164M341 161L318 164L324 141" class="road" style="stroke-width:10"/><path d="M294 84V136L276 119M294 136L312 119" class="heavy" /><path d="M553 344L413 356" /><circle cx="413" cy="356" r="4" class="w"/><circle cx="553" cy="344" r="26" class="y"/><text x="553" y="354" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">1</text><path d="M35 418L131 413" /><circle cx="131" cy="413" r="4" class="w"/><circle cx="35" cy="418" r="26" class="y"/><text x="35" y="428" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">2</text><path d="M553 446L468 427" /><circle cx="468" cy="427" r="4" class="w"/><circle cx="553" cy="446" r="26" class="y"/><text x="553" y="456" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">3</text><path d="M553 269L476 291" /><circle cx="476" cy="291" r="4" class="w"/><circle cx="553" cy="269" r="26" class="y"/><text x="553" y="279" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">4</text><path d="M549 92L352 96" /><circle cx="352" cy="96" r="4" class="w"/><circle cx="549" cy="92" r="26" class="y"/><text x="549" y="102" text-anchor="middle" stroke="none" fill="var(--navy)" font-size="30" font-weight="750">5</text></g></svg>
+                    <ol class="check-it"><li><span>Who fixed it, and what's the warranty?</span></li><li><span>How's the battery?</span></li><li><span>Was the storage wiped?</span></li><li><span>Can it be upgraded?</span></li><li><span>How long will it get updates?</span></li></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide lab" data-notes="You've already done a small version of this today. Amir gives you full spec sheets and an outline, and you import the outline the same way you did last week. Use PowerPoint on the computer, not in the browser, because the browser version can't import it. Read the sheets slowly. The sheet is always right, so when a slide disagrees with it, the sheet wins. Alt text goes on every picture. The last slide asks two questions, and your answers go in its notes. They carry real weight.&#10;&#10;Time: 36-39 minutes.">
+            <div class="brand">CIS105 · Lab 5A</div>
+            <div class="content">
+                <h2>Skills Lab 5A: make Amir's counter screen sell</h2>
+                <p class="lede">Amir's spec sheets are accurate, and walk-in customers can't read them. Build the deck that fixes it.</p>
+                <div class="assignment"><svg viewBox="0 0 320 223" role="img" aria-label="A blank slide on Amir’s wall screen."><g class="draw"><rect x="127" y="187" width="66" height="32" rx="4" class="m" /><rect x="5" y="8" width="310" height="195" rx="12" class="n" /><rect x="16" y="20" width="288" height="164" rx="3" class="w" /><circle cx="160" cy="193" r="4" class="y"/></g></svg>
+                    <ol class="parts"><li><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>Part 1.</b></div><span>Read the sheets, import the outline, and compare them</span></li><li><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>Part 2.</b></div><span>Give each device one big, honest number</span></li><li><div class="tray"><svg viewBox="0 0 150 150" aria-hidden="true"><g class="draw"><use href="#tray" x="0" y="0" width="150" height="150"/></g></svg><b>Part 3.</b></div><span>Match devices to customers, and say why in the notes</span></li></ol>
+                </div>
+                <div class="files"><svg viewBox="0 0 174 108" role="img" aria-label="PowerPoint and PDF files."><g class="draw"><use href="#file" x="0" y="2" width="84" height="104"/><use href="#file" x="89" y="2" width="84" height="104"/><rect x="6" y="51" width="72" height="35" rx="3" class="b" /><rect x="95" y="51" width="72" height="35" rx="3" class="n" /><text x="42" y="76" text-anchor="middle" stroke="none" fill="white" font-size="22" font-weight="750">P</text><text x="131" y="75" text-anchor="middle" stroke="none" fill="white" font-size="19" font-weight="750">PDF</text></g></svg><p class="takeaway"><b>Turn in:</b> skills-lab-5a-lastname.pptx and .pdf</p></div>
+            </div>
+        </section>
+
+        <section class="slide dark verdict" data-notes="Count again. How many lines can you read now? Compare that with the number you wrote last time. The display is still a mystery, and that's next week. So, is it good? For somebody studying game design, no, and no other line can save it. For the person with the interviews, yes. Before you go, write down what your next computer has to do all day, and the line you'd read first. That's the question Amir asks, and now it's yours.&#10;&#10;Time: 39-42 minutes.">
+            <div class="brand">CIS105 · Chapter 5</div>
+            <div class="content">
+                <h2>Is this laptop good? <span class="accent">Good for what?</span></h2>
+                <div class="decision linked"><svg class="links" aria-hidden="true"><path data-from=".s2" data-to=".yes"/><path data-from=".missing" data-to=".no"/></svg>
+                    <div class="listing"><div class="spec s0"><span>Desert Falcon 15 (refurbished)</span></div>
+                    <div class="spec s1"><span>8-core CPU, up to 4.2 GHz</span><b>eight workers</b></div>
+                    <div class="spec s2"><span>NPU rated at 45 TOPS</span><b>AI on the battery</b></div>
+                    <div class="spec s3"><span>16 GB RAM</span><b>the desk</b></div>
+                    <div class="spec s4"><span>512 GB SSD storage</span><b>the cabinet</b></div>
+                    <div class="spec s5"><span>15-inch display, 1920 x 1200</span><b>Chapter 6</b></div>
+                    <div class="spec s6"><span>2 x USB-C (one Thunderbolt), 1 x USB-A, HDMI</span><b>the doors</b></div>
+                    <div class="spec s7"><span>Battery: up to 14 hours. Weight: 1.7 kg</span></div>
+                    <div class="spec s8"><span>$679</span></div><div class="spec missing">No discrete GPU listed</div></div>
+                    <div class="match yes">Turns field interviews into text, offline: <b>yes.</b> It has an&nbsp;NPU.</div>
+                    <div class="match no">Studies game design: <b>no.</b> There's no discrete GPU.</div>
+                </div>
+                <p class="takeaway">Same sheet, two honest answers.</p>
+                <p class="exit"><b>Exit ticket</b> What will your next computer do all day? Which line matters most?</p>
+                <p class="ahead">Chapter 6: what goes in, what comes out, and where your files live.</p>
+            </div>
+        </section>
+    </main>
+    <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+        <h2>Presenter notes</h2>
+        <p id="notes-content"></p>
+    </div>
+    <nav class="nav" aria-label="Presentation controls">
+        <button type="button" id="previous" aria-label="Previous slide">←</button>
+        <button type="button" id="toggle-notes" aria-label="Show presenter notes" aria-controls="notes" aria-pressed="false">N</button>
+        <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+    <script src="../../shared/deck.js"></script>
+    <script>
+        // The next slide starts at the top, even after a long exercise on a phone.
+        const change = new MutationObserver(() => window.scrollTo(0, 0));
+        for (const slide of document.querySelectorAll(".slide")) {
+            change.observe(slide, { attributeFilter: ["class"] });
+        }
+
+        // The shared runtime owns the toggle. Reflect its state in the drawing.
+        for (const button of document.querySelectorAll(".reveal")) {
+            const figures = button.closest(".slide").querySelectorAll("[data-open-label]");
+            for (const figure of figures) {
+                figure.dataset.closedLabel = figure.getAttribute("aria-label");
+            }
+            const plural = button.textContent === "Reveal answers";
+            button.addEventListener("click", () => {
+                const open = button.getAttribute("aria-expanded") === "true";
+                if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+                for (const figure of figures) {
+                    figure.setAttribute("aria-label", open ? figure.dataset.openLabel : figure.dataset.closedLabel);
+                }
+            });
+        }
+
+        // Keep leaders in the gutter when a menu line wraps or the slide changes size.
+        const redraw = new ResizeObserver(entries => {
+            for (const { target } of entries) {
+                const frame = target.getBoundingClientRect();
+                if (!frame.width) continue;
+                const bounds = selector => target.querySelector(selector).getBoundingClientRect();
+                for (const path of target.querySelectorAll(".links path")) {
+                    const start = bounds(path.dataset.from);
+                    const end = bounds(path.dataset.to);
+                    if (target.classList.contains("chip-reading")) {
+                        const x = start.left + start.width / 2 - frame.left;
+                        const y = bounds(".reading").bottom - frame.top;
+                        const cx = end.left + end.width / 2 - frame.left;
+                        const cy = end.top - frame.top - 7;
+                        const mid = (y + bounds(".crew").top - frame.top) / 2;
+                        path.setAttribute("d", `M${x} ${y} V${mid} H${cx} V${cy}`);
+                        continue;
+                    }
+                    const x1 = start.right - frame.left;
+                    const x2 = end.left - frame.left;
+                    const y1 = start.top + start.height / 2 - frame.top;
+                    const y2 = end.top + end.height / 2 - frame.top;
+                    const bend = (x1 + x2) / 2;
+                    path.setAttribute("d", `M${x1} ${y1} H${bend} V${y2} H${x2}`);
+                }
+            }
+        });
+        document.querySelectorAll(".linked").forEach(pair => redraw.observe(pair));
+    </script>
+</body>
+</html>
