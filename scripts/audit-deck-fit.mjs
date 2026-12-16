@@ -28,6 +28,13 @@ function loadPlaywright() {
     }
 }
 
+// A dropped stylesheet makes every finding wrong, so stop instead.
+async function requireStyles(page) {
+    const lost = await page.evaluate(() => [...document.querySelectorAll("link[rel~=stylesheet]")]
+        .filter((l) => !l.sheet).map((l) => l.href));
+    if (lost.length) throw new Error(`Stylesheet did not load, run the audit again: ${lost.join(", ")}`);
+}
+
 const args = process.argv.slice(2);
 const deck = args.find((a) => !a.startsWith("--") && !a.startsWith("http"));
 const b = args.indexOf("--base");
@@ -39,6 +46,7 @@ for (const [width, height] of [[1920, 1080], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.goto(`${base}/slides/${deck}/#slide-1`, { waitUntil: "load" });
     await page.waitForSelector(".slide.active");
+    await requireStyles(page);
     const count = await page.evaluate(() => document.querySelectorAll(".slide").length);
     for (let n = 1; n <= count; n += 1) {
         await page.evaluate((k) => { window.location.hash = `#slide-${k}`; }, n);

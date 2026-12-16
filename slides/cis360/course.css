@@ -808,3 +808,6 @@
         color: var(--navy);
     }
 }
+
+/* Inline code uses the deck's code face on every slide. */
+.slide code { font-family: var(--code); }

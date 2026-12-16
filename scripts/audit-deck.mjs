@@ -32,6 +32,13 @@ function loadPlaywright() {
     }
 }
 
+// A dropped stylesheet makes every finding wrong, so stop instead.
+async function requireStyles(page) {
+    const lost = await page.evaluate(() => [...document.querySelectorAll("link[rel~=stylesheet]")]
+        .filter((l) => !l.sheet).map((l) => l.href));
+    if (lost.length) throw new Error(`Stylesheet did not load, run the audit again: ${lost.join(", ")}`);
+}
+
 const args = process.argv.slice(2);
 const deck = args.find((a) => !a.startsWith("--"));
 if (!deck) {
@@ -110,6 +117,7 @@ for (const [width, height] of viewports) {
 
     await page.goto(`${url}#slide-1`, { waitUntil: "load" });
     await page.waitForSelector(".slide.active", { timeout: 10000 });
+    await requireStyles(page);
 
     const slideCount = await page.evaluate(() => document.querySelectorAll(".slide").length);
     const activeAtStart = await page.evaluate(() => document.querySelectorAll(".slide.active").length);
@@ -157,6 +165,8 @@ for (const [width, height] of viewports) {
             for (const el of els) {
                 const r = el.getBoundingClientRect();
                 if (r.width === 0 && r.height === 0) continue;
+                // Cover art cropped by its own SVG frame is clipped, not spilled.
+                if (el.ownerSVGElement && !el.closest("text") && getComputedStyle(el.ownerSVGElement).overflowX === "hidden") continue;
                 // A wide diagram may scroll inside its own box on a phone.
                 let pan = el.parentElement;
                 while (pan && pan !== slide && !["auto", "scroll"].includes(getComputedStyle(pan).overflowX)) pan = pan.parentElement;

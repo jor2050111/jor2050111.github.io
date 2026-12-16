@@ -1,0 +1,1449 @@
+/* Chapter 2 | The sample shelf: the fact stays put, the container changes. */
+.slide {
+    --shelf-containers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%23025a8c' stroke-opacity='.14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 106h328'/%3E%3Crect x='36' y='34' width='44' height='72' rx='8'/%3E%3Cpath d='M32 34h52v-8H32zM44 74h28'/%3E%3Crect x='110' y='46' width='56' height='60' rx='3'/%3E%3Cpath d='M106 46h64v-9h-64zM120 74h36'/%3E%3Cpath d='M198 44c0 10-8 14-8 34 0 18 10 28 28 28s28-10 28-28c0-20-8-24-8-34zM194 40h48M204 28l14 12 14-12'/%3E%3Crect x='272' y='42' width='60' height='64'/%3E%3Cpath d='M272 62h60M272 84h60M268 34l68 8'/%3E%3C/g%3E%3C/svg%3E");
+    --shelf-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 36'%3E%3Cg stroke='%2303488f' stroke-opacity='.18' fill='none' stroke-width='2'%3E%3Cpath d='M24 12h852M60 12v18M840 12v18M60 22l14-10M840 22l-14-10'/%3E%3C/g%3E%3C/svg%3E");
+    --jar-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='4' rx='1' fill='%23ffc845' stroke='%23001a36' stroke-width='2'/%3E%3Crect x='6' y='7' width='20' height='22' rx='4' fill='%23ffc845' stroke='%23001a36' stroke-width='2'/%3E%3Cpath d='M10 19h12' stroke='%23001a36' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    --key-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Ccircle cx='6' cy='7' r='4.2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M10.2 7H22M17 7v4M20.5 7v3' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --space: clamp(.72rem, 1.45vw, 1.75rem);
+    --tight: clamp(.52rem, .95vw, 1.15rem);
+    --type: clamp(1rem, 1.42vw, 1.55rem);
+    color: var(--ink);
+    isolation: isolate;
+}
+
+.slide.dark {
+    --shelf-containers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%23edf5fa' stroke-opacity='.13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 106h328'/%3E%3Crect x='36' y='34' width='44' height='72' rx='8'/%3E%3Cpath d='M32 34h52v-8H32zM44 74h28'/%3E%3Crect x='110' y='46' width='56' height='60' rx='3'/%3E%3Cpath d='M106 46h64v-9h-64zM120 74h36'/%3E%3Cpath d='M198 44c0 10-8 14-8 34 0 18 10 28 28 28s28-10 28-28c0-20-8-24-8-34zM194 40h48M204 28l14 12 14-12'/%3E%3Crect x='272' y='42' width='60' height='64'/%3E%3Cpath d='M272 62h60M272 84h60M268 34l68 8'/%3E%3C/g%3E%3C/svg%3E");
+    --shelf-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 36'%3E%3Cg stroke='%23ffc845' stroke-opacity='.35' fill='none' stroke-width='2'%3E%3Cpath d='M24 12h852M60 12v18M840 12v18M60 22l14-10M840 22l-14-10'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--white);
+}
+
+.slide.gold {
+    --shelf-containers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120'%3E%3Cg fill='none' stroke='%23001a36' stroke-opacity='.13' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 106h328'/%3E%3Crect x='36' y='34' width='44' height='72' rx='8'/%3E%3Cpath d='M32 34h52v-8H32zM44 74h28'/%3E%3Crect x='110' y='46' width='56' height='60' rx='3'/%3E%3Cpath d='M106 46h64v-9h-64zM120 74h36'/%3E%3Cpath d='M198 44c0 10-8 14-8 34 0 18 10 28 28 28s28-10 28-28c0-20-8-24-8-34zM194 40h48M204 28l14 12 14-12'/%3E%3Crect x='272' y='42' width='60' height='64'/%3E%3Cpath d='M272 62h60M272 84h60M268 34l68 8'/%3E%3C/g%3E%3C/svg%3E");
+    --shelf-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 36'%3E%3Cg stroke='%23001a36' stroke-opacity='.22' fill='none' stroke-width='2'%3E%3Cpath d='M24 12h852M60 12v18M840 12v18M60 22l14-10M840 22l-14-10'/%3E%3C/g%3E%3C/svg%3E");
+    color: var(--ink);
+}
+
+.slide, .slide.dark, .slide.gold {
+    background-image: var(--shelf-containers), var(--shelf-line);
+    background-size: 20vw auto, 50vw auto;
+    background-repeat: no-repeat;
+    background-position: right 1.6vw top 1rem, 48% calc(100% - .4rem);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    right: auto;
+    left: clamp(1.4rem, 4vw, 5rem);
+    font: 750 clamp(.78rem, 1.1vw, 1.1rem)/1.2 var(--code);
+    letter-spacing: .06em;
+}
+
+.brand::before {
+    content: "";
+    display: block;
+    width: 1.45em;
+    aspect-ratio: 1;
+    background: var(--jar-glyph) center / contain no-repeat;
+}
+
+.content {
+    width: min(100%, 96rem);
+    gap: var(--space);
+}
+
+.slide h2 {
+    letter-spacing: -.042em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.slide :is(.lede, .field-note) {
+    max-width: none;
+    text-wrap: pretty;
+}
+
+.stack, .tasks {
+    display: grid;
+    gap: var(--tight);
+}
+
+.field-note {
+    font-weight: 700;
+    line-height: 1.28;
+    padding-left: .75em;
+    border-left: .25em solid var(--gold);
+    font-size: clamp(1.05rem, 1.7vw, 1.85rem);
+}
+
+.dark .field-note { color: var(--gold); }
+.gold .field-note { border-color: var(--navy-900); }
+.slide .reveal { justify-self: start; }
+.slide .answer { padding: .65em .95em; }
+.slide .answer:empty { display: none; }
+mark {
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: .02em .22em;
+    border-radius: .12rem;
+    box-shadow: inset 0 0 0 2px var(--navy-900);
+    font-weight: 750;
+}
+.dark mark { box-shadow: none; }
+figure, blockquote, dl, dd { margin: 0; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+
+/* Semantic role badges used across Chapter 2 */
+.key-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .36em;
+    padding: .16em .5em;
+    background: var(--blue);
+    color: var(--white);
+    font: 750 var(--tag)/1.25 var(--code);
+    border-radius: .16rem;
+}
+.key-badge::before {
+    content: "";
+    width: 1.15em;
+    height: .72em;
+    background: var(--key-glyph) center / contain no-repeat;
+    flex: none;
+}
+
+.role-sql {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: .24em .68em;
+    background: var(--navy-900);
+    color: var(--white);
+    font: 750 var(--tag)/1.25 var(--code);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    border-radius: .18rem;
+}
+
+.role-pandas {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: .24em .68em;
+    background: var(--white);
+    color: var(--navy-900);
+    border: .14rem solid var(--navy-900);
+    font: 750 var(--tag)/1.25 var(--code);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    border-radius: .18rem;
+}
+
+.err-badge {
+    display: inline-block;
+    padding: .1em .45em;
+    background: var(--danger);
+    color: var(--white);
+    font: 800 .82em/1.25 var(--code);
+    text-transform: uppercase;
+    border-radius: .15rem;
+    margin-right: .45em;
+}
+
+/* On light and gold grounds, gold bars always carry a 2px navy edge */
+.bars .focus i::before {
+    border: 2px solid var(--navy-900);
+    border-right-width: .38rem;
+}
+
+/* Slide 1: Title slide with full-bleed SVG hero */
+.slide.title-slide { background-image: none; }
+.title-slide .title-art {
+    width: 100%;
+    inset: 0;
+    mask-image: none;
+}
+.title-slide .title-art svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.title-slide .content { margin: 0 auto; justify-content: center; }
+.slide.title-slide .content h1 { max-width: 58%; letter-spacing: -.05em; line-height: 1.02; }
+.title-slide .content .lede { max-width: 48%; text-wrap: balance; }
+.title-slide .eyebrow { margin-top: auto; }
+.title-slide .pipeline { margin-top: auto; }
+.title-slide .pipeline li:not([aria-current]):not(.done) { background-color: var(--navy); }
+
+/* Slide 2 & Slide 28: Four sources feeding one question */
+.hub-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) clamp(3.6rem, 7vw, 7rem) minmax(0, .95fr);
+    align-items: center;
+    gap: 0;
+}
+.source-list {
+    display: grid;
+    gap: var(--tight);
+}
+.source-card {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    align-items: center;
+    gap: .8rem;
+    padding: .62rem .9rem;
+    background: var(--white);
+    color: var(--navy-900);
+    border: .12rem solid var(--navy);
+    border-radius: .24rem;
+    box-shadow: var(--lift);
+}
+.source-card svg {
+    width: 2.3rem;
+    height: 2.3rem;
+}
+.source-card strong {
+    display: block;
+    font-size: var(--reading);
+    line-height: 1.18;
+}
+.source-card span, .source-card code {
+    font-size: clamp(.9rem, 1.2vw, 1.24rem);
+    color: var(--blue);
+    font-weight: 600;
+}
+.source-card code {
+    font-family: var(--code);
+}
+.hub-lines {
+    width: 100%;
+    height: 100%;
+    min-height: 14rem;
+}
+.question-box {
+    padding: var(--inset);
+    background: var(--white);
+    color: var(--navy-900);
+    border: .16rem solid var(--navy);
+    border-top: .42rem solid var(--gold);
+    border-radius: .25rem;
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .65rem;
+}
+.question-box blockquote {
+    font-size: clamp(1.45rem, 2.35vw, 2.6rem);
+    font-weight: 750;
+    line-height: 1.16;
+    letter-spacing: -.02em;
+}
+.question-box .sub-prompt {
+    font-size: var(--reading);
+    font-weight: 700;
+    color: var(--blue);
+}
+.nonprofit .answer.rq-wrap {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.nonprofit .rq {
+    padding: clamp(.8rem, 1.4vw, 1.4rem);
+    gap: .55rem;
+}
+.nonprofit .rq-label {
+    font: 750 var(--tag)/1.2 var(--code);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--gold);
+}
+.nonprofit .rq-question {
+    font-size: clamp(1.2rem, 1.8vw, 2rem);
+    line-height: 1.3;
+}
+
+/* Slide 3: Shelf targets with day brackets */
+.day-brackets {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    margin-bottom: .4rem;
+}
+.day-brackets span {
+    text-align: center;
+    font: 800 var(--reading)/1.2 var(--display);
+    color: var(--navy);
+    padding-bottom: .5rem;
+    position: relative;
+}
+.day-brackets .today-span { grid-column: 1 / 4; }
+.day-brackets .thursday-span { grid-column: 4 / 7; }
+.day-brackets span::after {
+    content: "";
+    position: absolute;
+    left: .5rem;
+    right: .5rem;
+    bottom: 0;
+    height: .45rem;
+    border: .14rem solid var(--navy);
+    border-bottom: 0;
+}
+.day-brackets .today-span::after { border-color: var(--blue); }
+.shelf-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space);
+    padding-bottom: 1.1rem;
+    border-bottom: .35rem solid var(--navy);
+    box-shadow: 0 .22rem 0 var(--gold);
+}
+.shelf-item {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: .55rem;
+    padding: var(--inset);
+    background: var(--white);
+    border: .13rem solid var(--navy);
+    border-top: .36rem solid var(--blue);
+    border-radius: .24rem;
+    box-shadow: var(--lift);
+}
+.shelf-item:nth-child(2) { border-top-color: var(--gold); }
+.shelf-item:nth-child(3) { border-top-color: var(--navy-900); }
+.shelf-item .container-icon { width: 2.6rem; height: 2.6rem; }
+.shelf-item strong { font-size: clamp(1.7rem, 2.8vw, 3rem); line-height: 1.05; color: var(--navy); }
+.shelf-item .objective { font: 750 var(--tag)/1.2 var(--code); color: var(--blue); margin-top: .4rem; }
+
+/* Slide 4: Four rebuilt file surfaces (2x2 shelf layout) */
+.surfaces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space);
+}
+.surface {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: .6rem;
+    padding: clamp(.75rem, 1.3vw, 1.35rem);
+    background: var(--white);
+    border: .12rem solid var(--navy);
+    border-radius: .26rem;
+    box-shadow: var(--lift);
+}
+.surface-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font: 800 var(--reading)/1.15 var(--display);
+    color: var(--navy);
+}
+.surface-head .tag-pill {
+    font: 700 var(--tag)/1.2 var(--code);
+    padding: .15em .45em;
+    background: var(--canvas);
+    color: var(--blue);
+    border-radius: .15rem;
+}
+.surface .tradeoff {
+    font-size: clamp(.95rem, 1.3vw, 1.35rem);
+    font-weight: 650;
+    line-height: 1.28;
+    color: var(--ink);
+}
+.csv-box {
+    background: var(--navy-900);
+    color: #eaf4ff;
+    padding: .75rem .85rem;
+    border-radius: .2rem;
+    font: 600 clamp(.88rem, 1.15vw, 1.22rem)/1.45 var(--code);
+    overflow-wrap: anywhere;
+    align-self: center;
+}
+.csv-box mark { box-shadow: none; }
+.excel-box {
+    border: .1rem solid var(--edge);
+    border-radius: .2rem;
+    overflow: hidden;
+    align-self: center;
+}
+.excel-tabs {
+    display: flex;
+    background: var(--mist);
+    border-bottom: .08rem solid var(--edge);
+    font: 700 clamp(.78rem, 1vw, 1rem)/1.2 var(--code);
+}
+.excel-tabs span {
+    padding: .3rem .75rem;
+    color: var(--navy);
+    border-right: .08rem solid var(--edge);
+}
+.excel-tabs .tab-on {
+    background: var(--white);
+    border-bottom: .18rem solid var(--blue);
+}
+.excel-row {
+    display: grid;
+    grid-template-columns: 1.15fr .7fr 1fr 1.3fr 1.35fr;
+    font: 650 clamp(.8rem, 1.05vw, 1.12rem)/1.35 var(--code);
+    background: var(--white);
+}
+.excel-row span {
+    padding: .48rem .4rem;
+    border-right: .06rem solid var(--edge);
+    text-align: center;
+}
+.excel-row span:last-child { border-right: 0; }
+.json-box {
+    background: var(--navy-900);
+    color: #eaf4ff;
+    padding: .62rem .85rem;
+    border-radius: .2rem;
+    font: 600 clamp(.85rem, 1.12vw, 1.18rem)/1.38 var(--code);
+    align-self: center;
+}
+.json-box mark { box-shadow: none; }
+.json-box .dim { color: #94bceb; font-style: italic; }
+.db-box {
+    display: grid;
+    grid-template-columns: 3.1rem 1fr;
+    gap: .65rem;
+    align-items: center;
+}
+.db-tables-mini {
+    display: grid;
+    gap: .4rem;
+    font: 650 clamp(.82rem, 1.05vw, 1.1rem)/1.3 var(--code);
+}
+.mini-tbl {
+    border: .09rem solid var(--navy);
+    border-radius: .16rem;
+    overflow: hidden;
+}
+.mini-tbl b {
+    display: block;
+    background: var(--navy);
+    color: var(--white);
+    padding: .18rem .5rem;
+    font-size: .88em;
+}
+.mini-tbl span {
+    display: block;
+    padding: .24rem .5rem;
+    background: var(--canvas);
+    color: var(--navy-900);
+}
+
+/* Slide 5: Rename jar labels + Run card */
+.rename-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: clamp(1.4rem, 3.2vw, 3.6rem);
+    align-items: center;
+}
+.label-swaps {
+    display: grid;
+    gap: var(--space);
+}
+.swap-card {
+    background: rgba(255, 255, 255, .1);
+    border: .12rem solid rgba(255, 255, 255, .28);
+    border-radius: .26rem;
+    padding: .9rem 1.05rem;
+    display: grid;
+    gap: .5rem;
+}
+.swap-pair {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    font-size: var(--reading);
+}
+.swap-pair code {
+    padding: .22em .5em;
+    border-radius: .16rem;
+    font: 750 clamp(1rem, 1.45vw, 1.55rem)/1.2 var(--code);
+}
+.swap-old {
+    background: rgba(255, 255, 255, .16);
+    color: var(--white);
+    border: .1rem dashed rgba(255, 255, 255, .55);
+}
+.swap-new {
+    background: var(--gold);
+    color: var(--navy-900);
+}
+.swap-arrow {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1.3em;
+}
+.swap-note {
+    font-size: var(--tag);
+    color: var(--navy-200);
+    font-family: var(--code);
+}
+.setup-line {
+    font-size: var(--type);
+    margin-bottom: .45rem;
+}
+.setup-line code {
+    font-family: var(--code);
+    font-weight: 700;
+}
+.run > .output.is-error {
+    color: var(--danger);
+}
+
+/* Slide 6 & 7: Bars + Axis */
+.measure { align-self: center; position: relative; }
+.measure figcaption { margin-top: .85rem; font-size: var(--tag); line-height: 1.35; font-weight: 600; }
+.bars { gap: var(--space) var(--tight); color: var(--ink); }
+.bars > div { line-height: 1.22; }
+.bars .row-sub {
+    display: block;
+    font-size: .78em;
+    font-weight: 550;
+    color: var(--blue);
+}
+.bars .axis { font-size: .82em; margin-top: -.35em; }
+.axis > span:nth-child(2) { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.axis b { font-weight: 600; }
+.bars i { position: relative; background-color: color-mix(in srgb, var(--navy) 6%, transparent); }
+.bars i::before { border-radius: 0 .12em .12em 0; }
+.gold .bars i { background-color: var(--white); }
+
+.json-size:not(:has(.answer.show)) .bars .focus i {
+    border: .14rem dashed var(--navy-900);
+    background: rgba(255, 255, 255, .55);
+    box-shadow: none;
+}
+.json-size:not(:has(.answer.show)) .bars .focus i::before { visibility: hidden; }
+.json-size:not(:has(.answer.show)) .bars .focus strong { visibility: hidden; }
+.json-size:not(:has(.answer.show)) .measure figcaption { display: none; }
+
+/* Slide 8: Twelve signs */
+.twelve-signs .visual-split { grid-template-columns: 1.02fr .98fr; }
+.twelve-signs .visual-split:not(:has(.answer.show)) figcaption { display: none; }
+
+/* Slide 9: Two relational tables + crow's-foot SVG connector */
+.rel-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) clamp(4.2rem, 7vw, 7.5rem) minmax(0, 1.14fr);
+    align-items: center;
+    gap: 0;
+}
+.rel-table-card {
+    background: var(--white);
+    color: var(--navy-900);
+    border-radius: .26rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+.rel-table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    background: var(--navy-900);
+    color: var(--white);
+    padding: .55rem .9rem;
+}
+.rel-table-head code {
+    font: 800 var(--reading)/1.2 var(--code);
+    color: var(--gold);
+}
+.rel-table-head span {
+    font-size: var(--tag);
+    color: var(--navy-200);
+}
+.rel-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font: 600 var(--type)/1.3 var(--code);
+    font-variant-numeric: tabular-nums;
+}
+.rel-tbl th, .rel-tbl td {
+    padding: .52rem .75rem;
+    border-bottom: .08rem solid var(--edge);
+    text-align: left;
+}
+.rel-tbl thead th {
+    background: var(--canvas);
+    color: var(--navy-900);
+    font-size: var(--tag);
+}
+.rel-tbl tr.traced td {
+    background: color-mix(in srgb, var(--gold) 22%, var(--white));
+}
+.rel-tbl td.key-cell {
+    color: var(--blue);
+    font-weight: 800;
+}
+.rel-tbl td.num { text-align: right; }
+.rel-foot {
+    padding: .38rem .75rem;
+    font-size: var(--tag);
+    color: var(--blue);
+    background: var(--canvas);
+    font-weight: 600;
+}
+.rel-connector {
+    width: 100%;
+    height: 11.5rem;
+}
+.rel-defs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space);
+}
+.rel-defs p {
+    padding: .65rem .9rem;
+    background: rgba(255, 255, 255, .1);
+    border-left: .28rem solid var(--gold);
+    border-radius: .16rem;
+    font-size: var(--type);
+    line-height: 1.28;
+}
+.rel-defs strong { color: var(--gold); }
+
+/* Slide 10: con outline in both places */
+.con-ref {
+    display: inline-block;
+    padding: 0 .28em;
+    border: .12rem solid var(--gold);
+    border-radius: .18rem;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+/* Slide 11: SQL execution order */
+.order-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.2rem, 3vw, 3.2rem);
+    align-items: start;
+}
+.clause-box {
+    background: var(--navy-900);
+    color: #eaf4ff;
+    padding: clamp(.85rem, 1.5vw, 1.5rem);
+    border-radius: .28rem;
+    border-left: .45rem solid var(--white);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .5rem;
+}
+.clause-row {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    align-items: center;
+    gap: .6rem;
+    font: 650 clamp(1rem, 1.45vw, 1.58rem)/1.35 var(--code);
+}
+.clause-num {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--navy-900);
+    font: 850 .9em/1 var(--code);
+}
+.sql-order:not(:has(.answer.show)) .clause-num {
+    background: transparent;
+    border: .12rem dashed rgba(255, 255, 255, .45);
+    color: transparent;
+}
+.funnel-col {
+    display: grid;
+    gap: .55rem;
+}
+.sql-order:not(:has(.answer.show)) .funnel-col { display: none; }
+.funnel-step {
+    background: var(--white);
+    color: var(--navy-900);
+    border: .12rem solid var(--navy-900);
+    border-radius: .22rem;
+    padding: .48rem .8rem;
+    display: grid;
+    gap: .28rem;
+}
+.funnel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+    font-size: clamp(.95rem, 1.25vw, 1.32rem);
+}
+.funnel-top strong { font-weight: 800; }
+.funnel-top span { font: 700 .92em/1.2 var(--code); color: var(--blue); }
+.funnel-bar {
+    height: .65rem;
+    background: var(--canvas);
+    border-radius: .12rem;
+    overflow: hidden;
+}
+.funnel-bar i {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    background: var(--navy);
+}
+.funnel-step:last-child .funnel-bar i {
+    background: var(--gold);
+    border: 1.5px solid var(--navy-900);
+}
+.funnel-result {
+    font: 750 var(--type)/1.25 var(--code);
+    padding: .5rem .8rem;
+    background: var(--navy-900);
+    color: var(--gold);
+    border-radius: .2rem;
+}
+
+/* Slide 12: JOIN trace */
+.join-code {
+    max-width: none;
+    padding: .85rem 1.3rem;
+}
+.join-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.1fr);
+    gap: clamp(.9rem, 2.2vw, 2.4rem);
+    align-items: center;
+}
+.join-inputs { display: grid; gap: var(--tight); }
+.row-strip {
+    background: var(--white);
+    border: .13rem solid var(--navy);
+    border-radius: .24rem;
+    padding: .65rem .85rem;
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .4rem;
+}
+.row-meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font: 750 var(--tag)/1.2 var(--code);
+    color: var(--navy);
+}
+.alias-chip {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 .32rem;
+    background: var(--navy-900);
+    color: var(--gold);
+    border-radius: .16rem;
+    font: 800 .95em/1 var(--code);
+}
+.row-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    font: 700 var(--type)/1.3 var(--code);
+}
+.row-cells span {
+    padding: .25em .55em;
+    background: var(--canvas);
+    border: .08rem solid var(--edge);
+    border-radius: .16rem;
+}
+.row-cells .key-match {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+}
+.row-cells .joined-add {
+    background: var(--gold);
+    color: var(--navy-900);
+    border: 2px solid var(--navy-900);
+    font-weight: 850;
+}
+.join-arrow {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    color: var(--navy);
+}
+.join-arrow b { font-size: clamp(2.2rem, 3.6vw, 4rem); line-height: 1; }
+.join-arrow code { font: 750 var(--tag)/1.2 var(--code); color: var(--blue); }
+
+/* Slide 13: 5 continent bars + SQL beside */
+.claim-lead {
+    font-size: clamp(1.25rem, 1.9vw, 2.15rem);
+    font-weight: 750;
+    line-height: 1.2;
+    color: var(--navy);
+}
+.bars-query-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: clamp(1.2rem, 2.8vw, 3rem);
+    align-items: center;
+}
+.bars-query-split .code {
+    font-size: clamp(.92rem, 1.25vw, 1.4rem);
+    line-height: 1.45;
+    padding: clamp(.85rem, 1.4vw, 1.4rem);
+}
+
+/* Slide 14 & 23: Workshop (reuses ch01 workbench geometry) */
+.workshop .content { width: 100%; }
+.workbench {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    align-items: center;
+}
+.timer {
+    width: fit-content;
+    font: 750 var(--tag)/1.2 var(--code);
+    border: .13rem solid var(--navy-900);
+    padding: .42em .78em;
+    display: flex;
+    align-items: center;
+    gap: .52em;
+    border-radius: 2em;
+    color: var(--navy-900);
+}
+.timer::before {
+    content: "";
+    width: .95em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: .12em solid var(--navy-900);
+    background: conic-gradient(var(--navy-900) 0 26%, transparent 26%);
+}
+.tasks li { line-height: 1.32; }
+.tasks b { display: block; }
+.notebook { background: var(--white); padding: .65rem; box-shadow: var(--lift); border-radius: .24rem; }
+.notebook > span { display: block; font: 750 var(--tag)/1.2 var(--code); padding-bottom: .5rem; color: var(--navy-900); }
+.notebook .code { padding: clamp(.85rem, 1.5vw, 1.6rem); line-height: 1.48; }
+.notebook .dim-code { opacity: .7; }
+.notebook .focus-line {
+    display: inline-block;
+    background: rgba(255, 200, 69, .22);
+    border-left: .22rem solid var(--gold);
+    padding: .05em .4em;
+    margin-left: -.45em;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Slide 15: Paired dot chart */
+.dot-chart-wrap {
+    background: var(--white);
+    border: .12rem solid var(--edge);
+    border-radius: .26rem;
+    padding: clamp(.7rem, 1.2vw, 1.3rem);
+    box-shadow: var(--lift);
+}
+.dot-chart-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.reason-line {
+    font-size: var(--reading);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Slide 16: Recall grid (matches ch01 slide 16) */
+.recall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space); align-items: center; }
+.recall-grid p { line-height: 1.28; padding: .58em 0; }
+.recall-grid .blank { border-bottom: .09rem solid var(--white); color: var(--gold); font-weight: 650; align-self: stretch; align-content: center; }
+.recall:not(:has(.answer.show)) .blank span { visibility: hidden; }
+.slide .key-only.show { position: absolute; padding: 0; border: 0; }
+
+/* Slide 17: Cote d'Ivoire injection / parameterized query */
+.inj-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.2rem, 2.8vw, 3rem);
+    align-items: start;
+}
+.inj-col { display: grid; gap: var(--tight); }
+.inj-label {
+    font: 800 var(--reading)/1.2 var(--display);
+    color: var(--navy-900);
+}
+.inj-fix { display: grid; gap: var(--tight); }
+.injection:not(:has(.answer.show)) .inj-fix { display: none; }
+.broken-sql {
+    background: var(--white);
+    border: .15rem solid var(--danger);
+    border-radius: .24rem;
+    padding: .75rem .95rem;
+    display: grid;
+    gap: .45rem;
+    box-shadow: var(--lift);
+}
+.broken-sql code {
+    font: 700 clamp(.95rem, 1.35vw, 1.45rem)/1.4 var(--code);
+    color: var(--navy-900);
+}
+.broken-sql .str-piece {
+    background: var(--navy-900);
+    color: #ffb8b8;
+    padding: .08em .28em;
+    border-radius: .14rem;
+}
+.broken-sql .err-piece {
+    background: var(--danger);
+    color: var(--white);
+    padding: .08em .3em;
+    border-radius: .14rem;
+    font-weight: 800;
+}
+.broken-out {
+    font: 700 clamp(.9rem, 1.2vw, 1.3rem)/1.3 var(--code);
+    color: var(--danger);
+}
+.param-mark {
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: .02em .28em;
+    border-radius: .14rem;
+    font-weight: 850;
+}
+.rows-ok {
+    display: inline-block;
+    width: fit-content;
+    padding: .25em .7em;
+    background: var(--navy-900);
+    color: var(--gold);
+    font: 750 var(--reading)/1.2 var(--code);
+    border-radius: .2rem;
+}
+
+/* Slide 18: SQL vs pandas parity */
+.parity-table {
+    display: grid;
+    grid-template-columns: fit-content(18%) minmax(0, 1fr) minmax(0, 1fr);
+    gap: .6rem var(--space);
+    align-items: center;
+}
+.parity-head {
+    display: contents;
+}
+.parity-row {
+    display: contents;
+}
+.parity-step {
+    font: 800 var(--reading)/1.2 var(--display);
+    color: var(--navy);
+}
+.parity-cell {
+    background: var(--white);
+    border: .11rem solid var(--edge);
+    border-radius: .22rem;
+    padding: .62rem .85rem;
+    font: 650 clamp(.9rem, 1.25vw, 1.32rem)/1.35 var(--code);
+    color: var(--navy-900);
+    box-shadow: var(--lift);
+}
+.parity-cell.sql-cell {
+    border-left: .34rem solid var(--navy-900);
+}
+.parity-cell.pd-cell {
+    border-left: .34rem solid var(--blue);
+}
+.parity-result {
+    grid-column: 2 / -1;
+    background: var(--gold);
+    color: var(--navy-900);
+    border: 2px solid var(--navy-900);
+    border-radius: .24rem;
+    padding: .65rem 1rem;
+    text-align: center;
+    font: 800 var(--measure)/1.25 var(--code);
+}
+
+/* Slide 19: Sort three jobs (reuses ch01 sorting pattern) */
+.requests, .verdicts.show { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space); }
+.requests p, .verdicts > div { padding: var(--inset); background: var(--white); box-shadow: var(--lift); border-radius: .22rem; }
+.requests b { display: block; font-size: var(--measure); font-weight: 800; color: var(--navy-900); }
+.tool-call .verdicts { background: none; padding: 0; border: 0; }
+.verdicts > div { display: grid; gap: .55rem; align-content: start; border: .14rem solid var(--navy-900); }
+.verdicts > div.is-pd { border-style: dashed; }
+.verdict-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.verdict-top svg { width: 1.7rem; height: 1.7rem; flex: none; }
+
+/* Slide 20: Browser address bar URL anatomy */
+.browser-bar {
+    background: var(--white);
+    color: var(--navy-900);
+    border-radius: .38rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+.browser-chrome {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .9rem;
+    background: var(--navy-900);
+    color: var(--navy-200);
+    font: 700 var(--tag)/1.2 var(--code);
+}
+.chrome-dot {
+    width: .68rem;
+    height: .68rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+}
+.browser-url {
+    padding: clamp(.9rem, 1.8vw, 1.8rem);
+    background: var(--canvas);
+    display: grid;
+    gap: .55rem;
+}
+.browser-url code {
+    font: 700 clamp(1rem, 1.55vw, 1.75rem)/1.45 var(--code);
+    overflow-wrap: anywhere;
+}
+.url-path {
+    color: var(--navy-900);
+    text-decoration: underline .16em var(--blue);
+    text-underline-offset: .22em;
+}
+.url-qmark {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: 0 .32em;
+    margin-right: .15em;
+    border-radius: .15rem;
+    border: 2px solid var(--navy-900);
+    font-weight: 900;
+}
+.url-query {
+    color: var(--navy-900);
+    text-decoration: underline .16em var(--gold);
+    text-underline-offset: .22em;
+    text-decoration-style: double;
+}
+.url-halves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+}
+.url-half {
+    padding: var(--inset);
+    background: rgba(255, 255, 255, .1);
+    border-radius: .24rem;
+    border-top: .3rem solid var(--navy-200);
+    display: grid;
+    gap: .4rem;
+}
+.url-half.is-after { border-top-color: var(--gold); }
+.url-half strong { font-size: var(--measure); color: var(--white); }
+.url-half.is-after strong { color: var(--gold); }
+
+/* Slide 21: Opened envelope */
+.env-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(1.4rem, 3vw, 3.4rem);
+    align-items: center;
+}
+.tok-meta {
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: .04em .26em;
+    border-radius: .14rem;
+    font-weight: 800;
+}
+.tok-records {
+    background: var(--blue);
+    color: var(--white);
+    padding: .04em .26em;
+    border-radius: .14rem;
+    font-weight: 800;
+}
+.envelope-art {
+    display: grid;
+    gap: .8rem;
+}
+.records-stack {
+    margin: 0 1.4rem -1.2rem;
+    padding: .8rem 1rem 1.4rem;
+    background: var(--navy);
+    color: var(--white);
+    border: .14rem solid var(--navy-900);
+    border-radius: .26rem .26rem 0 0;
+    box-shadow: .35rem -.35rem 0 var(--blue);
+}
+.records-stack strong {
+    display: block;
+    font-size: var(--reading);
+    color: var(--gold);
+}
+.records-stack code { font-family: var(--code); }
+.envelope-front {
+    position: relative;
+    background: var(--white);
+    color: var(--navy-900);
+    border: .16rem solid var(--navy-900);
+    border-top: .45rem solid var(--gold);
+    border-radius: .26rem;
+    padding: var(--inset);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .6rem;
+}
+.envelope-front h3 { font-size: var(--reading); }
+.meta-blanks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .55rem 1.2rem;
+    font: 700 var(--type)/1.3 var(--code);
+}
+.meta-blanks li {
+    display: flex;
+    align-items: baseline;
+    gap: .45rem;
+    border-bottom: .12rem dashed var(--navy);
+    padding-bottom: .22rem;
+}
+.meta-blanks span { color: var(--blue); }
+
+/* Slide 22: Flatten nested JSON */
+.flatten-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) auto minmax(0, .95fr);
+    gap: clamp(.8rem, 2vw, 2rem);
+    align-items: center;
+}
+.nested-card {
+    background: var(--navy-900);
+    color: #eaf4ff;
+    padding: .85rem 1rem;
+    border-radius: .26rem;
+    font: 600 clamp(.9rem, 1.2vw, 1.28rem)/1.45 var(--code);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .35rem;
+}
+.inner-card {
+    margin: .15rem 0 .15rem .6rem;
+    padding: .42rem .65rem;
+    border: .13rem solid var(--gold);
+    border-radius: .2rem;
+    background: rgba(255, 200, 69, .1);
+}
+.inner-card mark { box-shadow: none; }
+.flat-arrow {
+    display: grid;
+    justify-items: center;
+    gap: .2rem;
+    color: var(--navy);
+}
+.flat-arrow b { font-size: clamp(2rem, 3.2vw, 3.4rem); line-height: 1; }
+.flat-arrow code { font: 750 var(--tag)/1.2 var(--code); color: var(--blue); }
+.flat-card {
+    background: var(--white);
+    border: .13rem solid var(--navy);
+    border-radius: .24rem;
+    overflow: hidden;
+    box-shadow: var(--lift);
+}
+.flat-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 650 clamp(.9rem, 1.2vw, 1.28rem)/1.3 var(--code);
+}
+.flat-card th {
+    background: var(--navy);
+    color: var(--white);
+    padding: .5rem .65rem;
+    text-align: left;
+}
+.flat-card th .dot-mark {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-900);
+    padding: 0 .18em;
+    border-radius: .1rem;
+    font-weight: 900;
+}
+.flat-card td {
+    padding: .58rem .65rem;
+    color: var(--navy-900);
+}
+.flat-note {
+    padding: .3rem .65rem;
+    font-size: var(--tag);
+    color: var(--blue);
+    background: var(--canvas);
+    font-weight: 600;
+}
+
+/* Slide 24: Partial delivery 27-block strip */
+.page-strip {
+    display: grid;
+    grid-template-columns: 10fr 10fr 7fr;
+    gap: .75rem;
+}
+.page-group {
+    background: rgba(255, 255, 255, .09);
+    border: .1rem solid rgba(255, 255, 255, .26);
+    border-radius: .22rem;
+    padding: .55rem .65rem;
+    display: grid;
+    gap: .45rem;
+}
+.page-group strong {
+    font: 750 var(--tag)/1.2 var(--code);
+    color: var(--white);
+}
+.page-group.arrived strong { color: var(--gold); }
+.blocks {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .3rem;
+}
+.blocks i {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: .12rem;
+    border: .12rem solid rgba(255, 255, 255, .65);
+}
+.page-group.arrived .blocks i {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* Slide 25: Source log receipt card */
+.receipt-card {
+    background: var(--white);
+    border: .14rem solid var(--navy);
+    border-top: .4rem solid var(--navy-900);
+    border-radius: .26rem;
+    box-shadow: var(--lift);
+    overflow: hidden;
+}
+.receipt-card dl {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+}
+.receipt-card dt, .receipt-card dd {
+    padding: clamp(.62rem, 1.15vw, 1.25rem) var(--inset);
+    border-bottom: .08rem solid var(--edge);
+    font-size: var(--reading);
+    line-height: 1.28;
+}
+.receipt-card dt {
+    background: var(--canvas);
+    color: var(--blue);
+    font-weight: 750;
+}
+.receipt-card dd {
+    color: var(--navy-900);
+}
+.receipt-card dd strong { font-weight: 800; }
+.receipt-card .gold-row {
+    background: var(--gold);
+    color: var(--navy-900);
+    font-weight: 800;
+    box-shadow: inset 0 2px var(--navy-900), inset 0 -2px var(--navy-900);
+}
+.receipt-card :nth-last-child(-n+2) { border-bottom: 0; }
+
+/* Slide 26: Storage decision */
+.storage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: clamp(1.2rem, 2.8vw, 3rem);
+    align-items: start;
+}
+.q4-list {
+    display: grid;
+    gap: .55rem;
+}
+.q4-list li {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: .6rem;
+    align-items: baseline;
+    padding: .55rem .85rem;
+    background: var(--white);
+    border: .11rem solid var(--navy-900);
+    border-radius: .2rem;
+    font-size: var(--type);
+    line-height: 1.25;
+}
+.q4-list b { color: var(--navy-900); }
+.q4-list span { color: var(--blue); font-weight: 700; text-align: right; }
+.format-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .4rem;
+}
+.format-chip {
+    padding: .34rem .75rem;
+    background: var(--white);
+    border: .12rem solid var(--navy-900);
+    border-radius: .2rem;
+    font: 750 var(--tag)/1.2 var(--code);
+    color: var(--navy-900);
+}
+.storage-call:has(.answer.show) .format-chip.pick {
+    background: var(--navy-900);
+    color: var(--gold);
+    border-width: .16rem;
+}
+.regen-diagram {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .65rem .9rem;
+    background: var(--white);
+    border: .14rem solid var(--navy-900);
+    border-radius: .24rem;
+    font: 750 var(--tag)/1.2 var(--code);
+    color: var(--navy-900);
+}
+.storage-call:not(:has(.answer.show)) .regen-diagram { display: none; }
+
+/* Slide 27: Lab 2A shelf */
+.lab-shelf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space);
+    padding-bottom: 1rem;
+    border-bottom: .35rem solid var(--navy);
+    box-shadow: 0 .22rem 0 var(--gold);
+}
+.lab-part {
+    background: var(--white);
+    border: .13rem solid var(--navy);
+    border-top: .34rem solid var(--blue);
+    border-radius: .24rem;
+    padding: var(--inset);
+    box-shadow: var(--lift);
+    display: grid;
+    gap: .5rem;
+    align-content: start;
+}
+.lab-part:last-child { border-top-color: var(--gold); }
+.lab-part strong { font-size: var(--measure); color: var(--navy); }
+.submit { font-weight: 750; font-family: var(--code); color: var(--blue); }
+
+/* Slide 28: Closing connected hub */
+.close .source-card {
+    background: rgba(255, 255, 255, .1);
+    color: var(--white);
+    border-color: rgba(255, 255, 255, .35);
+    box-shadow: none;
+    padding: .5rem .8rem;
+}
+.close .source-card span, .close .source-card code { color: var(--gold); }
+.close .question-box {
+    background: var(--white);
+    color: var(--navy-900);
+}
+.close-foot {
+    display: grid;
+    gap: .55rem;
+}
+.exit-line {
+    font-size: var(--type);
+    color: var(--white);
+}
+
+@media (min-width: 761px) {
+    .heading-line { display: block; }
+    .workshop { padding-inline: 3.5vw; }
+}
+
+@media (min-width: 761px) and (max-height: 850px) {
+    .slide { --space: 1.05vw; --tight: .72vw; padding-block: 3.1rem 4.3rem; }
+    .source-card { padding: .48rem .72rem; }
+    .surface { padding: .6rem .9rem; gap: .42rem; }
+    .receipt-card dt, .receipt-card dd { padding: .48rem 1rem; }
+    .hub-lines { min-height: 11rem; }
+    .rel-connector { height: 9.5rem; }
+}
+
+@media (max-width: 760px) {
+    body { position: relative; }
+    .nav, .progress { position: absolute; }
+    .slide { background-size: 46vw auto, 56vw auto; background-position: right .8rem top .8rem, 10% calc(100% - 3.7rem); }
+    .brand { left: 1.25rem; }
+    .slide .content { gap: 1.15rem; }
+    .slide.title-slide .content h1, .title-slide .content .lede { max-width: none; }
+    .slide.title-slide.active {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 1.2rem;
+    }
+    .title-slide .content { order: 1; }
+    .title-slide .title-art {
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        height: auto;
+        opacity: 1;
+        overflow: hidden;
+        border-radius: .3rem;
+    }
+    .title-slide .title-art svg { width: 100%; height: auto; aspect-ratio: 1.3; }
+    .hub-grid, .shelf-row, .surfaces, .rename-grid, .twelve-signs .visual-split,
+    .rel-diagram, .rel-defs, .order-grid, .join-stage, .bars-query-split,
+    .workbench, .recall-grid, .inj-grid, .requests, .verdicts.show,
+    .url-halves, .env-grid, .flatten-stage, .storage-grid, .lab-shelf {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+    .hub-lines, .rel-connector { display: none; }
+    .day-brackets { display: none; }
+    .join-arrow b, .flat-arrow b { transform: rotate(90deg); }
+    .parity-table { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+    .parity-head { display: none; }
+    .parity-result { grid-column: 1 / -1; }
+    .tool-call:has(.show) .content { display: grid; }
+    .tool-call:has(.show) .requests, .tool-call:has(.show) .verdicts { display: contents; }
+    .tool-call:has(.show) .requests p:nth-child(1) { order: 1; }
+    .tool-call:has(.show) .verdicts div:nth-child(1) { order: 2; }
+    .tool-call:has(.show) .requests p:nth-child(2) { order: 3; }
+    .tool-call:has(.show) .verdicts div:nth-child(2) { order: 4; }
+    .tool-call:has(.show) .requests p:nth-child(3) { order: 5; }
+    .tool-call:has(.show) .verdicts div:nth-child(3) { order: 6; }
+    .receipt-card dl { grid-template-columns: 1fr; }
+    .receipt-card dt { border-bottom: 0; padding-bottom: .15rem; }
+    .receipt-card dd { padding-top: .15rem; }
+    .q4-list li { grid-template-columns: 1fr; gap: .18rem; }
+    .q4-list span { text-align: left; }
+    .recall-grid .blank { min-height: 2.2em; }
+    .recall:not(:has(.show)) .blank span { display: none; }
+    .page-strip { grid-template-columns: 1fr; }
+    .meta-blanks { grid-template-columns: 1fr; }
+    .excel-row { grid-template-columns: repeat(2, 1fr); }
+    .db-box { grid-template-columns: 1fr; }
+    .db-box svg { width: 3rem; }
+}
+
+.rel-tbl th:last-child:not(:nth-child(2)) { text-align: right; }
+
+/* Inline code keeps the deck's code face everywhere. */
+.slide code { font-family: var(--code); }
+.bars-query-split > .code { font-size: clamp(.88rem, 1.12vw, 1.28rem); padding-inline: 1.1rem; }
+.env-grid > .code { font-size: clamp(.88rem, 1.08vw, 1.24rem); padding-inline: 1.1rem; }
+@media (min-width: 761px) {
+    .env-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.2rem, 2.2vw, 2.6rem); }
+    .inj-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .inj-col .code, .inj-fix .code { font-size: clamp(.9rem, 1.18vw, 1.35rem); padding-inline: 1.1rem; }
+}

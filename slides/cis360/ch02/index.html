@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 2 classroom presentation: Data Sources, Storage, and Retrieval.">
+  <meta name="theme-color" content="#03488f">
+  <title>CIS360: Data Sources, Storage, and Retrieval</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='4' rx='1' fill='%23ffc845' stroke='%23001a36' stroke-width='2'/%3E%3Crect x='6' y='7' width='20' height='22' rx='4' fill='%23ffc845' stroke='%23001a36' stroke-width='2'/%3E%3Cpath d='M10 19h12' stroke='%23001a36' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Data Sources, Storage, and Retrieval" data-course="cis360"
+  data-chapter="ch02" data-palette="twilight-data">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="Last week you decided what to ask. This week you go get it. In CIS215 somebody handed you a clean CSV. Somebody had to make that file. This semester that's you. Look at the strip: we've moved over one. Now hold on to the question on the screen, because your first week at a new job could look a lot like the next slide.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Flat-vector inline SVG illustration created for this deck.">
+      <div class="title-art">
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A jar, a tin, a cloth bag, and a crate on one shelf. All four hold the same gold sand.">
+          <defs>
+            <linearGradient id="ch2-bg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#03488f"/>
+              <stop offset="46%" stop-color="#03488f"/>
+              <stop offset="100%" stop-color="#001a36"/>
+            </linearGradient>
+            <radialGradient id="sand-glow" cx="50%" cy="55%" r="55%">
+              <stop offset="0%" stop-color="#ffc845" stop-opacity=".42"/>
+              <stop offset="100%" stop-color="#ffc845" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1280" height="720" fill="url(#ch2-bg)"/>
+          <!-- Subtle lab wall paneling on right half -->
+          <g fill="#025a8c" opacity=".18">
+            <rect x="650" y="54" width="586" height="420" rx="6"/>
+            <rect x="676" y="80" width="534" height="368" fill="#001a36" opacity=".55"/>
+          </g>
+          <!-- Warm glow behind containers -->
+          <ellipse cx="955" cy="365" rx="310" ry="155" fill="url(#sand-glow)"/>
+          <!-- Heavy lab shelf -->
+          <rect x="595" y="472" width="685" height="24" fill="#025a8c"/>
+          <rect x="595" y="472" width="685" height="6" fill="#edf5fa" opacity=".45"/>
+          <polygon points="650,496 676,496 676,560 650,535" fill="#001a36"/>
+          <polygon points="1180,496 1206,496 1206,560 1180,535" fill="#001a36"/>
+          <!-- 1. Glass jar with propped lid & gold sand -->
+          <g transform="translate(656, 260)">
+            <rect x="14" y="48" width="94" height="164" rx="18" fill="#edf5fa" fill-opacity=".18" stroke="#edf5fa" stroke-width="4"/>
+            <path d="M18 128 Q61 112 104 128 L104 196 Q104 208 92 208 L30 208 Q18 208 18 196 Z" fill="#ffc845"/>
+            <path d="M24 134 Q61 122 98 134" fill="none" stroke="#edf5fa" stroke-width="2.5" opacity=".75"/>
+            <line x1="28" y1="74" x2="28" y2="188" stroke="#edf5fa" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+            <rect x="24" y="34" width="74" height="16" rx="4" fill="#025a8c" stroke="#edf5fa" stroke-width="3"/>
+            <rect x="34" y="8" width="76" height="18" rx="4" transform="rotate(-14 72 17)" fill="#ffc845" stroke="#001a36" stroke-width="3"/>
+          </g>
+          <!-- 2. Hinged tin open showing gold sand -->
+          <g transform="translate(790, 294)">
+            <polygon points="10,48 118,48 104,6 24,6" fill="#025a8c" stroke="#edf5fa" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="18,48 110,48 99,16 29,16" fill="#001a36" opacity=".6"/>
+            <rect x="6" y="48" width="116" height="130" rx="6" fill="#025a8c" stroke="#edf5fa" stroke-width="4"/>
+            <path d="M14 54 Q64 26 114 54 L114 96 L14 96 Z" fill="#ffc845"/>
+            <rect x="6" y="76" width="116" height="102" rx="4" fill="#03488f" stroke="#edf5fa" stroke-width="3.5"/>
+            <rect x="24" y="104" width="80" height="44" rx="3" fill="#edf5fa" opacity=".88"/>
+            <line x1="36" y1="126" x2="92" y2="126" stroke="#025a8c" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- 3. Cloth drawstring bag open with gold sand mound -->
+          <g transform="translate(944, 286)">
+            <path d="M22 66 Q64 22 106 66 Z" fill="#ffc845"/>
+            <path d="M24 58 C18 78 6 102 6 142 C6 174 28 186 64 186 C100 186 122 174 122 142 C122 102 110 78 104 58 Z" fill="#edf5fa" stroke="#001a36" stroke-width="4"/>
+            <path d="M22 58 Q64 78 106 58 Q96 42 64 40 Q32 42 22 58 Z" fill="#ffc845" stroke="#001a36" stroke-width="3"/>
+            <path d="M24 72 Q64 86 104 72" fill="none" stroke="#025a8c" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104 72 Q122 86 118 104" fill="none" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104 72 Q112 96 102 110" fill="none" stroke="#ffc845" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- 4. Wooden crate with lid ajar & gold sand glowing inside -->
+          <g transform="translate(1090, 272)">
+            <polygon points="10,48 148,48 134,8 24,8" fill="#ffc845"/>
+            <polygon points="6,46 144,24 148,42 10,64" fill="#025a8c" stroke="#edf5fa" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="10" y="54" width="138" height="146" rx="4" fill="#001a36" stroke="#edf5fa" stroke-width="4"/>
+            <rect x="20" y="64" width="118" height="32" fill="#03488f" stroke="#edf5fa" stroke-width="2.5"/>
+            <rect x="20" y="106" width="118" height="32" fill="#03488f" stroke="#edf5fa" stroke-width="2.5"/>
+            <rect x="20" y="148" width="118" height="38" fill="#03488f" stroke="#edf5fa" stroke-width="2.5"/>
+            <rect x="20" y="54" width="118" height="10" fill="#ffc845"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 2 · Acquire</div>
+        <h1>Data Sources, <span class="heading-line">Storage, and</span> Retrieval</h1>
+        <p class="lede">The answer lives in four places. How do you get one number you can defend?</p>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Acquire, stage 2 of 10.">
+          <li class="done">Plan</li><li aria-current="step">Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+          <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide nonprofit" data-notes="You're the new analyst at a nonprofit. Before we open a single file, what's wrong with the question? Grew in what? Dollars, donors, volunteers? Give me your fix, and use last week's four pieces. What's measured, for whom, over what period, for what decision. Then click. Mine's one option, and yours may be better. Pick the wrong meaning of grew and you'll open the wrong container.&#10;&#10;Time: 2-5 minutes.">
+      <div class="brand">CIS360 · Chapter 2</div>
+      <div class="content">
+        <h2>Week one: one question, four places to look</h2>
+        <div class="hub-grid">
+          <ul class="source-list">
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="11" width="28" height="20" rx="2" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><rect x="2" y="7" width="32" height="5" rx="1" fill="#ffc845" stroke="#001a36" stroke-width="2"/><line x1="10" y1="21" x2="26" y2="21" stroke="#025a8c" stroke-width="2.2"/></svg>
+              <div><strong>Donor records</strong><span>Excel workbooks</span></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11C11 15 6 17 6 24C6 30 11 32 18 32C25 32 30 30 30 24C30 17 25 15 25 11Z" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><path d="M10 10h16M13 5l5 5 5-5" fill="none" stroke="#001a36" stroke-width="2.2" stroke-linecap="round"/><path d="M12 22h12" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg>
+              <div><strong>Event data</strong><span>CSV exports</span></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="5" rx="1" fill="#ffc845" stroke="#001a36" stroke-width="2"/><rect x="7" y="9" width="22" height="23" rx="5" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><line x1="12" y1="22" x2="24" y2="22" stroke="#025a8c" stroke-width="2.4"/></svg>
+              <div><strong>Website activity</strong><span>An API that returns JSON</span></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="22" rx="1.5" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><line x1="5" y1="17" x2="31" y2="17" stroke="#025a8c" stroke-width="2"/><line x1="5" y1="24" x2="31" y2="24" stroke="#025a8c" stroke-width="2"/><line x1="4" y1="6" x2="32" y2="10" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg>
+              <div><strong>Ten years of transactions</strong><span>A database that speaks SQL</span></div>
+            </li>
+          </ul>
+          <svg class="hub-lines" viewBox="0 0 110 280" preserveAspectRatio="none" role="img" aria-label="Four lines leave the four containers and stop short of the question box. Nothing is connected yet.">
+            <g fill="none" stroke="#025a8c" stroke-width="3" stroke-dasharray="6 5">
+              <path d="M0 32 H48 L74 118"/>
+              <path d="M0 104 H54 L74 132"/>
+              <path d="M0 176 H54 L74 148"/>
+              <path d="M0 248 H48 L74 162"/>
+            </g>
+            <g fill="#03488f">
+              <circle cx="74" cy="118" r="4"/>
+              <circle cx="74" cy="132" r="4"/>
+              <circle cx="74" cy="148" r="4"/>
+              <circle cx="74" cy="162" r="4"/>
+            </g>
+          </svg>
+          <div class="question-box">
+            <blockquote>“How much did each program grow last year?”</blockquote>
+            <p class="sub-prompt">Grew in what? Fix the question first.</p>
+          </div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer rq-wrap">
+          <div class="rq">
+            <span class="rq-label">One sharper version:</span>
+            <p class="rq-question"><span class="rq-open">To what extent</span> did <span class="rq-specific">donations to each program</span> change <span class="rq-specific">from 2025 to 2026</span>, <span class="rq-decision">so the board can decide what to fund?</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide targets" data-notes="Three verbs: compare, construct, justify. You'll build the pulls with pandas and a new language, SQL. If you've never written SQL, good news. It reads a lot like a sentence. And we're using the Gapminder data from CIS215 on purpose. You already know what's inside, so you can pay attention to the container.&#10;&#10;Time: 5-6 minutes.">
+      <div class="brand">CIS360 · Chapter 2</div>
+      <div class="content">
+        <h2>By Thursday, no container should slow you down</h2>
+        <div>
+          <div class="day-brackets" aria-hidden="true">
+            <span class="today-span">Today</span>
+            <span class="thursday-span">Thursday</span>
+          </div>
+          <ol class="shelf-row" aria-label="Three chapter objectives on one shelf. Today spans Compare and half of Construct. Thursday spans the rest of Construct and Justify.">
+            <li class="shelf-item">
+              <svg class="container-icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="5" rx="1" fill="#ffc845" stroke="#001a36" stroke-width="2"/><rect x="7" y="9" width="22" height="23" rx="5" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><line x1="12" y1="22" x2="24" y2="22" stroke="#025a8c" stroke-width="2.4"/></svg>
+              <strong>Compare</strong>
+              <p>Say what each format gives you and what it costs</p>
+              <span class="objective">Objective 2.1 · Today</span>
+            </li>
+            <li class="shelf-item">
+              <svg class="container-icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="11" width="28" height="20" rx="2" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><rect x="2" y="7" width="32" height="5" rx="1" fill="#ffc845" stroke="#001a36" stroke-width="2"/><line x1="10" y1="21" x2="26" y2="21" stroke="#025a8c" stroke-width="2.2"/></svg>
+              <strong>Construct</strong>
+              <p>Pull data with pandas and SQL from files, a database, and an API response</p>
+              <span class="objective">Objective 2.2 · Today &amp; Thursday</span>
+            </li>
+            <li class="shelf-item">
+              <svg class="container-icon" viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="22" rx="1.5" fill="#edf5fa" stroke="#03488f" stroke-width="2.4"/><line x1="5" y1="17" x2="31" y2="17" stroke="#025a8c" stroke-width="2"/><line x1="5" y1="24" x2="31" y2="24" stroke="#025a8c" stroke-width="2"/><line x1="4" y1="6" x2="32" y2="10" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg>
+              <strong>Justify</strong>
+              <p>Defend where data should live and log where it came from</p>
+              <span class="objective">Objective 2.3 · Thursday</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide containers" data-notes="Find Mexico in each one. Same year, same number, 76.195. Nothing about Mexico changed. Now read the line under each container. The first sentence is what you get, and the second is what you pay. That's how I want you to talk about formats this term. Not &quot;CSV is best.&quot; Say what it gives you and what it costs. Which one does your job use? Take two or three answers.&#10;&#10;Time: 6-10 minutes.">
+      <div class="brand">CIS360 · 2.1</div>
+      <div class="content">
+        <h2>One fact, four containers</h2>
+        <div class="surfaces">
+          <div class="surface">
+            <div class="surface-head"><span>CSV</span><span class="tag-pill">Plain text</span></div>
+            <div class="csv-box"><code>Mexico,2007,108700891.0,Americas,<mark>76.195</mark>,11977.57496</code></div>
+            <p class="tradeoff">Opens anywhere. Stores no data types.</p>
+          </div>
+          <div class="surface">
+            <div class="surface-head"><span>Excel</span><span class="tag-pill">Workbook</span></div>
+            <div class="excel-box">
+              <div class="excel-tabs"><span>countries</span><span class="tab-on">indicators</span></div>
+              <div class="excel-row">
+                <span>Mexico</span><span>2007</span><span><mark>76.195</mark></span><span>108700891</span><span>11977.57496</span>
+              </div>
+            </div>
+            <p class="tradeoff">Friendly to browse. Hides its logic in formulas.</p>
+          </div>
+          <div class="surface">
+            <div class="surface-head"><span>JSON</span><span class="tag-pill">Record</span></div>
+            <div class="json-box"><code>{ "country": "Mexico", "year": 2007, "life_exp": <mark>76.195</mark>, <span class="dim">three more fields</span> }</code></div>
+            <p class="tradeoff">Fits the web. Repeats every field name.</p>
+          </div>
+          <div class="surface">
+            <div class="surface-head"><span>Database</span><span class="tag-pill">SQLite</span></div>
+            <div class="db-box">
+              <svg viewBox="0 0 56 68" aria-hidden="true">
+                <ellipse cx="28" cy="12" rx="24" ry="8" fill="#ffc845" stroke="#001a36" stroke-width="2.4"/>
+                <path d="M4 12v42c0 4.4 10.7 8 24 8s24-3.6 24-8V12" fill="#03488f" stroke="#001a36" stroke-width="2.4"/>
+                <path d="M4 32c0 4.4 10.7 8 24 8s24-3.6 24-8" fill="none" stroke="#edf5fa" stroke-width="2"/>
+                <ellipse cx="28" cy="12" rx="24" ry="8" fill="#ffc845" stroke="#001a36" stroke-width="2.4"/>
+              </svg>
+              <div class="db-tables-mini">
+                <div class="mini-tbl"><b>countries</b><span>Mexico | Americas</span></div>
+                <div class="mini-tbl"><b>indicators</b><span>Mexico | 2007 | <mark>76.195</mark></span></div>
+              </div>
+            </div>
+            <p class="tradeoff">Protects the rules. Asks you to speak SQL.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide dark rename" data-notes="You wrote good code for the CSV. You point it at the workbook and get this. Your code's fine and the data's fine. Somebody renamed a column between the two. A KeyError is the friendly version, because at least it yells at you. So print the columns before you trust any new file, and write the rename in your notes. Six months from now you won't remember it.&#10;&#10;Time: 10-12 minutes.">
+      <div class="brand">CIS360 · 2.1</div>
+      <div class="content">
+        <h2>The name changed on the way in</h2>
+        <div class="rename-grid">
+          <div class="label-swaps" role="img" aria-label="Two renamed columns between formats. lifeExp in the CSV becomes life_exp in the workbook. pop in the CSV becomes population in the workbook.">
+            <div class="swap-card">
+              <div class="swap-pair">
+                <code class="swap-old">lifeExp</code>
+                <span class="swap-arrow" aria-hidden="true">→</span>
+                <code class="swap-new">life_exp</code>
+              </div>
+              <span class="swap-note">in the CSV → in the workbook</span>
+            </div>
+            <div class="swap-card">
+              <div class="swap-pair">
+                <code class="swap-old">pop</code>
+                <span class="swap-arrow" aria-hidden="true">→</span>
+                <code class="swap-new">population</code>
+              </div>
+              <span class="swap-note">in the CSV → in the workbook</span>
+            </div>
+          </div>
+          <div>
+            <p class="setup-line"><code>df_indicators</code> is the workbook's indicators sheet.</p>
+            <figure class="run">
+              <span class="run-label">Run</span>
+              <pre class="code" aria-label="Python">df_indicators[<span class="string">'lifeExp'</span>]</pre>
+              <pre class="output is-error" aria-label="Output"><span class="err-badge">Error</span>KeyError: 'lifeExp'</pre>
+              <figcaption><strong>So</strong> Your CSV code breaks on the workbook. The fact is there under a new name.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="field-note">Print <code>.columns</code> first. Write the rename down.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide gold json-size" data-notes="Write down a guess with a number in it. Two times? Ten times? Then reveal. Three times. Picture the word &quot;country&quot; typed 1,704 times, and then five more names typed 1,704 times each. That's most of what you're paying for. Is it a waste? Not on the web. Every record explains itself, so a program can read one without seeing the rest. You pay for that, and sometimes it's worth it.&#10;&#10;Time: 12-15 minutes.">
+      <div class="brand">CIS360 · 2.1</div>
+      <div class="content">
+        <h2>Save the same table as JSON. Bigger or smaller?</h2>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Predict</span>
+            <div class="stack">
+              <p class="lede">The CSV has 1,704 rows and takes 85,541 bytes. Save those same rows as JSON records.</p>
+              <p><strong>Commit: smaller, about the same, or bigger? By how much?</strong></p>
+              <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+              <div class="answer">About three times the size: 254,050 bytes. A CSV names its columns once. JSON names them again on every row.</div>
+            </div>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <figure class="measure">
+              <div class="bars" role="img" aria-label="File size in bytes on a zero to 260,000 scale. CSV is 85,541 bytes. JSON bar is hidden until revealed." data-revealed-label="File size in bytes on a zero to 260,000 scale. CSV is 85,541 bytes. JSON is 254,050 bytes, nearly three times larger.">
+                <div><span>CSV</span><i style="--bar:32.9%"></i><strong>85,541</strong></div>
+                <div class="focus"><span>JSON</span><i style="--bar:97.71%"></i><strong>254,050</strong></div>
+                <div class="axis" aria-hidden="true"><span></span><span><b>0</b><b>130,000</b><b>260,000 bytes</b></span><span></span></div>
+              </div>
+              <figcaption>JSON saved with two-space indents. Without them it's 192,705 bytes, still more than twice the CSV.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide file-sizes" data-notes="All three of these hold the same observations. If you only care about size, Excel wins and we go home. But look at what the database bought with those extra bytes. Declared types, so everybody knows a year is meant to be a number. Keys, so one country can't sneak in twice. Checking those keys fast takes an index, and that's where the extra went. A CSV will let you type anything anywhere, and it won't say a word. When you recommend a format, name the cost in the same breath.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 2.1</div>
+      <div class="content">
+        <h2>The biggest file here is buying you something</h2>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Claim</span>
+            <p>The database takes the most space. About 44 of its 128 KB is the index behind its keys.</p>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <figure class="measure">
+              <div class="bars" role="img" aria-label="File size in kilobytes for the same 1,704 observations on a zero to 140 KB scale. Excel compressed: 67.0 KB. CSV plain text: 83.5 KB. Database with two tables, declared types, keys, and an index: 128.0 KB.">
+                <div><span>Excel<small class="row-sub">compressed</small></span><i style="--bar:47.86%"></i><strong>67.0 KB</strong></div>
+                <div><span>CSV<small class="row-sub">plain text</small></span><i style="--bar:59.64%"></i><strong>83.5 KB</strong></div>
+                <div class="focus"><span>Database<small class="row-sub">two tables, declared types, keys, an index</small></span><i style="--bar:91.43%"></i><strong>128.0 KB</strong></div>
+                <div class="axis" aria-hidden="true"><span></span><span><b>0 KB</b><b>70 KB</b><b>140 KB</b></span><span></span></div>
+              </div>
+              <figcaption>1 KB is 1,024 bytes, so the CSV's 85,541 bytes are 83.5 KB.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> which format to pick. Size is one cost out of several.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide twelve-signs" data-notes="This is a made-up typo, and our file is fine. Count it out on your fingers. 1952, 1957, and so on up to 2007. Twelve rows, so twelve fixes. Now suppose you fix eleven and get interrupted. Nothing breaks. No error. One year's Americas average is off and nobody knows. In the database there's one cell, so there's nothing to miss. That's the whole idea behind relational design: store each fact once.&#10;&#10;Time: 18-21 minutes.&#10;Visual: Flat-vector inline SVG illustration created for this deck.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>Mexico's continent is wrong. How many cells do you fix?</h2>
+        <div class="visual-split">
+          <div class="stack">
+            <p class="lede">Someone typed Asia for Mexico. The file has one row per country per survey year, every five years from 1952 to 2007.</p>
+            <p><strong>How many cells in the flat CSV? How many in the two-table database?</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Twelve in the CSV. One in the database. Miss one of the twelve and Mexico sits on two continents.</div>
+          </div>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 640 480" role="img" aria-label="One worker repaints twelve identical roadside signs one at a time. Across the road, another worker has finished a single sign.">
+              <!-- Sky & desert mesas -->
+              <rect width="640" height="480" fill="#edf5fa"/>
+              <path d="M0 198 L95 170 L175 186 L285 154 L390 184 L510 162 L640 188 L640 230 L0 230 Z" fill="#bcd0e6"/>
+              <!-- Desert ground -->
+              <rect y="220" width="640" height="260" fill="#e3ecf5"/>
+              <!-- Receding desert road -->
+              <polygon points="150,480 490,480 356,220 284,220" fill="#03488f"/>
+              <polygon points="316,480 324,480 321,220 319,220" fill="#ffc845" opacity=".75"/>
+              <!-- 12 signs receding along left side (back to front, 9 faded blue + 3 freshly painted gold) -->
+              <g stroke="#001a36" stroke-width="1.5">
+                <!-- Signs 12 down to 4 (faded blue) -->
+                <line x1="274" y1="224" x2="274" y2="213" stroke-width="1.4"/><rect x="268" y="207" width="12" height="7" fill="#86a8d1"/>
+                <line x1="264" y1="232" x2="264" y2="218" stroke-width="1.5"/><rect x="257" y="211" width="14" height="8" fill="#86a8d1"/>
+                <line x1="252" y1="242" x2="252" y2="225" stroke-width="1.6"/><rect x="244" y="216" width="16" height="10" fill="#86a8d1"/>
+                <line x1="238" y1="254" x2="238" y2="233" stroke-width="1.8"/><rect x="228" y="222" width="20" height="12" fill="#86a8d1"/>
+                <line x1="222" y1="268" x2="222" y2="243" stroke-width="2"/><rect x="210" y="230" width="24" height="14" fill="#86a8d1"/>
+                <line x1="204" y1="286" x2="204" y2="256" stroke-width="2.2"/><rect x="190" y="241" width="28" height="17" fill="#025a8c" opacity=".65"/>
+                <line x1="184" y1="308" x2="184" y2="272" stroke-width="2.4"/><rect x="167" y="254" width="34" height="20" fill="#025a8c" opacity=".75"/>
+                <line x1="160" y1="335" x2="160" y2="292" stroke-width="2.6"/><rect x="140" y="270" width="40" height="24" fill="#025a8c" opacity=".82"/>
+                <line x1="133" y1="368" x2="133" y2="316" stroke-width="2.8"/><rect x="110" y="290" width="46" height="28" fill="#025a8c" opacity=".88"/>
+                <!-- Sign 3 (halfway / freshly painted gold) -->
+                <line x1="103" y1="406" x2="103" y2="345" stroke-width="3.2"/><rect x="76" y="314" width="54" height="33" rx="2" fill="#ffc845" stroke-width="2.2"/>
+                <!-- Sign 2 (gold) -->
+                <line x1="70" y1="444" x2="70" y2="376" stroke-width="3.6"/><rect x="39" y="340" width="62" height="38" rx="2" fill="#ffc845" stroke-width="2.4"/>
+                <!-- Sign 1 (foreground gold) -->
+                <line x1="36" y1="478" x2="36" y2="405" stroke-width="4"/><rect x="8" y="368" width="68" height="42" rx="2" fill="#ffc845" stroke-width="2.6"/>
+              </g>
+              <!-- Worker 1 painting signs on left -->
+              <g transform="translate(128, 368)">
+                <circle cx="20" cy="14" r="10" fill="#001a36"/>
+                <path d="M8 10 Q20 1 32 10 Z" fill="#ffc845" stroke="#001a36" stroke-width="2"/>
+                <rect x="10" y="25" width="20" height="34" rx="5" fill="#025a8c"/>
+                <path d="M10 30 L-10 18" stroke="#025a8c" stroke-width="6" stroke-linecap="round"/>
+                <line x1="-10" y1="18" x2="-22" y2="12" stroke="#001a36" stroke-width="3"/>
+                <rect x="-27" y="7" width="8" height="9" fill="#ffc845" stroke="#001a36" stroke-width="1.5"/>
+                <line x1="15" y1="59" x2="13" y2="88" stroke="#001a36" stroke-width="6" stroke-linecap="round"/>
+                <line x1="25" y1="59" x2="29" y2="88" stroke="#001a36" stroke-width="6" stroke-linecap="round"/>
+                <!-- Paint can on ground -->
+                <rect x="34" y="68" width="22" height="22" rx="2" fill="#edf5fa" stroke="#001a36" stroke-width="2.2"/>
+                <rect x="36" y="72" width="18" height="6" fill="#ffc845"/>
+              </g>
+              <!-- Single finished large sign on right side of road -->
+              <g transform="translate(454, 274)">
+                <rect x="52" y="88" width="10" height="96" fill="#001a36"/>
+                <rect x="4" y="8" width="106" height="82" rx="4" fill="#ffc845" stroke="#001a36" stroke-width="3.5"/>
+                <rect x="16" y="20" width="82" height="58" rx="2" fill="none" stroke="#001a36" stroke-width="2" opacity=".35"/>
+              </g>
+              <!-- Worker 2 across the road putting brush away, done -->
+              <g transform="translate(556, 366)">
+                <circle cx="20" cy="14" r="10" fill="#001a36"/>
+                <path d="M8 10 Q20 1 32 10 Z" fill="#025a8c" stroke="#001a36" stroke-width="2"/>
+                <rect x="10" y="25" width="20" height="34" rx="5" fill="#03488f"/>
+                <path d="M12 34 L-4 48" stroke="#03488f" stroke-width="6" stroke-linecap="round"/>
+                <rect x="-14" y="46" width="18" height="16" rx="2" fill="#ffc845" stroke="#001a36" stroke-width="2"/>
+                <line x1="15" y1="59" x2="14" y2="88" stroke="#001a36" stroke-width="6" stroke-linecap="round"/>
+                <line x1="25" y1="59" x2="27" y2="88" stroke="#001a36" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <figcaption>Store it once, fix it once.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide dark two-tables" data-notes="Follow the line. One Mexico on the left, and it fans out to every Mexico on the right. That's one-to-many. On the left, country can name a single row, so it's the primary key. On the right, Mexico shows up twelve times, so country can't do that job alone. There it's a foreign key. It points back. Sketch these two boxes and the line on paper. You'll want that drawing in ten minutes.&#10;&#10;Time: 21-24 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>Two tables, held together by one column</h2>
+        <div class="rel-diagram" role="img" aria-label="Two tables linked by the blue key column country. On the left, countries has one row per country: Canada in Americas and Mexico in Americas. One line leaves Mexico and splits into three ends pointing to Mexico's 1997, 2002, and 2007 rows in indicators on the right, where 2007 life_exp 76.195 is highlighted in gold.">
+          <div class="rel-table-card">
+            <div class="rel-table-head"><code>countries</code><span>One row per country</span></div>
+            <table class="rel-tbl">
+              <thead><tr><th><span class="key-badge">country</span></th><th>continent</th></tr></thead>
+              <tbody>
+                <tr><td class="key-cell">Canada</td><td>Americas</td></tr>
+                <tr class="traced"><td class="key-cell">Mexico</td><td>Americas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <svg class="rel-connector" viewBox="0 0 120 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 122 H52 L118 54 M52 122 H118 M52 122 L118 152" fill="none" stroke="#ffc845" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8" cy="122" r="5" fill="#ffc845"/>
+            <circle cx="114" cy="54" r="4" fill="#ffc845"/>
+            <circle cx="114" cy="122" r="4" fill="#ffc845"/>
+            <circle cx="114" cy="152" r="4" fill="#ffc845"/>
+          </svg>
+          <div class="rel-table-card">
+            <div class="rel-table-head"><code>indicators</code><span>One row per country per year</span></div>
+            <table class="rel-tbl">
+              <thead><tr><th><span class="key-badge">country</span></th><th>year</th><th class="num">life_exp</th></tr></thead>
+              <tbody>
+                <tr class="traced"><td class="key-cell">Mexico</td><td>1997</td><td class="num">73.670</td></tr>
+                <tr class="traced"><td class="key-cell">Mexico</td><td>2002</td><td class="num">74.902</td></tr>
+                <tr class="traced"><td class="key-cell">Mexico</td><td>2007</td><td class="num"><mark>76.195</mark></td></tr>
+              </tbody>
+            </table>
+            <p class="rel-foot">More columns and rows not shown</p>
+          </div>
+        </div>
+        <div class="rel-defs">
+          <p><strong>Primary key:</strong> names exactly one row</p>
+          <p><strong>Foreign key:</strong> points to a row in another table</p>
+          <p><strong>One country, many years</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide db-connect" data-notes="Files you open and look at. A database you ask. And when it's a strange one, the first question is always: what tables do you have? SQLite keeps that list in a place called sqlite_master. SQLite ships with Python, so there's nothing to install today. Look at what comes back. A DataFrame. Everything you learned in CIS215 works from here on.&#10;&#10;Time: 24-26 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>New database? Ask what's in it first.</h2>
+        <figure class="run">
+          <span class="run-label">Run</span>
+          <pre class="code" aria-label="Python"><span class="con-ref">con</span> = sqlite3.<span class="function">connect</span>(
+    <span class="string">'assets/code/chapter-02/country_indicators.db'</span>)
+pd.<span class="function">read_sql_query</span>(
+    <span class="string">"SELECT name FROM sqlite_master "</span>
+    <span class="string">"WHERE type = 'table'"</span>, <span class="con-ref">con</span>)</pre>
+          <pre class="output" aria-label="Output">0   countries
+1  indicators</pre>
+          <figcaption><strong>So</strong> Two tables. The answer comes back as a DataFrame, so you already know what to do with it.</figcaption>
+        </figure>
+        <p class="field-note">Open once near the top. Run <code>con.close()</code> when you're done.</p>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide gold sql-order" data-notes="Read it out loud. Select these columns from this table where the year is 2007. That's close to English. Now number the lines in the order the computer needs them. One minute. Then reveal. FROM comes first. Look how fast it shrinks. 1,704 rows, then 142, then five. Only five rows travel to your notebook. At this size nobody cares. Picture 40 million rows and you'll care a lot.&#10;&#10;Time: 26-30 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>You wrote SELECT first. What runs first?</h2>
+        <div class="order-grid">
+          <div class="stack">
+            <div class="clause-box" role="img" aria-label="SQL query with five clauses: SELECT country, year, life_exp; FROM indicators; WHERE year = 2007; ORDER BY life_exp DESC; LIMIT 5." data-revealed-label="Execution order of the five SQL clauses: 1 FROM picks the table, 2 WHERE filters rows, 3 SELECT picks columns, 4 ORDER BY sorts, 5 LIMIT keeps five.">
+              <div class="clause-row"><span class="clause-num" aria-hidden="true">3</span><code><span class="keyword">SELECT</span> country, year, life_exp</code></div>
+              <div class="clause-row"><span class="clause-num" aria-hidden="true">1</span><code><span class="keyword">FROM</span> indicators</code></div>
+              <div class="clause-row"><span class="clause-num" aria-hidden="true">2</span><code><span class="keyword">WHERE</span> year = 2007</code></div>
+              <div class="clause-row"><span class="clause-num" aria-hidden="true">4</span><code><span class="keyword">ORDER BY</span> life_exp <span class="keyword">DESC</span></code></div>
+              <div class="clause-row"><span class="clause-num" aria-hidden="true">5</span><code><span class="keyword">LIMIT</span> 5</code></div>
+            </div>
+            <p><strong>Number the five clauses in the order the database uses them.</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">It has to know which table before it can pick a column.</div>
+          </div>
+          <div class="funnel-col">
+            <div class="funnel-step"><div class="funnel-top"><strong>1. FROM picks the table</strong><span>All 1,704 rows</span></div><div class="funnel-bar"><i style="--w:100%"></i></div></div>
+            <div class="funnel-step"><div class="funnel-top"><strong>2. WHERE filters rows</strong><span>142 rows from 2007</span></div><div class="funnel-bar"><i style="--w:56%"></i></div></div>
+            <div class="funnel-step"><div class="funnel-top"><strong>3. SELECT picks columns</strong><span>three columns</span></div><div class="funnel-bar"><i style="--w:42%"></i></div></div>
+            <div class="funnel-step"><div class="funnel-top"><strong>4. ORDER BY sorts</strong><span>sorted</span></div><div class="funnel-bar"><i style="--w:34%"></i></div></div>
+            <div class="funnel-step"><div class="funnel-top"><strong>5. LIMIT keeps five</strong><span>5 rows</span></div><div class="funnel-bar"><i style="--w:18%"></i></div></div>
+            <div class="funnel-result">Top row: Japan, 2007, 82.603</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide join-trace" data-notes="We split the tables apart, and now a question needs both. Life expectancy is over here, and continent is over there. Read the ON line with me. Where the country in i equals the country in c. That's it. Mexico finds Mexico, and the word Americas comes along. The i and the c are nicknames, so you don't type the long names all day. The database does this for every row in indicators.&#10;&#10;Time: 30-33 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>JOIN hands Mexico its continent back</h2>
+        <pre class="code join-code" aria-label="SQL"><span class="keyword">FROM</span> indicators i
+<span class="keyword">JOIN</span> countries c <span class="keyword">ON</span> i.country = c.country</pre>
+        <div class="join-stage" role="img" aria-label="One row from indicators (alias i): Mexico, 2007, 76.195 matches one row from countries (alias c): Mexico, Americas on the blue key column country. The arrow produces one joined row: Mexico, 2007, 76.195, Americas.">
+          <div class="join-inputs">
+            <div class="row-strip">
+              <div class="row-meta"><span class="alias-chip">i</span><span>indicators</span></div>
+              <div class="row-cells"><span class="key-match">Mexico</span><span>2007</span><span><mark>76.195</mark></span></div>
+            </div>
+            <div class="row-strip">
+              <div class="row-meta"><span class="alias-chip">c</span><span>countries</span></div>
+              <div class="row-cells"><span class="key-match">Mexico</span><span>Americas</span></div>
+            </div>
+          </div>
+          <div class="join-arrow" aria-hidden="true">
+            <b>→</b>
+            <code>i.country = c.country</code>
+          </div>
+          <div class="row-strip">
+            <div class="row-meta"><span class="key-badge">Joined row</span></div>
+            <div class="row-cells"><span class="key-match">Mexico</span><span>2007</span><span><mark>76.195</mark></span><span class="joined-add">Americas</span></div>
+          </div>
+        </div>
+        <p class="field-note">Read the ON line out loud. It says which column matches which.</p>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide continent-bars" data-notes="Our Mexico row is in there, one of 25 in the Americas. Now look at the counts before you quote anything. Who leads? Oceania, with two countries: Australia and New Zealand. That's an average of two. Africa is an average of 52. Same kind of bar, a lot more countries behind it. That's why the claim up top compares Africa with Europe's 30. So I always put a COUNT next to an AVG. Join on a key, then aggregate. You'll use that pattern all term.&#10;&#10;Time: 33-36 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>142 countries become five answers</h2>
+        <p class="claim-lead">In 2007, the average life expectancy across Africa's countries sat about 23 years below Europe's.</p>
+        <div class="bars-query-split">
+          <figure class="measure">
+            <div class="bars" role="img" aria-label="2007 average life expectancy in years by continent on a zero to 90 scale, with country counts. Oceania (2 countries): 80.7. Europe (30): 77.6. Americas (25): 73.6. Asia (33): 70.7. Africa (52): 54.8, highlighted in gold as the lowest.">
+              <div><span>Oceania (2)</span><i style="--bar:89.67%"></i><strong>80.7</strong></div>
+              <div><span>Europe (30)</span><i style="--bar:86.22%"></i><strong>77.6</strong></div>
+              <div><span>Americas (25)</span><i style="--bar:81.78%"></i><strong>73.6</strong></div>
+              <div><span>Asia (33)</span><i style="--bar:78.56%"></i><strong>70.7</strong></div>
+              <div class="focus"><span>Africa (52)</span><i style="--bar:60.89%"></i><strong>54.8</strong></div>
+              <div class="axis" aria-hidden="true"><span></span><span><b>0</b><b>45</b><b>90 yrs</b></span><span></span></div>
+            </div>
+          </figure>
+          <pre class="code" aria-label="SQL"><span class="keyword">SELECT</span> c.continent,
+       <span class="function">ROUND</span>(<span class="function">AVG</span>(i.life_exp), 1) <span class="keyword">AS</span> avg_life_exp,
+       <span class="function">COUNT</span>(*) <span class="keyword">AS</span> n_countries
+<span class="keyword">FROM</span> indicators i
+<span class="keyword">JOIN</span> countries c <span class="keyword">ON</span> i.country = c.country
+<span class="keyword">WHERE</span> i.year = 2007
+<span class="keyword">GROUP BY</span> c.continent
+<span class="keyword">ORDER BY</span> avg_life_exp <span class="keyword">DESC</span></pre>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> the average person's life expectancy. Every country counts once, large or small.</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide gold workshop" data-notes="Write your guesses down with numbers. Five continents in order, and how many years lower. Then run the connection cell, then the query. If you see &quot;unable to open database file&quot;, your notebook's in the wrong folder. Done early? Try 1977 and see if the order holds. The explain step is the one that matters, so write a full sentence. Look at your sketch of the two tables if you get stuck.&#10;&#10;Time: 36-46 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2><span class="heading-line">Your turn:</span> take the same query back to 1952</h2>
+        <div class="workbench">
+          <div class="stack">
+            <p class="timer">10 minutes</p>
+            <ol class="tasks">
+              <li><b>1. Predict (3 min).</b> Which order will the continents land in? How far below 2007 will they sit? Will <code>n_countries</code> change?</li>
+              <li><b>2. Run (4 min).</b> Copy the query from Section 2.2 and change one line.</li>
+              <li><b>3. Explain (3 min).</b> Why did the counts do what they did?</li>
+            </ol>
+          </div>
+          <div class="notebook">
+            <span aria-hidden="true">In [ ]:</span>
+            <pre class="code" aria-label="SQL"><span class="dim-code">SELECT c.continent,
+       ROUND(AVG(i.life_exp), 1) AS avg_life_exp,
+       COUNT(*) AS n_countries
+FROM indicators i
+JOIN countries c ON i.country = c.country</span>
+<span class="focus-line"><span class="keyword">WHERE</span> i.year = 1952</span>
+<span class="dim-code">GROUP BY c.continent
+ORDER BY avg_life_exp DESC</span></pre>
+          </div>
+        </div>
+        <p class="field-note">Connect first. Keep your notebook in the <code>cis360</code> data pack folder.</p>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide dot-pair" data-notes="Who had the order right? Who came close on Asia's jump? Twenty-four years of added life, on average, in 55 years. Now the counts. The country list lives in one table, and every country has a reading in every year. So 1952 finds the same 142 matches as 2007. The averages come from one table and the list comes from the other. Last two minutes, notes closed, draw both tables with their keys.&#10;&#10;Time: 46-50 minutes.">
+      <div class="brand">CIS360 · 2.2</div>
+      <div class="content">
+        <h2>Every average moved. No count did.</h2>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Claim</span>
+            <p>The order held. Asia gained the most, about 24 years. The counts stayed put.</p>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="dot-chart-wrap wide-art" tabindex="0" role="group" aria-label="Life expectancy by continent, 1952 and 2007">
+              <!-- Axis 30 to 90 maps x = 180 to 600 (7 px per year) -->
+              <svg viewBox="0 0 650 295" role="img" aria-label="Paired dot chart of continent average life expectancy from 1952 hollow dot to 2007 filled dot on a 30 to 90 year axis. Oceania (2): 69.3 to 80.7. Europe (30): 64.4 to 77.6. Americas (25): 53.3 to 73.6. Asia (33): 46.3 to 70.7, highlighted in gold with the largest gain of 24.4 years. Africa (52): 39.1 to 54.8. All country counts stayed unchanged.">
+                <!-- Legend -->
+                <g font-size="16" font-weight="700" fill="#001a36">
+                  <circle cx="195" cy="20" r="7" fill="#ffffff" stroke="#03488f" stroke-width="3"/>
+                  <text x="210" y="26">1952</text>
+                  <circle cx="290" cy="20" r="7" fill="#03488f" stroke="#001a36" stroke-width="2"/>
+                  <text x="305" y="26">2007</text>
+                </g>
+                <!-- Grid lines for 30, 50, 70, 90 -->
+                <g stroke="#bcd0e6" stroke-width="1.5">
+                  <line x1="180" y1="42" x2="180" y2="255"/>
+                  <line x1="320" y1="42" x2="320" y2="255" stroke-dasharray="4 4"/>
+                  <line x1="460" y1="42" x2="460" y2="255" stroke-dasharray="4 4"/>
+                  <line x1="600" y1="42" x2="600" y2="255" stroke-dasharray="4 4"/>
+                </g>
+                <!-- Row labels -->
+                <g font-size="18" font-weight="700" fill="#001a36" text-anchor="end">
+                  <text x="164" y="69">Oceania (2)</text>
+                  <text x="164" y="113">Europe (30)</text>
+                  <text x="164" y="157">Americas (25)</text>
+                  <text x="164" y="201" fill="#03488f" font-weight="800">Asia (33)</text>
+                  <text x="164" y="245">Africa (52)</text>
+                </g>
+                <!-- Oceania: 69.3 (455.1) -> 80.7 (534.9) -->
+                <line x1="455.1" y1="63" x2="534.9" y2="63" stroke="#03488f" stroke-width="4.5"/>
+                <circle cx="455.1" cy="63" r="8" fill="#ffffff" stroke="#03488f" stroke-width="3.2"/>
+                <circle cx="534.9" cy="63" r="8" fill="#03488f"/>
+                <text x="440" y="69" font-size="16" font-weight="700" fill="#001a36" text-anchor="end">69.3</text>
+                <text x="550" y="69" font-size="16" font-weight="700" fill="#001a36">80.7</text>
+                <!-- Europe: 64.4 (420.8) -> 77.6 (513.2) -->
+                <line x1="420.8" y1="107" x2="513.2" y2="107" stroke="#03488f" stroke-width="4.5"/>
+                <circle cx="420.8" cy="107" r="8" fill="#ffffff" stroke="#03488f" stroke-width="3.2"/>
+                <circle cx="513.2" cy="107" r="8" fill="#03488f"/>
+                <text x="406" y="113" font-size="16" font-weight="700" fill="#001a36" text-anchor="end">64.4</text>
+                <text x="528" y="113" font-size="16" font-weight="700" fill="#001a36">77.6</text>
+                <!-- Americas: 53.3 (343.1) -> 73.6 (485.2) -->
+                <line x1="343.1" y1="151" x2="485.2" y2="151" stroke="#03488f" stroke-width="4.5"/>
+                <circle cx="343.1" cy="151" r="8" fill="#ffffff" stroke="#03488f" stroke-width="3.2"/>
+                <circle cx="485.2" cy="151" r="8" fill="#03488f"/>
+                <text x="328" y="157" font-size="16" font-weight="700" fill="#001a36" text-anchor="end">53.3</text>
+                <text x="500" y="157" font-size="16" font-weight="700" fill="#001a36">73.6</text>
+                <!-- Asia (gold focus): 46.3 (294.1) -> 70.7 (464.9) -->
+                <line x1="294.1" y1="195" x2="464.9" y2="195" stroke="#001a36" stroke-width="9" stroke-linecap="round"/>
+                <line x1="294.1" y1="195" x2="464.9" y2="195" stroke="#ffc845" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="294.1" cy="195" r="8.5" fill="#ffffff" stroke="#001a36" stroke-width="3.2"/>
+                <circle cx="464.9" cy="195" r="8.5" fill="#ffc845" stroke="#001a36" stroke-width="2.6"/>
+                <text x="279" y="201" font-size="16" font-weight="800" fill="#001a36" text-anchor="end">46.3</text>
+                <text x="480" y="201" font-size="16" font-weight="800" fill="#001a36">70.7</text>
+                <!-- Africa: 39.1 (243.7) -> 54.8 (353.6) -->
+                <line x1="243.7" y1="239" x2="353.6" y2="239" stroke="#03488f" stroke-width="4.5"/>
+                <circle cx="243.7" cy="239" r="8" fill="#ffffff" stroke="#03488f" stroke-width="3.2"/>
+                <circle cx="353.6" cy="239" r="8" fill="#03488f"/>
+                <text x="229" y="245" font-size="16" font-weight="700" fill="#001a36" text-anchor="end">39.1</text>
+                <text x="369" y="245" font-size="16" font-weight="700" fill="#001a36">54.8</text>
+                <!-- Axis ticks -->
+                <g font-size="15" font-weight="700" fill="#025a8c" text-anchor="middle">
+                  <text x="180" y="280">30</text>
+                  <text x="320" y="280">50</text>
+                  <text x="460" y="280">70</text>
+                  <text x="600" y="280">90 yrs</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="reason-line">All 142 countries have a row in every survey year, so each year matches the same list.</p>
+        <p class="field-note">Sketch both tables from memory. Mark the keys and the line between them.</p>
+      </div>
+    </section>
+
+    <!-- Slide 16 (Meeting 2 opener) -->
+    <section class="slide dark recall" data-notes="Two minutes on your own, then compare with a neighbor. Number two is the sneaky one, because we write it one way and it runs another. If you got FROM first, you've got the idea. Then we reveal. Tuesday you learned to ask a database a question. Today you'll learn to ask safely, decide who does the work, and pull from a web service.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · Chapter 2</div>
+      <div class="content">
+        <h2>Before we go on: draw it from memory</h2>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Acquire, stage 2 of 10.">
+          <li class="done">Plan</li><li aria-current="step">Acquire</li><li>Govern</li><li>Clean</li><li>Transform</li>
+          <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+        <p class="lede">Notes closed. Write what you remember.</p>
+        <div class="recall-grid">
+          <p>1. What does a primary key do? A foreign key?</p>
+          <p class="blank"><span>A primary key names one row. A foreign key points to a row in another table.</span></p>
+          <p>2. Put these in working order: SELECT, LIMIT, WHERE, FROM, ORDER BY.</p>
+          <p class="blank"><span>FROM, WHERE, SELECT, ORDER BY, LIMIT</span></p>
+          <p>3. What do you get from JSON, and what do you pay?</p>
+          <p class="blank"><span>Records that explain themselves. Extra bytes, because the names repeat.</span></p>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer key-only" aria-hidden="true"><span class="sr-only">1. A primary key names one row. A foreign key points to a row in another table. 2. FROM, WHERE, SELECT, ORDER BY, LIMIT. 3. Records that explain themselves. Extra bytes, because the names repeat.</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide gold injection" data-notes="Same code, different country. Vote: works, wrong answer, or error? Then reveal. One apostrophe in a real country's name, and the query falls apart. Now imagine somebody types into a web form on purpose, and the leftover piece isn't a typo, it's a command. That's called SQL injection. The question mark fixes both. The value travels on its own and never gets read as SQL. The comma after country matters, because params wants a tuple.&#10;&#10;Time: 4-8 minutes.">
+      <div class="brand">CIS360 · 2.3</div>
+      <div class="content">
+        <h2>It worked for Mexico. Will it work for Cote d'Ivoire?</h2>
+        <div class="inj-grid">
+          <div class="inj-col">
+            <p class="inj-label">Pasted in:</p>
+            <pre class="code" aria-label="Python">country = <span class="string">"Cote d'Ivoire"</span>
+sql = (<span class="string">"SELECT * FROM indicators "</span>
+       <span class="string">f"WHERE country = '{country}'"</span>)
+pd.<span class="function">read_sql_query</span>(sql, con)</pre>
+            <p><strong>It ran fine for Mexico. Predict what happens now.</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">The apostrophe ended the text early. SQL read the rest of the name as a command.</div>
+          </div>
+          <div class="inj-fix">
+            <div class="broken-sql">
+              <code>WHERE country = <span class="str-piece">'Cote d'</span><span class="err-piece">Ivoire'</span></code>
+              <p class="broken-out"><span class="err-badge">Error</span><code>near "Ivoire": syntax error</code></p>
+            </div>
+            <p class="inj-label">Passed separately:</p>
+            <pre class="code" aria-label="Python">sql = <span class="string">"SELECT * FROM indicators WHERE country = <span class="param-mark">?</span>"</span>
+pd.<span class="function">read_sql_query</span>(sql, con, <span class="param-mark">params</span>=(country,))</pre>
+            <span class="rows-ok">12 rows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide parity" data-notes="Read across. Filter, filter. Group, group. Average, average. You already knew how to think in SQL, and you were missing the words. One thing you don't see here: the SQL version needed a join, and the CSV didn't, because continent is already sitting on every row. Both get the same five numbers. So the numbers can't settle which one to use. What would? Let's find out.&#10;&#10;Time: 8-11 minutes.">
+      <div class="brand">CIS360 · 2.3</div>
+      <div class="content">
+        <h2>Same five numbers. So which tool should do it?</h2>
+        <div class="parity-table">
+          <div class="parity-head">
+            <span></span>
+            <div><span class="role-sql">SQL · At the source</span></div>
+            <div><span class="role-pandas">pandas · In your notebook</span></div>
+          </div>
+          <div class="parity-row">
+            <span class="parity-step">Filter</span>
+            <div class="parity-cell sql-cell"><code>WHERE i.year = 2007</code></div>
+            <div class="parity-cell pd-cell"><code>df_gapminder[df_gapminder['year'] == 2007]</code></div>
+          </div>
+          <div class="parity-row">
+            <span class="parity-step">Group</span>
+            <div class="parity-cell sql-cell"><code>GROUP BY c.continent</code></div>
+            <div class="parity-cell pd-cell"><code>.groupby('continent')</code></div>
+          </div>
+          <div class="parity-row">
+            <span class="parity-step">Average</span>
+            <div class="parity-cell sql-cell"><code>AVG(i.life_exp)</code></div>
+            <div class="parity-cell pd-cell"><code>['lifeExp'].mean()</code></div>
+          </div>
+          <div class="parity-result">80.7, 77.6, 73.6, 70.7, 54.8</div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> who should do the work. Matching answers only prove the tools agree.</p>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide gold tool-call" data-notes="Two minutes with a neighbor, and give a reason for each. Then reveal. A and C throw most rows away, so do that before anything travels. B keeps every row and adds one thing. SQL can do B too, so if you argued for it, you're not wrong. It's just easier to write and check in pandas. One more thing to ask at work: does your team already have this query? If so, extend theirs.&#10;&#10;Time: 11-15 minutes.">
+      <div class="brand">CIS360 · 2.3</div>
+      <div class="content">
+        <h2>SQL or pandas? Make the call on three jobs.</h2>
+        <div class="requests">
+          <p><b>A. </b>Get one customer's 10 newest orders from a 200-million-row table</p>
+          <p><b>B. </b>Add a column for each country's change since its last reading</p>
+          <p><b>C. </b>Average GDP per capita by continent for 2007, with the data in SQLite</p>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer verdicts">
+          <div>
+            <div class="verdict-top">
+              <span class="role-sql">At the source</span>
+              <svg viewBox="0 0 28 24" aria-hidden="true"><polygon points="2,3 26,3 17,13 17,22 11,22 11,13" fill="#001a36"/></svg>
+            </div>
+            <p><strong>SQL.</strong> Ten rows travel. The rest stay home.</p>
+          </div>
+          <div class="is-pd">
+            <div class="verdict-top">
+              <span class="role-pandas">In your notebook</span>
+              <svg viewBox="0 0 28 24" aria-hidden="true"><rect x="3" y="7" width="22" height="10" rx="1.5" fill="none" stroke="#001a36" stroke-width="2.5"/></svg>
+            </div>
+            <p><strong>pandas.</strong> Every row stays, so nothing shrinks.</p>
+          </div>
+          <div>
+            <div class="verdict-top">
+              <span class="role-sql">At the source</span>
+              <svg viewBox="0 0 28 24" aria-hidden="true"><polygon points="2,3 26,3 17,13 17,22 11,22 11,13" fill="#001a36"/></svg>
+            </div>
+            <p><strong>SQL.</strong> The data lives there, and 142 rows become five.</p>
+          </div>
+        </div>
+        <p class="field-note">Shrink it where it lives. Analyze what's left.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide dark api-url" data-notes="API sounds fancy. It's a web address that sends back data where you'd expect a page. Find the question mark. To the left is what you want. Can you spot Mexico? To the right is how you want it. If I only needed 2020 on, what would I change? Right, the date. We use a saved copy in class so the wifi can't ruin your day, but this is the exact address that made it.&#10;&#10;Time: 15-18 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>A web address can be a question</h2>
+        <div class="browser-bar">
+          <div class="browser-chrome" aria-hidden="true">
+            <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+            <span>GET · World Bank API</span>
+          </div>
+          <div class="browser-url">
+            <code><span class="url-path">https://api.worldbank.org/v2/country/USA;MEX;CAN/indicator/SP.POP.TOTL</span></code>
+            <code><span class="url-qmark">?</span><span class="url-query">format=json&amp;date=2015:2023&amp;per_page=40</span></code>
+          </div>
+        </div>
+        <div class="url-halves">
+          <div class="url-half">
+            <strong>Before the ?: what you want</strong>
+            <p>total population for three countries</p>
+          </div>
+          <div class="url-half is-after">
+            <strong>After the ?: how you want it</strong>
+            <p>JSON, 2015 through 2023, 40 records a page</p>
+          </div>
+        </div>
+        <p class="field-note">We'll open a copy saved on July 6, 2026.</p>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide envelope" data-notes="When a package shows up, you check the packing slip before you sign. Same here. This response is a list with two things in it. First the slip, then the goods. That one line of Python splits them and gives each a name. I left the values blank on purpose, since you'll read them yourself in a minute. Which field would tell you something didn't make it? Hold on to your answer.&#10;&#10;Time: 18-21 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>Read the envelope before you count the letters</h2>
+        <div class="env-grid">
+          <pre class="code" aria-label="Python"><span class="keyword">with</span> <span class="function">open</span>(<span class="string">'assets/code/chapter-02/api_response.json'</span>) <span class="keyword">as</span> f:
+    payload = json.<span class="function">load</span>(f)
+<span class="tok-meta">meta</span>, <span class="tok-records">records</span> = payload</pre>
+          <div class="envelope-art" role="img" aria-label="An open envelope showing two parts of the payload. Sliding out the back is records: the data you asked for. On the front face is meta: facts about the delivery, listing page, pages, per_page, and total with blank lines for values.">
+            <div class="records-stack">
+              <strong><code>records</code>: the data you asked for</strong>
+              <p>One record card per country-year reading</p>
+            </div>
+            <div class="envelope-front">
+              <h3><code>meta</code>: facts about the delivery</h3>
+              <ul class="meta-blanks">
+                <li><span>page:</span></li>
+                <li><span>pages:</span></li>
+                <li><span>per_page:</span></li>
+                <li><span>total:</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Two questions first: how many are there, and how many did I get?</p>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide flatten" data-notes="There's a box inside the box. Country isn't one value, it's a little record with an id and a name. A DataFrame cell isn't a good place for that. json_normalize opens the inner box and gives each piece its own column. The dot tells you where it came from. Value inside country. After this, you rename it and you're back on familiar ground. Check the date column's type, too. JSON sent it as text.&#10;&#10;Time: 21-24 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>Flatten the record, then it's pandas again</h2>
+        <div class="flatten-stage" role="img" aria-label="A nested JSON record containing an inner country object with id CA and value Canada, plus date 2023 and value 40049088, flattens through json_normalize into one table row with columns country.value Canada, date 2023, and value 40049088.">
+          <div class="nested-card">
+            <span>{</span>
+            <div class="inner-card">
+              <code>"country": {"id": "CA", "value": "<mark>Canada</mark>"},</code>
+            </div>
+            <code>&nbsp;&nbsp;"date": "2023",</code>
+            <code>&nbsp;&nbsp;"value": 40049088</code>
+            <span>}</span>
+          </div>
+          <div class="flat-arrow" aria-hidden="true">
+            <b>→</b>
+            <code>json_normalize</code>
+          </div>
+          <div class="flat-card">
+            <table>
+              <thead><tr><th>country<span class="dot-mark">.</span>value</th><th>date</th><th>value</th></tr></thead>
+              <tbody><tr><td><mark>Canada</mark></td><td>2023</td><td>40049088</td></tr></tbody>
+            </table>
+            <p class="flat-note">More columns not shown</p>
+          </div>
+        </div>
+        <figure class="run">
+          <span class="run-label">Run</span>
+          <pre class="code" aria-label="Python">df_population = pd.<span class="function">json_normalize</span>(records)</pre>
+          <pre class="output" aria-label="Output">country.value: Canada   date: 2023   value: 40049088</pre>
+          <figcaption><strong>So</strong> The name inside the country object became its own column, <code>country.value</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide gold workshop" data-notes="Nobody needs the internet for this, because the response is in your data pack. Write down which fields you think will change before you print anything. Then do the math by hand. If your division comes out uneven, think about what happens to the leftovers. For step three, put yourself on the other side. You run the server, and a million people ask for everything at once. What do you do?&#10;&#10;Time: 24-34 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2><span class="heading-line">Your turn:</span> what if you only asked for 10 a page?</h2>
+        <div class="workbench">
+          <div class="stack">
+            <p class="timer">10 minutes</p>
+            <ol class="tasks">
+              <li><b>1. Predict (2 min).</b> The request said <code>per_page=40</code>. Suppose it had said 10. Which fields in <code>meta</code> would change, and to what?</li>
+              <li><b>2. Run (5 min).</b> Load the file, print <code>meta</code>, and work out the new <code>pages</code>.</li>
+              <li><b>3. Explain (3 min).</b> Why would a service send pages at all?</li>
+            </ol>
+          </div>
+          <div class="notebook">
+            <span aria-hidden="true">In [ ]:</span>
+            <pre class="code" aria-label="Python">meta, records = payload
+<span class="function">print</span>(meta)
+<span class="function">print</span>(<span class="function">len</span>(records))</pre>
+          </div>
+        </div>
+        <p class="field-note">Load <code>payload</code> first. Copy that block from Section 2.4.</p>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide dark partial" data-notes="27 divided by 10 is 2.7, and you can't order 0.7 of a page. So it's three, and the last one carries seven. Did anybody say total would change? It doesn't. The same records exist no matter how you slice them. Here's the scary part. Take only page one and your notebook runs, your chart draws, and the United States is missing. The first ten are nine Canadas and one Mexico. No red text anywhere. The slip is the only thing that warns you.&#10;&#10;Time: 34-37 minutes.&#10;Visual: Flat-vector inline SVG illustration created for this deck.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>Ten rows arrived. Seventeen didn't. No error.</h2>
+        <div class="visual-split">
+          <div class="stack">
+            <p class="lede">At 10 a page: <code>per_page</code> is 10, <code>pages</code> is 3, <code>total</code> is still 27.</p>
+            <div class="page-strip" role="img" aria-label="27 record blocks split across three pages: Page 1 has 10 filled gold blocks that arrived, Page 2 has 10 empty outlined blocks, and Page 3 has 7 empty outlined blocks.">
+              <div class="page-group arrived">
+                <strong>Page 1: 10</strong>
+                <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="page-group">
+                <strong>Page 2: 10</strong>
+                <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="page-group">
+                <strong>Page 3: 7</strong>
+                <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <p>Stop after page one and you hold 10 of 27 records.</p>
+            <p class="field-note">Compare <code>total</code> with what you have. Every time.</p>
+          </div>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 640 480" role="img" aria-label="A person checks a small stack of crates on a loading dock and turns away. Behind them, a truck still holds a much larger pile of the same crates.">
+              <!-- Deep warehouse night background -->
+              <rect width="640" height="480" fill="#001a36"/>
+              <rect y="356" width="640" height="124" fill="#03488f"/>
+              <!-- Dock concrete edge -->
+              <rect x="0" y="344" width="388" height="18" fill="#edf5fa"/>
+              <rect x="0" y="362" width="388" height="118" fill="#025a8c"/>
+              <!-- Truck rear backed up to dock on right -->
+              <g transform="translate(382, 86)">
+                <!-- Truck outer frame -->
+                <rect x="0" y="0" width="234" height="270" rx="8" fill="#edf5fa" stroke="#001a36" stroke-width="4"/>
+                <!-- Truck interior shadow -->
+                <rect x="16" y="18" width="202" height="236" fill="#001a36"/>
+                <!-- Huge pile of matching gold crates still inside truck -->
+                <g fill="#ffc845" stroke="#001a36" stroke-width="3">
+                  <!-- Bottom row -->
+                  <rect x="24" y="198" width="56" height="52" rx="2"/>
+                  <rect x="84" y="198" width="56" height="52" rx="2"/>
+                  <rect x="144" y="198" width="56" height="52" rx="2"/>
+                  <!-- Second row -->
+                  <rect x="24" y="142" width="56" height="52" rx="2"/>
+                  <rect x="84" y="142" width="56" height="52" rx="2"/>
+                  <rect x="144" y="142" width="56" height="52" rx="2"/>
+                  <!-- Third row -->
+                  <rect x="34" y="88" width="56" height="50" rx="2"/>
+                  <rect x="96" y="88" width="56" height="50" rx="2"/>
+                  <rect x="156" y="88" width="52" height="50" rx="2"/>
+                </g>
+                <!-- Half-closed roll-up door coming down from top -->
+                <rect x="16" y="18" width="202" height="104" fill="#025a8c" stroke="#001a36" stroke-width="3"/>
+                <line x1="16" y1="44" x2="218" y2="44" stroke="#001a36" stroke-width="2.5"/>
+                <line x1="16" y1="70" x2="218" y2="70" stroke="#001a36" stroke-width="2.5"/>
+                <line x1="16" y1="96" x2="218" y2="96" stroke="#001a36" stroke-width="2.5"/>
+                <rect x="96" y="110" width="42" height="8" rx="2" fill="#edf5fa"/>
+                <!-- Rear wheels & bumper -->
+                <rect x="20" y="270" width="38" height="44" rx="6" fill="#001a36"/>
+                <rect x="176" y="270" width="38" height="44" rx="6" fill="#001a36"/>
+                <rect x="8" y="266" width="218" height="12" rx="3" fill="#bcd0e6"/>
+              </g>
+              <!-- Small neat stack of 4 gold crates on dock (left) -->
+              <g transform="translate(52, 232)" fill="#ffc845" stroke="#001a36" stroke-width="3.2">
+                <rect x="0" y="56" width="60" height="56" rx="2"/>
+                <rect x="64" y="56" width="60" height="56" rx="2"/>
+                <rect x="0" y="0" width="60" height="56" rx="2"/>
+                <rect x="64" y="0" width="60" height="56" rx="2"/>
+              </g>
+              <!-- Person with clipboard turning away to the left, satisfied -->
+              <g transform="translate(232, 200)">
+                <circle cx="34" cy="18" r="15" fill="#edf5fa"/>
+                <rect x="18" y="36" width="32" height="54" rx="8" fill="#025a8c" stroke="#edf5fa" stroke-width="2.5"/>
+                <!-- Arm holding clipboard out left -->
+                <path d="M22 48 L-8 62" stroke="#025a8c" stroke-width="9" stroke-linecap="round"/>
+                <rect x="-26" y="46" width="24" height="32" rx="2" fill="#edf5fa" stroke="#001a36" stroke-width="2.5"/>
+                <rect x="-19" y="42" width="10" height="6" rx="1" fill="#ffc845"/>
+                <!-- Checkmark icon on clipboard (non-text shape) -->
+                <path d="M-20 62 L-15 67 L-6 56" fill="none" stroke="#03488f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Walking legs headed left -->
+                <line x1="26" y1="90" x2="10" y2="142" stroke="#edf5fa" stroke-width="9" stroke-linecap="round"/>
+                <line x1="42" y1="90" x2="54" y2="142" stroke="#edf5fa" stroke-width="9" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <figcaption>It looked like a full delivery.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide receipt" data-notes="Picture it. It's October, and the board asks where a number came from. &quot;Some website, last spring, I think.&quot; How does that sound? Now read this card back instead. Five fields, about a minute of work. The date matters more than you'd expect, because sources get revised. And CC BY means you can use it for free if you give credit. This log is where the credit lives. Chapter 3 builds on it.&#10;&#10;Time: 37-40 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>“Where did this number come from?” Keep the receipt.</h2>
+        <div class="receipt-card">
+          <dl>
+            <dt>What is it?</dt><dd><strong>Dataset:</strong> Population 2015-2023</dd>
+            <dt>Where from?</dt><dd><strong>Source:</strong> World Bank API, SP.POP.TOTL</dd>
+            <dt class="gold-row">As of when?</dt><dd class="gold-row"><strong>Retrieved:</strong> 2026-07-06</dd>
+            <dt>How do I open it?</dt><dd><strong>Format:</strong> JSON</dd>
+            <dt>Am I allowed, and who gets credit?</dt><dd><strong>License:</strong> CC BY 4.0</dd>
+          </dl>
+        </div>
+        <p class="field-note">Log it the day it enters your project.</p>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide gold storage-call" data-notes="After a week of databases, it's tempting to say database. Run the four questions first. Who uses it, how many tables, how big, and who else. A person, one, tiny, nobody. That's a spreadsheet, and that's okay. If you said CSV, the dean could open it. It just can't keep headings, column widths, or number formats for somebody reading by eye. Now flip one answer and run it again. Does your pick survive? That's the exercise. No format wins everywhere, so the four answers have to do the deciding. And these days there's a fifth question: whose cloud, and who pays?&#10;&#10;Time: 40-44 minutes.">
+      <div class="brand">CIS360 · 2.4</div>
+      <div class="content">
+        <h2>The dean wants five averages to browse. Store them how?</h2>
+        <div class="storage-grid">
+          <div class="stack">
+            <dl class="decision">
+              <dt>Who decides:</dt><dd>you recommend, the dean approves</dd>
+              <dt>What they decide:</dt><dd>how to keep the five continent averages</dd>
+              <dt>Evidence they need:</dt><dd>answers to four questions</dd>
+            </dl>
+            <p><strong>Commit: CSV, Excel, Parquet, or a database? What does it cost?</strong></p>
+            <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+            <div class="answer">Excel. A person will browse it. The cost: edits by hand can drift from the source, so regenerate it from the database.</div>
+          </div>
+          <div class="stack">
+            <ol class="q4-list">
+              <li><b>1. Who uses it?</b><span>A dean, reading by eye</span></li>
+              <li><b>2. One table or many?</b><span>One</span></li>
+              <li><b>3. How big, how often?</b><span>Five rows, once a term</span></li>
+              <li><b>4. Who else, at the same time?</b><span>Nobody</span></li>
+            </ol>
+            <div class="format-row" aria-hidden="true">
+              <span class="format-chip">CSV</span>
+              <span class="format-chip pick">Excel</span>
+              <span class="format-chip">Parquet</span>
+              <span class="format-chip">Database</span>
+            </div>
+            <div class="regen-diagram" role="img" aria-label="A database cylinder connects with a thin arrow labeled regenerate to an Excel sheet.">
+              <svg width="34" height="36" viewBox="0 0 42 48" aria-hidden="true">
+                <ellipse cx="21" cy="9" rx="18" ry="6" fill="#ffc845" stroke="#001a36" stroke-width="2.4"/>
+                <path d="M3 9v28c0 3.3 8 6 18 6s18-2.7 18-6V9" fill="#03488f" stroke="#001a36" stroke-width="2.4"/>
+                <ellipse cx="21" cy="9" rx="18" ry="6" fill="#ffc845" stroke="#001a36" stroke-width="2.4"/>
+              </svg>
+              <span>Database ── regenerate → Excel sheet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide lab" data-notes="You've practiced most of the moves in this lab. The join, the question mark, the envelope, the log. One is new: to_sql() writes a table back to a database, and Section 2.3 shows you how. The bigger job is proving that two roads end at the same place, and then making a call for three clients. When you recommend a format, give me the reason and the cost. One of those without the other isn't finished. Start the source log when you load the first file. It's miserable to rebuild at the end.&#10;&#10;Time: 44-47 minutes.">
+      <div class="brand">CIS360 · Lab 2A</div>
+      <div class="content">
+        <h2>Skills Lab 2A: one dataset, four containers</h2>
+        <p class="lede">Somebody will ask if your numbers agree. This lab is how you'd prove it.</p>
+        <ol class="lab-shelf">
+          <li class="lab-part">
+            <strong>Part 1.</strong>
+            <p>Open three files and one database</p>
+          </li>
+          <li class="lab-part">
+            <strong>Part 2.</strong>
+            <p>Answer one question in SQL and in pandas, then open an API response and chart it</p>
+          </li>
+          <li class="lab-part">
+            <strong>Part 3.</strong>
+            <p>Recommend storage for three clients, write your source log, and save a summary with <code>to_sql()</code></p>
+          </li>
+        </ol>
+        <p><strong>Before you submit:</strong> run every cell top to bottom, then answer both Questions &amp; Analysis prompts.</p>
+        <p class="submit"><code>skills_lab_2a_lastname.ipynb</code></p>
+      </div>
+    </section>
+
+    <!-- Slide 28 -->
+    <section class="slide dark close" data-notes="Same picture as Tuesday, and now the lines connect. You know how to open every container on that shelf. Could you defend the number? You could if you shrank it at the source, checked that all of it showed up, and kept the receipt. Write your exit ticket and drop it off. Next week is a harder question. You can get the data. Should you have it? Bring your source log.&#10;&#10;Time: 47-50 minutes.">
+      <div class="brand">CIS360 · Chapter 2</div>
+      <div class="content">
+        <h2>Four places, one number you can defend</h2>
+        <div class="hub-grid">
+          <ul class="source-list">
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="11" width="28" height="20" rx="2" fill="#001a36" stroke="#edf5fa" stroke-width="2.2"/><rect x="2" y="7" width="32" height="5" rx="1" fill="#ffc845"/></svg>
+              <div><strong>Excel workbooks</strong><code>pd.read_excel(sheet_name=None)</code></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11C11 15 6 17 6 24C6 30 11 32 18 32C25 32 30 30 30 24C30 17 25 15 25 11Z" fill="#001a36" stroke="#edf5fa" stroke-width="2.2"/><path d="M10 10h16" stroke="#ffc845" stroke-width="2.5"/></svg>
+              <div><strong>CSV exports</strong><code>pd.read_csv()</code></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="4" width="16" height="5" rx="1" fill="#ffc845"/><rect x="7" y="9" width="22" height="23" rx="5" fill="#001a36" stroke="#edf5fa" stroke-width="2.2"/></svg>
+              <div><strong>Website API</strong><span>check <code>meta</code>, then <code>pd.json_normalize()</code></span></div>
+            </li>
+            <li class="source-card">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="22" rx="1.5" fill="#001a36" stroke="#edf5fa" stroke-width="2.2"/><line x1="4" y1="6" x2="32" y2="10" stroke="#ffc845" stroke-width="3" stroke-linecap="round"/></svg>
+              <div><strong>Finance database</strong><span>join, aggregate, bring back the totals</span></div>
+            </li>
+          </ul>
+          <svg class="hub-lines" viewBox="0 0 110 280" preserveAspectRatio="none" role="img" aria-label="Four solid gold lines connect all four sources directly to the nonprofit's question.">
+            <g fill="none" stroke="#ffc845" stroke-width="3.5" stroke-linecap="round">
+              <path d="M0 32 H48 L104 122"/>
+              <path d="M0 104 H54 L104 134"/>
+              <path d="M0 176 H54 L104 146"/>
+              <path d="M0 248 H48 L104 158"/>
+            </g>
+            <polygon points="110,140 97,131 97,149" fill="#ffc845"/>
+          </svg>
+          <div class="question-box">
+            <blockquote>“How much did each program grow last year?”</blockquote>
+          </div>
+        </div>
+        <div class="close-foot">
+          <p class="field-note">Shrink it at the source. Check it all arrived. Log where it came from.</p>
+          <p class="exit-line"><strong>Exit ticket:</strong> Name one dataset you use. Where does it live, and what does that container cost you?</p>
+          <ol class="pipeline" aria-label="Course pipeline, ten stages. Acquire complete. Next stage: Govern, stage 3 of 10.">
+            <li class="done">Plan</li><li class="done">Acquire</li><li class="next"><small>Next</small>Govern</li><li>Clean</li><li>Transform</li>
+            <li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+          </ol>
+          <p class="exit-line">Chapter 3: you can get it. Are you allowed to have it?</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    const onSlideChange = new MutationObserver(() => {
+        if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+        onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    for (const button of document.querySelectorAll(".reveal")) {
+        const diagram = button.closest(".slide").querySelector("[data-revealed-label]");
+        const prompt = diagram?.getAttribute("aria-label");
+        const plural = button.textContent === "Reveal answers";
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") === "true";
+            if (plural) button.textContent = open ? "Hide answers" : "Reveal answers";
+            if (diagram) {
+                diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompt);
+            }
+        });
+    }
+  </script>
+</body>
+</html>
