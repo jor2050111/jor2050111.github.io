@@ -157,6 +157,10 @@ for (const [width, height] of viewports) {
             for (const el of els) {
                 const r = el.getBoundingClientRect();
                 if (r.width === 0 && r.height === 0) continue;
+                // A wide diagram may scroll inside its own box on a phone.
+                let pan = el.parentElement;
+                while (pan && pan !== slide && !["auto", "scroll"].includes(getComputedStyle(pan).overflowX)) pan = pan.parentElement;
+                if (isPhone && pan && pan !== slide) continue;
                 if (r.right > rect.right + 1 || r.left < rect.left - 1) {
                     const tag = el.tagName.toLowerCase() + (el.className ? "." + String(el.className).split(" ")[0] : "");
                     out.errors.push(`element outside slide horizontally: ${tag} (left ${Math.round(r.left)}, right ${Math.round(r.right)}, slide right ${Math.round(rect.right)})`);

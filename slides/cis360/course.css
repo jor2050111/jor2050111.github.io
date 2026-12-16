@@ -791,3 +791,20 @@
     .rq-tests { grid-template-columns: 1fr; gap: .8rem; }
     .rq-tests li::before { display: inline-block; width: 1em; margin: 0 .5em .18em 0; }
 }
+
+/* A diagram too wide to read at phone width keeps its size and scrolls.
+   Put .wide-art and tabindex="0" on the box around the SVG. */
+@media(max-width:760px) {
+    .wide-art { overflow-x: auto; overscroll-behavior-x: contain; }
+    .slide .wide-art > svg { width: 40rem; max-width: none; max-height: none; }
+    .wide-art::after {
+        content: "Swipe to see it all \2192";
+        position: sticky;
+        left: 0;
+        display: block;
+        width: max-content;
+        padding-top: .5rem;
+        font: 750 var(--tag)/1.2 var(--code);
+        color: var(--navy);
+    }
+}

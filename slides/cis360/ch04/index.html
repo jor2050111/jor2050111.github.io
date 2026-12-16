@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CIS360 Chapter 4 classroom presentation: Data Cleaning and Validation.">
+  <meta name="theme-color" content="#002E5D">
+  <title>CIS360: Data Cleaning and Validation</title>
+  <link rel="stylesheet" href="../../shared/deck.css">
+  <link rel="stylesheet" href="../course.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23025a8c' stroke='%23002e5d' stroke-width='4'/%3E%3Cpath d='M32 32L54 14A29 29 0 0 1 59.6 41Z' fill='%23ffc845' stroke='%23002e5d' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e3f2fa' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body data-deck-title="CIS360: Data Cleaning and Validation" data-course="cis360"
+  data-chapter="ch04" data-palette="canvas-light">
+  <main class="deck" id="presentation" aria-live="polite">
+
+    <!-- Slide 1 -->
+    <section class="slide dark active title-slide" data-notes="The memo worked. The data owner read it, locked down the old file, and wrote back &quot;Approved. Clean it up.&quot; So now the mess is ours. In CIS215 you dropped nulls so your code would run. This is different. Every fix you make changes a number somebody reads later. Think of a museum conservator with a cracked bowl. They don't grab the glue. They plan, they test, and they write down what they did. Image generated for this course.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="title-art">
+        <svg viewBox="0 0 560 660" role="img" aria-label="A cracked bowl on a padded ring, its shards lined up in order. A conservator plans on paper while the glue stays capped.">
+          <defs>
+            <linearGradient id="ch04-lamp-beam" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#ffc845" stop-opacity=".28"/>
+              <stop offset="65%" stop-color="#e3f2fa" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#002e5d" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Studio background and table surface -->
+          <rect width="560" height="660" rx="10" fill="#001a36"/>
+          <path d="M0 320L560 320L560 660L0 660Z" fill="#033a72"/>
+          <path d="M0 320L560 320" stroke="#4d80ba" stroke-width="2" stroke-opacity=".45"/>
+          <!-- Lamp cone -->
+          <polygon points="352,88 78,510 546,510" fill="url(#ch04-lamp-beam)"/>
+          <!-- Articulated studio lamp -->
+          <path d="M510 18L438 24L362 72" fill="none" stroke="#86a8d1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="438" cy="24" r="7" fill="#ffc845" stroke="#001a36" stroke-width="2"/>
+          <path d="M312 88C312 60 392 60 392 88Z" fill="#025a8c" stroke="#e3f2fa" stroke-width="2.5"/>
+          <ellipse cx="352" cy="88" rx="40" ry="9" fill="#ffc845"/>
+          <!-- Padded studio ring -->
+          <ellipse cx="220" cy="364" rx="112" ry="30" fill="#001a36" fill-opacity=".42"/>
+          <ellipse cx="212" cy="354" rx="100" ry="26" fill="#002e5d" stroke="#86a8d1" stroke-width="3"/>
+          <ellipse cx="212" cy="354" rx="68" ry="15" fill="#033a72"/>
+          <!-- Footed patterned blue ceramic bowl with missing rim wedge -->
+          <path d="M158 342v14c0 9 24 16 54 16s54-7 54-16v-14z" fill="#002e5d" stroke="#001a36" stroke-width="2.5"/>
+          <path d="M106 232C106 308 152 350 212 350C268 350 310 314 316 248L290 258L278 238L260 250L252 224L106 232Z" fill="#025a8c" stroke="#001a36" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Bowl rim and painted pale-blue wave band -->
+          <path d="M106 232C106 212 153 198 212 198C242 198 269 202 288 209L252 224L260 250L278 238L290 258L316 248C304 256 264 264 212 264C153 264 106 250 106 232Z" fill="#03488f" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="212" cy="232" rx="92" ry="20" fill="#001a36" fill-opacity=".35"/>
+          <path d="M116 274q14-10 28 0t28 0 28 0 28 0 28 0" fill="none" stroke="#e3f2fa" stroke-width="4" stroke-linecap="round"/>
+          <path d="M126 296q14-9 28 0t28 0 28 0 28 0" fill="none" stroke="#e3f2fa" stroke-width="2.5" stroke-opacity=".75" stroke-linecap="round"/>
+          <!-- Sharp hairline crack down the front -->
+          <path d="M252 224L244 256L255 282L238 312L244 336" fill="none" stroke="#001a36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M252 224L244 256L255 282L238 312L244 336" fill="none" stroke="#ffc845" stroke-width="1.2" stroke-opacity=".7"/>
+          <!-- Loose ceramic shards lined up from largest to smallest -->
+          <g transform="translate(338, 306)">
+            <rect x="-12" y="-12" width="196" height="86" rx="6" fill="#002e5d" fill-opacity=".6" stroke="#86a8d1" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <!-- Largest shard -->
+            <polygon points="8,54 14,10 56,6 64,46 36,60" fill="#025a8c" stroke="#e3f2fa" stroke-width="2"/>
+            <path d="M18 32q12-8 24 0t14-2" fill="none" stroke="#e3f2fa" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Second shard -->
+            <polygon points="78,52 84,18 114,14 118,46 98,56" fill="#025a8c" stroke="#e3f2fa" stroke-width="2"/>
+            <path d="M86 35q10-6 22 0" fill="none" stroke="#e3f2fa" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Third shard -->
+            <polygon points="130,50 134,26 154,24 156,46" fill="#025a8c" stroke="#e3f2fa" stroke-width="2"/>
+            <!-- Smallest shard -->
+            <polygon points="164,48 168,34 180,36 178,48" fill="#ffc845" stroke="#001a36" stroke-width="1.8"/>
+          </g>
+          <!-- Capped glue bottle standing upright, untouched -->
+          <g transform="translate(454, 412)">
+            <ellipse cx="26" cy="118" rx="28" ry="8" fill="#001a36" fill-opacity=".4"/>
+            <rect x="8" y="42" width="36" height="72" rx="8" fill="#e3f2fa" stroke="#001a36" stroke-width="2.5"/>
+            <rect x="8" y="64" width="36" height="28" fill="#bcd0e6"/>
+            <path d="M16 42L20 18H32L36 42Z" fill="#ffc845" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="19" y="8" width="14" height="12" rx="3" fill="#002e5d" stroke="#e3f2fa" stroke-width="2"/>
+          </g>
+          <!-- Blank planning sheet in foreground with conservator's two resting hands -->
+          <g transform="translate(64, 434)">
+            <polygon points="24,18 356,6 372,172 10,186" fill="#001a36" fill-opacity=".35"/>
+            <polygon points="16,12 348,0 364,164 2,178" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5"/>
+            <!-- Faint ruled planning lines, no words -->
+            <path d="M44 46L318 36M48 78L322 68M52 110L326 100M56 142L260 134" stroke="#86a8d1" stroke-width="2" stroke-opacity=".6"/>
+            <!-- Left hand resting calmly on the blank sheet -->
+            <path d="M-24 148L58 118C74 112 94 114 106 126C114 134 108 148 92 152L46 164L-18 184Z" fill="#ffc845" stroke="#002e5d" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M58 118L94 104C102 101 110 107 104 114L78 126" fill="#ffc845" stroke="#002e5d" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Right hand resting beside a pencil -->
+            <path d="M388 134L306 112C290 108 272 112 262 124C254 134 262 146 278 150L324 160L388 176Z" fill="#ffc845" stroke="#002e5d" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="226" y1="86" x2="314" y2="122" stroke="#002e5d" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="214,81 228,82 224,91" fill="#025a8c"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand">Phoenix College · CIS360</div>
+      <div class="content">
+        <div class="eyebrow">Chapter 4</div>
+        <h1>Data Cleaning and Validation</h1>
+        <p class="lede">Every repair is a decision. Can you defend yours?</p>
+        <ol class="pipeline" aria-label="Ten stages. You are at stage four, Clean.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li>
+          <li aria-current="step">Clean</li><li>Transform</li><li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide gold" data-notes="Take a minute, then write down a guess. I won't settle it yet. Both analysts are careful people. Both dropped the duplicates. Both typed the same filter, and Python was happy both times. One of these numbers is headed for a budget meeting. If somebody handed you only the 75, what would make you suspicious? Let that one bother you for a while. We open the envelope before you leave.&#10;&#10;Time: 2-5 minutes.">
+      <div class="brand">CIS360 · Chapter 4</div>
+      <div class="content">
+        <h2>Same file, same filter. 75 or 242?</h2>
+        <p class="lede">How many active students do we have?</p>
+        <div class="mystery-stage">
+          <div class="mystery-card">
+            <figure class="run">
+              <span class="run-label"><span>Analyst A</span><span>Run</span></span>
+              <pre class="code" aria-label="Python">(status == <span class="string">'Active'</span>).<span class="function">sum</span>()</pre>
+              <pre class="output" aria-label="Output">75</pre>
+            </figure>
+          </div>
+          <div class="seal-envelope" role="img" aria-label="A sealed envelope between Analyst A and Analyst B marked Opens on slide 12.">
+            <svg viewBox="0 0 180 124" aria-hidden="true">
+              <rect x="6" y="10" width="168" height="106" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="4"/>
+              <path d="M8 14L90 72L172 14" fill="#e3f2fa" stroke="#002e5d" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M8 112L66 64M172 112L114 64" stroke="#002e5d" stroke-width="2.5" stroke-opacity=".35"/>
+              <circle cx="90" cy="68" r="19" fill="#002e5d" stroke="#ffc845" stroke-width="4"/>
+              <path d="M90 68L104 57A18 18 0 0 1 106 74Z" fill="#ffc845"/>
+            </svg>
+            <span>Opens on slide 12</span>
+          </div>
+          <div class="mystery-card analyst-b">
+            <figure class="run">
+              <span class="run-label"><span>Analyst B</span><span>Run</span></span>
+              <pre class="code" aria-label="Python">(status == <span class="string">'Active'</span>).<span class="function">sum</span>()</pre>
+              <pre class="output" aria-label="Output">242</pre>
+            </figure>
+          </div>
+        </div>
+        <div class="mystery-meta">
+          <p class="lede"><strong>Same file. Same line of code. No errors. What happened?</strong></p>
+          <p class="small-note"><code>status</code> is the <code>enrollment_status</code> column.</p>
+        </div>
+        <div class="choice-pills">
+          <p>One of them has a bug</p>
+          <p>One of them has an old file</p>
+          <p>One of them did something first</p>
+        </div>
+        <p class="field-note">Write down your guess. We'll open it before you leave.</p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-notes="Quick map. Today is the plan and the repairs a careful person could do with their eyes open. Thursday is the judgment: why is something missing, and is a strange value wrong or only strange? Look at the three things at the end. None of them is the clean file. A clean file with no record is a file somebody edited. These three are what let another person trust it.&#10;&#10;Time: 5-6 minutes.">
+      <div class="brand">CIS360 · Chapter 4</div>
+      <div class="content">
+        <h2>Cleaning ends with proof, not with a clean file</h2>
+        <div class="route-visual wide-art" tabindex="0" role="group" aria-label="Chapter route diagram">
+          <svg viewBox="0 0 1024 220" role="img" aria-label="Left to right five-stop track: Tuesday covers Plan and Repair. A day marker splits before Thursday, which covers Ask why, Judge, and Prove. Three documents hang off Prove: cleaning plan, validation suite, and cleaning log.">
+            <!-- Day bands -->
+            <rect x="20" y="14" width="308" height="192" rx="10" fill="#e3f2fa" fill-opacity=".6"/>
+            <rect x="352" y="14" width="442" height="192" rx="10" fill="#fff0cf" fill-opacity=".45"/>
+            <!-- Day split divider -->
+            <line x1="340" y1="14" x2="340" y2="206" stroke="#002e5d" stroke-width="3" stroke-dasharray="7 6"/>
+            <text x="174" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#025a8c">TUESDAY</text>
+            <text x="573" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#002e5d">THURSDAY</text>
+            <!-- Main track line -->
+            <line x1="92" y1="112" x2="730" y2="112" stroke="#002e5d" stroke-width="5"/>
+            <!-- Five stops -->
+            <g font-size="20" font-weight="800" text-anchor="middle">
+              <circle cx="96" cy="112" r="24" fill="#025a8c" stroke="#002e5d" stroke-width="4"/>
+              <text x="96" y="119" fill="#ffffff">1</text>
+              <text x="96" y="164" fill="#002e5d">Plan</text>
+
+              <circle cx="246" cy="112" r="24" fill="#025a8c" stroke="#002e5d" stroke-width="4"/>
+              <text x="246" y="119" fill="#ffffff">2</text>
+              <text x="246" y="164" fill="#002e5d">Repair</text>
+
+              <circle cx="426" cy="112" r="24" fill="#ffc845" stroke="#002e5d" stroke-width="4"/>
+              <text x="426" y="119" fill="#002e5d">3</text>
+              <text x="426" y="164" fill="#002e5d">Ask why</text>
+
+              <circle cx="576" cy="112" r="24" fill="#ffc845" stroke="#002e5d" stroke-width="4"/>
+              <text x="576" y="119" fill="#002e5d">4</text>
+              <text x="576" y="164" fill="#002e5d">Judge</text>
+
+              <circle cx="726" cy="112" r="26" fill="#002e5d" stroke="#ffc845" stroke-width="5"/>
+              <text x="726" y="119" fill="#ffc845">5</text>
+              <text x="726" y="164" fill="#002e5d">Prove</text>
+            </g>
+            <!-- Connector branches to three proof documents -->
+            <path d="M752 112H792M792 48V176M792 48H816M792 112H816M792 176H816" fill="none" stroke="#002e5d" stroke-width="3"/>
+            <!-- Three document icons -->
+            <g font-size="16" font-weight="700" fill="#002e5d">
+              <rect x="818" y="24" width="190" height="46" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+              <path d="M830 37h14M830 46h10M830 55h14" stroke="#025a8c" stroke-width="2.5"/>
+              <text x="854" y="53">cleaning plan</text>
+
+              <rect x="818" y="88" width="190" height="46" rx="6" fill="#ffffff" stroke="#2f7d54" stroke-width="2.5"/>
+              <path d="M829 112l5 5 11-12" fill="none" stroke="#2f7d54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="854" y="117">validation suite</text>
+
+              <rect x="818" y="152" width="190" height="46" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <path d="M830 165h14M830 174h14M830 183h10" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="854" y="181">cleaning log</text>
+            </g>
+          </svg>
+        </div>
+        <div class="day-lines">
+          <p>Tuesday: <strong>Plan</strong> the order. <strong>Repair</strong> the structure, spellings, and dates.</p>
+          <p>Thursday: <strong>Ask why</strong> values are missing. <strong>Judge</strong> the extremes. <strong>Prove</strong> it.</p>
+        </div>
+        <p class="field-note">You'll leave with: a cleaning plan, a validation suite, and a cleaning log.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide gold order-slide" data-notes="Two minutes with a neighbor. Arguing is the point, so get loud. Filling first feels productive, and it's the one that hurts you. Fill before you clear out the 7.98, and the impossible values help decide what gets written into the blanks. If you swapped two and three, you can defend that. Tell me which counts you'd trust along the way. And why does SSN go first when it fixes no number at all? Because every minute that column sits there, somebody could be harmed.&#10;&#10;Time: 6-10 minutes.">
+      <div class="brand">CIS360 · 4.1</div>
+      <div class="content">
+        <h2>Four repairs. Which goes first?</h2>
+        <p class="lede">Put these in order. Have a reason for each spot.</p>
+        <div class="shards-loose" role="list" aria-label="Four shuffled repair cards">
+          <p class="shard-card" role="listitem">Fill the missing GPAs</p>
+          <p class="shard-card" role="listitem">Remove the copied rows</p>
+          <p class="shard-card" role="listitem"><span>Drop the <code>ssn</code> column</span></p>
+          <p class="shard-card" role="listitem">Fix the program spellings</p>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer ordered-grid">
+          <div class="ordered-step"><span class="pos-num">1</span><p><strong>Drop <code>ssn</code>.</strong> Exposure outranks every defect.</p></div>
+          <div class="ordered-step"><span class="pos-num">2</span><p><strong>Remove copies.</strong> Every later count depends on it.</p></div>
+          <div class="ordered-step"><span class="pos-num">3</span><p><strong>Fix spellings.</strong> Groups need one name each.</p></div>
+          <div class="ordered-step"><span class="pos-num">4</span><p><strong>Fill GPAs.</strong> You need clean groups to see why they're missing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-notes="The chapter's table has a column called &quot;Why this position.&quot; That's the column to read. Follow one arrow. Step five looks at whether gaps bunch up in certain programs. If Nursing is still two programs, you can't see a pattern, so step three has to come first. Your lab plan needs a reason beside every step. If you can't write the reason, the step might be in the wrong spot.&#10;&#10;Time: 10-13 minutes.">
+      <div class="brand">CIS360 · 4.1</div>
+      <div class="content">
+        <h2>The plan gives every step a reason</h2>
+        <div class="plan-diagram wide-art" tabindex="0" role="group" aria-label="Seven-step plan diagram">
+          <svg viewBox="0 0 980 430" role="img" aria-label="Seven cleaning steps top to bottom: 1 Drop ssn, 2 Remove copies, 3 Fix categories and text, 4 Repair types (Today); 5 Treat the gaps, 6 Judge the extremes, 7 Validate and save (Thursday). Three dependency links: step 3 to step 5, clean groups show the pattern; step 4 to step 6, true types make the checks work; step 5 to step 6, gaps get settled first.">
+            <defs>
+              <marker id="ch04-arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1L9 5L0 9Z" fill="#002e5d"/>
+              </marker>
+              <marker id="ch04-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 1L9 5L0 9Z" fill="#025a8c"/>
+              </marker>
+            </defs>
+            <!-- Today / Thursday rails -->
+            <rect x="14" y="16" width="84" height="224" rx="8" fill="#e3f2fa" stroke="#025a8c" stroke-width="2"/>
+            <text x="56" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#025a8c">TODAY</text>
+            <rect x="14" y="252" width="84" height="164" rx="8" fill="#fff0cf" stroke="#002e5d" stroke-width="2"/>
+            <text x="56" y="340" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">THURS</text>
+            <!-- Seven rungs -->
+            <g font-size="21" font-weight="750">
+              <rect x="114" y="16" width="350" height="48" rx="6" fill="#002e5d"/>
+              <text x="136" y="47" fill="#ffc845">1</text>
+              <text x="166" y="47" fill="#ffffff">Drop ssn</text>
+
+              <rect x="114" y="74" width="350" height="48" rx="6" fill="#ffffff" stroke="#025a8c" stroke-width="2.5"/>
+              <text x="136" y="105" fill="#025a8c">2</text>
+              <text x="166" y="105" fill="#002e5d">Remove copies</text>
+
+              <rect x="114" y="132" width="350" height="48" rx="6" fill="#ffffff" stroke="#025a8c" stroke-width="2.5"/>
+              <text x="136" y="163" fill="#025a8c">3</text>
+              <text x="166" y="163" fill="#002e5d">Fix categories and text</text>
+
+              <rect x="114" y="190" width="350" height="48" rx="6" fill="#ffffff" stroke="#025a8c" stroke-width="2.5"/>
+              <text x="136" y="221" fill="#025a8c">4</text>
+              <text x="166" y="221" fill="#002e5d">Repair types</text>
+
+              <rect x="114" y="252" width="350" height="48" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="136" y="283" fill="#002e5d">5</text>
+              <text x="166" y="283" fill="#002e5d">Treat the gaps</text>
+
+              <rect x="114" y="310" width="350" height="48" rx="6" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="136" y="341" fill="#002e5d">6</text>
+              <text x="166" y="341" fill="#002e5d">Judge the extremes</text>
+
+              <rect x="114" y="368" width="350" height="48" rx="6" fill="#002e5d"/>
+              <text x="136" y="399" fill="#ffc845">7</text>
+              <text x="166" y="399" fill="#ffffff">Validate and save</text>
+            </g>
+            <!-- Three curved dependency arrows on the right -->
+            <!-- Link 3 -> 5 -->
+            <path d="M464 156C595 156 595 270 472 270" fill="none" stroke="#025a8c" stroke-width="3.5" marker-end="url(#ch04-arrow-blue)"/>
+            <rect x="576" y="182" width="394" height="42" rx="6" fill="#e3f2fa" stroke="#025a8c" stroke-width="2"/>
+            <text x="594" y="209" font-size="19" font-weight="700" fill="#002e5d">3 → 5: clean groups show the pattern</text>
+
+            <!-- Link 4 -> 6 -->
+            <path d="M464 214C660 214 660 342 472 342" fill="none" stroke="#002e5d" stroke-width="3.5" marker-end="url(#ch04-arrow-navy)"/>
+            <rect x="576" y="256" width="394" height="42" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2"/>
+            <text x="594" y="283" font-size="19" font-weight="700" fill="#002e5d">4 → 6: true types make the checks work</text>
+
+            <!-- Link 5 -> 6 -->
+            <path d="M464 282C560 282 560 326 472 326" fill="none" stroke="#002e5d" stroke-width="3.5" stroke-dasharray="6 4" marker-end="url(#ch04-arrow-navy)"/>
+            <rect x="576" y="330" width="394" height="42" rx="6" fill="#fff0cf" stroke="#002e5d" stroke-width="2"/>
+            <text x="594" y="357" font-size="19" font-weight="700" fill="#002e5d">5 → 6: gaps get settled first</text>
+          </svg>
+        </div>
+        <p class="field-note">Some steps wait on others. Step 1 goes first because it puts people at risk.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-notes="This one has eaten whole afternoons. In pandas 3, picking out a column gives you something that acts like its own object. Fill that in place and you've filled something you're about to throw away. Your DataFrame never hears about it. pandas prints a warning, and it's easy to scroll past. So assign back, every time. If a fill seems to do nothing, look for `inplace=True` first. And 3.10 is only here to show the mechanics. We haven't earned the right to fill anything yet.&#10;&#10;Time: 13-16 minutes.">
+      <div class="brand">CIS360 · 4.1</div>
+      <div class="content">
+        <h2>The fill that does nothing</h2>
+        <div class="fill-compare">
+          <div class="fill-row">
+            <figure class="run">
+              <pre class="code" aria-label="Python">df_students[<span class="string">'gpa'</span>].<span class="function">fillna</span>(<span class="keyword">3.10</span>, inplace=<span class="keyword">True</span>)
+<span class="function">print</span>(df_students[<span class="string">'gpa'</span>].<span class="function">isna</span>().<span class="function">sum</span>())</pre>
+              <pre class="output" aria-label="Output">22</pre>
+              <figcaption><strong>So</strong> Still 22 blanks. You filled a temporary copy.</figcaption>
+            </figure>
+            <div class="fill-mech">
+              <svg viewBox="0 0 410 132" role="img" aria-label="Column gpa copies out to a ghosted temporary copy that receives 3.10 and fades out, leaving df_students gpa with 22 blanks.">
+                <rect x="8" y="20" width="172" height="92" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5"/>
+                <text x="94" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">df_students['gpa']</text>
+                <rect x="44" y="60" width="100" height="34" rx="4" fill="#ffffff" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="94" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#a6321f">22 blanks</text>
+                <path d="M188 66H240" stroke="#002e5d" stroke-width="3" stroke-dasharray="5 4"/>
+                <polygon points="238,59 250,66 238,73" fill="#002e5d"/>
+                <g opacity=".48">
+                  <rect x="256" y="20" width="146" height="92" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2" stroke-dasharray="6 4"/>
+                  <text x="329" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#002e5d">temporary copy</text>
+                  <rect x="270" y="60" width="118" height="34" rx="4" fill="#ffc845" stroke="#002e5d" stroke-width="1.5"/>
+                  <text x="329" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">3.10 (lost)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="fill-row">
+            <figure class="run">
+              <pre class="code" aria-label="Python">filled = df_students[<span class="string">'gpa'</span>].<span class="function">fillna</span>(<span class="keyword">3.10</span>)
+<span class="function">print</span>(filled.<span class="function">isna</span>().<span class="function">sum</span>())</pre>
+              <pre class="output" aria-label="Output">0</pre>
+              <figcaption><strong>So</strong> <code>fillna()</code> hands you a new column. Assign it back to <code>df_students['gpa']</code> to keep it.</figcaption>
+            </figure>
+            <div class="fill-mech">
+              <svg viewBox="0 0 410 132" role="img" aria-label="fillna creates a new column filled with 3.10, and a solid gold arrow assigns it back into df_students gpa.">
+                <rect x="8" y="20" width="172" height="92" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5"/>
+                <text x="94" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">df_students['gpa']</text>
+                <rect x="44" y="60" width="100" height="34" rx="4" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <text x="94" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">0 blanks</text>
+                <path d="M254 74H196" stroke="#ffc845" stroke-width="7"/>
+                <path d="M254 74H196" stroke="#002e5d" stroke-width="2"/>
+                <polygon points="198,64 183,74 198,84" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <rect x="256" y="20" width="146" height="92" rx="6" fill="#002e5d"/>
+                <text x="329" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc845">filled</text>
+                <rect x="270" y="60" width="118" height="34" rx="4" fill="#ffc845"/>
+                <text x="329" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">new column</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">And never clean <code>df_raw</code>. Clean <code>df_raw.copy()</code>.</p>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide expect-slide" data-notes="See what came first. We said 348 before we ran it. If it had come back 340, we'd stop and find out why. That's the habit: guess the number, run, compare. `drop_duplicates()` keeps the first copy, and that's safe here because the copies match exactly. Two rows for one student with two GPAs is a different problem. Keeping the first is a coin flip then. Go ask which record is current. Try `keep=False` on your own tonight, in Try It Yourself 4.1.&#10;&#10;Time: 16-19 minutes.">
+      <div class="brand">CIS360 · 4.1</div>
+      <div class="content">
+        <h2>Know the number before you run the repair</h2>
+        <div class="gauge-bar">
+          <p>The audit counted 348 students. So we expect 348 rows.</p>
+          <svg viewBox="0 0 420 112" role="img" aria-label="Expected row gauge marked 348 before the run. The needle lands right on 348, matching the target.">
+            <line x1="36" y1="68" x2="384" y2="68" stroke="#bcd0e6" stroke-width="10" stroke-linecap="round"/>
+            <line x1="36" y1="68" x2="294" y2="68" stroke="#025a8c" stroke-width="10" stroke-linecap="round"/>
+            <!-- Ticks -->
+            <line x1="36" y1="54" x2="36" y2="82" stroke="#002e5d" stroke-width="3"/>
+            <line x1="294" y1="42" x2="294" y2="86" stroke="#2f7d54" stroke-width="4"/>
+            <line x1="384" y1="54" x2="384" y2="82" stroke="#002e5d" stroke-width="3"/>
+            <!-- Target badge & needle landing on 348 -->
+            <rect x="234" y="6" width="120" height="30" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+            <text x="294" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">Target: 348</text>
+            <polygon points="294,40 284,56 304,56" fill="#2f7d54" stroke="#002e5d" stroke-width="2"/>
+            <g font-size="15" font-weight="700" fill="#002e5d" text-anchor="middle">
+              <text x="36" y="102">320</text>
+              <text x="294" y="104" fill="#2f7d54" font-weight="800">348 ✓</text>
+              <text x="384" y="102">360</text>
+            </g>
+          </svg>
+        </div>
+        <figure class="run">
+          <span class="run-label">Run</span>
+          <pre class="code" aria-label="Python">before = <span class="function">len</span>(df_students)
+df_students = df_students.<span class="function">drop_duplicates</span>()
+<span class="function">print</span>(before, <span class="string">'->'</span>, <span class="function">len</span>(df_students))
+<span class="function">print</span>(df_students[<span class="string">'student_id'</span>].is_unique)</pre>
+          <pre class="output" aria-label="Output">360 -&gt; 348
+<span class="out-check">True <span class="badge-pass">✓ Unique</span></span></pre>
+          <figcaption><strong>So</strong> Twelve copies gone, and no ID appears twice.</figcaption>
+        </figure>
+        <p class="limit"><strong>What this can't tell you:</strong> which row is right when two rows for one student disagree.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-notes="Follow CS across the screen. Lowercasing gets it to &quot;cs&quot; and then it's stuck. No string function knows what those two letters mean. The steward does, and your map is where you write that down. So the map is more than code. It's a list of decisions somebody can read and argue with. Eight keys cover twelve spellings, because lowercasing did some of the work first. One fact, one spelling. The book calls that the canonical form.&#10;&#10;Time: 19-22 minutes.">
+      <div class="brand">CIS360 · 4.2</div>
+      <div class="content">
+        <h2>A map says what each spelling means</h2>
+        <div class="map-flow wide-art" tabindex="0" role="group" aria-label="Spelling map diagram">
+          <svg viewBox="0 0 1100 265" role="img" aria-label="Three raw spellings flow left to right. Computer Science and computer science pass through the blue lowercase and strip station into computer science. CS passes through into cs and stays separate. Both then pass through the gold map station, decided by a person, into one clean value: Computer Science.">
+            <!-- Station 1 backdrop (blue) -->
+            <rect x="272" y="14" width="228" height="236" rx="10" fill="#e3f2fa" stroke="#025a8c" stroke-width="3"/>
+            <rect x="272" y="14" width="228" height="38" rx="8" fill="#025a8c"/>
+            <text x="386" y="39" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">Code did this part.</text>
+            <text x="386" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#025a8c">lowercase and strip</text>
+
+            <!-- Station 2 backdrop (gold) -->
+            <rect x="544" y="14" width="268" height="236" rx="10" fill="#fff0cf" stroke="#002e5d" stroke-width="3"/>
+            <rect x="544" y="14" width="268" height="38" rx="8" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+            <text x="678" y="39" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">A person decided this part.</text>
+            <text x="678" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#002e5d">map</text>
+
+            <!-- Connectors -->
+            <path d="M232 72H272M232 134H272M232 202H290" stroke="#025a8c" stroke-width="3"/>
+            <path d="M272 72C286 72 280 114 290 114M272 134C286 134 280 114 290 114" fill="none" stroke="#025a8c" stroke-width="3"/>
+            <path d="M482 114H572M482 202H572" stroke="#002e5d" stroke-width="3"/>
+            <path d="M784 114C826 114 820 150 854 150M784 202C826 202 820 150 854 150" fill="none" stroke="#002e5d" stroke-width="3.5"/>
+
+            <!-- Raw inputs (left) -->
+            <g font-size="18" font-weight="700" fill="#002e5d">
+              <rect x="12" y="48" width="220" height="46" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="122" y="77" text-anchor="middle">"Computer Science"</text>
+
+              <rect x="12" y="110" width="220" height="46" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="122" y="139" text-anchor="middle">"computer science"</text>
+
+              <rect x="12" y="178" width="220" height="46" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="122" y="207" text-anchor="middle">"CS"</text>
+            </g>
+
+            <!-- Intermediate keys inside Station 1 -->
+            <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">
+              <rect x="290" y="92" width="192" height="44" rx="5" fill="#ffffff" stroke="#025a8c" stroke-width="2"/>
+              <text x="386" y="119" text-anchor="middle" fill="#025a8c">'computer science'</text>
+
+              <rect x="290" y="180" width="192" height="44" rx="5" fill="#ffffff" stroke="#025a8c" stroke-width="2"/>
+              <text x="386" y="207" text-anchor="middle" fill="#025a8c">'cs'</text>
+            </g>
+
+            <!-- Mapping rules inside Station 2 -->
+            <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">
+              <rect x="572" y="92" width="212" height="44" rx="5" fill="#ffffff" stroke="#002e5d" stroke-width="2"/>
+              <text x="678" y="119" text-anchor="middle" fill="#002e5d">'computer science' →</text>
+
+              <rect x="572" y="180" width="212" height="44" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="678" y="207" text-anchor="middle" fill="#002e5d">'cs' →</text>
+            </g>
+
+            <!-- Canonical output (right) -->
+            <rect x="856" y="116" width="232" height="68" rx="8" fill="#002e5d" stroke="#ffc845" stroke-width="4"/>
+            <text x="972" y="157" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff">"Computer Science"</text>
+          </svg>
+        </div>
+        <div class="map-bottom">
+          <p class="count-strip">12 spellings → 8 keys → <strong>5 programs</strong></p>
+          <pre class="code" aria-label="Python">keys = df_students[<span class="string">'program'</span>].str.<span class="function">lower</span>().str.<span class="function">strip</span>()
+df_students[<span class="string">'program'</span>] = keys.<span class="function">map</span>(program_map)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide dark" data-notes="Eleven minutes, in pairs. Write the prediction before you run anything. When we come back, I won't ask what it printed. I'll ask which failure you'd want. One method makes the stranger obvious. The other lets it walk in and sit down. Maybe the quiet one sounds nicer, because nothing gets lost. Good, argue it out. Then tell me what line you'd add so you'd never miss it. I'd print a count of unmapped values, every time.&#10;&#10;Time: 22-33 minutes.">
+      <div class="brand">CIS360 · Try It Yourself 4.2</div>
+      <div class="content">
+        <h2>Your turn: the thirteenth spelling</h2>
+        <div class="workbench">
+          <ol class="step-rail">
+            <li><strong>Predict</strong> (2 min). Next term's file has a new program, 'Data Science'. What does your map do with it?</li>
+            <li><strong>Run</strong> (5 min). Copy <code>program_map</code> from Section 4.2, then try this.</li>
+            <li><strong>Explain</strong> (4 min). Two methods, two ways to fail. Which one do you want in a file you're certifying, and why?</li>
+          </ol>
+          <div class="notebook">
+            <div class="notebook-head"><span>In [ ]:</span><span>Python · Try It Yourself 4.2</span></div>
+            <pre class="code" aria-label="Python">test = pd.<span class="function">Series</span>([<span class="string">'Data Science'</span>, <span class="string">'NURSING'</span>])
+keys = test.str.<span class="function">lower</span>().str.<span class="function">strip</span>()
+<span class="function">print</span>(keys.<span class="function">map</span>(program_map))
+<span class="function">print</span>(keys.<span class="function">replace</span>(program_map))<span class="caret" aria-hidden="true"></span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-notes="One short line of code, and a lot rides on it. Someone decided that Enrolled and Active mean the same thing. It wasn't you. It was the registrar, and you asked. A year from now an analyst sees six statuses in the raw file and three in yours and wants to know why. The code tells them what happened. Only the log tells them who made the call. Start your log today, while you remember.&#10;&#10;Time: 33-35 minutes.">
+      <div class="brand">CIS360 · 4.2</div>
+      <div class="content">
+        <h2>Write down who decided</h2>
+        <div class="log-pair">
+          <div class="code-hero">
+            <pre class="code" aria-label="Python"><span class="string">'enrolled'</span>: <span class="string">'Active'</span></pre>
+            <div class="code-contrast">
+              <p>What the code says: Enrolled becomes Active.</p>
+              <p>What the code can't say: who said so.</p>
+            </div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="treatment-card">
+            <div class="treatment-head"><span>Cleaning log</span><span>Treatment record</span></div>
+            <dl>
+              <div class="treatment-row">
+                <dt>Issue</dt>
+                <dd>Status casing and synonym</dd>
+              </div>
+              <div class="treatment-row">
+                <dt>Treatment</dt>
+                <dd>Mapped to 3 statuses</dd>
+              </div>
+              <div class="treatment-row">
+                <dt>Authority</dt>
+                <dd><mark>Registrar</mark>: Enrolled = Active</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide dates-slide" data-notes="Take 02/09/2024. Is that February 9 or September 2? Forty-four dates in this file have that problem. `format='mixed'` will pick for you and won't mention it. Now look at the blue part. Sixty-six dates have a second number above 12, like 10/15. Those can only be month first. And nothing goes the other way. That's evidence. So we name the format ourselves. The chapter does one pass per format, and each pass fills what the last one left. Zero left over means every date fit a format you named.&#10;&#10;Time: 35-39 minutes.">
+      <div class="brand">CIS360 · 4.2</div>
+      <div class="content">
+        <h2>02/09/2024. February or September?</h2>
+        <div class="evidence">
+          <div>
+            <span class="evidence-label">Claim</span>
+            <p>Guessing is risky. The column can testify.</p>
+            <p class="dates-detail">With the copies gone, 113 dates use slashes. Not one starts with a number above 12. So the month comes first.</p>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="dates-chart-card">
+              <svg class="stacked-svg" viewBox="0 0 610 185" role="img" aria-label="Horizontal stacked bar of 113 slash dates, axis 0 to 113. 44 could be read two ways, 66 can only be month/day, and 3 read the same both ways. Proves 44 dates are open to a wrong guess while the 66 month/day dates supply evidence for month first.">
+                <!-- Direct callout for narrow 3-date segment -->
+                <path d="M578 58V34H422" fill="none" stroke="#002e5d" stroke-width="2"/>
+                <text x="414" y="39" text-anchor="end" font-size="16" font-weight="750" fill="#002e5d">3 read the same both ways</text>
+                <!-- Stacked bar: total 113 units = 565px (5px per unit), x=20..585 -->
+                <rect x="20" y="60" width="220" height="58" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="240" y="60" width="330" height="58" fill="#025a8c" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="570" y="60" width="15" height="58" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5"/>
+                <!-- Direct counts inside the two wide segments -->
+                <text x="130" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#002e5d">44</text>
+                <text x="405" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">66</text>
+                <!-- Direct segment labels below -->
+                <text x="130" y="142" text-anchor="middle" font-size="16" font-weight="750" fill="#002e5d">44 could be read two ways</text>
+                <text x="405" y="142" text-anchor="middle" font-size="16" font-weight="750" fill="#025a8c">66 can only be month/day</text>
+                <!-- Zero-based axis -->
+                <line x1="20" y1="160" x2="585" y2="160" stroke="#002e5d" stroke-width="2"/>
+                <g font-size="14" font-weight="700" fill="#002e5d">
+                  <text x="20" y="178">0</text>
+                  <text x="240" y="178" text-anchor="middle">44</text>
+                  <text x="585" y="178" text-anchor="end">113</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <pre class="code" aria-label="Python">pd.<span class="function">to_datetime</span>(col, format=<span class="string">'%m/%d/%Y'</span>, errors=<span class="string">'coerce'</span>)</pre>
+        <p class="limit"><strong>What this can't tell you:</strong> whether one person typed it backward.</p>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide gold envelope-slide" data-notes="Hands up if you changed your guess. Nobody had a bug. Analyst B fixed the spellings first. Analyst A filtered on the raw labels and got one spelling out of four. That's 167 students left out, more than two thirds of everyone active. No error, no blank, no warning. So 242 is right, as long as the registrar's call on Enrolled holds, and that call is in your log. Here's the part I care about. If you only had the 75, how would you know? You'd check the labels before you filtered. That's why the plan has an order.&#10;&#10;Time: 39-44 minutes.">
+      <div class="brand">CIS360 · 4.2</div>
+      <div class="content">
+        <h2>Who's right? Open the envelope</h2>
+        <p class="lede">Look at your guess from slide 2. Keep it or change it?</p>
+        <div class="closed-envelope" role="img" aria-label="A sealed envelope waiting to be opened.">
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <rect x="14" y="16" width="292" height="142" rx="10" fill="#ffffff" stroke="#002e5d" stroke-width="4.5"/>
+            <path d="M18 20L160 104L302 20" fill="#e3f2fa" stroke="#002e5d" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M18 154L122 86M302 154L198 86" stroke="#002e5d" stroke-width="2.5" stroke-opacity=".3"/>
+            <circle cx="160" cy="96" r="24" fill="#002e5d" stroke="#ffc845" stroke-width="4.5"/>
+            <path d="M160 96L178 82A22 22 0 0 1 180 103Z" fill="#ffc845"/>
+          </svg>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false" data-open-label="Close the envelope" data-closed-label="Open the envelope">Open the envelope</button>
+        <div class="answer open-reveal">
+          <div class="envelope-reveal-grid">
+            <div class="envelope-chart-box">
+              <p class="envelope-claim">The first filter missed 167 students, and nothing crashed</p>
+              <svg viewBox="0 0 645 190" role="img" aria-label="Stacked bar of 242 active students on a 0 to 242 axis. Active 75 in blue, ACTIVE 75, Enrolled 53, and active 39 in gold. Analyst A counted only the 75 Active rows; Analyst B counted all 242.">
+                <defs>
+                  <pattern id="ch04-hatch-12" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <rect width="10" height="10" fill="#ffc845"/>
+                    <rect width="3" height="10" fill="#e0a92e"/>
+                  </pattern>
+                </defs>
+                <!-- Top bracket: Analyst A -->
+                <path d="M20 46V34H207.5V46" fill="none" stroke="#025a8c" stroke-width="3"/>
+                <text x="20" y="25" font-size="16" font-weight="800" fill="#025a8c">Analyst A counted these: 75</text>
+                <!-- Stacked bar: 2.5px per student, 242 = 605px (20..625) -->
+                <rect x="20" y="54" width="187.5" height="62" fill="#025a8c" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="207.5" y="54" width="187.5" height="62" fill="url(#ch04-hatch-12)" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="395" y="54" width="132.5" height="62" fill="url(#ch04-hatch-12)" stroke="#002e5d" stroke-width="2.5"/>
+                <rect x="527.5" y="54" width="97.5" height="62" fill="url(#ch04-hatch-12)" stroke="#002e5d" stroke-width="2.5"/>
+                <!-- Direct labels inside bar -->
+                <g text-anchor="middle" font-size="16" font-weight="800">
+                  <text x="114" y="81" fill="#ffffff">"Active"</text>
+                  <text x="114" y="103" fill="#ffffff">75</text>
+                  <text x="301" y="81" fill="#002e5d">"ACTIVE"</text>
+                  <text x="301" y="103" fill="#002e5d">75</text>
+                  <text x="461" y="81" fill="#002e5d">"Enrolled"</text>
+                  <text x="461" y="103" fill="#002e5d">53</text>
+                  <text x="576" y="81" fill="#002e5d">"active"</text>
+                  <text x="576" y="103" fill="#002e5d">39</text>
+                </g>
+                <!-- Bottom bracket: Analyst B -->
+                <path d="M20 126V138H625V126" fill="none" stroke="#002e5d" stroke-width="3"/>
+                <text x="322" y="160" text-anchor="middle" font-size="17" font-weight="800" fill="#002e5d">Analyst B: 242</text>
+                <!-- Axis endpoints -->
+                <text x="20" y="182" font-size="14" font-weight="700" fill="#002e5d">0</text>
+                <text x="625" y="182" text-anchor="end" font-size="14" font-weight="700" fill="#002e5d">242 students</text>
+              </svg>
+            </div>
+            <dl class="decision">
+              <dt>Who decides</dt><dd>The institutional research team.</dd>
+              <dt>Decision</dt><dd>How many active students to plan for.</dd>
+              <dt>Evidence</dt><dd>A count taken after the labels were fixed.</dd>
+            </dl>
+          </div>
+          <p class="field-note">A wrong count looks exactly like a right one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-notes="The categorical type is a promise. It says this column holds one value from a known list. It saves memory and speeds up grouping, and mostly it tells the next person what to expect. So when do you make the promise? After you've cleaned up. Make it early and you've promised that NURSING and Nursing are two programs. Same lesson as the last slide in a different outfit: order matters.&#10;&#10;Time: 44-47 minutes.">
+      <div class="brand">CIS360 · 4.2</div>
+      <div class="content">
+        <h2>Tell pandas what kind of column it is</h2>
+        <div class="before-after">
+          <div class="tray-panel">
+            <span class="ba-label">Before</span>
+            <p class="tray-meta">program · <code>str</code> · any text can go in</p>
+            <div class="tray-uneven" role="img" aria-label="Tray built too early with 12 uneven compartments for raw program spellings.">
+              <span>Computer Science</span><span>computer science</span><span>CS</span>
+              <span>NURSING</span><span>Nursing</span><span>nursing</span>
+              <span>Data Analytics</span><span>data analytics</span>
+              <span>Business Administration</span><span>Business Admin</span>
+              <span>Cybersecurity</span><span>cybersecurity</span>
+            </div>
+          </div>
+          <div class="tray-panel">
+            <span class="ba-label">After</span>
+            <p class="tray-meta">program · <code>category</code> · one of a known list</p>
+            <div class="tray-even" role="img" aria-label="Tray built after mapping with 5 even compartments: Data Analytics, Nursing, Business Administration, Computer Science, Cybersecurity.">
+              <span>Data Analytics</span>
+              <span>Nursing</span>
+              <span>Business Administration</span>
+              <span>Computer Science</span>
+              <span>Cybersecurity</span>
+            </div>
+          </div>
+        </div>
+        <pre class="code" aria-label="Python">df_students[<span class="string">'program'</span>].<span class="function">astype</span>(<span class="string">'category'</span>)</pre>
+        <p class="field-note">Do it first and you lock in 12 categories. Do it last and you lock in 5.</p>
+      </div>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide dark" data-notes="Three minutes, two sentences, and it's the first draft of your lab plan, so keep it. The part I care about is &quot;what breaks.&quot; If you wrote &quot;it's just better that way,&quot; find the number that would change. Now look at the two cells. One has a value that can't be true. One has nothing in it. On Thursday you'll see those are closer to the same problem than they look. Read 4.3 before you come in. It's the hardest section this week.&#10;&#10;Time: 47-50 minutes.">
+      <div class="brand">CIS360 · Exit</div>
+      <div class="content">
+        <h2>Before you go: defend one step</h2>
+        <div class="exit-card">
+          <p class="lede"><strong>Pick one: drop <code>ssn</code>, remove copies, or fix spellings.</strong></p>
+          <p>In two sentences: why does it sit where it sits? What breaks if it moves?</p>
+          <div class="exit-lines" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <div class="teaser-strip">
+          <div class="cell-mockup is-bad">
+            <small>Row 34 · gpa · Impossible</small>
+            <strong>7.98</strong>
+          </div>
+          <div class="cell-mockup is-blank">
+            <small>21 rows · gpa · Blank</small>
+            <strong>NaN</strong>
+          </div>
+          <p class="field-note">Thursday: row 34 still says 7.98. And 21 students have no GPA at all.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide gold recall-slide" data-notes="Two minutes alone, one with a neighbor, then we reveal. If the middle one is shaky, remember why we like the alarm. A blank you can count beats a stranger you can't see. Then the turn into today. Tuesday was repairs with a right answer. Nursing is spelled one way. Today the repairs don't have an answer in the back of the book. You'll need a reason, and somebody will ask you for it.&#10;&#10;Time: 0-4 minutes.">
+      <div class="brand">CIS360 · Chapter 4</div>
+      <div class="content">
+        <h2>What do you remember about order?</h2>
+        <div class="recall-fragments">
+          <p class="fragment">No notes. Which two numbers proved that order matters?</p>
+          <p class="fragment">What does <code>.map()</code> give you for a spelling you never listed?</p>
+          <p class="fragment">Your fill ran and nothing changed. What do you look for?</p>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer">75 and 242. <code>NaN</code>, and that's your alarm. An <code>inplace=True</code> on a selected column.</div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Current stage: Clean, stage 4 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li>
+          <li aria-current="step">Clean</li><li>Transform</li><li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Slide 16 -->
+    <section class="slide" data-notes="A GPA of 7.98 fills up its cell and tells you nothing. It's a blank in a costume. So take the costume off. People worry this destroys data. It doesn't. The raw file still has it, and your log says you changed four. What you're saying is &quot;we don't know this one,&quot; and that's the truth. The chapter does the same thing to impossible credits, birth dates, and emails. Do this before you fill anything, or the 7.98 gets a vote.&#10;&#10;Time: 4-7 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>Some blanks are wearing a costume</h2>
+        <div class="costume-split">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">in_range = df_students[<span class="string">'gpa'</span>].<span class="function">between</span>(<span class="keyword">0</span>, <span class="keyword">4</span>)
+bad_gpa = ~in_range &amp; df_students[<span class="string">'gpa'</span>].<span class="function">notna</span>()
+df_students.loc[bad_gpa, <span class="string">'gpa'</span>] = np.nan
+<span class="function">print</span>(bad_gpa.<span class="function">sum</span>())</pre>
+            <pre class="output" aria-label="Output">4</pre>
+            <figcaption><strong>So</strong> Four GPAs can't be true. Now the file admits it doesn't know.</figcaption>
+          </figure>
+          <div class="cell-transform" role="img" aria-label="Row 34 changes from a red impossible cell showing 7.98 to a dashed empty cell marked blank and Unknown.">
+            <p class="small-note"><strong>Row 34 · gpa</strong></p>
+            <div class="cell-box red">
+              <span class="badge-impossible">Impossible</span>
+              <strong>7.98</strong>
+            </div>
+            <span class="cell-arrow-down" aria-hidden="true">↓</span>
+            <div class="cell-box empty">
+              <span class="badge-blank">Unknown</span>
+              <strong>blank</strong>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">The original is safe in <code>df_raw</code>. The count goes in the log.</p>
+      </div>
+    </section>
+
+    <!-- Slide 17 -->
+    <section class="slide" data-notes="pandas prints the same three letters for both. You need the dictionary to tell them apart. The student on the left hasn't finished a class yet. If you fill in a 3.10 for them, you've made up a person's record. The 24 on the right have credits, so a GPA is sitting in some system and didn't make the trip. Four of those are the impossible ones we blanked a minute ago. All 24 get investigated. So before you ask how to fill a blank, ask if it should be full. The chapter calls the left one structural.&#10;&#10;Time: 7-10 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>Two blanks. Only one is a problem</h2>
+        <p class="dict-strip">gpa: blank if <mark>no completed credits</mark></p>
+        <div class="blank-pair">
+          <div class="blank-card">
+            <div class="blank-card-top">
+              <span class="dashed-nan">NaN</span>
+              <span class="badge-pass">✓ Leave it</span>
+            </div>
+            <p class="lede">GPA blank. <strong>0 credits</strong> earned. 1 student.</p>
+            <p class="blank-verdict">Correct. There's no GPA to record.</p>
+          </div>
+          <div class="blank-card is-missing">
+            <div class="blank-card-top">
+              <span class="dashed-nan">NaN</span>
+              <span class="badge-fill">? Ask why</span>
+            </div>
+            <p class="lede">GPA blank. <strong>Credits earned.</strong> 24 students.</p>
+            <p class="blank-verdict">Missing. A GPA exists, and this file didn't catch it.</p>
+          </div>
+        </div>
+        <p class="field-note">Same <code>NaN</code>. Opposite meanings.</p>
+      </div>
+    </section>
+
+    <!-- Slide 18 -->
+    <section class="slide gold mech-slide" data-notes="The names are terrible. &quot;Missing at random&quot; doesn't mean what it sounds like, so ignore the names and follow the arrow. No arrow, arrow from a neighbor, arrow from itself. Take two minutes to sort. C is the one people argue about. B and C are both patterns, true. But you can see campus. You can't see the incomes people left out. No groupby will ever show you that. You learn it by knowing how the question got asked, and who tends to skip it.&#10;&#10;Time: 10-16 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>Ask what made the gap</h2>
+        <div class="mech-grid">
+          <div class="mech-card">
+            <svg viewBox="0 0 260 92" role="img" aria-label="MCAR: a pair of dice beside a dashed blank cell, with no arrow.">
+              <rect x="26" y="18" width="44" height="44" rx="8" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+              <circle cx="38" cy="30" r="3.5" fill="#002e5d"/><circle cx="58" cy="50" r="3.5" fill="#002e5d"/>
+              <rect x="54" y="34" width="40" height="40" rx="8" fill="#ffffff" stroke="#002e5d" stroke-width="2.5"/>
+              <circle cx="65" cy="45" r="3" fill="#002e5d"/><circle cx="74" cy="54" r="3" fill="#002e5d"/><circle cx="83" cy="63" r="3" fill="#002e5d"/>
+              <rect x="148" y="22" width="88" height="48" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="192" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">blank</text>
+            </svg>
+            <p><strong>MCAR:</strong> nothing drives it. Pure bad luck.</p>
+            <span class="mech-tag">A · Battery dies</span>
+          </div>
+          <div class="mech-card">
+            <svg viewBox="0 0 260 92" role="img" aria-label="MAR: a filled blue neighbor column sends an arrow into the dashed blank cell.">
+              <rect x="18" y="22" width="84" height="48" rx="6" fill="#025a8c" stroke="#002e5d" stroke-width="2.5"/>
+              <text x="60" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">other col</text>
+              <line x1="104" y1="46" x2="144" y2="46" stroke="#002e5d" stroke-width="3.5"/>
+              <polygon points="141,39 154,46 141,53" fill="#002e5d"/>
+              <rect x="156" y="22" width="86" height="48" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="199" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">blank</text>
+            </svg>
+            <p><strong>MAR:</strong> another column you can see drives it.</p>
+            <span class="mech-tag">B · Campus column</span>
+          </div>
+          <div class="mech-card">
+            <svg viewBox="0 0 260 92" role="img" aria-label="MNAR: an arrow leaves the dashed blank cell and curves back into itself.">
+              <rect x="44" y="26" width="96" height="48" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text x="92" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">blank</text>
+              <path d="M140 38C204 12 204 82 150 62" fill="none" stroke="#a6321f" stroke-width="3.5"/>
+              <polygon points="154,54 140,59 150,69" fill="#a6321f"/>
+            </svg>
+            <p><strong>MNAR:</strong> the missing value drives its own gap.</p>
+            <span class="mech-tag">C · High income</span>
+          </div>
+        </div>
+        <p><strong>Sort these:</strong></p>
+        <div class="sort-items">
+          <p><strong>A.</strong> A bike station loses one night of readings when a battery dies.</p>
+          <p><strong>B.</strong> Phone numbers are blank, mostly for one campus. Campus is a column.</p>
+          <p><strong>C.</strong> Income is blank, mostly for people who earn the most.</p>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answers</button>
+        <div class="answer">A is MCAR. B is MAR. C is MNAR, and you can't confirm it from the file, because the proof is in the part that's missing.</div>
+      </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="slide wobble-slide" data-notes="If I said Business loses GPAs almost four times as often as Computer Science, you'd go looking for a reason. Now count the dots. Eight and two. Spread 25 blanks evenly and you'd expect four to six in each program. Move three students and the story is gone. And nobody at the college can name a reason Business would lose them. So the verdict stays modest. A pattern needs two things: a gap too big for luck, and a story about how the data was collected.&#10;&#10;Time: 16-19 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>Is it a pattern or a wobble?</h2>
+        <div class="evidence">
+          <div class="stack">
+            <span class="evidence-label">Claim</span>
+            <p>12% against 3% sounds big. It's eight blanks against two.</p>
+            <pre class="code" aria-label="Python">gap = df_students[<span class="string">'gpa'</span>].<span class="function">isna</span>()
+<span class="function">print</span>(gap.<span class="function">groupby</span>(df_students[<span class="string">'program'</span>]).<span class="function">mean</span>())</pre>
+            <p class="verdict-line">Consistent with MCAR. We'll test it in Chapter 6.</p>
+            <p class="small-note">All 25 blanks: 20 arrived empty, 4 were impossible values, and 1 is correct.</p>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="dot-chart-box wide-art" tabindex="0" role="group" aria-label="Blank GPAs by program">
+              <svg viewBox="0 0 600 286" role="img" aria-label="Dot rows for blank GPAs by program, sorted by rate. Business Administration 8 of 69 (11.6%), Data Analytics 8 of 79 (10.1%), Cybersecurity 4 of 60 (6.7%), Nursing 3 of 75 (4.0%), Computer Science 2 of 65 (3.1%). A shaded band across 4 to 6 dots marks what an even spread would give, proving a few students either way makes the whole difference.">
+                <!-- Even spread band across dots 4 to 6 -->
+                <rect x="276" y="34" width="84" height="236" rx="6" fill="#e3f2fa" stroke="#025a8c" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="318" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#025a8c">what an even spread would give</text>
+                <!-- Row labels -->
+                <g font-size="16" font-weight="750" fill="#002e5d" text-anchor="end">
+                  <text x="192" y="68">Business Admin.</text>
+                  <text x="192" y="114">Data Analytics</text>
+                  <text x="192" y="160">Cybersecurity</text>
+                  <text x="192" y="206">Nursing</text>
+                  <text x="192" y="252">Computer Science</text>
+                </g>
+                <!-- Dashed gold dots: x starts at 212, step 26px -->
+                <g fill="#ffc845" stroke="#002e5d" stroke-width="2" stroke-dasharray="4 3">
+                  <!-- Business Admin: 8 -->
+                  <circle cx="212" cy="62" r="9"/><circle cx="238" cy="62" r="9"/><circle cx="264" cy="62" r="9"/><circle cx="290" cy="62" r="9"/>
+                  <circle cx="316" cy="62" r="9"/><circle cx="342" cy="62" r="9"/><circle cx="368" cy="62" r="9"/><circle cx="394" cy="62" r="9"/>
+                  <!-- Data Analytics: 8 -->
+                  <circle cx="212" cy="108" r="9"/><circle cx="238" cy="108" r="9"/><circle cx="264" cy="108" r="9"/><circle cx="290" cy="108" r="9"/>
+                  <circle cx="316" cy="108" r="9"/><circle cx="342" cy="108" r="9"/><circle cx="368" cy="108" r="9"/><circle cx="394" cy="108" r="9"/>
+                  <!-- Cybersecurity: 4 -->
+                  <circle cx="212" cy="154" r="9"/><circle cx="238" cy="154" r="9"/><circle cx="264" cy="154" r="9"/><circle cx="290" cy="154" r="9"/>
+                  <!-- Nursing: 3 -->
+                  <circle cx="212" cy="200" r="9"/><circle cx="238" cy="200" r="9"/><circle cx="264" cy="200" r="9"/>
+                  <!-- Computer Science: 2 -->
+                  <circle cx="212" cy="246" r="9"/><circle cx="238" cy="246" r="9"/>
+                </g>
+                <!-- Direct value labels -->
+                <g font-size="16" font-weight="750" fill="#002e5d">
+                  <text x="418" y="68">8 of 69 (11.6%)</text>
+                  <text x="418" y="114">8 of 79 (10.1%)</text>
+                  <text x="418" y="160">4 of 60 (6.7%)</text>
+                  <text x="418" y="206">3 of 75 (4.0%)</text>
+                  <text x="418" y="252">2 of 65 (3.1%)</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> whether low GPAs went missing more often.</p>
+      </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="slide gold dropna-slide" data-notes="This is the CIS215 habit, and it ran fine there. Vote before I click. If 21% pulled you to the middle answer, I see why. But `dropna()` throws out a row for a blank in any column, so the gaps add up. You'd lose 112 students, about a third of the file, and most of them only lacked a phone number. If your question is about GPA, why would a phone number matter? So choose a treatment per column. Drop, fill, impute, or leave it and say so.&#10;&#10;Time: 19-22 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>"I'll drop every row with a blank"</h2>
+        <p class="lede">348 students. The worst column is 21% blank. How many students survive <code>dropna()</code>?</p>
+        <div class="choice-pills">
+          <p>About 340</p>
+          <p>About 275</p>
+          <p>Fewer than 250</p>
+        </div>
+        <div class="dropna-bar-wrap" role="img" aria-label="A bar representing all 348 students on a 0 to 348 axis." data-revealed-label="236 students kept in blue and 112 students gone in a dashed outline, out of 348.">
+          <div class="dropna-track">
+            <div class="dropna-kept"><span class="kept-text">348 students</span></div>
+            <div class="dropna-gone"><span>112 gone</span></div>
+          </div>
+          <div class="dropna-axis" aria-hidden="true"><span>0</span><span>174</span><span>348</span></div>
+        </div>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer run-reveal">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python"><span class="function">print</span>(<span class="function">len</span>(df_students.<span class="function">dropna</span>()))</pre>
+            <pre class="output" aria-label="Output">236</pre>
+            <figcaption><strong>So</strong> You lost 112 students. Most of them were missing a phone number.</figcaption>
+          </figure>
+        </div>
+        <p class="field-note">Seven treatments are on the menu. Leaving the gap and saying so is always one of them.</p>
+      </div>
+    </section>
+
+    <!-- Slide 21 -->
+    <section class="slide fill-art-slide" data-notes="Here's the conservator again. When a piece of the bowl is gone, they fill the hole with a plain color. From across the room it looks whole. Up close, any expert can see what's old and what's new. That's your flag column. Make the flag first, because once you fill the blanks you can't tell which ones they were. Row 34 now says 3.10. Is that the student's GPA? No. It's a stand-in, and the flag says so. Image generated for this course.&#10;&#10;Time: 22-26 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>A fill should show</h2>
+        <div class="visual-split">
+          <figure class="run">
+            <span class="run-label">Run</span>
+            <pre class="code" aria-label="Python">blank = df_students[<span class="string">'gpa'</span>].<span class="function">isna</span>()
+earned = df_students[<span class="string">'credits_earned'</span>] != <span class="keyword">0</span>
+df_students[<span class="string">'gpa_imputed'</span>] = blank &amp; earned
+median_gpa = df_students[<span class="string">'gpa'</span>].<span class="function">median</span>()
+filled = df_students[<span class="string">'gpa_imputed'</span>]
+df_students.loc[filled, <span class="string">'gpa'</span>] = median_gpa</pre>
+            <figcaption><strong>So</strong> 24 filled at 3.10. 1 left blank on purpose.</figcaption>
+          </figure>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 420 420" role="img" aria-label="A repaired patterned bowl. One plain gold section fills a missing piece, easy to tell apart from the original.">
+              <!-- Calm pale blue studio backdrop -->
+              <rect width="420" height="420" fill="#e3f2fa"/>
+              <rect x="0" y="294" width="420" height="126" fill="#bcd0e6" fill-opacity=".55"/>
+              <ellipse cx="204" cy="336" rx="134" ry="26" fill="#002e5d" fill-opacity=".16"/>
+              <!-- Footed ceramic bowl, whole again -->
+              <path d="M138 308v22c0 12 30 20 66 20s66-8 66-20v-22z" fill="#002e5d" stroke="#001a36" stroke-width="3"/>
+              <!-- Main blue ceramic body -->
+              <path d="M58 172C58 274 118 324 204 324C290 324 350 274 350 172Z" fill="#025a8c" stroke="#002e5d" stroke-width="3.5"/>
+              <!-- Bowl interior rim -->
+              <ellipse cx="204" cy="172" rx="146" ry="38" fill="#03488f" stroke="#002e5d" stroke-width="3.5"/>
+              <ellipse cx="204" cy="172" rx="126" ry="28" fill="#002e5d" fill-opacity=".55"/>
+              <!-- Painted pale-blue wave motifs on original blue ceramic (stopping cleanly at the gold repair) -->
+              <path d="M74 222q18-13 36 0t36 0 36 0 36 0" fill="none" stroke="#e3f2fa" stroke-width="6" stroke-linecap="round"/>
+              <path d="M88 254q18-12 36 0t36 0 36 0 36 0" fill="none" stroke="#e3f2fa" stroke-width="4" stroke-opacity=".8" stroke-linecap="round"/>
+              <circle cx="110" cy="282" r="5" fill="#e3f2fa" fill-opacity=".75"/>
+              <circle cx="146" cy="292" r="5" fill="#e3f2fa" fill-opacity=".75"/>
+              <circle cx="182" cy="296" r="5" fill="#e3f2fa" fill-opacity=".75"/>
+              <!-- Plain smooth matte gold polygonal fill matching the bowl curve, pattern left blank -->
+              <path d="M236 208L252 246L238 286L278 298C316 276 340 238 348 186L304 198L270 206Z" fill="#ffc845" stroke="#002e5d" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Top lip of the gold repair following rim curve -->
+              <path d="M236 208C276 206 320 198 348 186L346 174C318 186 274 194 234 196Z" fill="#ffd573" stroke="#002e5d" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Fingertip entering from the right pointing at the crisp seam where old meets new -->
+              <g transform="translate(262, 236)">
+                <path d="M158 -14L44 10C26 14 20 26 24 38C28 50 42 54 58 50L158 34Z" fill="#f7f4ec" stroke="#002e5d" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M36 22C42 18 52 20 54 28C56 36 48 42 40 40C32 38 30 26 36 22Z" fill="#e3f2fa" stroke="#002e5d" stroke-width="2"/>
+                <circle cx="2" cy="30" r="9" fill="none" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="4 3"/>
+              </g>
+            </svg>
+            <figcaption>Anyone can see what's original and what we added.</figcaption>
+          </figure>
+        </div>
+        <div class="trace-strip">
+          <span class="trace-id">Row 34</span>
+          <span class="badge-impossible">7.98</span>
+          <span aria-hidden="true">→</span>
+          <span class="badge-blank">blank</span>
+          <span aria-hidden="true">→</span>
+          <span class="badge-fill">3.10 · <code>gpa_imputed</code> True</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 22 -->
+    <section class="slide hist-slide" data-notes="That gold block is us. We put 24 people in one spot. The average barely moves, and the spread shrinks, so the file looks a bit more sure of itself than it should. It's still a fair choice here, because the gaps looked like luck and it's only 7%. If the gaps were the third kind, the kind that hides itself, you wouldn't do this at all. You'd be filling holes with the wrong people's numbers. So flag it, and put the rate in your report.&#10;&#10;Time: 26-28 minutes.">
+      <div class="brand">CIS360 · 4.3</div>
+      <div class="content">
+        <h2>Every fill leaves a mark on the data</h2>
+        <div class="evidence">
+          <div class="stack">
+            <span class="evidence-label">Claim</span>
+            <p>24 students now share one GPA</p>
+            <p class="field-note">Report it: 'About 7% of GPAs are filled in at the median.'</p>
+          </div>
+          <div>
+            <span class="evidence-label">Evidence</span>
+            <div class="hist-box wide-art" tabindex="0" role="group" aria-label="GPA histogram">
+              <svg viewBox="0 0 640 326" role="img" aria-label="Histogram of GPA from 1.25 to 4.00 in 0.25 bins, y-axis 0 to 80. Original blue counts: 2, 7, 12, 17, 33, 35, 42, 51, 44, 43, 37. The 3.00 to 3.25 bin adds 24 hatched gold filled values on top for a spike of 75, proving imputation creates a visible spike.">
+                <defs>
+                  <pattern id="ch04-hatch-hist" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <rect width="9" height="9" fill="#ffc845"/>
+                    <rect width="3" height="9" fill="#e0a92e"/>
+                  </pattern>
+                </defs>
+                <!-- Gridlines (0, 20, 40, 60, 80 -> y=270, 210, 150, 90, 30) -->
+                <g stroke="#bcd0e6" stroke-width="1.2">
+                  <line x1="58" y1="30" x2="616" y2="30"/>
+                  <line x1="58" y1="90" x2="616" y2="90"/>
+                  <line x1="58" y1="150" x2="616" y2="150"/>
+                  <line x1="58" y1="210" x2="616" y2="210"/>
+                </g>
+                <!-- Y-axis ticks -->
+                <g font-size="14" font-weight="700" fill="#002e5d" text-anchor="end">
+                  <text x="48" y="35">80</text>
+                  <text x="48" y="95">60</text>
+                  <text x="48" y="155">40</text>
+                  <text x="48" y="215">20</text>
+                  <text x="48" y="275">0</text>
+                </g>
+                <!-- 11 original blue bars (x starts at 62, bin step 50, bar width 42, 3px per student) -->
+                <g fill="#025a8c" stroke="#002e5d" stroke-width="1.5">
+                  <rect x="62" y="264" width="42" height="6"/>
+                  <rect x="112" y="249" width="42" height="21"/>
+                  <rect x="162" y="234" width="42" height="36"/>
+                  <rect x="212" y="219" width="42" height="51"/>
+                  <rect x="262" y="171" width="42" height="99"/>
+                  <rect x="312" y="165" width="42" height="105"/>
+                  <rect x="362" y="144" width="42" height="126"/>
+                  <rect x="412" y="117" width="42" height="153"/>
+                  <rect x="462" y="138" width="42" height="132"/>
+                  <rect x="512" y="141" width="42" height="129"/>
+                  <rect x="562" y="159" width="42" height="111"/>
+                </g>
+                <!-- 24 imputed gold hatched block on top of bin 8 (3.00-3.25) -->
+                <rect x="412" y="45" width="42" height="72" fill="url(#ch04-hatch-hist)" stroke="#002e5d" stroke-width="2.5"/>
+                <!-- Direct label for the spike -->
+                <text x="433" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">75</text>
+                <line x1="456" y1="78" x2="492" y2="62" stroke="#002e5d" stroke-width="2.2"/>
+                <rect x="494" y="44" width="122" height="34" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2"/>
+                <text x="555" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">24 filled in</text>
+                <!-- Axes -->
+                <path d="M58 24V270H616" fill="none" stroke="#002e5d" stroke-width="2.5"/>
+                <!-- X-axis labels (every 0.50 + endpoints for clean spacing) -->
+                <g font-size="14" font-weight="700" fill="#002e5d" text-anchor="middle">
+                  <text x="60" y="294">1.25</text>
+                  <text x="110" y="294">1.50</text>
+                  <text x="210" y="294">2.00</text>
+                  <text x="310" y="294">2.50</text>
+                  <text x="410" y="294">3.00</text>
+                  <text x="460" y="294">3.25</text>
+                  <text x="510" y="294">3.50</text>
+                  <text x="608" y="294">4.00</text>
+                </g>
+                <text x="338" y="318" text-anchor="middle" font-size="15" font-weight="750" fill="#025a8c">GPA (0.25-point bins · 323 original + 24 filled = 347)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <p class="limit"><strong>What this can't tell you:</strong> what those 24 students earned.</p>
+      </div>
+    </section>
+
+    <!-- Slide 23 -->
+    <section class="slide gold" data-notes="Two detectors, two answers, and that's normal. One uses percentiles and one uses the mean, so they draw the line in different spots. 1.32 landed in between. Some of you want to delete it because it looks bad. Look at the row. Four credits since 2022, still active, and struggling. Delete that row and the report looks nicer and misses the person who needed the help. A flag is a question. Did the dictionary rule it out? No. So it stays, and the log says we looked.&#10;&#10;Time: 28-32 minutes.">
+      <div class="brand">CIS360 · 4.4</div>
+      <div class="content">
+        <h2>1.32. Delete, fix, or keep?</h2>
+        <p class="lede">Row 18: GPA 1.32, 4 credits, Active.</p>
+        <div class="outlier-line-box wide-art" tabindex="0" role="group" aria-label="GPA number line">
+          <svg viewBox="0 0 920 198" role="img" aria-label="Number line from 0.00 to 4.00 shaded green for the allowed GPA range, with a break to 7.98 marked red Impossible, already handled. Inside the allowed range, z-score cutoff sits at 1.25, row 18 sits in gold at 1.32, and lower fence sits at 1.43, showing why the two detectors disagree.">
+            <!-- Allowed green range 0.00 (x=46) to 4.00 (x=646): 150px per 1.0 GPA -->
+            <rect x="46" y="88" width="600" height="34" rx="4" fill="#e8f5ef" stroke="#2f7d54" stroke-width="2.5"/>
+            <text x="480" y="110" text-anchor="middle" font-size="15" font-weight="800" fill="#2f7d54">Allowed GPA range (0.00 to 4.00)</text>
+            <!-- Main axis line -->
+            <line x1="46" y1="122" x2="646" y2="122" stroke="#002e5d" stroke-width="3"/>
+            <!-- Axis break and impossible side -->
+            <path d="M666 132L678 112M682 132L694 112" stroke="#002e5d" stroke-width="3"/>
+            <line x1="704" y1="122" x2="886" y2="122" stroke="#a6321f" stroke-width="3" stroke-dasharray="6 4"/>
+            <!-- Scale ticks: 0.00=46, 1.00=196, 2.00=346, 3.00=496, 4.00=646 -->
+            <g font-size="15" font-weight="700" fill="#002e5d" text-anchor="middle">
+              <line x1="46" y1="122" x2="46" y2="134" stroke="#002e5d" stroke-width="2.5"/><text x="46" y="154">0.00</text>
+              <line x1="196" y1="122" x2="196" y2="134" stroke="#002e5d" stroke-width="2.5"/><text x="196" y="154">1.00</text>
+              <line x1="346" y1="122" x2="346" y2="134" stroke="#002e5d" stroke-width="2.5"/><text x="346" y="154">2.00</text>
+              <line x1="496" y1="122" x2="496" y2="134" stroke="#002e5d" stroke-width="2.5"/><text x="496" y="154">3.00</text>
+              <line x1="646" y1="122" x2="646" y2="134" stroke="#002e5d" stroke-width="2.5"/><text x="646" y="154">4.00</text>
+            </g>
+            <!-- Exact marks: 1.25 -> x=233.5, 1.32 -> x=244, 1.43 -> x=260.5 -->
+            <!-- z-score cutoff 1.25 -->
+            <line x1="233.5" y1="84" x2="233.5" y2="122" stroke="#025a8c" stroke-width="3" stroke-dasharray="4 3"/>
+            <path d="M233.5 84L174 52" fill="none" stroke="#025a8c" stroke-width="2.2"/>
+            <rect x="28" y="20" width="194" height="32" rx="5" fill="#e3f2fa" stroke="#025a8c" stroke-width="2"/>
+            <text x="125" y="41" text-anchor="middle" font-size="15" font-weight="800" fill="#025a8c">z-score cutoff 1.25</text>
+
+            <!-- row 18, 1.32 (gold) -->
+            <line x1="244" y1="48" x2="244" y2="105" stroke="#002e5d" stroke-width="2.5"/>
+            <circle cx="244" cy="105" r="10" fill="#ffc845" stroke="#002e5d" stroke-width="3"/>
+            <rect x="242" y="14" width="144" height="34" rx="5" fill="#ffc845" stroke="#002e5d" stroke-width="2.5"/>
+            <text x="314" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#002e5d">row 18, 1.32</text>
+
+            <!-- lower fence 1.43 -->
+            <line x1="260.5" y1="84" x2="260.5" y2="122" stroke="#002e5d" stroke-width="3"/>
+            <path d="M260.5 122V164" fill="none" stroke="#002e5d" stroke-width="2.2"/>
+            <rect x="177" y="164" width="168" height="32" rx="5" fill="#ffffff" stroke="#002e5d" stroke-width="2"/>
+            <text x="261" y="185" text-anchor="middle" font-size="15" font-weight="800" fill="#002e5d">lower fence 1.43</text>
+
+            <!-- Red 7.98 impossible mark -->
+            <circle cx="794" cy="105" r="10" fill="#a6321f" stroke="#002e5d" stroke-width="2.5"/>
+            <text x="794" y="154" text-anchor="middle" font-size="16" font-weight="800" fill="#a6321f">7.98</text>
+            <rect x="688" y="24" width="214" height="52" rx="6" fill="#a6321f"/>
+            <text x="795" y="47" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">Impossible,</text>
+            <text x="795" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">already handled</text>
+            <line x1="794" y1="76" x2="794" y2="95" stroke="#a6321f" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <p class="outlier-defs"><strong>IQR fence:</strong> 1.5 IQRs below the 25th percentile. <strong>z-score cutoff:</strong> 3 standard deviations below the mean.</p>
+        <p><strong>The IQR fence flags it. The z-score doesn't. What do you do?</strong></p>
+        <button type="button" class="reveal" aria-expanded="false">Reveal answer</button>
+        <div class="answer">
+          <p>Keep it and write it down. 1.32 is allowed, and this is the student an early-alert program is looking for.</p>
+          <div class="outlier-key">
+            <p><strong>Correct it</strong> when you know the cause.</p>
+            <p><strong>Null and flag it</strong> when it's impossible: 7.98.</p>
+            <p><strong>Keep and document it</strong> when it's only extreme: 1.32.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 24 -->
+    <section class="slide dark" data-notes="Nine minutes. The numbers are close together, so print them and compare instead of eyeballing it. The good talk is in Explain. Go in the wrong order, and four bad rows leave a fingerprint on 20 other students. Which fill holds up better, the mean or the median, and why? You might tell me the effect is small. I agree. So how would you know it was small if you never checked?&#10;&#10;Time: 32-41 minutes.">
+      <div class="brand">CIS360 · Try It Yourself 4.3</div>
+      <div class="content">
+        <h2>Your turn: what does 7.98 do to an average?</h2>
+        <div class="workbench">
+          <ol class="step-rail">
+            <li><strong>Predict</strong> (2 min). Four impossible GPAs sat in the raw column. Which did they move more, the mean or the median? By about how much?</li>
+            <li><strong>Run</strong> (4 min). Use the untouched original.</li>
+            <li><strong>Explain</strong> (3 min). The file arrived with 20 blank GPAs for students with credits. Suppose you filled those before you removed the four. What would the mean have written? What would the median?</li>
+          </ol>
+          <div class="notebook">
+            <div class="notebook-head"><span>In [ ]:</span><span>Python · Try It Yourself 4.3</span></div>
+            <pre class="code" aria-label="Python">raw_gpa = df_raw[<span class="string">'gpa'</span>]
+ok_gpa = raw_gpa.<span class="function">where</span>(raw_gpa.<span class="function">between</span>(<span class="keyword">0</span>, <span class="keyword">4</span>))
+<span class="function">print</span>(raw_gpa.<span class="function">mean</span>(), raw_gpa.<span class="function">median</span>())
+<span class="function">print</span>(ok_gpa.<span class="function">mean</span>(), ok_gpa.<span class="function">median</span>())<span class="caret" aria-hidden="true"></span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 25 -->
+    <section class="slide" data-notes="Same rule, three jobs. The dictionary states it. The assert checks it. The log says what you did about it. No output feels wrong the first time, so break it on purpose: run your suite on the raw file and read the message. That's Try It Yourself 4.4. One caution. A passing suite proves the rules you wrote, and only those. The log has a row for the 1.32 too, even though we did nothing to it. Leaving it alone was a decision.&#10;&#10;Time: 41-44 minutes.">
+      <div class="brand">CIS360 · 4.4</div>
+      <div class="content">
+        <h2>Turn each rule into a test</h2>
+        <div class="rule-trio">
+          <div class="rule-panel">
+            <h3>1. Dictionary row</h3>
+            <p class="lede">Rule: GPA is <mark class="rule-thread">0.00-4.00</mark> inclusive</p>
+          </div>
+          <div class="rule-panel">
+            <h3>2. Test (assert)</h3>
+            <pre class="code" aria-label="Python">gpa = df_students[<span class="string">'gpa'</span>].<span class="function">dropna</span>()
+<span class="keyword">assert</span> gpa.<span class="function">between</span>(<span class="keyword">0</span>, <span class="keyword">4</span>).<span class="function">all</span>(), <span class="string">'gpa 0.00-4.00'</span></pre>
+            <p><span class="badge-pass">✓ no output, passed</span></p>
+          </div>
+          <div class="rule-panel">
+            <h3>3. Log row</h3>
+            <p>GPA above <mark class="rule-thread">4.0</mark> | Nulled, then filled | 4 rows | Impossible per dictionary</p>
+          </div>
+        </div>
+        <p class="field-note"><strong>Silence is a pass.</strong> A failure stops the run and reads you your own message.</p>
+        <p class="limit"><strong>What this can't tell you:</strong> anything about the rule you forgot to write.</p>
+      </div>
+    </section>
+
+    <!-- Slide 26 -->
+    <section class="slide" data-notes="A new file, with the same thinking. The README has two things you need: the rules the clean file has to follow, and the vendor's notes on how the data was collected. Read both before you write any code. In Part 2, a groupby alone won't finish the job, so go back to slide 18 and follow the arrows. Every treatment gets a reason, and every reason goes in the log. Take the last minute to open the README and find the collection notes.&#10;&#10;Time: 44-48 minutes.">
+      <div class="brand">CIS360 · Lab 4A</div>
+      <div class="content">
+        <h2>Skills Lab 4A: certify somebody else's mess</h2>
+        <p class="lede">A benefits team will publish from this file. Your name is on the certificate.</p>
+        <div class="lab-trays">
+          <div class="studio-tray">
+            <svg viewBox="0 0 96 68" role="img" aria-label="Studio tray holding a plan sheet.">
+              <rect x="6" y="10" width="84" height="52" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="3"/>
+              <rect x="20" y="6" width="56" height="44" rx="4" fill="#ffffff" stroke="#025a8c" stroke-width="2.5"/>
+              <path d="M30 20h36M30 30h36M30 40h24" stroke="#025a8c" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p><strong>Part 1: Plan and repair.</strong> Order, names, copies, types.</p>
+          </div>
+          <div class="studio-tray">
+            <svg viewBox="0 0 96 68" role="img" aria-label="Studio tray with a magnifier over a blank cell.">
+              <rect x="6" y="10" width="84" height="52" rx="6" fill="#e3f2fa" stroke="#002e5d" stroke-width="3"/>
+              <rect x="18" y="20" width="38" height="28" rx="4" fill="#ffffff" stroke="#002e5d" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <circle cx="56" cy="34" r="14" fill="#ffc845" fill-opacity=".35" stroke="#002e5d" stroke-width="3"/>
+              <line x1="66" y1="44" x2="80" y2="56" stroke="#002e5d" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <p><strong>Part 2: Explain the gaps.</strong> Three columns. Evidence first, then a treatment.</p>
+          </div>
+          <div class="studio-tray is-gold">
+            <svg viewBox="0 0 96 68" role="img" aria-label="Gold studio tray holding a signed treatment card.">
+              <rect x="6" y="10" width="84" height="52" rx="6" fill="#ffffff" stroke="#002e5d" stroke-width="3"/>
+              <path d="M18 24h42M18 34h34M18 44h22" stroke="#002e5d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="72" cy="40" r="12" fill="#2f7d54" stroke="#002e5d" stroke-width="2.5"/>
+              <path d="M66 40l4 4 8-8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p><strong>Part 3: Judge and prove.</strong> Outliers, a validation suite, a cleaning log.</p>
+          </div>
+        </div>
+        <div class="lab-footer">
+          <p>New file: <code>wellness_screenings.csv</code>. Read the README first. It's your contract.</p>
+          <p><strong>Save as <code>skills_lab_4a_lastname.ipynb</code></strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 27 -->
+    <section class="slide dark close-slide" data-notes="We started with two numbers and no way to choose. You knew on Tuesday that 242 was right. Now you can show it, and that's the difference this chapter makes. Anybody can say their file is clean. You can hand over the plan, run the tests in front of them, and open the log to any line they want to argue about. Next week the file is clean and still might be the wrong shape for the question. We'll turn tables sideways. See you Tuesday. Image generated for this course.&#10;&#10;Time: 48-50 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
+      <div class="brand">CIS360 · Close</div>
+      <div class="content">
+        <h2>242, and here's how you'd prove it</h2>
+        <div class="visual-split">
+          <div class="stack">
+            <p class="lede">Two analysts. 75 and 242. Who's right?</p>
+            <p><strong>Analyst B. And anyone can check:</strong></p>
+            <ol class="proof-list">
+              <li><strong>The plan</strong> shows the order.</li>
+              <li><strong>The tests</strong> show the rules hold.</li>
+              <li><strong>The log</strong> shows every choice.</li>
+            </ol>
+            <p class="field-note">Chapter 5: the file is clean. Is it the right shape for the question?</p>
+          </div>
+          <figure class="visual-art print-frame">
+            <svg viewBox="0 0 420 480" role="img" aria-label="Two visitors compare a repaired bowl with an open folder of treatment cards that records each piece.">
+              <!-- Quiet dark navy gallery -->
+              <rect width="420" height="480" fill="#001a36"/>
+              <path d="M0 240H420V480H0Z" fill="#033a72"/>
+              <!-- Gallery spotlight glow -->
+              <ellipse cx="210" cy="215" rx="185" ry="150" fill="#025a8c" fill-opacity=".24"/>
+              <!-- Two museum visitors leaning in behind display -->
+              <g>
+                <!-- Left visitor -->
+                <circle cx="144" cy="96" r="24" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
+                <path d="M84 218C88 156 112 132 146 132C176 132 198 156 206 218Z" fill="#025a8c" stroke="#001a36" stroke-width="2.5"/>
+                <!-- Right visitor -->
+                <circle cx="282" cy="102" r="23" fill="#e3f2fa" stroke="#001a36" stroke-width="2.5"/>
+                <path d="M218 218C226 158 248 136 280 136C312 136 336 160 342 218Z" fill="#03488f" stroke="#001a36" stroke-width="2.5"/>
+              </g>
+              <!-- Display block -->
+              <polygon points="48,214 372,214 396,306 24,306" fill="#002e5d" stroke="#86a8d1" stroke-width="2.5"/>
+              <rect x="116" y="254" width="188" height="36" rx="4" fill="#e3f2fa" stroke="#001a36" stroke-width="2.5"/>
+              <!-- Restored bowl on low display block, plain matte gold patch facing front right -->
+              <path d="M174 246v10c0 6 16 10 36 10s36-4 36-10v-10z" fill="#002e5d" stroke="#001a36" stroke-width="2"/>
+              <path d="M126 176C126 226 162 252 210 252C258 252 294 226 294 176Z" fill="#025a8c" stroke="#001a36" stroke-width="2.5"/>
+              <ellipse cx="210" cy="176" rx="84" ry="20" fill="#03488f" stroke="#001a36" stroke-width="2.5"/>
+              <path d="M138 206q12-8 24 0t24 0 24 0" fill="none" stroke="#e3f2fa" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Plain gold repair patch facing out -->
+              <path d="M226 192L236 218L228 242L254 244C276 232 288 210 293 182L258 190Z" fill="#ffc845" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Open folder of blank ruled treatment cards in foreground -->
+              <g transform="translate(34, 316)">
+                <!-- Folder cover -->
+                <polygon points="8,16 174,8 178,142 0,148" fill="#002e5d" stroke="#ffc845" stroke-width="2.5"/>
+                <polygon points="174,8 344,16 352,148 178,142" fill="#002e5d" stroke="#ffc845" stroke-width="2.5"/>
+                <!-- Left card with tiny shard sketch -->
+                <polygon points="22,26 162,20 166,130 16,134" fill="#e3f2fa" stroke="#001a36" stroke-width="2"/>
+                <path d="M36 48H146M36 66H146M36 84H120" stroke="#4d80ba" stroke-width="2.5"/>
+                <polygon points="116,90 132,84 148,96 140,114 120,110" fill="#025a8c" stroke="#001a36" stroke-width="1.5"/>
+                <!-- Right card with tiny gold repair sketch -->
+                <polygon points="188,20 330,26 336,134 190,130" fill="#ffffff" stroke="#001a36" stroke-width="2"/>
+                <path d="M204 48H314M204 66H314M204 84H284" stroke="#4d80ba" stroke-width="2.5"/>
+                <polygon points="274,90 294,86 308,100 298,116 276,112" fill="#ffc845" stroke="#001a36" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </figure>
+        </div>
+        <ol class="pipeline" aria-label="Course pipeline, ten stages. Clean complete. Next stage: Transform, stage 5 of 10.">
+          <li class="done">Plan</li><li class="done">Acquire</li><li class="done">Govern</li><li class="done">Clean</li>
+          <li class="next"><small>Next</small>Transform</li><li>Test</li><li>Model</li><li>Visualize</li><li>Tell</li><li>Deliver</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes" id="notes" aria-live="polite" aria-label="Presenter notes">
+    <h2>Presenter notes</h2>
+    <p id="notes-content"></p>
+  </div>
+  <nav class="nav" aria-label="Presentation controls">
+    <button type="button" id="previous" aria-label="Previous slide">←</button>
+    <button type="button" id="toggle-notes" aria-label="Show presenter notes"
+      aria-controls="notes" aria-pressed="false">N</button>
+    <button type="button" id="next" aria-label="Next slide">→</button>
+  </nav>
+
+  <script src="../../shared/deck.js"></script>
+  <script>
+    const onSlideChange = new MutationObserver(() => {
+      if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+    });
+    for (const slide of document.querySelectorAll(".slide")) {
+      onSlideChange.observe(slide, { attributeFilter: ["class"] });
+    }
+
+    for (const button of document.querySelectorAll(".reveal")) {
+      const slide = button.closest(".slide");
+      const diagram = slide.querySelector("[data-revealed-label]");
+      const prompt = diagram?.getAttribute("aria-label");
+      const openLabel = button.dataset.openLabel || (button.textContent === "Reveal answers" ? "Hide answers" : "Hide answer");
+      const closedLabel = button.dataset.closedLabel || button.textContent;
+      const keptText = slide.querySelector(".kept-text");
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.textContent = open ? openLabel : closedLabel;
+        if (diagram) {
+          diagram.setAttribute("aria-label", open ? diagram.dataset.revealedLabel : prompt);
+        }
+        if (keptText) {
+          keptText.textContent = open ? "236 kept" : "348 students";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
