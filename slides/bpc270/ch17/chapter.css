@@ -1587,6 +1587,21 @@
     background: var(--mist);
 }
 
+/* One row per chip, because the keys that open Recovery differ. */
+.rec-way {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    width: 100%;
+}
+
+.rec-way strong {
+    min-width: 7.4rem;
+    color: var(--navy);
+    font-size: clamp(.85rem, 1.1vw, 1.05rem);
+}
+
 .rec-note {
     color: var(--ink);
     font-weight: 700;
