@@ -300,11 +300,11 @@
     margin: 0;
     padding: clamp(1rem, 1.8vw, 1.6rem) clamp(1rem, 2vw, 1.8rem);
     color: var(--ink);
+    /* One red rule above the first row. Repeating rules crossed the text,
+       because rows wrap to different heights at each screen size. */
     background:
-        linear-gradient(var(--danger), var(--danger)) 0 3.1rem / 100% .1rem no-repeat,
-        repeating-linear-gradient(transparent 0 2.05rem, color-mix(in srgb, var(--blue) 22%, transparent) 2.05rem 2.15rem),
+        linear-gradient(var(--danger), var(--danger)) 0 .6rem / 100% .1rem no-repeat,
         #fff;
-    background-position: 0 3.1rem, 0 3.1rem, 0 0;
     border-radius: .3rem;
     box-shadow: .6rem .7rem 0 color-mix(in srgb, var(--navy) 18%, transparent);
 }

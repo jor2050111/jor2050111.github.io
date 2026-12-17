@@ -33,21 +33,21 @@
         <h2>Sort, place, and talk.</h2>
         <ol class="targets">
           <li class="t-rules"><span class="t-num">1.1</span><strong>Differentiate</strong><p>rule-based systems, machine learning, and generative AI by where each one’s behavior comes from and what each can and cannot do</p></li>
-          <li class="t-learned"><span class="t-num">1.2</span><strong>Organize</strong><p>the milestones of AI into three eras by where each system’s behavior came from, and use the pattern of the AI winters to judge a current claim about AI</p></li>
+          <li class="t-learned"><span class="t-num">1.2</span><strong>Organize</strong><p>the milestones of AI into three eras by where each system’s behavior came from and what it was built to do, and use the pattern of the AI winters to judge a current claim about AI</p></li>
           <li class="t-generated"><span class="t-num">1.3</span><strong>Apply</strong><p>set up an account on a generative AI tool, hold a first conversation that follows the course’s safety rule, and record the exchange in a prompt log</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="This is the sorting question for the whole course. Artificial intelligence is a family of techniques, not one thing. Walk the trays left to right. Rules tray: a person wrote the rule in advance, the payroll rule is the example. Learned tray: nobody wrote the rule, the model studied labeled examples and learned to score new ones. Generated tray: the same kind of learned patterns, with a new job, making new content from a prompt. The spam filter sorts. The chat assistant makes.&#10;&#10;Time: 5-8 minutes.">
+    <section class="slide dark" data-notes="This is the sorting question for the whole course. Artificial intelligence is a family of techniques, not one thing. Walk the trays left to right. Rules tray: a person wrote the rule in advance, here a spam rule that sends any message with ACCOUNT SUSPENDED in the subject to Junk. Whether a rule like this counts as AI is the next slide's test. Learned tray: nobody wrote the rule, the model studied labeled examples and learned to score new ones. Generated tray: the same kind of learned patterns, with a new job, making new content from a prompt. The spam filter sorts. The chat assistant makes.&#10;&#10;Time: 5-8 minutes.">
       <div class="brand">CIS137 · 1.1</div>
       <div class="content">
         <div class="eyebrow">Where does the behavior come from?</div>
         <h2 class="wide-title">One word, many machines. One question sorts them.</h2>
-        <div class="trays" role="img" aria-label="Three sorting trays read left to right. Tray one, rules: a card reading if hours over 40, pay 1.5 times rate. Its behavior comes from rules a person wrote. Tray two, learned: messages labeled junk and not junk feed a model that scores new ones. Its behavior comes from patterns learned from training data. Tray three, generated: a prompt goes in and a new page comes out. Its behavior comes from patterns learned from data, used to produce new content.">
+        <div class="trays" role="img" aria-label="Three sorting trays read left to right. Tray one, rules: a card reading IF subject contains ACCOUNT SUSPENDED THEN Junk. Its behavior comes from rules a person wrote. Tray two, learned: messages labeled junk and not junk feed a model that scores new ones. Its behavior comes from patterns learned from training data. Tray three, generated: a prompt goes in and a new page comes out. Its behavior comes from patterns learned from data, used to produce new content.">
           <div class="tray rules">
             <span class="type-tag rules">Rule-based system</span>
-            <div class="tray-object"><div class="rule-card verbatim">if hours &gt; 40, pay 1.5 × rate</div></div>
+            <div class="tray-object"><div class="rule-card verbatim">IF subject contains "ACCOUNT SUSPENDED" THEN Junk</div></div>
             <p class="tray-source">Rules a person wrote</p>
           </div>
           <div class="tray-arrow" aria-hidden="true">→</div>
@@ -106,7 +106,7 @@
         <div class="eyebrow">Ask the tool</div>
         <h2 class="wide-title">The assistant drew the same line. Watch the hedges.</h2>
         <figure class="chat">
-          <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output will differ.</span></div>
+          <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output may differ.</span></div>
           <div class="chat-body">
             <div class="turn user"><span class="who">You</span><p class="verbatim">Payroll software pays time-and-a-half for every hour over 40 in a week. Is that artificial intelligence? Answer in three sentences.</p></div>
             <div class="turn assistant"><span class="who">Assistant</span><p class="verbatim"><span class="mark hedge" data-label="hedge">Generally no.</span> Overtime pay is a fixed, hand-written rule (if hours &gt; 40, pay 1.5 × rate for the extra hours), so the software only does exactly what a programmer explicitly told it to do. AI usually implies a system that learns from data or handles ambiguity and judgment, which this deterministic calculation doesn't involve, <span class="mark hedge" data-label="hedge">though some definitions of "AI" are broad enough that older rule-based systems could loosely qualify.</span></p></div>
@@ -128,28 +128,28 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="This is the chapter's three-step spam filter diagram. Read across each row, then down each column. Step 1, where the judgment comes from: a person writes a rule, the model studies millions of labeled messages, or a chat assistant reads the message and explains why. Step 2, a new scam: a new rule or it gets through, new labeled examples, or the assistant may catch it or be fooled. Step 3, the check: read the rule, look at the score and examples, verify every claim. Each step down, the human does less work up front and more work checking. That trade runs through the whole course.&#10;&#10;Time: 15-18 minutes.">
+    <section class="slide" data-notes="This is the chapter's three-step spam filter diagram. Read across each row, then down each column. Step 1, where the judgment comes from: a person writes a rule, the model studies millions of labeled messages, or a chat assistant reads the message and explains why. Step 2, a new scam: a new rule or it gets through, new labeled examples, or the assistant may catch it or be fooled. Step 3, the check: read the rule that fired, look at the score and test the filter on messages with known answers, or verify every claim. Each step down, the human does less work up front and more work checking. That trade runs through the whole course.&#10;&#10;Time: 15-18 minutes.">
       <div class="brand">CIS137 · 1.1</div>
       <div class="content">
         <div class="eyebrow">One job, built three ways</div>
         <h2 class="wide-title">Each step down, the human does less work up front and more work checking.</h2>
-        <div class="spam-grid" role="img" aria-label="A three by three grid for a spam filter. Rows are rule-based, machine learning, and generative AI. Column one, where the judgment comes from: a person writes IF subject contains ACCOUNT SUSPENDED THEN Junk. The model studies millions of labeled messages, then scores new ones. A chat assistant reads the message and writes out why it looks like a scam. Column two, when a new scam appears: someone writes a new rule, or the scam gets through. The model needs new labeled examples, then it adapts. The assistant may catch it from the language, or may be fooled by it. Column three, how you check: read the rule that fired. Look at the score and the examples the message resembled. Read the explanation, then verify every claim in it. A side arrow shows work moving from up front to checking as you go down.">
+        <div class="spam-grid" role="img" aria-label="A three by three grid for a spam filter. Rows are rule-based, machine learning, and generative AI. Column one, where the judgment comes from: a person writes IF subject contains ACCOUNT SUSPENDED THEN Junk. The model studies millions of labeled messages, then scores new ones. A chat assistant reads the message and writes out why it looks like a scam. Column two, when a new scam appears: someone writes a new rule, or the scam gets through. The model needs new labeled examples, then it adapts. The assistant may catch it from the language, or may be fooled by it. Column three, how you check: read the rule that fired. Look at the score, and test the filter on messages with known answers. Read the explanation, then verify every claim in it. A side arrow shows work moving from up front to checking as you go down.">
           <span class="sg-head sg-corner"></span>
           <span class="sg-head">Step 1: where the judgment comes from</span>
           <span class="sg-head">Step 2: a new kind of scam appears</span>
           <span class="sg-head">Step 3: how you check the decision</span>
           <span class="type-tag rules">Rule-based</span>
-          <span data-step="Step 1" class="sg-cell rules verbatim">a person writes: IF subject contains "ACCOUNT SUSPENDED" THEN Junk</span>
-          <span data-step="Step 2" class="sg-cell rules verbatim">someone writes a new rule, or the scam gets through</span>
-          <span data-step="Step 3" class="sg-cell rules verbatim">read the rule that fired</span>
+          <span data-step="Step 1, where the judgment comes from" class="sg-cell rules verbatim">a person writes: IF subject contains "ACCOUNT SUSPENDED" THEN Junk</span>
+          <span data-step="Step 2, a new kind of scam appears" class="sg-cell rules verbatim">someone writes a new rule, or the scam gets through</span>
+          <span data-step="Step 3, how you check the decision" class="sg-cell rules verbatim">read the rule that fired</span>
           <span class="type-tag learned">Machine learning</span>
-          <span data-step="Step 1" class="sg-cell learned verbatim">the model studies millions of labeled messages, then scores new ones</span>
-          <span data-step="Step 2" class="sg-cell learned verbatim">the model needs new labeled examples, then it adapts</span>
-          <span data-step="Step 3" class="sg-cell learned verbatim">look at the score and the examples the message resembled</span>
+          <span data-step="Step 1, where the judgment comes from" class="sg-cell learned verbatim">the model studies millions of labeled messages, then scores new ones</span>
+          <span data-step="Step 2, a new kind of scam appears" class="sg-cell learned verbatim">the model needs new labeled examples, then it adapts</span>
+          <span data-step="Step 3, how you check the decision" class="sg-cell learned verbatim">look at the score, and test the filter on messages with known answers</span>
           <span class="type-tag generated">Generative AI</span>
-          <span data-step="Step 1" class="sg-cell generated verbatim">a chat assistant reads the message and writes out why it looks like a scam</span>
-          <span data-step="Step 2" class="sg-cell generated verbatim">the assistant may catch it from the language, or may be fooled by it</span>
-          <span data-step="Step 3" class="sg-cell generated verbatim">read the explanation, then verify every claim in it</span>
+          <span data-step="Step 1, where the judgment comes from" class="sg-cell generated verbatim">a chat assistant reads the message and writes out why it looks like a scam</span>
+          <span data-step="Step 2, a new kind of scam appears" class="sg-cell generated verbatim">the assistant may catch it from the language, or may be fooled by it</span>
+          <span data-step="Step 3, how you check the decision" class="sg-cell generated verbatim">read the explanation, then verify every claim in it</span>
         </div>
         <p class="work-scale"><span>More work up front</span><span>More work checking</span></p>
       </div>
@@ -173,7 +173,7 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="Read the timeline left to right, one lane per era, each in its type color. Rules era, 1950s into the 1990s: Turing's imitation game in 1950, the Dartmouth workshop in 1956, ELIZA's scripted conversations in 1966, and Deep Blue in 1997. Learning era, 2000s onward, accelerating in 2012 when AlexNet won ImageNet by a wide margin, then AlphaGo in 2016. Generating era: the transformer in 2017, and chat assistants reached the public in November 2022. Point to the two winters in the rules lane. The eras overlap, and none retires the one before it. Payroll still runs on rules.&#10;&#10;Time: 20-24 minutes.">
+    <section class="slide" data-notes="Read the timeline left to right, one lane per era, each in its type color. Each era is defined by where behavior came from and what the systems were built to do. Rules era, 1950s into the 1990s: Turing's imitation game in 1950, the Dartmouth workshop in 1956, ELIZA's scripted conversations in 1966, and Deep Blue in 1997. Learning era, 2000s onward, accelerating in 2012 when AlexNet won ImageNet by a wide margin, then AlphaGo in 2016. Generating era: the transformer in 2017, and chat assistants reached the public in November 2022. Generating was not new, since the 2014 image networks already did it. The transformer made it work at the scale of today's tools. Point to the two winters in the rules lane. Each badge's tick marks its year. The eras overlap, and none retires the one before it. Payroll still runs on rules, and the line under the timeline says so for students reviewing on a phone.&#10;&#10;Time: 20-24 minutes.">
       <div class="brand">CIS137 · 1.2</div>
       <div class="content">
         <div class="eyebrow">Milestones</div>
@@ -204,16 +204,17 @@
             <span class="lane-name">Generating era</span>
             <div class="lane-track">
               <span class="band" style="--from: 67; --to: 76"></span>
-              <span class="event end" style="--at: 67"><b>2017</b> Transformer</span>
+              <span class="event start" style="--at: 67"><b>2017</b> Transformer</span>
               <span class="event below end" style="--at: 72"><b>2022</b> Chat assistants go public</span>
             </div>
           </div>
           <div class="axis"><span style="--at: 0">1950</span><span style="--at: 20">1970</span><span style="--at: 40">1990</span><span style="--at: 60">2010</span></div>
         </div>
+        <p class="field-note">The eras overlap. No era retires the one before it: payroll still runs on rules.</p>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Twice, in the 1970s and again around 1990, funding and interest collapsed in an AI winter. Walk the loop with the 1980s expert systems as the case. A breakthrough: expert systems encode specialist knowledge as if-then rules and sell widely. Promises: human-level intelligence was close. Results lag: they cost a fortune to maintain and failed as soon as a case fell outside the rules. Money leaves: companies stopped buying them, and the market collapsed by the early 1990s. The pattern is a reading tool. When you see a claim about next year, ask which era's evidence it rests on and what happened the last time. Chapter 9 weighs whether today's era will see a winter.&#10;&#10;Time: 24-26 minutes.">
+    <section class="slide dark" data-notes="Twice, in the 1970s and again around 1990, funding and interest collapsed in an AI winter. Walk the loop with the 1980s expert systems as the case. A breakthrough: expert systems encode specialist knowledge as if-then rules and sell widely. Promises: human-level intelligence was close. Results lag: they cost a fortune to maintain and failed as soon as a case fell outside the rules. Money leaves: companies stopped buying them, and the market collapsed by the early 1990s. The pattern is a reading tool. When you see a claim about next year, ask which era's evidence it rests on and what happened the last time. Then run it on the claim on the slide, which comes from Mei Lin's brief in the Lab 1A data pack. Take two answers in 30 seconds. A good answer: it rests on generating-era evidence that chat assistants can draft replies, and it promises a measured result nobody has shown yet, every ticket with no person, the same leap the expert systems made. Ask what evidence would change their mind, such as a pilot's count of tickets answered correctly. Lab 1A Task 8 asks for this judgment in writing. Chapter 9 weighs whether today's era will see a winter.&#10;&#10;Time: 24-26 minutes.">
       <div class="brand">CIS137 · 1.2</div>
       <div class="content">
         <div class="eyebrow">AI winters</div>
@@ -224,7 +225,9 @@
           <li><strong>Results lag</strong><span>They cost a fortune to maintain and fail outside the rules.</span></li>
           <li><strong>Money leaves</strong><span>Companies stop buying. The market collapses by the early 1990s.</span></li>
         </ol>
-        <p class="lede">Reading a claim about next year? Ask which era’s evidence it rests on.</p>
+        <div class="prompt winter-claim">
+          <p><strong>Try it:</strong> A sales rep tells Mei Lin their new help desk tool <span class="verbatim">“will answer every client ticket on its own by next year.”</span> Which era’s evidence does that rest on, and what happened the last time a promise outran the results?</p>
+        </div>
       </div>
     </section>
 
@@ -272,7 +275,7 @@
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Most tools offer a free tier with limits: a cap on messages per day, a smaller or slower model, fewer features. This course needs only free tiers. Then the less obvious meaning of free. Read the dated sentence aloud. As of October 2026, many vendors' policies allow conversations to be used to train future models unless you turn that setting off, and some allow people at the vendor to review them. Walk the flow left to right. Chapter 8 teaches reading a policy itself. Until then, one rule covers you, which is the next slide.&#10;&#10;Time: 31-33 minutes.">
+    <section class="slide dark" data-notes="Most tools offer a free tier with limits: a cap on messages per day, a smaller or slower model, fewer features. This course needs only free tiers. Then the less obvious meaning of free. Read the dated sentence aloud. As of December 2026, many vendors' policies allow conversations to be used to train future models unless you turn that setting off, and some allow people at the vendor to review them. Walk the flow left to right, and stress may: policies differ, so check your tool's own settings page. Chapter 8 teaches reading a policy itself. Until then, one rule covers you, which is the next slide.&#10;&#10;Time: 31-33 minutes.">
       <div class="brand">CIS137 · 1.3</div>
       <div class="content">
         <div class="eyebrow">What free means</div>
@@ -287,18 +290,18 @@
               <li>fewer features</li>
             </ul>
           </div>
-          <ol class="data-flow" role="img" aria-label="What can happen to a prompt, left to right: your prompt is stored, may be reviewed by people at the vendor, and may become training data for the next model.">
+          <ol class="data-flow" role="img" aria-label="What can happen to a prompt, left to right: your prompt may be stored, may be reviewed by people at the vendor, and may become training data for the next model.">
             <li class="you">Your prompt</li>
             <li>May be stored</li>
             <li>May be reviewed</li>
             <li class="last">May become training data</li>
           </ol>
         </div>
-        <p class="dated">As of October 2026, many vendors’ policies allow your conversations to be used to train future models unless you turn that setting off.</p>
+        <p class="dated">As of December 2026, many vendors’ policies allow your conversations to be used to train future models unless you turn that setting off.</p>
       </div>
     </section>
 
-    <section class="slide pinboard" data-notes="The one rule before you type. Never enter a password, a student ID, or a Social Security number. Never enter personal information about you or anyone else: address, health, finances, phone number. Never enter a classmate's work or an employer's confidential data. The rule is strict on purpose, because the tool may store what you type, people may review it, and it may become training data. Later chapters refine the rule with a vendor's own policy in hand. Chapter 1 asks for no exceptions.&#10;&#10;Time: 33-35 minutes.&#10;&#10;Visual: AI-generated course illustration created for this deck.">
+    <section class="slide pinboard" data-notes="The one rule before you type. Never enter a password, a student ID, or a Social Security number. Never enter a real person's name, or personal information about you or anyone else: address, health, finances, phone number. Never enter a classmate's work or an employer's confidential data. The rule is strict on purpose, because the tool may store what you type, people may review it, and it may become training data. Later chapters refine the rule with a vendor's own policy in hand. Chapter 1 asks for no exceptions.&#10;&#10;Time: 33-35 minutes.&#10;&#10;Visual: AI-generated course illustration created for this deck.">
       <div class="brand">CIS137 · 1.3</div>
       <div class="content visual-split reverse">
         <figure class="visual-art print-frame"><img src="assets/bulletin-board.png" alt="A school hallway with a cork bulletin board on the wall. One blank note card is pinned at the center with a gold pushpin, and two students with backpacks walk past and look at it."><figcaption>Treat every prompt as a note on a public board.</figcaption></figure>
@@ -309,6 +312,7 @@
             <li>a password</li>
             <li>a student ID</li>
             <li>a Social Security number</li>
+            <li>a real person’s name</li>
             <li>your address, health, finances, phone number</li>
             <li>anyone else’s personal information</li>
             <li>a classmate’s work</li>
@@ -318,7 +322,7 @@
       </div>
     </section>
 
-    <section class="slide gold" data-notes="Quick Check 1.3, question 3. Pairs get one minute. The customer's email is personal information about someone else, and it may hold employer data too, so it fails the bulletin board test as written. Good answers either strip what identifies the customer and the account before anything goes in, check that the employer allows the tool, or skip the paste and draft from a summary the student writes. Ask which option they would defend to the customer.&#10;&#10;Time: 35-37 minutes.">
+    <section class="slide gold" data-notes="Quick Check 1.3, question 3. Pairs get one minute. The customer's email is personal information about someone else, and it may hold employer data too, so it fails the bulletin board test as written. Good answers strip the customer's name and anything that identifies the customer or the account, confirm that the employer allows this tool for customer email, or skip the paste and draft from a summary the student writes. All three are on the reveal so a student reviewing alone sees them. Ask which option they would defend to the customer.&#10;&#10;Time: 35-37 minutes.">
       <div class="brand">CIS137 · 1.3</div>
       <div class="content">
         <div class="eyebrow navy-text">Quick Check 1.3</div>
@@ -327,15 +331,16 @@
           <p class="verbatim">Your manager asks you to paste a customer’s email into a chat assistant to draft a reply. Using the rule, say what you would do instead, or what you would have to remove and confirm before you did it.</p>
         </div>
         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
-        <div class="answer">The email is another person’s information, so it fails the bulletin board test. Before you paste anything, remove the customer’s personal information and any employer confidential data. If you cannot remove it, do not paste it. If you would not post it on a public bulletin board, do not type it into an AI tool.</div>
+        <div class="answer">The email is another person’s information, so it fails the bulletin board test. <strong>Instead:</strong> write your own short summary of what the customer needs, with no names, and draft from that. <strong>Or remove and confirm:</strong> strip the customer’s name, personal details, and any confidential company data, and confirm your employer allows this tool for customer email. If you cannot do both, do not paste it.</div>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Your first prompt should ask for something you can check. Read the three gold tags, which are the decisions behind each line. Step 1 says who you are, so the model picks the right level. Step 2 names one task with a size and an audience, so you can tell whether it did it. Step 3 asks for a check, so the conversation has a next turn. Send the prompt without the Step lines. They are for you, not the model. Account steps live in the chapter: pick a roster tool, sign up with the syllabus email, answer age questions truthfully, and decline training use for now.&#10;&#10;Time: 37-40 minutes.">
+    <section class="slide dark" data-notes="Your first prompt should ask for something you can check. Read the three gold tags, which are the decisions behind each line. Step 1 says who you are, so the model picks the right level. Step 2 names one task with a size and an audience, so you can tell whether it did it. Step 3 asks for a check, so the conversation has a next turn. Send the prompt without the Step lines. They are for you, not the model. Then the setup list on the right, from Section 1.4. Pick a roster tool, sign up with the email the syllabus names, and if you are under 18, use the tool the syllabus names for students under 18. Answer age questions truthfully, decline training use for now, and write the free-tier limit in the log. Tell the room whether sign-up happens now or at home, and point anyone with no tool open yet to the Getting Started page, If a Tool Is Not Open to You.&#10;&#10;Time: 37-40 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content">
         <div class="eyebrow">Your first conversation</div>
         <h2 class="wide-title">Your first prompt asks for something you can check.</h2>
+        <div class="first-split">
         <figure class="chat first-prompt">
           <div class="chat-bar">Chat assistant</div>
           <div class="chat-body">
@@ -352,37 +357,47 @@
             </div>
           </div>
         </figure>
+        <div class="setup">
+        <p class="setup-head">Set up first</p>
+        <ol class="setup-steps">
+          <li>Pick a chat assistant from your course roster.</li>
+          <li>Sign up with the email your syllabus names. Under 18? Use the tool your syllabus names for you.</li>
+          <li>Answer age questions truthfully. Decline training use for now.</li>
+          <li>Write the free-tier limit in your log, or “no number given.”</li>
+        </ol>
+        </div>
+        </div>
         <p class="field-note">Send it without the Step tags. They are for you, not the model.</p>
       </div>
     </section>
 
-    <section class="slide" data-notes="This is the habit the whole course runs on. Run the three passes on the sample out loud. Pass 1, did it do what I asked: count four sentences, and the check question is there. Pass 2, is each claim true: a program you talk to, powered by a large language model trained on huge amounts of text, predicting a reply one piece at a time, all consistent with Section 1.1. Pass 3, what did it add: the warning in sentence four. Nobody asked whether the assistant could be wrong. It happens to be true, but generated text often adds things, and not all of them will be true. Chapter 2 is about that sentence. Under a minute, every response, for the rest of the book.&#10;&#10;Time: 40-43 minutes.">
+    <section class="slide" data-notes="This is the habit the whole course runs on. Run the three passes on the sample out loud. Pass 1, did it do what I asked: count four sentences, and the check question is there. Pass 2, is each claim true: a program you talk to, powered by a large language model trained on huge amounts of text, predicting a reply one piece at a time, all consistent with Section 1.1. Pass 3, what did it add: the words typing or speaking in sentence one, a bold label on the question, and the warning in sentence four. The first two are small. The warning matters. Nobody asked whether the assistant could be wrong. It happens to be true, but generated text often adds things, and not all of them will be true. Chapter 2 is about that sentence. Under a minute, every response, for the rest of the book.&#10;&#10;Time: 40-43 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content">
         <div class="eyebrow">Read like a practitioner</div>
         <h2 class="wide-title">Read every response in three passes.</h2>
         <div class="reading">
           <figure class="chat">
-            <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output will differ.</span></div>
+            <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output may differ.</span></div>
             <div class="chat-body">
-              <div class="turn assistant"><span class="who">Assistant</span><p class="verbatim">A chat assistant is a computer program that you talk to using everyday language, typing or speaking much as you would with a person. It is usually powered by a large language model, which is an AI system trained on huge amounts of text to learn patterns in how language works. When you send a message, it predicts and builds a helpful reply one piece at a time, based on your words and the conversation so far. It can answer questions, explain ideas, and help with writing, but it can also make mistakes, <span class="mark add" data-label="added">so its answers should be checked.</span></p><p class="verbatim"><strong>Check question:</strong> In your own words, why is it a good idea to double-check a chat assistant's answers?</p></div>
+              <div class="turn assistant"><span class="who">Assistant</span><p class="verbatim">A chat assistant is a computer program that you talk to using everyday language, <span class="mark add" data-label="added">typing or speaking</span> much as you would with a person. It is usually powered by a large language model, which is an AI system trained on huge amounts of text to learn patterns in how language works. When you send a message, it predicts and builds a helpful reply one piece at a time, based on your words and the conversation so far. It can answer questions, explain ideas, and help with writing, but it can also make mistakes, <span class="mark add" data-label="added">so its answers should be checked.</span></p><p class="verbatim"><strong>Check question:</strong> In your own words, why is it a good idea to double-check a chat assistant's answers?</p></div>
             </div>
           </figure>
           <ol class="passes">
             <li><strong>Did it do what I asked?</strong><span>Four sentences. The check question is there.</span></li>
             <li><strong>Is each claim true?</strong><span>All four match Section 1.1.</span></li>
-            <li><strong>What did it add?</strong><span>A warning you never asked for. True this time.</span></li>
+            <li><strong>What did it add?</strong><span>“Typing or speaking,” a bold label, and a warning you never asked for. The warning matters.</span></li>
           </ol>
         </div>
         <p class="field-note">Under a minute. Every response, for the rest of this book.</p>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="The spam filter question from Section 1.1, sent again on the same day. Same verdict, different words. Run the passes on run 2. Did it do what was asked: three sentences, yes. Is each claim true: improve over time holds only if someone retrains the model with more data. What did it add: a technique name students have not met, Naive Bayes, and a point about fixed-rule filters that matches the judgment test. It also dropped run 1's point about narrow AI. Two runs of one prompt never match word for word. That is why every sample is labeled, and why the log records what you got.&#10;&#10;Time: 43-45 minutes.">
+    <section class="slide dark" data-notes="The spam filter question from Section 1.1, sent again on the same day. Same verdict, different words. Run the passes on run 2. Did it do what was asked: three sentences, yes. Is each claim true: improve over time holds only if someone retrains the model with more data. What did it add: a technique name students have not met, Naive Bayes, and a point about fixed-rule filters that matches the judgment test. It also dropped run 1's point about narrow AI. Most runs of one prompt differ in wording, and some match word for word. Either result is real. That is why every sample is labeled, and why the log records what you got.&#10;&#10;Time: 43-45 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content">
         <div class="eyebrow">Same question, asked again</div>
-        <h2 class="wide-title">Two runs never match word for word.</h2>
+        <h2 class="wide-title">Most runs differ in wording. Some match. Log what you got.</h2>
         <p class="asked verbatim"><span class="who">You, twice:</span> Is a spam filter artificial intelligence? Answer in three sentences.</p>
         <div class="before-after runs">
           <figure class="chat">
@@ -398,11 +413,11 @@
             </div>
           </figure>
         </div>
-        <p class="field-note">Samples, October 2026. The log records what you got, not what the book got.</p>
+        <p class="field-note">Samples, October 2026. Your output may differ. Your log records what you got, not what the book got.</p>
       </div>
     </section>
 
-    <section class="slide" data-notes="A prompt log is a plain text or Markdown file. Each entry holds the prompt, the tool, the date, the response, and your notes. Show the format from the chapter. Then land the rule: copy the prompt and the response exactly as they appeared. Do not fix the tool's wording and do not paraphrase. The log is evidence, and evidence you edited is no longer evidence. Every Skills Lab in the book is built from entries like this one. Ask students to start the file tonight with today's first prompt.&#10;&#10;Time: 45-47 minutes.">
+    <section class="slide" data-notes="A prompt log is a plain text or Markdown file. Each entry holds the prompt, the tool, the model, the date, the response, and your notes. Many tools name the model near the top of the chat. If yours does not, write model not shown. Show the format from the chapter. Then land the rule: copy the prompt and the response exactly as they appeared. Do not fix the tool's wording and do not paraphrase. The log is evidence, and evidence you edited is no longer evidence. Every Skills Lab in the book is built from entries like this one. Ask students to start the file tonight with today's first prompt.&#10;&#10;Time: 45-47 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content log-split">
         <div class="stack">
@@ -411,13 +426,14 @@
           <ul class="checklist">
             <li>Copy the prompt and the response exactly.</li>
             <li>Do not fix the wording.</li>
-            <li>Record the tool and the date.</li>
+            <li>Record the tool, the model, and the date.</li>
           </ul>
         </div>
         <figure class="artifact-card log-card">
           <span class="card-tab">Prompt log</span>
           <dl class="card-fields">
-            <dt>Entry</dt><dd class="verbatim">Prompt 1 (chat assistant, [date])</dd>
+            <dt>Entry</dt><dd class="verbatim">Prompt 1 ([tool], [date])</dd>
+            <dt>Model</dt><dd class="verbatim">[model name, or "model not shown"]</dd>
             <dt>Prompt</dt><dd class="verbatim">I am a student in my first course about artificial intelligence. [...]</dd>
             <dt>Response</dt><dd class="verbatim">A chat assistant is a computer program that you talk to [...]</dd>
             <dt>Notes</dt><dd class="verbatim">Did what I asked. Four sentences and a question. Sentence four is the one to remember.</dd>
@@ -426,7 +442,7 @@
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Fix It 1.1. A classmate wanted a quick overview for a five-minute study group. Symptom: the one-line prompt returned 555 words under eight headings, formatted as a page, ending with an offer to write more. Every date matched the chapter's table, and it was still useless. Diagnose before you change a word: what did the prompt leave out? How much, for whom, and in what shape. Repair: five milestones, one per line, year first, for a student who has never studied AI, stop after five lines. Verify: five lines, all five years match. Then name the cost. The AI winters and the transformer paper are gone, because the tool chose which five. Chapter 4 turns this repair into a method.&#10;&#10;Time: 47-49 minutes.">
+    <section class="slide dark" data-notes="Fix It 1.1. A classmate wanted a quick overview for a five-minute study group. Symptom: the one-line prompt returned 555 words under eight headings, formatted as a page, ending with an offer to write more. Every date matched the chapter's table, and it was still useless. Diagnose before you change a word: what did the prompt leave out? How much, for whom, and in what shape. Repair: five milestones, one per line, year first, for a student who has never studied AI, stop after five lines. Verify: five lines. All five years match, but one event is off. The response says the name was coined at the 1956 workshop. The table says the name came in the 1955 proposal, and the workshop followed in 1956. Then name the cost. The AI winters and the transformer paper are gone, because the tool chose which five. Chapter 4 turns this repair into a method.&#10;&#10;Time: 47-49 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content">
         <div class="eyebrow">Fix It 1.1</div>
@@ -450,7 +466,7 @@
               <li><b>2012:</b> A neural network called AlexNet won a major image-recognition contest by a huge margin, [...]</li>
               <li><b>2022:</b> [...] was released to the public, [...]</li>
             </ol>
-            <p class="fix-stat"><b>5 lines</b> · every year matches the table</p>
+            <p class="fix-stat"><b>5 lines</b> · every year matches, but line 2 is off: the name came in the 1955 proposal</p>
           </div>
         </div>
         <p class="cost-line"><b>The cost:</b> the AI winters and the transformer paper are gone. You asked for five, and the tool chose which five.</p>
@@ -475,7 +491,7 @@
       </div>
     </section>
 
-    <section class="slide gold" data-notes="Try It Yourself 1.5 as a prediction. Read the prompt aloud and stress its last sentence. Ask for a show of hands: will a four-sentence note add anything? Then reveal. The sample kept four sentences and still added things nobody supplied, plus a subject line and a greeting. Obeying the shape is not the same as obeying the facts. Mei Lin would send this note to thirty people, so every added phrase is now her claim.&#10;&#10;Time: 51-53 minutes.">
+    <section class="slide gold" data-notes="Try It Yourself 1.5 as a prediction. Read the prompt aloud and stress its last sentence. Ask for a show of hands: will a four-sentence note add anything? Then reveal. The sample kept four sentences and still added a subject line, a greeting, and lines nobody supplied. Lead with the last one: I look forward to sharing what we learn. That is a promise Mei Lin never made. I'm excited and Thank you in advance are not new facts about Copperwind either, but they speak for her. Obeying the shape is not the same as obeying the prompt. Mei Lin would send this note to thirty people, so every added line now goes out in her name.&#10;&#10;Time: 51-53 minutes.">
       <div class="brand">CIS137 · 1.4</div>
       <div class="content">
         <div class="eyebrow navy-text">Predict first · Try It Yourself 1.5</div>
@@ -484,20 +500,21 @@
           <p class="verbatim">Copperwind IT Services is a managed IT services company in Phoenix with about 30 employees and two support teams, Deskside and Network Ops. Mei Lin is leading a pilot to see how the teams could use generative AI. Write a four-sentence note from Mei Lin to all staff announcing the pilot. Do not add any facts that are not in this message.</p>
         </div>
         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
-        <div class="answer">Yes. The sample kept four sentences and still added <span class="verbatim">“I'm excited,” “I'd welcome your questions and ideas from across the company,”</span> and <span class="verbatim">“Thank you in advance,”</span> plus a subject line. Obeying the shape is not the same as obeying the facts.</div>
+        <div class="answer">Yes. The sample kept four sentences and still added a subject line, a greeting, and <span class="verbatim">“I look forward to sharing what we learn,”</span> a promise Mei Lin never made. <span class="verbatim">“I'm excited”</span> and <span class="verbatim">“Thank you in advance”</span> are not facts, but they speak for her. Every added line goes out in her name.</div>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Hand off Skills Lab 1A. Part 1: classify the 12 systems in everyday-systems.txt, applying the judgment test to any rule-based candidate. Part 2: connect four milestones, at least one per era, to tools in use today, list five apps with AI features, and paste the Try It Yourself 1.4 prompt and response with tool and date. Part 3: sort Copperwind's 8 systems for Mei Lin, recommend a first pilot, and write and log a staff-note prompt. Exit ticket on paper or in the discussion: the three types and where each one's behavior comes from, then the one rule. That resolves the opening question. Chapter 2 opens the box: what a model does with your words, why it forgets, why it invents.&#10;&#10;Time: 53-55 minutes.">
+    <section class="slide dark" data-notes="Hand off Skills Lab 1A. Part 1: classify the 12 systems in everyday-systems.txt, applying the judgment test to any rule-based candidate. Part 2: connect four milestones, at least one per era, to tools in use today, list five apps with AI features, and paste the Try It Yourself 1.4 exchange, the prompt that asks which type of AI the assistant is, with the tool, the model, and the date. Not the slide 16 first prompt. Part 3: sort Copperwind's 8 systems for Mei Lin, recommend a first pilot with one risk, judge the sales rep's claim with the AI winter pattern from slide 10, and write and log a staff-note prompt, marking each sentence IN MY PROMPT, ADDED BY THE TOOL, or MIXED. Then the two Questions and Analysis items in the worksheet, which cite the student's own log and carry heavy rubric weight. Exit ticket on paper or in the discussion: the three types and where each one's behavior comes from, then the one rule. That resolves the opening question. Chapter 2 opens the box: what a model does with your words, why it forgets, why it invents.&#10;&#10;This slide shows the full lab from Section 1.6 of the book. If the class uses a shorter version posted in Canvas, open that page here instead and leave this one as optional practice.&#10;&#10;Time: 53-55 minutes.">
       <div class="brand">CIS137 · Lab 1A</div>
       <div class="content">
-        <div class="eyebrow">Skills Lab 1A</div>
+        <div class="eyebrow">Skills Lab 1A · full version, book Section 1.6</div>
         <h2 class="wide-title">Map the AI around you.</h2>
         <ol class="lab-parts">
           <li><span class="part">Part 1</span><strong>Classify 12 everyday systems</strong><span>By type, with the judgment test.</span></li>
-          <li><span class="part">Part 2</span><strong>Connect milestones and log a conversation</strong><span>Four milestones to tools you use. Paste your first logged exchange.</span></li>
-          <li><span class="part">Part 3</span><strong>Sort Copperwind’s 8 systems</strong><span>Recommend a first pilot to Mei Lin. Log your staff-note prompt.</span></li>
+          <li><span class="part">Part 2</span><strong>Connect milestones and log a conversation</strong><span>Four milestones to tools you use. Paste your Try It Yourself 1.4 exchange: “Which type of AI are you?”</span></li>
+          <li><span class="part">Part 3</span><strong>Sort Copperwind’s 8 systems</strong><span>Recommend a pilot and judge the sales rep’s claim. Mark each staff-note sentence IN MY PROMPT, ADDED BY THE TOOL, or MIXED.</span></li>
         </ol>
+        <p class="qa-line">Then answer the two Questions &amp; Analysis items in <span class="file">skills-lab-1a-worksheet.md</span>. They cite your own log and carry significant rubric weight.</p>
         <div class="prompt exit">
           <p><strong>Exit ticket:</strong> Name the three types and where each one’s behavior comes from. Then state the one rule.</p>
         </div>

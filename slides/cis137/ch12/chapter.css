@@ -1926,3 +1926,33 @@ h2.breaks {
         margin-top: 1.6rem;
     }
 }
+
+/* ---------- Slide 14: placements wait for the reveal ------------------ */
+
+.content:has(> .questions + .reveal[aria-expanded="false"]) .dest,
+.content:has(> .questions + .reveal[aria-expanded="false"]) .q-head > span:last-child {
+    visibility: hidden;
+}
+
+#lands-answer {
+    max-width: none;
+    margin-top: .3rem;
+    padding: .5rem .9rem;
+}
+
+.questions + .reveal {
+    margin-top: .2rem;
+}
+
+@media (max-width: 760px) {
+    .q-head .stamp,
+    .prop-head .stamp {
+        display: inline-block;
+        margin-top: .6rem;
+        margin-left: 0;
+    }
+
+    .content:has(> .questions + .reveal[aria-expanded="false"]) .dest {
+        display: none;
+    }
+}

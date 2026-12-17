@@ -265,6 +265,15 @@ li {
     outline-offset: .15rem;
 }
 
+/* A gold ring vanishes on a gold slide, so focus turns navy there. */
+.slide.gold .reveal:hover,
+.slide.gold .reveal:focus-visible {
+    background: var(--navy);
+    color: var(--white);
+    outline-color: var(--navy);
+    outline-offset: .2rem;
+}
+
 .venn {
     position: relative;
     width: min(27rem, 78vw);

@@ -1373,3 +1373,94 @@ h2.check-title {
 .dark .pull-result > .sample-cap {
     color: var(--gold, #ffc72c);
 }
+
+/* ---------- Review fixes, 2026-12-16 ---------------------------------- */
+
+/* Reading-mark badges were about 8 px tall at 1920x1080. A larger tag
+   reads from the back row without changing the shared course rule. */
+.mark[data-label]::after {
+    font-size: .78em;
+    letter-spacing: .05em;
+}
+
+/* Slide 6: each marked response sentence names its part in text, so
+   the link to the prompt never rests on color alone. */
+.pm[data-part]::after {
+    content: attr(data-part);
+    display: inline-block;
+    margin-left: .3em;
+    padding: .02rem .35rem;
+    vertical-align: .1em;
+    border-radius: .25rem;
+    background: var(--p-context);
+    color: #fff;
+    font-size: .68em;
+    font-weight: 900;
+    letter-spacing: .06em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.pm.task[data-part]::after {
+    background: var(--p-task);
+    color: #001a36;
+}
+
+/* Slides 13 and 19 carried 200+ words in a 72 percent column. Give the
+   dense evidence slides the full slide width and a larger type size. */
+@media (min-width: 1400px) and (min-height: 821px) {
+    .slide:has(.shots) .content,
+    .slide:has(.prompt-card) .content {
+        width: min(100%, 104rem);
+    }
+
+    .shot-prompt {
+        font-size: clamp(.8rem, 1.08vw, 1.32rem);
+    }
+
+    .ex {
+        font-size: clamp(.76rem, 1vw, 1.22rem);
+    }
+
+    .shot-out {
+        font-size: clamp(.84rem, 1.16vw, 1.42rem);
+    }
+
+    .shot-count {
+        font-size: clamp(.86rem, 1.1vw, 1.3rem);
+    }
+
+    .prompt-card .card-fields dd {
+        font-size: clamp(.74rem, 1.02vw, 1.24rem);
+    }
+
+    .prompt-card .card-fields dt {
+        font-size: clamp(.64rem, .85vw, 1rem);
+    }
+}
+
+/* Fixed-interval card stripes cut through wrapped lines. Rule each
+   field instead, so the line always sits between fields. */
+.prompt-card {
+    background: #fff;
+}
+
+.prompt-card .card-fields {
+    row-gap: 0;
+}
+
+.prompt-card .card-fields dt,
+.prompt-card .card-fields dd {
+    padding-block: .35rem;
+    border-bottom: .1rem solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+.prompt-card .card-fields dt:first-of-type,
+.prompt-card .card-fields dd:first-of-type {
+    border-bottom-color: var(--danger);
+}
+
+/* Slide 19: the blank Strategies line passes AA contrast (PIX-G2-07). */
+.card-fields dd.blank {
+    color: color-mix(in srgb, var(--ink) 72%, #fff);
+}

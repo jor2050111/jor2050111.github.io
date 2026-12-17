@@ -334,7 +334,7 @@ h2.check-title {
 }
 
 .stage-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) auto;
     padding-top: clamp(1rem, 2vw, 1.6rem);
     border-top: .14rem dashed rgba(255, 255, 255, .3);
 }
@@ -358,6 +358,59 @@ h2.check-title {
 .stage-strip .stamp {
     color: var(--gold);
     font-size: clamp(.9rem, 1.2vw, 1.2rem);
+}
+
+.stage-strip .round {
+    color: #4d5a6a;
+    font-size: clamp(.7rem, .86vw, .88rem);
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* RLHF sits inside round two: one method of fine-tuning, not a third stage. */
+.stage-strip .method {
+    margin-top: .35rem;
+    padding: .45rem .65rem;
+    border: .12rem dashed var(--blue);
+    border-radius: .4rem;
+    background: color-mix(in srgb, var(--mist) 60%, #fff);
+}
+
+.stage-strip .method b {
+    font-size: 1em;
+}
+
+/* ---------- Slide 9: what a tool can carry in ------------------------- */
+
+.carry-note {
+    margin-top: .45rem;
+    font-size: clamp(.82rem, 1vw, 1.02rem);
+    font-weight: 700;
+}
+
+/* ---------- Slide 23: two mechanisms before the image check ----------- */
+
+.mode-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.7rem, 1.4vw, 1.4rem);
+    max-width: 66rem;
+}
+
+.mode-pair p {
+    padding: .55rem .8rem;
+    border-left: .3rem solid var(--navy);
+    background: rgba(255, 255, 255, .55);
+    color: #001a36;
+    font-size: clamp(.92rem, 1.15vw, 1.18rem);
+    line-height: 1.3;
+}
+
+.mode-rule {
+    color: #001a36;
+    font-size: clamp(.95rem, 1.2vw, 1.22rem);
+    font-weight: 900;
 }
 
 /* ---------- Slide 4: the next-word rail ------------------------------- */
@@ -852,7 +905,7 @@ h2.check-title {
 
 .forget {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: .9rem;
     align-items: start;
 }
@@ -1460,11 +1513,88 @@ h2.check-title {
     line-height: 1.7;
 }
 
-/* ---------- Slide 21: the verify strip -------------------------------- */
+/* ---------- Slide 21: the notice and the summary --------------------- */
+
+.asked {
+    padding: .5rem .85rem;
+    background: var(--mist);
+    color: #001a36;
+    border-radius: .55rem;
+    font-size: clamp(.86rem, 1.06vw, 1.12rem);
+    max-width: max-content;
+}
+
+.asked .who {
+    margin-right: .4rem;
+    color: var(--blue);
+    font-weight: 900;
+}
+
+.asked .or {
+    margin: 0 .3rem;
+    color: var(--blue);
+    font-weight: 900;
+}
+
+.notice-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(1rem, 2.2vw, 2.2rem);
+    align-items: start;
+}
+
+.notice-card {
+    margin: 0;
+    padding: .9rem 1.1rem;
+    border: .14rem solid var(--navy);
+    border-radius: .4rem;
+    background: #fff;
+    color: #001a36;
+}
+
+.notice-card figcaption {
+    margin-bottom: .5rem;
+    color: var(--blue);
+    font-size: clamp(.74rem, .92vw, .94rem);
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.notice-lines {
+    display: grid;
+    gap: .45rem;
+    margin: 0;
+    padding-left: 1.6rem;
+    font-size: clamp(.9rem, 1.1vw, 1.14rem);
+    line-height: 1.3;
+}
+
+.notice-lines li::marker {
+    color: var(--blue);
+    font-weight: 900;
+}
+
+.notice-pair .turn {
+    max-width: 100%;
+}
+
+.notice-pair .turn p,
+.notice-pair .turn li {
+    font-size: clamp(.88rem, 1.08vw, 1.12rem);
+    line-height: 1.35;
+}
+
+.notice-pair .turn ul {
+    margin: .3rem 0 0;
+    padding-left: 1.2rem;
+}
+
+/* ---------- Slide 22: the verify strip -------------------------------- */
 
 .verify-strip {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem) minmax(7rem, 9rem);
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem) minmax(9rem, 10.5rem);
     gap: 0 clamp(.6rem, 1.4vw, 1.4rem);
 }
 
@@ -1539,6 +1669,19 @@ h2.check-title {
     padding-bottom: .1rem;
 }
 
+.gap-tag {
+    margin-left: .5rem;
+    padding: .05rem .4rem;
+    border: .08rem solid var(--blue);
+    border-radius: .25rem;
+    color: var(--blue);
+    font-size: .72em;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
 .vs-rows li.gap {
     background: color-mix(in srgb, var(--mist) 45%, #fff);
 }
@@ -1566,7 +1709,7 @@ h2.check-title {
     font-weight: 700;
 }
 
-/* ---------- Slide 23: Copperwind -------------------------------------- */
+/* ---------- Slide 24: Copperwind -------------------------------------- */
 
 .fact-key {
     display: grid;
@@ -1600,7 +1743,12 @@ h2.check-title {
     font-size: .82em;
 }
 
-/* ---------- Slide 24: lab handoff ------------------------------------- */
+/* ---------- Slide 25: lab handoff ------------------------------------- */
+
+.qa-line {
+    color: #fff;
+    font-size: clamp(.92rem, 1.15vw, 1.18rem);
+}
 
 .lab-parts {
     display: grid;
@@ -1774,6 +1922,11 @@ h2.check-title {
 /* ---------- Phone ------------------------------------------------------ */
 
 @media (max-width: 760px) {
+    /* The longer stamp must wrap on a phone, not push the card wide. */
+    .forget .stamp {
+        white-space: normal;
+    }
+
     .slide,
     .slide.dark,
     .slide.gold {
@@ -1918,10 +2071,6 @@ h2.check-title {
         font-weight: 900;
     }
 
-    .verify-strip {
-        grid-template-columns: 1fr;
-    }
-
     .lab-parts.lab-strip li {
         grid-template-columns: auto minmax(0, 1fr);
         padding-right: 0;
@@ -1935,9 +2084,25 @@ h2.check-title {
         left: 2.1rem;
     }
 
-    .verify-strip > .vs-head:nth-child(2),
-    .verify-strip > .vs-head:nth-child(3) {
-        display: none;
+    /* All four step names stay on a phone, as one compact row. */
+    .verify-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 .25rem;
+    }
+
+    .verify-strip > .vs-head {
+        padding: .35rem .4rem;
+        font-size: .66rem;
+        letter-spacing: .04em;
+    }
+
+    .notice-pair,
+    .mode-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .asked {
+        max-width: 100%;
     }
 
     .vs-rows,
@@ -1947,6 +2112,7 @@ h2.check-title {
 
     .vs-rows .c {
         grid-column: 1 / -1;
+        padding-right: .6rem;
     }
 
     .vs-report {

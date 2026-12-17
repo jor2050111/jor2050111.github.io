@@ -197,6 +197,14 @@ h2.check-title {
     text-transform: uppercase;
 }
 
+/* Reading-mark tags carry the reason for each mark, so they read at
+   about 16px on a 1920 screen instead of the course default .62em. */
+.slide .mark[data-label]::after,
+.slide .chalk[data-label]::after {
+    font-size: .74em;
+    letter-spacing: .06em;
+}
+
 /* The four Selection Decision outcomes share one shape so "no AI here"
    reads as an equal answer, not a failure state. */
 .outcome {
@@ -888,7 +896,7 @@ h2.check-title {
     color: color-mix(in srgb, #001a36 70%, #fff);
 }
 
-/* ---------- Slide 13: inbox triage ------------------------------------ */
+/* ---------- Slide 14: inbox triage ------------------------------------ */
 
 .triage {
     display: grid;
@@ -974,7 +982,7 @@ h2.check-title {
     font-size: clamp(.75rem, 1vw, 1.18rem);
 }
 
-/* ---------- Slide 14: the data question ------------------------------- */
+/* ---------- Slide 15: the data question ------------------------------- */
 
 .minutes-chart {
     display: grid;
@@ -1061,7 +1069,7 @@ h2.check-title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .6rem 1rem;
+    gap: 1rem 1rem;
     font-size: clamp(.86rem, 1.15vw, 1.35rem);
 }
 
@@ -1069,7 +1077,63 @@ h2.check-title {
     font-size: clamp(.75rem, 1vw, 1.18rem);
 }
 
-/* ---------- Slide 15: Fix It ------------------------------------------ */
+/* Score labels show only on a phone, where the column header is gone. */
+.run-lbl {
+    display: none;
+}
+
+/* ---------- Slide 14: the judgment call reveal ------------------------ */
+
+/* The answer spans the slide under both columns, so it opens without
+   pushing the table off the bottom. */
+#triage-answer {
+    max-width: none;
+    margin-top: .3rem;
+    padding: .55rem .9rem;
+}
+
+.triage + .reveal {
+    margin-top: 0;
+}
+
+/* The reveal row needs the room the score strip used to take. */
+.content:has(> .triage) {
+    gap: clamp(.5rem, .9vw, 1rem);
+}
+
+/* ---------- Slide 16: Fix It ------------------------------------------ */
+
+/* The button and the diagnosis share one row, so opening it costs no
+   height. */
+.diagnose-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+.diagnose-row .reveal {
+    margin-top: 0;
+}
+
+#diagnose-answer {
+    flex: 1 1 24rem;
+    max-width: none;
+    margin-top: 0;
+    padding: .5rem .9rem;
+}
+
+.tool-move {
+    padding: clamp(.45rem, .7vw, .8rem) clamp(.7rem, 1vw, 1.1rem);
+    border-left: .3rem solid var(--gold);
+    background: rgba(255, 255, 255, .07);
+    font-size: clamp(.82rem, 1.05vw, 1.24rem);
+    line-height: 1.34;
+}
+
+.tool-move b {
+    color: var(--gold);
+}
 
 .diagnose {
     display: flex;
@@ -1171,7 +1235,7 @@ h2.check-title {
     color: var(--gold);
 }
 
-/* ---------- Slide 16: the flyer --------------------------------------- */
+/* ---------- Slide 17: the flyer --------------------------------------- */
 
 .flyer {
     display: grid;
@@ -1264,7 +1328,7 @@ h2.check-title {
     font-size: clamp(.84rem, 1.1vw, 1.32rem);
 }
 
-/* ---------- Slide 17: the three tests --------------------------------- */
+/* ---------- Slide 18: the three tests --------------------------------- */
 
 .tests-split {
     grid-template-columns: minmax(0, 1.18fr) minmax(19rem, .82fr);
@@ -1327,7 +1391,7 @@ h2.check-title {
     font-size: clamp(.86rem, 1.12vw, 1.32rem);
 }
 
-/* ---------- Slide 18: the scenario fitting chart ---------------------- */
+/* ---------- Slide 19: the scenario fitting chart ---------------------- */
 
 .fit-chart {
     width: 100%;
@@ -1385,7 +1449,7 @@ h2.check-title {
     font-size: clamp(.66rem, .86vw, 1rem);
 }
 
-/* ---------- Slide 20: the pilot grid ---------------------------------- */
+/* ---------- Slide 21: the pilot grid ---------------------------------- */
 
 .runs {
     display: grid;
@@ -1539,7 +1603,7 @@ h2.check-title {
     border-color: var(--gold);
 }
 
-/* ---------- Slide 21: the Selection Decision -------------------------- */
+/* ---------- Slide 22: the Selection Decision -------------------------- */
 
 .sd-split {
     display: grid;
@@ -1588,7 +1652,7 @@ h2.check-title {
     line-height: 1.3;
 }
 
-/* ---------- Slide 23: lab handoff ------------------------------------- */
+/* ---------- Slide 24: lab handoff ------------------------------------- */
 
 .lab-parts {
     display: grid;
@@ -1869,6 +1933,11 @@ h2.check-title {
         display: none;
     }
 
+    /* The column header hides on a phone, so each score names itself. */
+    .run-lbl {
+        display: inline;
+    }
+
     .run b {
         grid-column: 2;
         white-space: normal;
@@ -1951,5 +2020,49 @@ h2.check-title {
 
     .term-row div {
         display: block;
+    }
+}
+
+/* ---------- Slide 12: when an input gives orders ---------------------- */
+
+.inj-fields li:not(.wo-head)::before {
+    content: attr(data-n);
+}
+
+.inj-fields li {
+    grid-template-columns: 1.6rem minmax(7rem, 10rem) minmax(0, 1fr);
+}
+
+.inj-fields li.wo-head > span:last-child {
+    justify-self: start;
+}
+
+.inj-fields {
+    gap: clamp(.5rem, .9vw, 1rem);
+}
+
+.inj-fields b {
+    font-size: clamp(.95rem, 1.3vw, 1.55rem);
+}
+
+.inj-fields li > span {
+    font-size: clamp(.9rem, 1.2vw, 1.45rem);
+}
+
+.inj-ticket {
+    margin: 0;
+    padding: .6rem .9rem;
+    border: .14rem dashed var(--gold);
+    font-size: clamp(.95rem, 1.3vw, 1.5rem);
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .inj-fields li {
+        grid-template-columns: 1.6rem 1fr;
+    }
+
+    .inj-fields {
+        padding-top: 2.5rem;
     }
 }

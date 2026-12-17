@@ -1911,6 +1911,22 @@ h2.lines .tl {
     color: var(--gold);
 }
 
+/* A false flag gets a dashed bin, so it reads as set aside, not as work. */
+.flag-bin.wrong {
+    border-style: dashed;
+    border-color: rgba(255, 255, 255, .55);
+}
+
+.wrong-tag {
+    border-style: dashed;
+}
+
+.flag-why {
+    margin: 0;
+    font-size: clamp(.8rem, 1vw, 1.04rem);
+    line-height: 1.32;
+}
+
 /* ---------- Slide 24: the lab ----------------------------------------- */
 
 .lab-lanes {
@@ -2203,6 +2219,12 @@ h2.lines .tl {
 
     .lane .finish {
         margin-left: 0;
+    }
+
+    /* Each Step label sits above its prompt line on a phone, so the
+       prompt keeps the full card width. */
+    .stepped-prompt .stepped {
+        grid-template-columns: 1fr;
     }
 
     .prompt-diff p,

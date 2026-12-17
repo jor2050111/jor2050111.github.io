@@ -775,6 +775,10 @@ h2.check-title {
     align-items: stretch;
 }
 
+.mr-row {
+    display: contents;
+}
+
 .mr-head {
     padding: 0 .6rem .2rem;
     color: var(--navy);
@@ -1253,7 +1257,37 @@ h2.check-title {
     font-size: clamp(.9rem, 1.12vw, 1.16rem);
 }
 
+/* Fixed-pitch ruled lines drifted through the text, so each row carries
+   its own rule under it instead. */
+.packet-card {
+    padding-top: clamp(1.4rem, 2.2vw, 2rem);
+    background: #fff;
+}
+
+.packet-card .card-fields {
+    gap: 0 1.1rem;
+}
+
+.packet-card .card-fields dt,
+.packet-card .card-fields dd {
+    padding: .35rem 0;
+    border-bottom: .1rem solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
 /* ---------- Slide 23: lab handoff ---------------------------------- */
+
+.qa-line {
+    color: #fff;
+    font-size: clamp(.92rem, 1.15vw, 1.18rem);
+}
+
+.qa-line .file {
+    padding: .05rem .4rem;
+    border-radius: .25rem;
+    background: rgba(255, 255, 255, .12);
+    font-family: var(--code);
+    font-size: .85em;
+}
 
 .lab-parts {
     display: grid;
@@ -1478,6 +1512,18 @@ h2.check-title {
 
     .mr-head {
         display: none;
+    }
+
+    .packet-card .card-fields dt {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    /* With the column heads hidden, each cell names its own column. */
+    .mr-cell::before,
+    .bc[data-field]::before {
+        content: attr(data-field) ": ";
+        font-weight: 900;
     }
 
     .mr-medium {

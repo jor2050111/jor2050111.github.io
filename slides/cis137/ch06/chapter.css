@@ -1538,3 +1538,93 @@ h2.check-title {
         margin-top: .5rem;
     }
 }
+
+/* ---------- Review fixes, 2026-12-16 ------------------------------------ */
+
+/* Part badges read too small at the course default. */
+.mark[data-label]::after {
+    font-size: .78em;
+    letter-spacing: .05em;
+}
+
+/* Slide 5: the fact list her prompt carried. */
+.fact-list {
+    margin: .4rem 0 0;
+    padding-left: 1.3rem;
+    font-size: clamp(.82rem, 1vw, 1.05rem);
+    line-height: 1.35;
+    color: var(--navy);
+}
+
+.fact-list li + li {
+    margin-top: .15rem;
+}
+
+/* Slides 6 and 7: the same facts in one line, so the score can be checked. */
+.fact-strip {
+    margin: .3rem 0 .5rem;
+    padding: .35rem .7rem;
+    border-left: .25rem solid var(--blue);
+    background: #eef4fa;
+    color: var(--navy);
+    font-size: clamp(.78rem, .95vw, 1rem);
+    line-height: 1.35;
+}
+
+.fact-strip b {
+    color: var(--blue);
+}
+
+/* Slide 16: what the two samples can and cannot show. */
+.disclose {
+    margin-top: .6rem;
+    font-size: clamp(.85rem, 1.05vw, 1.1rem);
+    color: var(--navy);
+    font-style: italic;
+}
+
+/* Slide 20: the two questions the deck leaves out. */
+.cut-note {
+    margin-top: .4rem;
+    font-size: clamp(.78rem, .95vw, 1rem);
+    color: #3d5a7a;
+}
+
+/* Phones: keep the column headers for screen readers and label the reflowed
+   log cells on screen (FID-C2-27). */
+@media (max-width: 760px) {
+    .crit-row.head,
+    .ledger-row.head {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .crit-row.head > span,
+    .ledger-row.head > span {
+        display: block;
+        font-size: 1px;
+        line-height: 1px;
+        color: transparent;
+    }
+
+    .ledger-row:not(.head) > span:nth-child(2)::before,
+    .ledger-row:not(.head) > span:nth-child(3)::before,
+    .ledger-row:not(.head) > span:nth-child(4)::before {
+        font-weight: 900;
+        color: var(--blue);
+    }
+
+    .ledger-row:not(.head) > span:nth-child(2)::before { content: "Change: "; }
+    .ledger-row:not(.head) > span:nth-child(3)::before { content: "Score: "; }
+    .ledger-row:not(.head) > span:nth-child(4)::before { content: "Decision: "; }
+}
+
+/* A phone number stays on one line. */
+.nowrap {
+    white-space: nowrap;
+}

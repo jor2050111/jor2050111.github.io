@@ -1678,3 +1678,84 @@ h2.check-title {
         white-space: normal;
     }
 }
+
+/* ---------- Review fixes, 2026-12-16 ---------------------------------- */
+
+/* Reading-mark badges were about 8 px tall at 1920x1080. */
+.mark[data-label]::after {
+    font-size: .78em;
+    letter-spacing: .05em;
+}
+
+/* Slide 6: the OFF labels are instructional text. Fading the whole row
+   dropped them to 2.8:1, so an off switch now reads as a plain, cooler
+   plate with full-strength text. Knob, plate, and the word still carry
+   the state together. */
+.board.lit .sw {
+    opacity: 1;
+    background: #e3ecf5;
+}
+
+.board.lit .sw:not(.on) .sw-name,
+.board.lit .sw:not(.on) .sw-num {
+    color: #3d5a7a;
+}
+
+.board.lit .sw:not(.on) .toggle {
+    opacity: .55;
+}
+
+.sw-state {
+    color: #072442;
+}
+
+/* Slide 15: the exit not taken stays readable. A dashed edge, not
+   fading, marks it as the exit not taken. */
+.exits li.idle {
+    opacity: 1;
+    box-shadow: none;
+    outline: .12rem dashed color-mix(in srgb, var(--navy) 45%, transparent);
+    outline-offset: -.3rem;
+}
+
+/* Slide 22: fixed card stripes cut through the wrapped Strategies used
+   line. Rule each field instead. */
+.v2-card {
+    background: #fff;
+}
+
+.v2-card .card-fields {
+    row-gap: 0;
+}
+
+.v2-card .card-fields dt,
+.v2-card .card-fields dd {
+    padding-block: .3rem;
+    border-bottom: .1rem solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+.v2-card .card-fields dt:first-of-type,
+.v2-card .card-fields dd:first-of-type {
+    border-bottom-color: var(--danger);
+}
+
+/* Slide 6 carried about 200 words of prompt at 16 px on a projector.
+   Give it the full slide width and a larger size on big screens. */
+@media (min-width: 1400px) and (min-height: 821px) {
+    .slide:has(.flagship) .content {
+        width: min(100%, 104rem);
+    }
+
+    .flagship .turn {
+        font-size: clamp(.8rem, 1.1vw, 1.3rem);
+    }
+}
+
+/* AA contrast for small labels found in the 2026-12-16 axe pass. */
+.sms-time {
+    color: color-mix(in srgb, var(--navy) 78%, #fff);
+}
+
+.ck-out.yes {
+    color: color-mix(in srgb, var(--pass) 82%, #000);
+}

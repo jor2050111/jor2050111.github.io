@@ -1134,6 +1134,154 @@ h2.check-title {
     font-size: clamp(.92rem, 1.15vw, 1.15rem);
 }
 
+/* ---------- Slides 3-4: prompt beside the fact sheet, then the draft --- */
+
+/* The fact sheet sits beside the prompt it was never pasted into, so the
+   gap between what the desk knew and what the model got is spatial. */
+.clinic-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2.4vw, 2.4rem);
+    align-items: start;
+}
+
+.clinic-split .clinic-chat .chat-body {
+    grid-template-columns: 1fr;
+}
+
+.fact-sheet {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    background: #fff;
+}
+
+/* Per-row rules instead of the card's fixed stripes, so a wrapped fact
+   never has a line through it. */
+.facts {
+    margin: 0;
+    padding-left: 2.2rem;
+    font-family: var(--code);
+    font-size: clamp(.74rem, .88vw, .94rem);
+    line-height: 1.38;
+}
+
+.facts li {
+    font-size: inherit;
+    line-height: inherit;
+    padding: .16rem 0;
+    border-bottom: .08rem solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+.facts li::marker {
+    color: var(--blue);
+    font-weight: 900;
+}
+
+.facts li.key {
+    background: color-mix(in srgb, var(--gold) 24%, #fff);
+}
+
+.clinic-reply {
+    max-width: 82rem;
+}
+
+.clinic-reply .turn {
+    max-width: 100%;
+    font-size: clamp(1rem, 1.32vw, 1.42rem);
+    line-height: 1.5;
+}
+
+/* ---------- Slide 7: sort first, then reveal --------------------------- */
+
+.unsorted {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    gap: .45rem 2rem;
+    margin: 0;
+    padding-left: 2rem;
+    font-size: clamp(.95rem, 1.2vw, 1.25rem);
+    line-height: 1.32;
+}
+
+.unsorted li {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.unsorted li::marker {
+    color: var(--blue);
+    font-weight: 900;
+}
+
+.sort-ask b {
+    color: var(--blue);
+}
+
+.slide .answer:has(> .sort-answer) {
+    max-width: none;
+    margin-top: .4rem;
+    padding: .7rem .9rem;
+    font-size: clamp(.9rem, 1.1vw, 1.15rem);
+}
+
+.sort-answer {
+    display: grid;
+    gap: .5rem;
+}
+
+.sort-answer .bins {
+    gap: 1rem;
+}
+
+.sort-answer .bin {
+    padding: .6rem .9rem .7rem;
+}
+
+.sort-answer .bin-test {
+    margin: .4rem 0 0;
+}
+
+.sort-answer p {
+    font-size: inherit;
+    line-height: 1.35;
+}
+
+.sort-answer .study {
+    margin-top: .4rem;
+    padding: .35rem .5rem;
+    background: color-mix(in srgb, var(--gold) 30%, #fff);
+    border-left: .3rem solid var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+/* ---------- Slide 15 and the lab: small notes -------------------------- */
+
+.lanes-note {
+    color: var(--blue);
+    font-size: clamp(.82rem, 1vw, 1.02rem);
+    font-weight: 800;
+}
+
+.hand-in {
+    color: #fff;
+    font-size: clamp(.9rem, 1.1vw, 1.12rem);
+}
+
+.hand-in b {
+    color: var(--gold);
+}
+
+/* The fairness art sits after the text in the DOM, so a linear reader
+   meets the question first. On wide screens it moves back to the left. */
+@media (min-width: 761px) {
+    .fairness-split .visual-art {
+        order: -1;
+    }
+}
+
 /* ---------- Laptop ------------------------------------------------------ */
 
 @media (max-height: 820px) and (min-width: 761px) {
@@ -1273,5 +1421,21 @@ h2.check-title {
 
     .fact-key dd + dt {
         margin-top: .4rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .clinic-split,
+    .unsorted {
+        grid-template-columns: 1fr;
+    }
+
+    .unsorted {
+        grid-auto-flow: row;
+        grid-template-rows: none;
+    }
+
+    .sort-answer .bins {
+        grid-template-columns: 1fr;
     }
 }

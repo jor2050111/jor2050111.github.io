@@ -468,6 +468,15 @@ h2.check-title {
     align-self: stretch;
 }
 
+/* Two independent runs, not a before and after: a plain rule, no arrow. */
+.before-after.runs::before {
+    content: "";
+    align-self: stretch;
+    width: .2rem;
+    background: var(--gold);
+    border-radius: .1rem;
+}
+
 .runs .turn {
     max-width: 100%;
     font-size: clamp(.86rem, 1.04vw, 1.12rem);
@@ -630,7 +639,7 @@ h2.check-title {
    keeps a faint tail past 2000 instead of stopping where learning starts. */
 .band.tail {
     height: .35rem;
-    opacity: .38;
+    background: color-mix(in srgb, var(--type-rules) 38%, transparent);
     border-radius: 0 .3rem .3rem 0;
 }
 
@@ -639,7 +648,7 @@ h2.check-title {
     top: 100%;
     right: 0;
     margin-top: .35rem;
-    color: var(--navy);
+    color: #001a36;
     font-size: clamp(.68rem, .82vw, .85rem);
     font-weight: 800;
     letter-spacing: .02em;
@@ -697,6 +706,41 @@ h2.check-title {
 
 .event.end {
     transform: translateX(-100%);
+}
+
+/* A badge that starts at its year instead of centering on it. */
+.event.start {
+    transform: none;
+}
+
+/* A tick on each badge marks the exact year on the lane, so a badge
+   pushed left or right of its year still reads in the right order. */
+.event::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: .14rem;
+    height: .7rem;
+    content: "";
+    background: currentColor;
+    transform: translateX(-50%);
+}
+
+.event.below::after {
+    top: auto;
+    bottom: 100%;
+}
+
+.event.start::after,
+.event[style*="--at: 0"]::after {
+    left: 0;
+    transform: none;
+}
+
+.event.end::after {
+    left: auto;
+    right: 0;
+    transform: none;
 }
 
 .event b {
@@ -1113,6 +1157,30 @@ h2.rule-title {
     transform: rotate(.6deg);
 }
 
+/* Fixed-pitch ruled lines drifted through the wrapped rows, so each row
+   carries its own rule under it instead. */
+.log-card {
+    padding-top: clamp(1.4rem, 2.2vw, 2rem);
+    background: #fff;
+}
+
+.log-card .card-fields {
+    gap: 0 1.1rem;
+}
+
+.log-card .card-fields dt,
+.log-card .card-fields dd {
+    padding: .35rem 0;
+    border-bottom: .1rem solid color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+@media (max-width: 760px) {
+    .log-card .card-fields dt {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+}
+
 /* ---------- Slide 20: Fix It ------------------------------------------ */
 
 .fixit {
@@ -1228,7 +1296,69 @@ h2.rule-title {
     line-height: 1.3;
 }
 
+/* ---------- Slide 16: setup beside the first prompt ------------------ */
+
+.first-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 1fr);
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: center;
+}
+
+.setup {
+    display: grid;
+    gap: .5rem;
+    padding: .9rem 1rem;
+    border-left: .35rem solid var(--gold);
+    background: rgba(255, 255, 255, .07);
+}
+
+.setup-head {
+    color: var(--gold);
+    font-size: clamp(.78rem, .95vw, .98rem);
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.setup-steps {
+    display: grid;
+    gap: .5rem;
+    margin: 0;
+    padding-left: 1.4rem;
+    font-size: clamp(.88rem, 1.05vw, 1.08rem);
+    line-height: 1.3;
+}
+
+.setup-steps li::marker {
+    color: var(--gold);
+    font-weight: 900;
+}
+
+/* ---------- Slide 10: practice the pattern on a claim ----------------- */
+
+.winter-claim {
+    max-width: 66rem;
+}
+
+.winter-claim p {
+    font-size: clamp(1rem, 1.35vw, 1.4rem);
+}
+
 /* ---------- Slide 23: lab handoff ------------------------------------- */
+
+.qa-line {
+    color: #fff;
+    font-size: clamp(.92rem, 1.15vw, 1.18rem);
+}
+
+.qa-line .file {
+    padding: .05rem .4rem;
+    border-radius: .25rem;
+    background: rgba(255, 255, 255, .12);
+    font-family: var(--code);
+    font-size: .85em;
+}
 
 .lab-parts {
     display: grid;
@@ -1470,6 +1600,21 @@ h2.rule-title {
 
     .asked {
         max-width: 100%;
+    }
+
+    .first-split {
+        grid-template-columns: 1fr;
+    }
+
+    .before-after.runs::before {
+        width: 60%;
+        height: .2rem;
+        justify-self: center;
+        transform: none;
+    }
+
+    .event::after {
+        display: none;
     }
 
     .chat-bar {

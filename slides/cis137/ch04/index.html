@@ -53,14 +53,14 @@
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Here is a front desk coordinator at a small dental office, in a hurry. Read the one-line prompt, then the sample. This run did not invent the details. It returned a template, and every bracket marks a fact the coordinator knew and did not say. Walk the tags. Each bracket is a missing Context fact. The emoji and bold labels are a missing Format line. The tip and the call line are things she never said, which a Constraints line would rule out. Whatever you leave out, the model fills with what is likely, and what is likely is not what you know about your own job. A template is not a text she can send.&#10;&#10;Time: 6-9 minutes.">
+    <section class="slide dark" data-notes="Here is a front desk coordinator at a small dental office, in a hurry. Read the one-line prompt, then the sample. This run did not invent the details. It returned a template, and every bracket marks a fact the coordinator knew and did not say. Walk the tags. Each bracket is a missing Context fact. The emoji, the bold labels, and the closing offer to fill in the details are a missing Format line: habits the tool brought on its own. The tip and the call line are things she never said, which a Constraints line would rule out. Whatever you leave out, the model fills with what is likely, and what is likely is not what you know about your own job. A template is not a text she can send.&#10;&#10;Time: 6-9 minutes.">
       <div class="brand">CIS137 · 4.1</div>
       <div class="content">
         <div class="eyebrow">The bare prompt</div>
         <h2 class="wide-title">Leave a fact out and the model hands back a bracket.</h2>
         <div class="bare">
           <figure class="chat">
-            <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output will differ.</span></div>
+            <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026. Your output may differ.</span></div>
             <div class="chat-body">
               <div class="turn user"><span class="who">You</span><p class="verbatim">Write a text message for our dental office's patients about the parking change.</p></div>
               <div class="turn assistant"><span class="who">Assistant</span>
@@ -70,12 +70,13 @@
                 <p class="verbatim">[...]</p>
                 <p class="verbatim"><span class="pm constraints">⏰ <strong>Tip:</strong> Please allow a few extra minutes before your appointment to park and check in.</span></p>
                 <p class="verbatim"><span class="pm constraints">Questions? Call us at [phone number].</span> Thank you for your patience, and we look forward to seeing you!</p>
+                <p class="verbatim">[...] <span class="pm format">If you tell me the date, what's changing, [...] I can fill in the details and tailor the message.</span> [...]</p>
               </div>
             </div>
           </figure>
           <ul class="gap-key" aria-label="Which part would fill each gap">
             <li><span class="part-tag context">Context</span><span>Every bracket: a fact she knew and did not say.</span></li>
-            <li><span class="part-tag format">Format</span><span>Emoji and bold labels do not belong in a text.</span></li>
+            <li><span class="part-tag format">Format</span><span>Emoji, bold labels, and a closing offer do not belong in a text.</span></li>
             <li><span class="part-tag constraints">Constraints</span><span>A tip and a call line she never said.</span></li>
           </ul>
         </div>
@@ -97,12 +98,12 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="The same request rebuilt from all five parts. Read the stack top to bottom, then follow each color into the response. Context did the heavy lifting: it replaced every bracket in the first draft with a fact the coordinator supplied. Task produced the closing line about appointments next week. Format held: one message, 267 characters, no emojis. Constraints held: no added facts, no request to reply. It opened with Heads up in place of a greeting. Now the defect. The text never says who sent it. The Context part named no office, and the Constraint forbade adding facts, so the model could not fill the gap. That fails the Context test. One of three runs also sent two versions, which breaks one message.&#10;&#10;Time: 12-16 minutes.">
+    <section class="slide" data-notes="The same request rebuilt from all five parts. Read the stack top to bottom, then follow each color into the response. Context did the heavy lifting: it replaced the first draft's brackets with facts the coordinator supplied. Each marked sentence carries a small tag naming its part, so the link does not rest on color. Task produced the closing line about appointments next week. Format held: one message, 267 characters, no emojis. Constraints held: no added facts, no request to reply. It opened with Heads up in place of a greeting. Now the defect. The text never says who sent it. The Context part named no office, and the Constraint forbade adding facts, so the model could not fill the gap. That fails the Context test. One of three runs also sent two versions, which breaks one message.&#10;&#10;Time: 12-16 minutes.">
       <div class="brand">CIS137 · 4.1</div>
       <div class="content">
         <div class="eyebrow">The same message, built from parts</div>
-        <h2 class="wide-title">Every bracket became a fact you supplied.</h2>
-        <div class="built" role="img" aria-label="Left, the five-part dental prompt as a color-coded stack: Role, front desk coordinator. Task, a text to patients with appointments next week. Context, the lot is repaved March 9 to 11, park free in the church lot on Cedar Avenue, entrance and hours unchanged. Format, one message under 300 characters, plain text, no emojis. Constraints, add no facts and do not ask patients to reply. Right, the sample response with the three Context sentences and the closing Task sentence underlined in their part colors, a Format meter reading 267 of 300 characters, Role and Constraints notes, and a flag: the text never says who sent it.">
+        <h2 class="wide-title">Your facts replaced the brackets, except who sent it.</h2>
+        <div class="built">
           <ol class="stack-parts">
             <li class="role"><span class="part-tag role">Role</span><p class="verbatim">You are the front desk coordinator at a small family dental office.</p></li>
             <li class="task"><span class="part-tag task">Task</span><p class="verbatim">Write a text message to patients who have appointments next week.</p></li>
@@ -115,7 +116,7 @@
             <figure class="chat">
               <div class="chat-bar">Response <span class="stamp">Sample, Oct 2026</span></div>
               <div class="chat-body">
-                <div class="turn assistant"><p class="verbatim">Heads up: <span class="pm context">our parking lot will be repaved Monday through Wednesday, March 9 to 11.</span> <span class="pm context">On those days, you can park free in the church lot across the street on Cedar Avenue.</span> <span class="pm context">Our entrance and hours stay the same.</span> <span class="pm task">We look forward to seeing you at your appointment next week.</span></p></div>
+                <div class="turn assistant"><p class="verbatim">Heads up: <span class="pm context" data-part="Context">our parking lot will be repaved Monday through Wednesday, March 9 to 11.</span> <span class="pm context" data-part="Context">On those days, you can park free in the church lot across the street on Cedar Avenue.</span> <span class="pm context" data-part="Context">Our entrance and hours stay the same.</span> <span class="pm task" data-part="Task">We look forward to seeing you at your appointment next week.</span></p></div>
               </div>
             </figure>
             <div class="char-meter"><span class="part-tag format">Format</span><span class="meter-track"><span class="meter-fill" style="--n: 267"></span></span><span class="meter-read"><b>267</b> of 300 characters</span></div>
@@ -148,16 +149,16 @@
       </div>
     </section>
 
-    <section class="slide gold" data-notes="Quick Check 4.1, question 1. Give students one minute to label each sentence with a part name before you reveal. Act as the scheduling coordinator is the Role. Draft an email to the coaches announcing the new field schedule is the Task. Three bullet points and under 120 words are Format, because breaking them changes the size or layout. The prompt never gives the schedule itself, so it fails the Context test: a stranger could not write the email from it. Expect the model to guess or hand back brackets, as the dental template did. If a student also names Constraints as absent, agree, and ask which gap breaks the email first.&#10;&#10;Time: 18-20 minutes.">
+    <section class="slide gold" data-notes="Quick Check 4.1, question 1. Give students one minute to label each sentence with a part name before you reveal. Act as the scheduling coordinator is the Role. Draft an email to the coaches announcing the new field schedule is the Task. Three bullet points and under 120 words are Format, because breaking them changes the size or layout. The prompt names a league and coaches but never gives the schedule itself, so Context fails its test: a stranger could not write the email from it. Expect the model to guess or hand back brackets, as the dental template did. Constraints is missing outright, since nothing says what the model must not do. A full answer names both. Then ask which gap breaks the email first.&#10;&#10;Time: 18-20 minutes.">
       <div class="brand">CIS137 · 4.1</div>
       <div class="content">
         <div class="eyebrow navy-text">Quick Check 4.1</div>
-        <h2 class="check-title">Label the parts. Which one is missing?</h2>
+        <h2 class="check-title">Label the parts. What is missing or failing?</h2>
         <div class="prompt">
-          <p class="verbatim">Label each part in this prompt, then name the one part it leaves out: "Act as the scheduling coordinator for a youth sports league. Draft an email to the league's coaches announcing the new field schedule. Use three bullet points and keep it under 120 words."</p>
+          <p class="verbatim">Label each part in this prompt, then name every part it leaves out or that fails its one-line test: "Act as the scheduling coordinator for a youth sports league. Draft an email to the league's coaches announcing the new field schedule. Use three bullet points and keep it under 120 words."</p>
         </div>
         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
-        <div class="answer"><strong>Role:</strong> the scheduling coordinator. <strong>Task:</strong> draft an email announcing the new field schedule. <strong>Format:</strong> three bullets, under 120 words. Missing: <strong>Context</strong>. The prompt never gives the schedule, so a stranger could not do the job, and the model will guess or return brackets.</div>
+        <div class="answer"><strong>Role:</strong> the scheduling coordinator. <strong>Task:</strong> draft an email announcing the new field schedule. <strong>Format:</strong> three bullets, under 120 words. <strong>Context</strong> fails its test: the prompt never gives the schedule, so a stranger could not do the job. <strong>Constraints</strong> is missing: nothing says what the model must not do.</div>
       </div>
     </section>
 
@@ -179,7 +180,7 @@
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Two types in action. Left, completion. A chat assistant needs one line of instruction in front, such as complete this message. The voice matched and it kept to two new sentences. But the coordinator never said what to bring, so the model picked likely items. Then it stated a gym rule nobody at the league gave. The rule sounds right and may even be true. When you stop mid-sentence, supply the facts first or check every item the model chose. Right, role play. The Cybersecurity Club president rehearses a $400 travel request with a treasurer. The model stayed in role and stopped where told. The line Do not answer for me is a Constraint, and it matters most in role play. Without it, a model may write both sides, and you get a script to read instead of a conversation to practice.&#10;&#10;Time: 23-26 minutes.">
+    <section class="slide dark" data-notes="Two types in action. Left, completion. A chat assistant needs one line of instruction in front, such as complete this message, so it continues the text instead of commenting on it. The voice matched and it kept to two new sentences. But the coordinator never said what to bring, so the model picked likely items. Then it stated a gym rule nobody at the league gave. The rule sounds right and may even be true. When you stop mid-sentence, supply the facts first or check every item the model chose. Right, role play. The Cybersecurity Club president rehearses a $400 travel request with a treasurer. The model stayed in role and stopped where told. The line Do not answer for me is a Constraint, and it matters most in role play. Without it, a model may write both sides, and you get a script to read instead of a conversation to practice.&#10;&#10;Time: 23-26 minutes.">
       <div class="brand">CIS137 · 4.2</div>
       <div class="content">
         <div class="eyebrow">Completion and role play</div>
@@ -254,7 +255,7 @@
       <div class="content">
         <div class="eyebrow">Zero-shot and few-shot</div>
         <h2 class="wide-title">Two examples taught the shape, and a habit came with it.</h2>
-        <div class="shots" role="img" aria-label="Left, zero-shot: a one-line request with Dana's facts returns a polite 47-word text ending in an offer and Thanks. Right, few-shot: two example texts by the owner, to Marcus and to Joan, both signed Rosa, feed into the same facts for Dana. The response copies their clipped shape in 38 words, keeps a Heads up line, and signs Rosa.">
+        <div class="shots">
           <div class="shot zero">
             <span class="shot-tag">Zero-shot</span>
             <p class="shot-prompt verbatim">Write a text message to a landscaping customer saying today's visit is done. Facts: the customer's name is Dana. We mowed and edged the front and back yards and trimmed the hedges. The drip line by the back fence is leaking.</p>
@@ -296,11 +297,11 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="Some rules should hold for every request in a conversation, and you can set them at the start. A volunteer at a public library branch's front desk opened this way, then asked patron questions in the same chat. The tool answered Ready. The first patron question got five steps, short sentences, and the desk line at the end. The second question, about making text bigger, followed every rule too. Then the two features that make a rule permanent. Custom instructions are saved in a tool's settings and added to every conversation. A system prompt is what the tool or app sends first, usually out of sight. The chapter's samples ran with a short one. Two limits. A long chat can push early rules out of view, so restate them. And custom instructions are stored with your account, so Chapter 1's rule applies: never save a client's name, an account number, or anything private there.&#10;&#10;Time: 37-40 minutes.">
+    <section class="slide" data-notes="Some rules should hold for every request in a conversation, and you can set them at the start. A volunteer at a public library branch's front desk opened this way, then asked patron questions in the same chat. The tool answered Ready. The first patron question got five steps, short sentences, and the desk line at the end. The second question, about making text bigger, followed every rule too. That is two answers, not proof for a long chat. Then the two features that make a rule permanent. Custom instructions are saved in a tool's settings and added to every conversation you start, or to every conversation in one workspace. A system prompt is what the tool or app sends first, usually out of sight. The chapter's samples ran with a short one. Two limits. A long chat can push early rules out of view, so restate them. And custom instructions are stored with your account, so Chapter 1's rule applies: never save a client's name, an account number, or anything private there.&#10;&#10;Time: 37-40 minutes.">
       <div class="brand">CIS137 · 4.3</div>
       <div class="content">
         <div class="eyebrow">Standing instructions</div>
-        <h2 class="wide-title">Type the rules once. They hold for the whole chat.</h2>
+        <h2 class="wide-title">Type the rules once. They held for both questions.</h2>
         <div class="standing">
           <figure class="chat">
             <div class="chat-bar">Chat assistant <span class="stamp">Sample, Oct 2026</span></div>
@@ -312,7 +313,7 @@
             </div>
           </figure>
           <dl class="term-list">
-            <dt>Custom instructions</dt><dd>Saved text the tool adds to every conversation.</dd>
+            <dt>Custom instructions</dt><dd>Saved text added to every chat, or every chat in a workspace.</dd>
             <dt>System prompt</dt><dd>The tool’s own instructions, sent first, usually unseen.</dd>
             <dt>Stored with your account</dt><dd>Chapter 1’s rule applies. Nothing private goes in.</dd>
           </dl>
@@ -320,7 +321,7 @@
       </div>
     </section>
 
-    <section class="slide gold" data-notes="Quick Check 4.3, question 2. Give students 90 seconds to write the rewrite. Custom instructions are stored with the account and added to every conversation, so Chapter 1's rule applies exactly as it does to a prompt. Never save a client's name, an account number, or anything private there. Keep the useful parts: where the coworker works and the kind of client. Drop the account number and the contact's name, which go in at send time only when the job needs them, and only if policy allows.&#10;&#10;Time: 40-42 minutes.">
+    <section class="slide gold" data-notes="Quick Check 4.3, question 2. Give students 90 seconds to write the rewrite. Custom instructions are stored with the account and added to every conversation, so Chapter 1's rule applies exactly as it does to a prompt. Never save a client's name, an account number, or anything private there. Keep the useful parts: where the coworker works and the kind of client. Drop the account number and the contact's name. They stay out of the tool. If a reply needs the contact's name, the coworker adds it by hand after the tool is done.&#10;&#10;Time: 40-42 minutes.">
       <div class="brand">CIS137 · 4.3</div>
       <div class="content">
         <div class="eyebrow navy-text">Quick Check 4.3</div>
@@ -350,13 +351,13 @@
       </div>
     </section>
 
-    <section class="slide dark" data-notes="The remove-one-part test. Remove one part, send the prompt fresh, and compare. Pull Format first. That version ran 281 characters, 14 more than the full run, so it still fit the 300-character limit. It added an opening, Hi, quick heads-up for your appointment next week, and a closing line, and it stayed one message with no emojis. On this run, removing Format changed almost nothing you can measure. Then put Format back and pull Constraints. This run added no facts and asked for no reply, even without the rule. So did the Constraints part buy nothing? Look back at the bare prompt's draft: it asked patients to call and added a tip. That is the failure this rule prevents. One run without the rule went fine, but the rule stays on the card because the next run may not.&#10;&#10;Time: 44-46 minutes.">
+    <section class="slide dark" data-notes="The remove-one-part test. Remove one part, send the prompt fresh, and compare. Pull Format first. That version ran 281 characters, 14 more than the full run, so it still fit the 300-character limit. It opened with Hi! Quick heads-up for your appointment next week, and it cut the closing to We look forward to seeing you! It stayed one message with no emojis. On this run, removing Format changed almost nothing you can measure. Then put Format back and pull Constraints. This run added no facts and asked for no reply, even without the rule. So did the Constraints part buy nothing? Look back at the bare prompt's draft: it asked patients to call and added a tip. That is the failure this rule prevents. One run without the rule went fine, but the rule stays on the card because the next run may not.&#10;&#10;Time: 44-46 minutes.">
       <div class="brand">CIS137 · 4.4</div>
       <div class="content">
         <div class="eyebrow">The remove-one-part test</div>
         <h2 class="wide-title">Pull one part, send fresh, and compare.</h2>
-        <div class="pull" role="img" aria-label="Left, the five-part stack with the Format tab pulled out to the side, leaving a dashed gap. Right, two bars against a 300-character limit: the full prompt at 267 characters and the prompt without Format at 281, 14 more, still under the limit. Below, the response without Format, which added an opening and a closing line. A second test pulls Constraints: no facts were added on that run, and the rule stays because the bare prompt showed the failure.">
-          <div class="pull-stack">
+        <div class="pull">
+          <div class="pull-stack" role="img" aria-label="The five-part stack with the Format tab pulled out, leaving a dashed gap.">
             <span class="part-tag role">Role</span>
             <span class="part-tag task">Task</span>
             <span class="part-tag context">Context</span>
@@ -369,7 +370,7 @@
               <div class="bar-row focus"><span class="bar-name">Without Format</span><span class="bar-track"><span class="bar-fill" style="--n: 281"></span><span class="cap-line"></span></span><b>281</b></div>
               <p class="bar-axis">Characters · limit 300 · <b>+14</b>, still one message, no emojis</p>
             </div>
-            <p class="pull-out verbatim"><span class="mark add" data-label="added">Hi! Quick heads-up for your appointment next week:</span> our parking lot will be repaved Monday through Wednesday, March 9 to 11. [...] <span class="mark add" data-label="added">We look forward to seeing you!</span></p>
+            <p class="pull-out verbatim"><span class="mark add" data-label="added">Hi! Quick heads-up for your appointment next week:</span> our parking lot will be repaved Monday through Wednesday, March 9 to 11. [...] <span class="mark hedge" data-label="shorter closing">We look forward to seeing you!</span></p>
             <span class="sample-cap">Sample, Oct 2026</span>
           </div>
         </div>
@@ -377,7 +378,7 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="A prompt card is a one-page record of a reusable prompt, and every card uses the same fields in this order: Name, Job, Prompt with the five parts labeled in brackets, Example input, Good output looks like, Strategies used, Last run, Notes. Strategies used stays blank until Chapter 5 fills it. Here is the dental prompt as a card. Point to the bracketed slots in the Context part. A card holds the parts that stay the same from job to job, and the slot shows where each new job's facts go. That slot is also how a card keeps Chapter 1's rule: client names and private details go in at send time, never into the card. On the Deskside cards in the lab, the slot reads paste the ticket.&#10;&#10;Time: 46-48 minutes.">
+    <section class="slide" data-notes="A prompt card is a one-page record of a reusable prompt, and every card uses the same fields in this order: Name, Job, Prompt with the five parts labeled in brackets, Example input, Good output looks like, Strategies used, Last run, Notes. Strategies used stays blank until Chapter 5 fills it. Here is the dental prompt as a card. Point to the bracketed slots in the Context part. A card holds the parts that stay the same from job to job, and the slot shows where each new job's facts go. That slot is also how a card keeps Chapter 1's rule. You fill it with the job's facts, with client names and private details replaced, so they never go into the card or the tool. If the finished reply needs a real name, you add it by hand after the tool is done. The order matters: fill the slot with names replaced, send, check the reply, then add the real name outside the tool. On the Deskside cards in the lab, the slot reads paste the ticket, and the ticket goes in with its names already replaced.&#10;&#10;Time: 46-48 minutes.">
       <div class="brand">CIS137 · 4.4</div>
       <div class="content card-split">
         <div class="stack">
@@ -385,7 +386,7 @@
           <h2>A card keeps what stays the same.</h2>
           <p>Slots mark where each job’s facts go.</p>
           <p class="slot-line"><span class="slot">[paste the ticket]</span></p>
-          <p class="field-note">Private details go in at send time, never onto the card.</p>
+          <p class="field-note">Fill the slot with names and private details replaced. Add a real name by hand, after the tool.</p>
         </div>
         <figure class="artifact-card prompt-card">
           <span class="card-tab">Prompt card</span>
@@ -403,20 +404,20 @@
       </div>
     </section>
 
-    <section class="slide gold" data-notes="Quick Check 4.4, question 1. Students score each criterion before the reveal. Under 120 words: met, at 95. Names the deadline: met. Promises nothing the ticket did not ask for: not met, because a loaner laptop is an offer nobody asked for. The fix goes in the Constraints part, and the landscaping lesson says how: name the exact move, such as do not offer anything the ticket did not ask for.&#10;&#10;Time: 48-50 minutes.">
+    <section class="slide gold" data-notes="Quick Check 4.4, question 1. Students score each criterion before the reveal. Under 120 words: met, at 95. Names the deadline: met. Promises nothing the ticket did not ask for: not met, because the ticket asked only for help with a frozen laptop before a 10 a.m. call, and a loaner laptop is an offer nobody asked for. The fix goes in the Constraints part, and the landscaping lesson says how: name the exact move, such as do not offer anything the ticket did not ask for.&#10;&#10;Time: 48-50 minutes.">
       <div class="brand">CIS137 · 4.4</div>
       <div class="content">
         <div class="eyebrow navy-text">Quick Check 4.4</div>
         <h2 class="check-title">95 words and a loaner laptop. Score it.</h2>
         <div class="prompt">
-          <p class="verbatim">A card's "Good output looks like" field lists three criteria: a reply under 120 words, names the client's deadline, and promises nothing the ticket did not ask for. The response runs 95 words, names the deadline, and offers a loaner laptop. Score the response against each criterion, and name the part of the prompt you would change.</p>
+          <p class="verbatim">A card's "Good output looks like" field lists three criteria: a reply under 120 words, names the client's deadline, and promises nothing the ticket did not ask for. The ticket asks only for help with a frozen laptop before a 10 a.m. call. The response runs 95 words, names the deadline, and offers a loaner laptop. Score the response against each criterion, and name the part of the prompt you would change.</p>
         </div>
         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
         <div class="answer">Under 120 words: <strong>met</strong> (95). Names the deadline: <strong>met</strong>. Promises nothing extra: <strong>not met</strong>, the loaner laptop is an offer. Change the <strong>Constraints</strong> part, and name the move it rules out.</div>
       </div>
     </section>
 
-    <section class="slide dark" data-notes="Back to Copperwind. A prompt library is a shared set of prompt cards that a team keeps, runs, and improves. Mei Lin's ask is exactly this: a library the Deskside team can share, with a standard card and a log, so a technician's good prompt does not live only in that technician's chat history. Version 1 is small on purpose: three to five cards, each run once and read back against its prompt. The lab's tickets cover the six common Deskside types on the slide. The tickets are fictional, so students may paste them into a chat assistant. Chapter 5 adds the strategies behind each card, and Chapter 6 adds refinement logs and a README.&#10;&#10;Time: 50-52 minutes.&#10;&#10;Visual: AI-generated course illustration created for this deck.">
+    <section class="slide dark" data-notes="Back to Copperwind. A prompt library is a shared set of prompt cards that a team keeps, runs, and improves. Mei Lin's ask is exactly this: a library the Deskside team can share, with a standard card and a log, so a technician's good prompt does not live only in that technician's chat history. Version 1 is small on purpose: three to five cards, each run once and read back against its prompt. The lab's tickets cover the six common Deskside types on the slide. The tickets are fictional, but students practice the work habit anyway: replace each ticket's names and private details with slots before it goes into a tool. Memory or saved custom instructions can carry facts into a fresh conversation, so students turn them off or use a temporary chat, and note it if the tool has neither. Chapter 5 adds the strategies behind each card, and Chapter 6 adds refinement logs and a README.&#10;&#10;Time: 50-52 minutes.&#10;&#10;Visual: AI-generated course illustration created for this deck.">
       <div class="brand">CIS137 · 4.4</div>
       <div class="content visual-split">
         <div class="stack">
@@ -436,15 +437,15 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="Hand off Skills Lab 4A, the Deskside prompt library. Part 1: write a privacy plan in two columns before any prompt, fill a Prompt Anatomy card for one ticket, then assemble and send it. Part 2: three rows of the Prompt Type picker, one job sent as two types, a five-row read-back table, and a standing-instructions conversation. Part 3: library v1, three to five cards covering at least three of the six ticket types, at least one few-shot card with two examples students wrote, each run once and scored, then a 100 to 150 word note to Mei Lin. Exit ticket on paper or in the discussion. It resolves the opening question: her prompt in a chat history serves one person, and a card serves the team. Chapter 5 adds the strategies that raise output quality and fills the Strategies used field.&#10;&#10;Time: 52-55 minutes.">
+    <section class="slide" data-notes="Hand off Skills Lab 4A, the Deskside prompt library. Part 1: write a privacy plan in two columns before any prompt, fill a Prompt Anatomy card for one ticket, then assemble it and send it with the ticket's names and private details replaced. Part 2: three rows of the Prompt Type picker, one job sent as two types, a five-row read-back table, and a standing-instructions conversation. Part 3: library v1, three to five cards covering at least three of the six ticket types, at least one few-shot card with two examples students wrote, for a ticket type where a good reply asks for missing facts or confirms the next step, each card run once and scored, then a 100 to 150 word note to Mei Lin. Then the two Questions and Analysis answers in the worksheet, which cite the student's own log and carry heavy rubric weight. Exit ticket on paper or in the discussion. It resolves the opening question: her prompt in a chat history serves one person, and a card serves the team. Chapter 5 adds the strategies that raise output quality and fills the Strategies used field.&#10;&#10;This slide shows the full lab from Section 4.6 of the book. If the class uses a shorter version posted in Canvas, open that page here instead and leave this one as optional practice.&#10;&#10;Time: 52-55 minutes.">
       <div class="brand">CIS137 · Lab 4A</div>
       <div class="content">
-        <div class="eyebrow">Skills Lab 4A</div>
+        <div class="eyebrow">Skills Lab 4A · full version, book Section 4.6</div>
         <h2 class="wide-title">Build the Deskside prompt library.</h2>
         <ol class="lab-parts">
           <li><span class="part">Part 1</span><strong>Plan, then build one prompt</strong><span>Privacy plan first. Five parts, each tested.</span></li>
           <li><span class="part">Part 2</span><strong>Pick types and read back</strong><span>One job, two types. A five-row table. Standing rules.</span></li>
-          <li><span class="part">Part 3</span><strong>Library v1 and a note</strong><span>Three to five cards, one few-shot. A note to Mei Lin.</span></li>
+          <li><span class="part">Part 3</span><strong>Library v1 and a note</strong><span>Three to five cards, one few-shot. A note to Mei Lin. Then Q1 and Q2.</span></li>
         </ol>
         <div class="prompt exit">
           <p><strong>Exit ticket:</strong> Name the five parts in order. Then say what a card gives a colleague that a chat history does not.</p>
