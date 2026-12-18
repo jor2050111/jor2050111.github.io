@@ -51,38 +51,33 @@
                 <path d="M36 216V26H144V216"/>
             </g>
         </symbol>
-        <symbol id="mini" viewBox="0 0 22 50">
-            <g class="pen" stroke-width="3"><path d="M11 18V46M11 35H19M11 44H19" stroke-width="5"/><circle cx="11" cy="11" r="7.5" class="w"/></g>
+        <symbol id="os-control" viewBox="0 0 420 372">
+            <g class="pen" stroke-width="5">
+                <rect x="10" y="12" width="400" height="348" rx="26" class="d"/>
+                <rect x="25" y="30" width="370" height="208" rx="16" class="gl"/>
+                <rect x="57" y="103" width="70" height="62" rx="9" class="w"/>
+                <rect x="175" y="103" width="70" height="62" rx="9" class="w"/>
+                <rect x="293" y="103" width="70" height="62" rx="9" class="w"/>
+                <path d="M91 103V70H327V103M210 70V103M91 165V201H327V165M210 165V201" fill="none"/>
+                <path d="M74 132H109M195 126H225M195 143H225M315 132L325 142L344 123" stroke-width="7"/>
+                <circle cx="91" cy="201" r="8" class="g"/>
+                <circle cx="210" cy="201" r="8" class="g"/>
+                <circle cx="327" cy="201" r="8" class="g"/>
+                <rect x="25" y="252" width="370" height="92" rx="13" class="g"/>
+            </g>
+            <g transform="translate(290 263) rotate(90)"><use href="#master" width="74" height="162"/></g>
         </symbol>
-        <symbol id="clerk" viewBox="0 0 160 190">
+        <symbol id="os-helpers" viewBox="0 0 180 136">
             <g class="pen" stroke-width="5">
-                <path d="M6 190V158Q6 118 48 110H112Q154 118 154 158V190Z" class="g"/>
-                <path d="M58 108L80 150L102 108Z" class="w"/>
-                <path d="M62 84V112Q80 126 98 112V84Z" class="skin"/>
-                <path d="M44 48V66Q46 100 80 100T116 66V48Z" class="skin"/>
-                <path d="M43 60V44H117V60L110 52H50Z" class="k"/>
-                <path d="M40 46Q38 14 80 14T120 46Q80 36 40 46Z" class="g"/>
-                <path d="M44 46Q80 36 116 46L112 56Q80 46 48 56Z" class="k" stroke-width="3"/>
-                <path d="M80 136L66 128V146ZM80 136L94 128V146Z" class="d" stroke-width="3.5"/>
-                <path d="M40 190V160M120 190V160"/>
-                <circle cx="80" cy="164" r="3.5" class="k"/><circle cx="80" cy="180" r="3.5" class="k"/>
+                <rect x="6" y="15" width="86" height="106" rx="10" class="g"/>
+                <path d="M92 40H125M92 68H125M92 96H125" fill="none"/>
+                <rect x="125" y="24" width="49" height="29" rx="6" class="w"/>
+                <rect x="125" y="54" width="49" height="29" rx="6" class="w"/>
+                <rect x="125" y="84" width="49" height="29" rx="6" class="w"/>
+                <path d="M138 38H160M138 68H160M138 98H160" stroke-width="4"/>
+                <rect x="23" y="43" width="52" height="50" rx="8" class="w"/>
+                <path d="M36 68L45 77L63 58" stroke-width="6" fill="none"/>
             </g>
-        </symbol>
-        <symbol id="desk" viewBox="0 0 420 372">
-            <g class="pen" stroke-width="5">
-                <rect x="36" y="8" width="348" height="210" rx="12" class="gl"/>
-                <path d="M54 34H366" stroke-width="7"/>
-                <path d="M74 34V50M122 34V50M298 34V50M346 34V50"/>
-            </g>
-            <use href="#mini" x="60" y="46" width="28" height="64"/><use href="#mini" x="108" y="46" width="28" height="64"/><use href="#mini" x="284" y="46" width="28" height="64"/><use href="#mini" x="332" y="46" width="28" height="64"/>
-            <use href="#clerk" x="122" y="18" width="176" height="209"/>
-            <g class="pen" stroke-width="5">
-                <path d="M28 236H392V352Q392 364 380 364H40Q28 364 28 352Z" class="g"/>
-                <rect x="8" y="212" width="404" height="32" rx="10" class="w"/>
-                <path d="M318 212Q318 182 346 182T374 212Z" class="gl"/><path d="M346 182V174M338 173H354M310 212H382"/>
-                <rect x="62" y="264" width="296" height="80" rx="8" class="gl"/>
-            </g>
-            <g transform="translate(290 268) rotate(90)"><use href="#master" width="74" height="162"/></g>
         </symbol>
         <symbol id="win" viewBox="0 0 150 122">
             <g class="pen" stroke-width="5">
@@ -281,11 +276,11 @@
                     <p class="says os-says">The <strong>operating system</strong> is software that runs on it.</p>
                     <div class="floor os">
                         <b>Operating system</b>
-                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#desk" width="420" height="372"/></svg>
+                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#os-control" width="420" height="250"/></svg>
                         <span class="tag">Windows today</span>
                     </div>
                     <div class="floor os spare">
-                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#desk" width="420" height="372"/></svg>
+                        <svg viewBox="0 0 420 250" aria-hidden="true"><use href="#os-control" width="420" height="250"/></svg>
                         <span class="tag">Linux tomorrow</span>
                     </div>
                     <p class="says hw-says">The machine is the hardware.</p>
@@ -312,16 +307,16 @@
                         <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#chip"/></svg><p>Power arrives. Firmware wakes.</p></li>
                         <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#parts"/></svg><p>Firmware checks the hardware.</p></li>
                         <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#load"/></svg><p>Firmware finds the OS on the drive and loads it.</p></li>
-                        <li><svg viewBox="0 0 420 372" aria-hidden="true"><use href="#desk"/></svg><p>The OS takes over and starts its helpers.</p></li>
+                        <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#os-helpers"/></svg><p>The OS takes over and starts its helpers.</p></li>
                         <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#signin"/></svg><p>The sign-in screen appears.</p></li>
                         <li><svg viewBox="0 0 180 136" aria-hidden="true"><use href="#desktop"/></svg><p>You sign in. Your desktop opens.</p></li>
                     </ol>
-                    <svg class="handoff" viewBox="0 0 288 132" role="img" aria-label="Firmware hands the key to the operating system between stops 3 and 4."><g transform="translate(288) rotate(90)"><use href="#master" width="132" height="288"/></g></svg>
+                    <svg class="handoff" viewBox="0 0 288 132" role="img" aria-label="A key marks the switch from firmware to the operating system between stops 3 and 4."><g transform="translate(288) rotate(90)"><use href="#master" width="132" height="288"/></g></svg>
                 </div>
             </div>
         </section>
 
-        <section class="slide crowded" data-notes="Pick one. Most of us say A, because that's what it feels like. It's B. Your computer has one small pool of fast memory, and every tab takes a slice. When it fills up, the OS has to keep walking things to a slower shelf and back. Restart, and all of that memory comes back. That's why everybody tells you to turn it off and on again. Age was never the problem here.">
+        <section class="slide crowded" data-notes="Pick one. Most of us say A, because that's what it feels like. It's B. Your computer has one small pool of fast memory, and every tab takes a slice. When it fills up, the OS has to keep moving things to a slower drive and back. Restart, and all of that memory comes back. That's why everybody tells you to turn it off and on again. Age was never the problem here.">
             <div class="brand">CIS105 · 4.1</div>
             <div class="content">
                 <h2>It's two years old and it crawls. <span class="line">What's wrong with it?</span></h2>
@@ -345,20 +340,17 @@
                             <circle cx="380" cy="230" r="56" class="pen" style="stroke:var(--mist)" stroke-width="17"/><path d="M380 174A56 56 0 0 1 436 230" class="pen wait" stroke-width="17" style="stroke:var(--gold-600)"/>
                             <g class="pen" stroke-width="6"><path d="M22 424H738Q734 470 700 470H60Q26 470 22 424Z" class="w"/><path d="M308 424H452L442 444H318Z" class="m"/></g>
                         </svg>
-                        <svg class="on-open" viewBox="0 0 900 640" role="img" aria-label="Memory is packed with tab tiles. The operating system wheels a few of them to the slower storage drive. After a restart, memory is clear.">
+                        <svg class="on-open" viewBox="0 0 900 640" role="img" aria-label="Memory is packed with tab tiles. An arrow traces the tiles the operating system moves to the slower storage drive. After a restart, memory is clear.">
                             <g class="label"><text x="20" y="38">Memory: fast, small</text><text x="880" y="38" text-anchor="end">Storage drive: slower</text></g>
                             <g class="pen" stroke-width="6"><path d="M46 320H434V420H46Z" class="d"/><path d="M10 420H890" stroke-width="7"/><rect x="20" y="62" width="440" height="252" rx="12" class="p"/><path d="M8 314H472" stroke-width="14"/></g>
                             <use href="#tab" x="36" y="76" width="36" height="50"/><use href="#tab" x="77" y="76" width="36" height="50"/><use href="#tab" x="118" y="76" width="36" height="50"/><use href="#tab" x="159" y="76" width="36" height="50"/><use href="#tab" x="200" y="76" width="36" height="50"/><use href="#tab" x="241" y="76" width="36" height="50"/><use href="#tab" x="282" y="76" width="36" height="50"/><use href="#tab" x="323" y="76" width="36" height="50"/><use href="#tab" x="364" y="76" width="36" height="50"/><use href="#tab" x="405" y="76" width="36" height="50"/><use href="#tab" x="36" y="131" width="36" height="50"/><use href="#tab" x="77" y="131" width="36" height="50"/><use href="#tab" x="118" y="131" width="36" height="50"/><use href="#tab" x="159" y="131" width="36" height="50"/><use href="#tab" x="200" y="131" width="36" height="50"/><use href="#tab" x="241" y="131" width="36" height="50"/><use href="#tab" x="282" y="131" width="36" height="50"/><use href="#tab" x="323" y="131" width="36" height="50"/><use href="#tab" x="364" y="131" width="36" height="50"/><use href="#tab" x="405" y="131" width="36" height="50"/><use href="#tab" x="36" y="186" width="36" height="50"/><use href="#tab" x="77" y="186" width="36" height="50"/><use href="#tab" x="118" y="186" width="36" height="50"/><use href="#tab" x="159" y="186" width="36" height="50"/><use href="#tab" x="200" y="186" width="36" height="50"/><use href="#tab" x="241" y="186" width="36" height="50"/><use href="#tab" x="282" y="186" width="36" height="50"/><use href="#tab" x="323" y="186" width="36" height="50"/><use href="#tab" x="364" y="186" width="36" height="50"/><use href="#tab" x="405" y="186" width="36" height="50"/><use href="#tab" x="36" y="241" width="36" height="50"/><use href="#tab" x="77" y="241" width="36" height="50"/><use href="#tab" x="118" y="241" width="36" height="50"/><use href="#tab" x="159" y="241" width="36" height="50"/><use href="#tab" x="200" y="241" width="36" height="50"/><use href="#tab" x="241" y="241" width="36" height="50"/><rect x="282" y="241" width="36" height="50" rx="4" class="empty"/><rect x="323" y="241" width="36" height="50" rx="4" class="empty"/><rect x="364" y="241" width="36" height="50" rx="4" class="empty"/><rect x="405" y="241" width="36" height="50" rx="4" class="empty"/>
-                            <g transform="translate(548 416)">
-                                <path d="M2 -112L-14 -64L-44 -16" class="lo"/><path d="M2 -112L-14 -64L-44 -16" class="li d-line"/>
-                                <path d="M2 -112L26 -64L24 -8" class="lo"/><path d="M2 -112L26 -64L24 -8" class="li d-line"/>
-                                <g class="pen" stroke-width="5"><path d="M-58 -16L-38 -26L-28 -8Q-34 2 -50 0Z" class="k"/><path d="M12 -14H36Q54 -12 52 0H12Z" class="k"/>
-                                <path d="M-24 -104Q-30 -166 -8 -190Q18 -202 36 -186Q40 -140 28 -102Z" class="g"/><path d="M6 -206L30 -204L28 -186Q14 -178 4 -188Z" class="skin"/>
-                                <path d="M-4 -234Q0 -256 24 -254Q44 -250 44 -234L50 -224L43 -221Q42 -204 26 -204Q-2 -204 -4 -234Z" class="skin"/><path d="M-6 -236Q-8 -218 2 -208L10 -226V-240Z" class="k"/><path d="M-10 -240Q-8 -274 24 -272Q50 -268 48 -246Z" class="g"/><path d="M-10 -240L66 -240Q62 -250 48 -250L-8 -250Z" class="k" stroke-width="3"/></g>
-                                <g class="pen" stroke-width="7"><path d="M84 -24V-146Q84 -182 116 -182H156Q188 -182 188 -146V-24" style="stroke:var(--gold-600)"/><path d="M72 -24H202" stroke-width="13"/><circle cx="96" cy="-8" r="10" class="w"/><circle cx="178" cy="-8" r="10" class="w"/></g>
-                                <use href="#tab" x="98" y="-82" width="38" height="52"/><use href="#tab" x="140" y="-82" width="38" height="52"/><use href="#tab" x="118" y="-138" width="38" height="52"/>
-                                <path d="M14 -172L38 -134L84 -140" class="lo" style="--t:27px"/><path d="M14 -172L38 -134L84 -140" class="li g-line" style="--t:18px"/><circle cx="86" cy="-141" r="10" class="pen skin" stroke-width="4"/>
+                            <g class="pen" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M479 263H743M724 246L743 263L724 280" fill="none"/>
+                                <rect x="511" y="199" width="164" height="56" rx="8" class="gl"/>
                             </g>
+                            <use href="#tab" x="530" y="205" width="36" height="46"/>
+                            <use href="#tab" x="574" y="205" width="36" height="46"/>
+                            <use href="#tab" x="618" y="205" width="36" height="46"/>
                             <g class="pen" stroke-width="6"><path d="M762 62H882V418H762Z" class="d"/><path d="M776 78H868V170H776ZM776 184H868V276H776ZM776 290H868V404H776Z" class="m" stroke-width="4"/></g>
                             <use href="#tab" x="786" y="116" width="38" height="52"/>
                             <g class="pen" stroke-width="5"><rect x="20" y="462" width="860" height="140" rx="16" class="w"/></g>
@@ -392,7 +384,7 @@
                         <g style="--leaf:var(--navy)"><use href="#door" x="1228" y="16" width="126" height="158"/><use href="#door" x="1228" y="212" width="126" height="158"/><use href="#door" x="1228" y="408" width="126" height="158"/></g>
                         <use href="#hw-print" x="1372" y="20" width="114" height="90"/><use href="#hw-store" x="1372" y="218" width="114" height="82"/><use href="#hw-net" x="1372" y="408" width="114" height="90"/>
                         <g class="label"><text x="1372" y="152">Printer</text><text x="1372" y="346">Drive</text><text x="1372" y="540">Network</text></g>
-                        <use href="#desk" x="588" y="84" width="424" height="376"/>
+                        <use href="#os-control" x="588" y="84" width="424" height="376"/>
                         <g class="label big" text-anchor="middle"><text x="800" y="514">Operating system</text></g>
                         <g class="pen pills" stroke-width="5"><rect x="466" y="150" width="108" height="56" rx="28"/><rect x="704" y="10" width="192" height="60" rx="30"/><rect x="1000" y="150" width="160" height="56" rx="28"/></g>
                         <g class="label" text-anchor="middle"><text x="520" y="189">Ask</text><text x="800" y="51">Allowed?</text><text x="1080" y="189">Printed</text></g>
@@ -412,7 +404,7 @@
                         <li><svg viewBox="0 0 120 100" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="42" y="6" width="34" height="54" rx="17" class="g"/><path d="M28 44Q28 74 59 74T90 44M59 74V92M40 93H78"/><path d="M48 26H60M48 38H60" stroke-width="4"/></g></svg><p><b>Voice control:</b> run it by speaking</p></li>
                         <li class="takeaway">They're already on your device, in Settings.</li>
                     </ul>
-                    <figure class="scene"><img src="assets/ch04-many-doors.svg" width="1200" height="900" alt="A building with steps, a ramp, and a wide automatic door. People enter all three ways and meet in the same lobby."><figcaption>Built into the OS, so it works in every app.</figcaption></figure>
+                    <figure class="scene"><img src="assets/ch04-many-doors.svg" width="1200" height="900" alt="A visitor takes the stairs, a wheelchair user takes the ramp, and a visitor with a cane approaches the wide automatic door. All three paths lead to one lobby."><figcaption>Built into the OS, so it works in every app.</figcaption></figure>
                 </div>
             </div>
         </section>
@@ -651,8 +643,8 @@
                         <div class="answer"><b>C.</b> A <strong>device driver</strong> helps the OS talk to one piece of hardware. One device down, everything else fine: check its driver.</div>
                     </div>
                     <div>
-                        <svg class="on-close" viewBox="0 0 910 640" role="img" aria-label="The operating system desk is joined to Wi-Fi, a keyboard, a screen, and a badge printer. Only the badge printer has gone quiet."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#desk" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
-                        <svg class="on-open" viewBox="0 0 910 640" role="img" aria-label="Every line from the operating system passes through a driver tile. Three work. The badge printer's driver is marked Stopped."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><path d="M292 334H352Q370 334 370 352V525Q370 543 388 543H404" class="wire"/><g class="tile"><rect x="404" y="42" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="88" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="197" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="243" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="352" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="398" text-anchor="middle">Driver</text></g><g class="tile"><rect x="398" y="489" width="166" height="108" rx="12" class="pen red" stroke-width="5"/><text x="481" y="535" text-anchor="middle" class="white">Driver</text><text x="481" y="575" text-anchor="middle" class="white">Stopped</text></g><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#desk" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
+                        <svg class="on-close" viewBox="0 0 910 640" role="img" aria-label="The operating system control box is joined to Wi-Fi, a keyboard, a screen, and a badge printer. Only the badge printer has gone quiet."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#os-control" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
+                        <svg class="on-open" viewBox="0 0 910 640" role="img" aria-label="Every line from the operating system passes through a driver tile. Three work. The badge printer's driver is marked Stopped."><path d="M290 268H352Q370 268 370 250V96Q370 78 388 78H600" class="wire"/><path d="M290 290H326Q344 290 344 272V251Q344 233 362 233H600" class="wire"/><path d="M290 312H326Q344 312 344 330V370Q344 388 362 388H600" class="wire"/><path d="M290 334H352Q370 334 370 352V525Q370 543 388 543H600" class="wire cut"/><path d="M292 334H352Q370 334 370 352V525Q370 543 388 543H404" class="wire"/><g class="tile"><rect x="404" y="42" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="88" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="197" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="243" text-anchor="middle">Driver</text></g><g class="tile"><rect x="404" y="352" width="152" height="72" rx="12" class="pen g" stroke-width="5"/><text x="480" y="398" text-anchor="middle">Driver</text></g><g class="tile"><rect x="398" y="489" width="166" height="108" rx="12" class="pen red" stroke-width="5"/><text x="481" y="535" text-anchor="middle" class="white">Driver</text><text x="481" y="575" text-anchor="middle" class="white">Stopped</text></g><use href="#hw-net" x="608" y="26" width="126" height="104"/><text x="750" y="89">Wi-Fi</text><use href="#hw-keys" x="608" y="181" width="126" height="104"/><text x="750" y="244">Keyboard</text><use href="#hw-screen" x="608" y="336" width="126" height="104"/><text x="750" y="399">Screen</text><use href="#hw-badge" x="608" y="491" width="126" height="104"/><text x="750" y="537">Badge</text><text x="750" y="575">printer</text><use href="#os-control" x="0" y="150" width="340" height="301"/><text x="170" y="500" text-anchor="middle">Operating</text><text x="170" y="538" text-anchor="middle">system</text></svg>
                     </div>
                 </div>
             </div>
@@ -826,7 +818,7 @@
                 <ol class="trace">
                     <li><svg viewBox="0 0 260 210" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M22 60H96L110 78H238V200H22Z" class="b"/><path d="M62 10H170L198 38V170H62Z" class="w"/><path d="M170 10V38H198" class="m"/><path d="M80 56H130" stroke-width="9"/><path d="M96 78H176M96 96H160" stroke-width="5"/><path d="M80 122H140" stroke-width="9"/><path d="M96 144H170" stroke-width="5"/><path d="M14 104H246L234 200H26Z" class="d"/><path d="M46 178H110" stroke="white" stroke-width="7"/></g></svg><p>Outline, from the data pack</p></li>
                     <li><svg viewBox="0 0 260 210" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="10" y="10" width="240" height="190" rx="12" class="w"/><path d="M10 40V22Q10 10 22 10H238Q250 10 250 22V40Z" class="b"/><rect x="22" y="54" width="36" height="24" rx="3" class="m" stroke-width="3.5"/><rect x="22" y="88" width="36" height="24" rx="3" class="m" stroke-width="3.5"/><rect x="22" y="122" width="36" height="24" rx="3" class="m" stroke-width="3.500"/><rect x="74" y="54" width="162" height="92" rx="5" class="d"/><path d="M92 82H160" stroke="white" stroke-width="10"/><path d="M92 106H140" stroke="white" stroke-width="6"/><circle cx="202" cy="108" r="18" class="g" stroke-width="4"/><path d="M12 158H248V188Q248 198 238 198H22Q12 198 12 188Z" class="p"/><path d="M28 172H190M28 186H140" stroke-width="5"/></g></svg><p>Your deck, with notes</p></li>
-                    <li><div class="both"><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="52" y="5" width="196" height="132" rx="10" class="d"/><rect x="64" y="17" width="172" height="108" rx="3" class="w" stroke-width="4"/><rect x="74" y="28" width="70" height="42" rx="3" class="d" stroke-width="3.5"/><path d="M156 34H224M156 50H224M156 66H210M76 86H224M76 102H206" stroke-width="5.500"/><path d="M22 144H278Q276 168 254 168H46Q24 168 22 144Z" class="w"/></g></svg><figcaption>You see your notes</figcaption></figure><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M24 8H276" stroke-width="10"/><rect x="38" y="12" width="224" height="126" class="d"/><path d="M62 54H160" stroke="white" stroke-width="15"/><path d="M62 84H128" stroke="white" stroke-width="8"/><circle cx="212" cy="86" r="26" class="g" stroke-width="4"/><path d="M42 176Q42 154 64 154T86 176ZM128 176Q128 154 150 154T172 176ZM214 176Q214 154 236 154T258 176Z" class="b"/><circle cx="64" cy="140" r="14" class="skin"/><circle cx="150" cy="140" r="14" style="fill:#7d4f35"/><circle cx="236" cy="140" r="14" style="fill:#e3b48c"/></g></svg><figcaption>They see the slide</figcaption></figure></div><p>Said out loud, start to finish</p></li>
+                    <li><div class="both"><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><rect x="52" y="5" width="196" height="132" rx="10" class="d"/><rect x="64" y="17" width="172" height="108" rx="3" class="w" stroke-width="4"/><rect x="74" y="28" width="70" height="42" rx="3" class="d" stroke-width="3.5"/><path d="M156 34H224M156 50H224M156 66H210M76 86H224M76 102H206" stroke-width="5.500"/><path d="M22 144H278Q276 168 254 168H46Q24 168 22 144Z" class="w"/></g></svg><figcaption>You see your notes</figcaption></figure><figure><svg viewBox="0 0 300 176" aria-hidden="true"><g class="pen" stroke-width="5"><path d="M24 8H276" stroke-width="10"/><rect x="38" y="12" width="224" height="126" class="d"/><path d="M62 54H160" stroke="white" stroke-width="15"/><path d="M62 84H128" stroke="white" stroke-width="8"/><circle cx="212" cy="86" r="26" class="g" stroke-width="4"/><path d="M150 139V164M126 164H174" fill="none"/><circle cx="259" cy="146" r="25" class="g"/><path d="M259 132V147L268 152M252 116H265" fill="none"/></g></svg><figcaption>They see the slide</figcaption></figure></div><p>Said out loud, start to finish</p></li>
                 </ol>
                 <div class="finish"><p><b>Turn in:</b> your PowerPoint file and a PDF</p><p>Due this week, in Module 4</p></div>
             </div>
@@ -846,7 +838,7 @@
                         </ul>
                         <p class="takeaway">“Later today” is a fine answer. “Never” is an open door.</p>
                     </div>
-                    <figure class="scene"><img src="assets/ch04-closing-time.svg" width="1200" height="900" alt="An event hall after closing. The manager heads out the door while the front-desk computer runs its update."><figcaption>Same update. Better hour.</figcaption></figure>
+                    <figure class="scene"><img src="assets/ch04-closing-time.svg" width="1200" height="900" alt="In the darkened event hall, the front-desk screen shows an update in progress and a moon hangs beyond the open doorway."><figcaption>Same update. Better hour.</figcaption></figure>
                 </div>
             </div>
         </section>

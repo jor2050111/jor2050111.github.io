@@ -37,16 +37,10 @@
 .g { fill: var(--gold); }
 .gl { fill: var(--gold-300); }
 .k { fill: var(--ink); }
-.skin { fill: #c98d5f; }
 .bl { stroke: var(--blue); stroke-linecap: round; fill: none; }
 .shine { fill: none; stroke: white; stroke-width: 4; stroke-linecap: round; opacity: .85; }
 .dash { fill: none; stroke: currentColor; stroke-dasharray: 13 10; stroke-linecap: round; stroke-linejoin: round; }
 .empty { fill: none; stroke: var(--navy-400); stroke-width: 2.5; stroke-dasharray: 5 5; }
-.lo, .li { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.lo { stroke: var(--ink); stroke-width: var(--t, 32px); }
-.li { stroke-width: var(--t, 22px); }
-.d-line { stroke: var(--navy); }
-.g-line { stroke: var(--gold); }
 .soft-line { stroke: var(--navy-300); }
 .slide svg text { font-family: var(--body); font-weight: 700; fill: var(--ink); font-size: 31px; }
 .slide svg .plain text { font-weight: 500; }
