@@ -18,17 +18,17 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/retracing.png`
 
-Scene: On a pale blue background, a colleague sits at a desk seen from a gentle angle above. A single one-page result sheet lies at the near edge with one line highlighted in gold. A gold highlighted line runs from that highlighted row back across the desk through a short stack of three plain file folders, each with a small gold tab, and ends at an open logbook whose entries are blank ruled lines. The colleague's finger follows the gold line from the page toward the log. The image says: anyone can walk a result back to the run behind it.
+Reference: the previous `assets/retracing.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3f2fa (background), #002e5d, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the seated figure, pointing hand, sleeves and human shadow. Reconstruct the blue desk behind them. Keep the open logbook, three tabbed file folders and single result page. Make the existing continuous gold trail easy to follow from the highlighted result line through all three folders to the highlighted entry in the logbook.
 
 ## accountability.png (slide 19)
 
 Output: `assets/accountability.png`
 
-Scene: On a pale blue background, a desk seen from a gentle angle above. A person's hand holds a pen and signs on a signature line at the bottom of a one-page document whose body is blank gray ruled lines. To one side, a laptop sits closed, its lid shut, set apart from the page. A small gold rectangular blaze mark sits at the top corner of the page. The image says: a person signs for the result, not the tool.
+Reference: the previous `assets/accountability.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3f2fa (background), #002e5d, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove both hands and both sleeves. Preserve the one-page filing with its ruled lines and existing abstract ink signature, and the closed navy laptop apart from it. Lay the pen down next to the signed line. Keep the signature as the reference drawing’s cursive squiggle with no legible name or letters.
 
 ## trail-fork.png (slide 23)
 

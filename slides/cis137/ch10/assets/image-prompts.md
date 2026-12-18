@@ -18,17 +18,17 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/hook-two-technicians.png`
 
-Scene: On a warm pale cream background, two help desk technicians sit at two separate desks facing each other at a slight angle. Each one points confidently at a different computer monitor on their own desk, and each monitor shows a different simple abstract chat-bubble pictogram. On the small table between the two desks lies one clean test sheet with empty check boxes and a pencil resting on it, untouched. The image says: two opinions, and nobody ran the same test on both tools.
+Reference: the previous `assets/hook-two-technicians.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #fff0cf (background), #002e5d, #ffc845, #7c3626, #ffe3a3, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove both technicians, including hands, faces, sleeves and shadows. Keep two facing workstations with the two different chat icons on the screens. Keep the round center table, the blank test sheet with empty checkboxes, and its pencil. Reconstruct desk and chair details that were hidden, with the focus on both monitors and their shared test.
 
 ## access-unlabeled-button.png (slide 11)
 
 Output: `assets/access-unlabeled-button.png`
 
-Scene: On a warm pale cream background, a person wearing over-ear headphones sits at a keyboard, hands on the keys, facing a large monitor. The screen shows a simple chat window with several clear pictogram controls (a paperclip, a microphone, a gear) and one plain blank rounded button with nothing on it, highlighted by a soft gold outline. A small sound-wave pictogram flows from the screen toward the headphones. The image says: a control with no label leaves this user stuck.
+Reference: the previous `assets/access-unlabeled-button.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #fff0cf (background), #002e5d, #ffc845, #7c3626, #ffe3a3, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the headset wearer, hands, sleeves and shadow. Set the original headset on the left side of the desk next to the keyboard. Preserve the monitor and chat window with simple interface icons. Keep the single clearly visible control with a solid gold outline and a completely blank white interior: no glyph or label inside that button. Make the headset, keyboard and unlabeled button easy to see.
 
 ## currency-survey-card.png (slide 21)
 

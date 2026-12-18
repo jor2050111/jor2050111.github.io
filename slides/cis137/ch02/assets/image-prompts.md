@@ -16,9 +16,9 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/hallucination-podium.png`
 
-Scene: On a pale blue-gray background, a confident speaker figure stands at a simple podium with one arm raised mid-gesture. From the speaker flows a smooth curving ribbon of blank rounded tiles, all evenly spaced and polished. One tile in the middle of the ribbon is cracked and hollow, an empty outline with a fracture line, yet it sits in the ribbon just as neatly as the others. A small audience of three simple figures looks on. The image says: the delivery is fluent, and one piece is missing underneath.
+Reference: the previous `assets/hallucination-podium.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove the speaker and all three audience silhouettes. Keep the navy podium at the left unoccupied. Make the existing flowing line of eight evenly spaced square tiles sweep from the podium across the blue scene as the main subject. Keep the cracked hollow tile in line among intact solid tiles. Center that arc vertically enough to fill the space left by the audience.
 
 ## verify-magnifier.png (slide 20)
 

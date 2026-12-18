@@ -16,23 +16,23 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/narrow-toolbox.png`
 
-Scene: On a warm off-white background, a wide steel toolbox stands open with many drawers pulled out, each drawer holding one distinct tool pictogram (a brush, a magnifier, a camera, a music note, a map pin, a wrench). Three drawers stay shut, each with a gold padlock. A small figure reaches toward the locked drawers, unable to open them. The image says: many tools inside, and still some jobs it cannot do.
+Reference: the previous `assets/narrow-toolbox.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #f7f4ec (background), #002e5d, #ffc845, #0374b5, #edf5fa, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove the tiny figure in front of the toolbox, including the raised arm and shadow. Reconstruct the drawer fronts and warm off-white floor behind the figure. Keep the open blue toolbox, hand tools along the top, the six open side drawers with their pictograms, and the three closed center drawers with gold padlocks.
 
 ## bulletin-board.png (slide 14)
 
 Output: `assets/bulletin-board.png`
 
-Scene: On a warm off-white background, a public school hallway with a large cork bulletin board on the wall. One blank note card is pinned at the center under a gold pushpin. Two passersby in simple navy silhouettes walk past and glance at the card, and a doorway opens at the far end of the hall. The image says: anything pinned here can be read by anyone who walks by.
+Reference: the previous `assets/bulletin-board.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #f7f4ec (background), #002e5d, #ffc845, #0374b5, #edf5fa, white. The cork may use a warm tint of #ffc845 mixed toward #f7f4ec. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove both figures with backpacks and their floor shadows from the hallway. Reconstruct the continuous wall, baseboard, floor and far doorway behind them. Keep the oversized cork board at left and its single blank white card with a gold pushpin. Keep the hallway in the same perspective and pull the board slightly toward center if needed to balance the empty corridor.
 
 ## copperwind-office.png (slide 21)
 
 Output: `assets/copperwind-office.png`
 
-Scene: On a warm off-white background, the interior of a small IT services office. Two clusters of desks: one with laptops and headsets for a desk support team, one beside short network equipment racks with cables for a network team. A large window shows a desert mountain skyline at dusk in gold and blue. A whiteboard on the wall holds blank sticky notes, and one figure works at a standing desk. Calm, welcoming, a team of about thirty implied by empty chairs.
+Reference: the previous `assets/copperwind-office.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #f7f4ec (background), #002e5d, #ffc845, #0374b5, #edf5fa, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove every staff member and all human silhouettes, including distant staff. Keep the office perspective, two team areas, chairs, laptop workstations, network racks, whiteboard with blank sticky notes, pendant lamps, and wide window with blue desert mountains at dusk. Reconstruct tidy unoccupied workspaces and keep the scene full of the existing office details.
 

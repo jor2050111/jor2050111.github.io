@@ -16,9 +16,9 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/guessing-house.png`
 
-Scene: On a warm pale cream background, a figure stands at an easel confidently sketching a large house with extra wings, a tower, and doors that open onto nothing. On the floor beside the easel lies a rolled blueprint tied with a ribbon, never opened. The image says: without the plans in hand, it draws the likely house, not the real one.
+Reference: the previous `assets/guessing-house.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #fff0cf (background), #002e5d, #ffc845, #7c3626, #ffe3a3, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the painter, hands and shadow at left. Preserve the wooden easel and painting of the exaggerated house with its towers, extra wings and misplaced doors. Keep the unopened rolled blueprint on the floor at left, made prominent enough to read where the painter used to stand. Place the paintbrush on the easel ledge.
 
 ## grounding-turnstile.png (slide 14)
 

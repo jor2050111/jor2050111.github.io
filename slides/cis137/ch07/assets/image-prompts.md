@@ -20,18 +20,18 @@ Scene: On a pale blue-gray background, four separate pipes run in from the left 
 
 Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
 
-## fairness-balance.png (slide 16)
+## fairness-balance.png (slide 17)
 
 Output: `assets/fairness-balance.png`
 
-Scene: On a pale blue-gray background, a simple two-pan balance scale stands on a table. Each pan holds one identical blank white card, the same size and shape. A single human hand reaches in from the top right and places a small gold weight on one pan, deciding. Behind the scale, a clipboard with a blank ruled sheet and a pen rests against the wall. The image says: fairness is a decision a person makes and writes down, not a setting in a machine.
+Reference: the previous `assets/fairness-balance.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the hand, sleeve and their shadows at upper right. Keep the two-pan scale, the blank white card in each pan, and the clipboard and pen behind it. Set the gold weight upright on the right pan beside the card so it rests there by itself. Let the scale tip slightly toward the weighted pan.
 
-## report-handoff.png (slide 21)
+## report-handoff.png (slide 22)
 
 Output: `assets/report-handoff.png`
 
-Scene: On a pale blue-gray background, a small office desk seen from the side. A person on the left in a navy sweater hands a single ruled one-page report card across the desk to a seated manager on the right, who reaches to take it. The report shows only ruled lines, a small row of four colored check-mark, cross, plus, and question-mark pictogram dots, and a gold tab at the top. A laptop sits closed on the desk and a window behind shows a desert ridge. The image says: the finding leaves your hands and goes to the person who decides.
+Reference: the previous `assets/report-handoff.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the two people and all their hands. Keep the meeting desk and the window with its desert ridge. Enlarge the single gold-tabbed audit report slightly, lay it centered on the desk next to two flat draft sheets, and keep the four verdict symbols on the report as small pictograms. The report should be the focal point.

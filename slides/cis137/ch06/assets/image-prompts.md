@@ -16,9 +16,9 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/make-it-better-desk.png`
 
-Scene: On a pale blue background, a small office desk buried under four nearly identical drafts, each a page of blank soft blue lines fanned and overlapping, with tiny differences in length. A person sits behind the pile with a hand on their forehead, unable to choose. At the front edge of the desk lies one clean blank page with no lines at all, the empty start of next month. The image says: four tries, no record, and the next try starts from nothing.
+Reference: the previous `assets/make-it-better-desk.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3f2fa (background), #002e5d, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the seated figure, arms and chair. Reframe the original navy desk a little closer to center so the paperwork fills the frame. Keep exactly four near-identical ruled draft pages fanned along the back of the desk and one blank sheet in front. The entire visual contrast is between the repeated drafts and the blank sheet.
 
 ## two-pan-balance.png (slide 15)
 
@@ -32,6 +32,6 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/library-shelf.png`
 
-Scene: On a pale blue background, a small navy shelf holds a neat row of upright index cards with gold tabs, and beside each card a thin ruled log sheet tucked behind it. In front of the shelf stands a small booklet propped open like a welcome page, with a simple pictogram of a person and a pointing hand on its cover. A second figure reaches toward the booklet first. The image says: the cards, their logs, and a first page a colleague reads before anything else.
+Reference: the previous `assets/library-shelf.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3f2fa (background), #002e5d, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove both standing figures, their shadows, and the figure and hand symbols on the folded guide. Keep the long blue tray, row of gold-tabbed index cards and a ruled log sheet behind each card. Lay the folded guide slightly forward with simple blank lines and one gold header bar. Center the complete library arrangement in the original blue field.

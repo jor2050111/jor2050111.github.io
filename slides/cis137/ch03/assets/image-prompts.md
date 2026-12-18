@@ -16,9 +16,9 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/research-partner-doors.png`
 
-Scene: On a warm pale sand background, a person sits at a simple desk facing three open doorways side by side. Through the left doorway floats a single web page window shape, through the middle doorway glows a light bulb, and through the right doorway rests a neat stack of pages, each page carrying a small colored tab like a citation strip. The person points toward one door, choosing. The image says: three doors, three different jobs, and you choose by what you need next.
+Reference: the previous `assets/research-partner-doors.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #f4e7e1 (background), #7c3626, #ffd573, #03488f, #ece6d6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove the seated figure, including the pointing arm and shadow. Keep the low desk and set a small open notebook on it facing the three doorways. Keep exactly three open doors in their original positions and keep their motifs in order from left to right: a web page represented by lines, a glowing light bulb, and tabbed sheets.
 
 ## detector-lamp-pages.png (slide 16)
 

@@ -16,9 +16,9 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/four-enforcers.png`
 
-Scene: On a warm pale background, four doors stand side by side in a row, each with a different keyhole and a different small emblem above it: a courthouse with columns, an office building, a round badge shaped like a framework seal, and a softly glowing desk lamp standing for conscience. A single small figure holding one sheet of paper stands in front of the row, deciding which door to try. The image says: one question can lead to four different enforcers.
+Reference: the previous `assets/four-enforcers.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #f4e7e1 (background), #7c3626, #ffd573, #03488f, #ece6d6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the small figure with paper and its floor shadow. Restore the empty tiled approach in front of the four doors. Preserve exactly four closed brown doors in the existing row, their gold keyholes and the original pictogram over each door: courthouse, office building, round seal, desk lamp.
 
 ## privacy-gate.png (slide 11)
 

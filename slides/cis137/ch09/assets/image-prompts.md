@@ -24,14 +24,14 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/society-block.png`
 
-Scene: On a pale blue background, a small city block seen from slightly above. Four buildings stand along one street: a school with a flag pole and a bus out front, a newsroom with a satellite dish and a stack of newspapers with blank pages, a library with columns and an open book pictogram above the door, and a power line with tall towers running behind them to a data center box with glowing vents. Each building has one small soft gold glow in a window, showing AI at work inside. A few simple figures walk the sidewalk. The image says: one technology lands differently in each part of public life.
+Reference: the previous `assets/society-block.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #edf5fa (background), #03488f, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Edit the attached CIS137 slide illustration. Use it as the edit target and the style reference. Return one 1536 × 1024 PNG in the same flat course illustration style. Match the reference palette, line weight, lighting, softness, perspective, and level of detail. Preserve the same framing and arrangement wherever possible. Leave no drawn people, faces, hands, human silhouettes or their shadows. Add no words, pseudo-text, letters, numbers, logos or labels. Keep the original abstract ruled lines and nonhuman pictograms where specified. Remove all six people from the outdoor sidewalks and every single person inside the buildings. This includes all four tiny dark-blue human silhouettes visible through the four gold-lit windows, one on each building. Replace those four gold-lit window interiors with plain empty glowing panes and visible window dividers only. No shapes or furniture silhouettes behind the glass. Keep the four buildings, the school bus, library emblem, satellite dish, trees, street lamps and the power lines in the same places. Make the street and buildings visibly unoccupied.
 
 ## memo-readers.png (slide 23)
 
 Output: `assets/memo-readers.png`
 
-Scene: On a pale blue background, a desk seen from above at a gentle angle. A single one-page memo slides across the desk toward two seated readers on the far side, a simple figure with a pen and a second figure holding a clipboard. The first line of the memo is highlighted with a gold bar, and the rest of the page shows blank gray lines in short even paragraphs. A small balance with five pans sits at the near edge of the desk beside a closed logbook. The image says: the decision travels in one page, recommendation first.
+Reference: the previous `assets/memo-readers.png` illustration.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #edf5fa (background), #03488f, #ffc845, #025a8c, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Prompt: Remove the two seated readers, hands, and human shadows. Keep the table, one-page memo with gold-highlighted first line, small five-pan balance, and closed navy logbook. Pull the memo into the center of the table to anchor the scene. A pen may rest on the table beside it.
