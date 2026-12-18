@@ -465,7 +465,7 @@
 
 /* From the shop window to the receipt. */
 .market .scene { --scene: 121vh; align-self: center; }
-.market .scene img { height: 31vh; object-fit: cover; object-position: center 56%; }
+.market .scene img { height: 31vh; object-fit: cover; object-position: center 62%; }
 .market figcaption { text-align: center; }
 .market .trade { width: min(100%, 138vh); align-self: center; --gutter: 3vw; }
 .market .trade h3 { margin: .22em 0 0; }
@@ -537,11 +537,11 @@
     .payment .trace { --picture: min(21vh, 10vw); }
     .payment .paid { padding: .32em .36em; font-size: 1.05rem; }
 }
-/* The closed frame shows just the product, with no clue about the trap. */
+/* The closed frame shows only the coffee bag. */
 .bait-window {
     aspect-ratio: 4/3;
     border-radius: calc(.68 * var(--round));
-    background: url("assets/ch02-bait-bag.webp") 19.5% 80.7% / 355% auto no-repeat;
+    background: url("assets/ch02-bait-bag.webp") 27.44% 94.24% / 377.08% auto no-repeat;
 }
 .bait .scene { --scene: 64vh; }
 .bait:has(.show) .scene { --scene: 57vh; }

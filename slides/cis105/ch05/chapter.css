@@ -249,7 +249,7 @@
 .furniture .scene { --scene: 63vh; }
 .study { position: relative; }
 .study b { position: absolute; color: white; font-size: var(--label); border: 2px solid white; border-radius: .45em; padding: .25em .52em; }
-.study .ram { left: 6%; bottom: 4%; background: var(--blue); }
+.study .ram { left: 34%; bottom: 18%; background: var(--blue); }
 .study .ssd { top: 4%; right: 5%; background: var(--navy); }
 .study b::after { content: ""; position: absolute; left: 46%; width: 0; height: 0; border: .48em solid transparent; }
 .study .ram::after { bottom: 100%; border-bottom-color: white; }

@@ -20,11 +20,13 @@ Use case: illustration-story
 
 Asset type: Phoenix College CIS105 classroom illustration, landscape light field, 4:3.
 
-Scene: A hand uses a butter knife to turn a screw in a wooden shelf. One screw is in, a little crooked, with scratches in the wood around it. A long row of loose screws still waits on the shelf, and a screwdriver lies within reach.
+Scene: Close on the side of a golden wooden shelf. A single rounded table butter knife stands caught edge-first in the straight slot of a screw head in the inside face of the upright. Place the knife at a steep rising angle from the tip at the screw to the free handle above. Show a single continuous recognizable table knife, with a rounded blunt blade and distinct broad handle. Beside the trapped knife, show scratches in the wood. A long row of loose screws waits on the shelf, with an unused blue-and-gold screwdriver lying beside them.
 
 Style: Clean, inviting editorial illustration for adults. Flat shapes, clear silhouettes, restrained screenprint grain and cut-paper shadows. Navy #002e5d, gold #ffc845, blue #025a8c, pale blue #e3f2fa and soft blue #bcd0e6. Fill the frame with this one scene, lit by soft side light. Strong separation between objects, generous margins. No words, letters, numbers, logos, borders or watermarks anywhere.
 
-Alt text: A hand turns a screw with a butter knife. The screw is going in crooked, and a long row of screws is still waiting.
+Use the supplied original as the edit target and the style reference. Keep its cut-paper edges, print grain, color balance, lighting, and framing. No people, no figures, no hands, no faces, no silhouettes. No words, letters, numbers, or logos.
+
+Alt text: A butter knife stands in a screw slot on a wooden shelf. Loose screws and an unused screwdriver lie nearby.
 
 ## Slide 10 | [ch03-garlic-press.webp](ch03-garlic-press.webp)
 

@@ -14,30 +14,9 @@
 <body data-deck-title="CIS105: People, Data, and Intelligent Machines" data-course="cis105" data-chapter="ch01" data-palette="phoenix-classic">
     <!-- Shared drawings stay in this document so the same object recurs on every slide. -->
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
-        <symbol id="you" viewBox="0 0 120 120">
-            <g class="drawing">
-                <path class="hair" d="M19 61Q4 26 32 15Q47 -4 73 12Q104 10 100 43L93 75H22Z"/>
-                <path class="warm" d="M12 112V98Q12 79 48 71V61H72V71Q108 79 108 98V112Z"/>
-                <path class="paper" d="M48 71L61 93L72 71Q107 77 108 98V112H12V98Q12 80 48 71Z"/>
-                <path class="warm" d="M32 38Q40 36 55 20Q64 37 88 38V49C88 87 32 87 32 49Z"/>
-                <path d="M40 86L48 112M80 86L72 112"/>
-            </g>
-        </symbol>
-        <symbol id="barista" viewBox="0 0 120 120">
-            <g class="drawing">
-                <circle class="hair" cx="78" cy="23" r="18"/><path class="hair" d="M29 51Q14 16 52 13Q95 8 93 53Z"/>
-                <path class="paper" d="M10 112V99Q10 77 47 70H73Q110 77 110 99V112Z"/>
-                <path class="warm" d="M47 58H73V72Q60 88 47 72Z"/><path class="warm" d="M30 38Q55 36 68 25Q75 36 89 38V50C87 85 32 85 30 50Z"/>
-                <path class="hair" d="M31 76L41 72L43 92H77L79 72L89 76V112H31Z"/><path class="fine" d="M45 102H75"/>
-            </g>
-        </symbol>
-        <symbol id="dev" viewBox="0 0 120 120">
-            <g class="drawing">
-                <path class="blue-fill" d="M10 112V99Q10 78 45 71L60 82L75 71Q110 78 110 99V112Z"/><path class="paper" d="M43 70L60 82L48 95L35 75ZM77 70L60 82L72 95L85 75Z"/>
-                <path class="skin" d="M31 31Q60 5 89 31V52C89 91 31 91 31 52Z"/>
-                <path class="hair" d="M30 43Q12 31 28 20Q32 4 49 10Q64 -2 75 10Q101 7 94 38L80 32L62 36L42 32Z"/>
-                <g class="paper"><rect x="29" y="43" width="26" height="15" rx="6"/><rect x="65" y="43" width="26" height="15" rx="6"/></g><path d="M55 49H65M60 86V110"/>
-            </g>
+        <symbol id="person-glyph" viewBox="0 0 120 120">
+            <circle cx="60" cy="33" r="22" fill="var(--navy)"/>
+            <path d="M20 105V97A32 32 0 0 1 52 65H68A32 32 0 0 1 100 97V105Q100 107 98 107H22Q20 107 20 105Z" fill="var(--navy)"/>
         </symbol>
         <symbol id="cup" viewBox="0 0 120 120">
             <g class="drawing">
@@ -90,7 +69,7 @@
                 <path class="paper" d="M51 46H347L306 389Q199 410 92 389Z"/>
                 <path class="paper" d="M39 47L43 28H57L64 6H334L341 28H355L359 47Z"/><path d="M60 28H341M281 14H312"/>
                 <path class="gold-fill" d="M61 55H337L327 141H71Z"/>
-                <use href="#barista" x="109" y="57" width="84" height="84" /><use href="#you" x="203" y="57" width="84" height="84" />
+                <use href="#confirm" x="113" y="65" width="65" height="65" /><use href="#label" x="212" y="65" width="65" height="65" />
                 <path class="machine-fill" d="M72 147H326L316 233H82Z"/>
                 <use href="#phone" x="105" y="150" width="80" height="80" /><use href="#register" x="191" y="149" width="85" height="85" />
                 <path class="record-fill" d="M85 239H313L303 325H95Z"/>
@@ -183,7 +162,7 @@
                 <h1>People, Data, <span>and Intelligent</span> Machines</h1>
                 <p class="lede">Three taps, and your coffee was waiting. What did all that work?</p>
             </div>
-            <figure class="title-art"><img src="assets/ch01-title-open-cup.webp" width="1672" height="941" alt="A to-go coffee cup with its sleeve pulled down. Inside is a tiny coffee shop with a barista, a register, and a glowing line that leads to a phone."></figure>
+            <figure class="title-art"><img src="assets/ch01-title-open-cup.webp" width="1672" height="941" alt="A cutaway coffee cup holds a tiny lit cafe. A glowing line links the register to a phone."></figure>
         </section>
 
         <section class="slide pickup" data-notes="Pick one and hold up one, two, or three fingers. Most people picture a screen when they hear &quot;computer system,&quot; so A and B are fair guesses. Here's a test you can use all term. Take the thing away. Does the coffee still show up? No barista, no drink. No name on the cup, and you might be holding somebody else's order. The screen is the part you see. It's a small part.&#10;&#10;Time: 2-5 minutes.">
@@ -199,9 +178,10 @@
                         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
                 <div class="answer"><b>C.</b> Take away the barista or the label rule and your coffee never reaches you.</div>
                     </div>
-                    <svg viewBox="0 0 650 475" class="loops" role="img" aria-label="Three dashed loops. A encloses the phone. B adds its app. C adds the barista and labeled cup on the pickup shelf." data-open-label="The outer loop C is now solid around the phone, app, barista and labeled cup."><g class="drawing">
+                    <svg viewBox="0 0 650 475" class="loops" role="img" aria-label="Three dashed loops. A encloses the phone. B adds its app. C adds the labeled cup, order slip, and register on the pickup shelf." data-open-label="The outer loop C is now solid around the phone, app, labeled cup, order slip, and register."><g class="drawing">
                     <path class="mist-fill" d="M374 312V196A115 115 0 0 1 604 196V312Z" stroke="none"/>
-                    <use href="#barista" x="349" y="76" width="261" height="261" />
+                    <use href="#register" x="443" y="136" width="140" height="174" />
+                    <use href="#slip" x="370" y="198" width="60" height="100" />
                     <rect x="287" y="300" width="316" height="24" rx="7" class="paper"/>
                     <path class="gold-fill" d="M303 324H587V372H303Z"/>
                     <use href="#cup" x="262" y="178" width="132" height="132" />
@@ -236,7 +216,7 @@
             <div class="brand">CIS105 · 1.1</div>
             <div class="content">
                 <h2>Slide off the sleeve and there's a lot going on</h2>
-                <div class="cutaway inside"><svg viewBox="0 0 490 410" role="img" aria-label="With its sleeve pulled down, the cup shows two people at the top, a phone and register in the middle, and a slip and link at the bottom." ><use href="#open-cup" x="0" y="0" width="400" height="410" /><g fill="none" stroke-width="3"><path stroke="var(--gold)" d="M333 98H490"/><path stroke="var(--navy-300)" d="M322 190H490"/><path stroke="var(--white)" stroke-dasharray="3 7" d="M313 282H490"/></g></svg><div class="small-cup" aria-hidden="true"><svg viewBox="0 0 400 410" aria-hidden="true" ><use href="#open-cup"/></svg><svg viewBox="0 0 60 320" aria-hidden="true" preserveAspectRatio="none"><path d="M1 128L24 53H60M1 158H60M1 185L24 267H60" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+                <div class="cutaway inside"><svg viewBox="0 0 490 410" role="img" aria-label="The open cup shows a confirmation and label at the top, a phone and register in the middle, and an order slip and link at the bottom." ><use href="#open-cup" x="0" y="0" width="400" height="410" /><g fill="none" stroke-width="3"><path stroke="var(--gold)" d="M333 98H490"/><path stroke="var(--navy-300)" d="M322 190H490"/><path stroke="var(--white)" stroke-dasharray="3 7" d="M313 282H490"/></g></svg><div class="small-cup" aria-hidden="true"><svg viewBox="0 0 400 410" aria-hidden="true" ><use href="#open-cup"/></svg><svg viewBox="0 0 60 320" aria-hidden="true" preserveAspectRatio="none"><path d="M1 128L24 53H60M1 158H60M1 185L24 267H60" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
     <dl><div><dt>People and their steps</dt></div><div><dt>Devices and what runs on them</dt></div><div><dt>Facts and the links that carry them</dt></div></dl>
 </div>
                 <p class="takeaway">All of it working together is an <strong>information system</strong>.</p>
@@ -248,7 +228,7 @@
             <div class="content">
                 <h2><span class="heading-cup"><span>Two of the parts don't plug in</span><svg viewBox="0 0 120 134" class="mini" role="img" aria-label="Band 1 of three is open." ><g class="drawing"><path class="paper" d="M14 21H106L93 127H27Z"/><path class="paper" d="M8 21L16 4H104L112 21Z"/><path class="gold-fill" d="M16 26H104L100 56H20Z"/><path class="mist-fill" d="M20 58H100L96 88H24Z"/><path class="mist-fill" d="M24 90H96L92 120H28Z"/></g></svg></span></h2>
                 <div class="humans">
-                    <div><p><strong>People</strong>: you, the baristas, and the developers who built the app</p><ol class="band "><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#you"/></svg>You</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#barista"/></svg>Barista</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#dev"/></svg>Developer</li></ol></div>
+                    <div><p><strong>People</strong>: you, the baristas, and the developers who built the app</p><ol class="band "><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#person-glyph"/></svg>You</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#person-glyph"/></svg>Barista</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#person-glyph"/></svg>Developer</li></ol></div>
                     <div><p><strong>Procedures</strong>: confirm the order, make it, shelve it, label it</p><ol class="band instructions"><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#confirm"/></svg>Confirm</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#make"/></svg>Make</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#shelve"/></svg>Shelve</li><li><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#label"/></svg>Label</li></ol></div>
                 </div>
                 <p class="takeaway">When a shop says “that's our policy,” you're hearing a procedure.</p>
@@ -303,12 +283,13 @@
                             <li><span><b>Explain (3 min).</b> What broke? What kept working?</span></li>
                         </ol>
                     </div>
-                    <svg viewBox="0 0 506 316" role="img" aria-label="Airplane mode is on. A question mark covers the open cup." ><g class="drawing"><rect x="18" y="7" width="157" height="296" rx="24" class="paper"/><rect class="mist-fill" x="28" y="35" width="137" height="239" rx="9"/><path d="M81 21H112M77 289H116"/>
+                    <svg viewBox="0 0 506 316" role="img" aria-label="A phone shows airplane mode switched on. A broken link and question mark invite you to predict what still works." ><g class="drawing"><rect x="18" y="7" width="157" height="296" rx="24" class="paper"/><rect class="mist-fill" x="28" y="35" width="137" height="239" rx="9"/><path d="M81 21H112M77 289H116"/>
                     <path class="hair" d="M91 66Q97 52 103 66L105 101L146 129V139L105 126L102 153L115 163V171L97 166L79 171V163L92 153L89 126L48 139V129L89 101Z"/>
                     <rect x="51" y="194" width="91" height="48" rx="24" class="blue-fill"/><circle cx="118" cy="218" r="18" class="paper"/>
-                    <use href="#open-cup" x="205" y="18" width="280" height="280" />
-                    <circle cx="380" cy="163" r="58" class="paper"/>
-                    <path d="M358 147Q358 129 379 129C408 129 408 153 389 160Q378 166 378 175M378 192V193" stroke-width="11"/>
+                    <use href="#register" x="326" y="87" width="161" height="161" />
+                    <path d="M175 163H337" stroke-dasharray="5 10" stroke-width="5"/>
+                    <circle cx="256" cy="163" r="44" class="paper"/>
+                    <path d="M242 148Q242 137 255 137C274 137 274 152 262 158Q255 162 255 169M255 183V184" stroke-width="8"/>
                 </g></svg>
                 </div>
             </div>
@@ -351,7 +332,7 @@
                         <button class="reveal" type="button" aria-expanded="false">Reveal answer</button>
                 <div class="answer"><b>B.</b> The barista followed the rule. The rule couldn't tell two Alexes apart.</div>
                     </div>
-                    <figure class="scene"><img src="assets/ch01-two-cups.webp" width="1448" height="1086" alt="Two customers reach for two cups with matching labels on a pickup shelf while a barista puts the same label on another cup."><figcaption class="on-open">Fix the rule, and it stops happening.</figcaption></figure>
+                    <figure class="scene"><img src="assets/ch01-two-cups.webp" width="1448" height="1086" alt="Two identical to-go cups with blank gold labels sit on a pickup shelf under pendant lamps."><figcaption class="on-open">Fix the rule, and it stops happening.</figcaption></figure>
                 </div>
                 <div class="part-names on-open"><ul><li class="pair0">People</li><li class="pair0 failed">Procedures <b>Failed</b></li><li class="pair1">Software</li><li class="pair1">Hardware</li><li class="pair2">Data</li><li class="pair2">Connectivity</li></ul></div>
             </div>
@@ -421,7 +402,7 @@
                         <p class="lede"><strong>Cloud computing</strong>: using those computers over the Internet</p>
                         <p class="takeaway">Your photos “in the cloud” are copies on a company's servers.</p>
                     </div>
-                    <figure class="scene"><img src="assets/ch01-cloud-building.webp" width="1448" height="1086" alt="A cutaway warehouse full of computer racks with a technician inside. A line connects one rack to the phone of a person sitting outside."><figcaption>It's a building, with racks, cooling, and backup power.</figcaption></figure>
+                    <figure class="scene"><img src="assets/ch01-cloud-building.webp" width="1448" height="1086" alt="A dotted line connects a phone on a bench to a desert building with exposed server racks and fans."><figcaption>It's a building, with racks, cooling, and backup power.</figcaption></figure>
                 </div>
             </div>
         </section>
@@ -474,7 +455,6 @@
                 <div class="answer">System software. Backing up is housekeeping for the computer, even when you're the one who opens it.</div>
                     </div>
                     <div class="software-stack">
-                    <svg viewBox="0 0 120 120" class="person" aria-hidden="true" ><use href="#you"/></svg>
                     <div class="application"><b>Application software</b></div>
                     <div class="system-layer"><b>System software</b><span class="utility on-open"><svg viewBox="0 0 120 120" aria-hidden="true" ><use href="#backup"/></svg>Backup program</span></div>
                     <svg viewBox="0 0 220 140" class="computer" aria-hidden="true" ><use href="#laptop"/></svg>
@@ -522,7 +502,7 @@
             </div>
         </section>
 
-        <section class="slide summary" data-notes="You'll hear that AI is taking every job, and you'll hear that nothing's going to change. The evidence so far doesn't back up either one. What we can see is tasks moving around inside jobs. Maya doesn't type the report anymore. She reads it with a pencil in her hand. Tools that write new text like this are called generative AI. Three things stay with people: judging, verifying, and deciding when to trust it. You'll practice all three in this class.&#10;&#10;Time: 13-16 minutes.&#10;Illustration generated for this course.">
+        <section class="slide summary" data-notes="You'll hear that AI is taking every job, and you'll hear that nothing's going to change. The evidence so far doesn't back up either one. What we can see is tasks moving around inside jobs. Maya doesn't type the report anymore. The printed chart and pencil show where Maya starts. She checks the draft against the source records. Tools that write new text like this are called generative AI. Three things stay with people: judging, verifying, and deciding when to trust it. You'll practice all three in this class.&#10;&#10;Time: 13-16 minutes.&#10;Illustration generated for this course.">
             <div class="brand">CIS105 · 1.3</div>
             <div class="content">
                 <h2><span class="line">The software wrote Maya's report.</span> What's left for Maya?</h2>
@@ -538,7 +518,7 @@
                             <li><span><strong>Decide:</strong> do I trust it here?</span></li>
                         </ul>
                     </div>
-                    <figure class="scene"><img src="assets/ch01-maya-summary.webp" width="1448" height="1086" alt="A shop owner holds a pencil over one tall bar on a printed chart and looks back at the milk shelf to check it."></figure>
+                    <figure class="scene"><img src="assets/ch01-maya-summary.webp" width="1448" height="1086" alt="A pencil lies across a printed bar chart beside a mug on a cafe table. The chair is empty."></figure>
                 </div>
             </div>
         </section>
@@ -666,7 +646,7 @@
             <div class="content">
                 <h2>Three taps. Six parts. People first.</h2>
                 <p class="lede">What did all that work?</p>
-                <div class="cutaway inside"><svg viewBox="0 0 490 410" role="img" aria-label="With its sleeve pulled down, the cup shows two people at the top, a phone and register in the middle, and a slip and link at the bottom." ><use href="#open-cup" x="0" y="0" width="400" height="410" /><g fill="none" stroke-width="3"><path stroke="var(--gold)" d="M333 98H490"/><path stroke="var(--navy-300)" d="M322 190H490"/><path stroke="var(--white)" stroke-dasharray="3 7" d="M313 282H490"/></g></svg><div class="small-cup" aria-hidden="true"><svg viewBox="0 0 400 410" aria-hidden="true" ><use href="#open-cup"/></svg><svg viewBox="0 0 60 320" aria-hidden="true" preserveAspectRatio="none"><path d="M1 128L24 53H60M1 158H60M1 185L24 267H60" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+                <div class="cutaway inside"><svg viewBox="0 0 490 410" role="img" aria-label="The open cup shows a confirmation and label at the top, a phone and register in the middle, and an order slip and link at the bottom." ><use href="#open-cup" x="0" y="0" width="400" height="410" /><g fill="none" stroke-width="3"><path stroke="var(--gold)" d="M333 98H490"/><path stroke="var(--navy-300)" d="M322 190H490"/><path stroke="var(--white)" stroke-dasharray="3 7" d="M313 282H490"/></g></svg><div class="small-cup" aria-hidden="true"><svg viewBox="0 0 400 410" aria-hidden="true" ><use href="#open-cup"/></svg><svg viewBox="0 0 60 320" aria-hidden="true" preserveAspectRatio="none"><path d="M1 128L24 53H60M1 158H60M1 185L24 267H60" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
                     <dl><div><dt>People<span>Procedures</span></dt></div><div><dt>Software<span>Hardware</span></dt></div><div><dt>Data<span>Connectivity</span></dt></div></dl>
                 </div>
                 <p class="takeaway">Before you go: name an app you used today and find two of its parts.</p>
