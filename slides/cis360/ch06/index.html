@@ -18,7 +18,7 @@
     <!-- Slide 1 -->
     <section class="slide dark active title-slide" data-notes="You have one slide in the vice president's meeting. You show that the new checkout is 20 seconds faster. And then you get asked the question on this screen. What would you say? Don't reach for a formula. Say it in plain words to the person beside you. Now think about a deck of cards. Shuffle it, deal two piles, and they never match. So how different is too different?&#10;&#10;Time: 0-2 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
       <div class="title-art">
-        <svg viewBox="0 0 720 520" role="img" aria-label="A person shuffles blue and gold cards at a lamplit table. Two dealt piles in front of them are not the same height.">
+        <svg viewBox="0 0 720 520" role="img" aria-label="Two dealt stacks of blue and gold cards are different heights under a hanging lamp.">
           <defs>
             <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffd573" stop-opacity=".42"/>
@@ -39,32 +39,26 @@
           <!-- Warm lamp cone between the two piles -->
           <polygon points="358,104 478,104 615,435 220,435" fill="url(#lampGlow)"/>
           <!-- Long dark table -->
-          <polygon points="88,332 690,332 720,468 55,468" fill="url(#tableTop)" stroke="#1d5ea3" stroke-width="2.5"/>
+          <polygon points="88,275 690,275 720,468 55,468" fill="url(#tableTop)" stroke="#1d5ea3" stroke-width="2.5"/>
           <rect x="55" y="468" width="665" height="22" fill="#002e5d"/>
           <!-- Pool of light on table between piles -->
           <ellipse cx="418" cy="398" rx="145" ry="34" fill="#ffd573" fill-opacity=".19"/>
-          <!-- Person silhouette behind table (flat editorial shapes, no facial details) -->
-          <path d="M298 332 C302 260 342 224 418 224 C494 224 534 260 538 332 Z" fill="#033a72" stroke="#1d5ea3" stroke-width="2.5"/>
-          <path d="M350 242 L418 278 L486 242 L472 332 L364 332 Z" fill="#002e5d"/>
-          <circle cx="418" cy="176" r="36" fill="#e3ecf5"/>
-          <path d="M382 172 C382 144 402 136 420 136 C444 136 456 150 455 174 C446 158 430 154 412 156 C398 158 389 164 382 172 Z" fill="#001a36"/>
-          <!-- Left and right hands shuffling -->
-          <path d="M306 296 C322 284 344 282 356 292 L352 316 L300 318 Z" fill="#e3ecf5"/>
-          <path d="M530 296 C514 284 492 282 480 292 L484 316 L536 318 Z" fill="#e3ecf5"/>
-          <!-- Shuffled arc of plain blue and gold cards caught in mid-air -->
-          <g stroke="#001a36" stroke-width="2.2">
-            <rect x="318" y="258" width="38" height="52" rx="4" transform="rotate(-26 337 284)" fill="#1d5ea3"/>
-            <rect x="336" y="236" width="38" height="52" rx="4" transform="rotate(-17 355 262)" fill="#ffd573"/>
-            <rect x="360" y="218" width="38" height="52" rx="4" transform="rotate(-9 379 244)" fill="#1d5ea3"/>
-            <rect x="386" y="207" width="38" height="52" rx="4" transform="rotate(-2 405 233)" fill="#ffd573"/>
-            <rect x="412" y="208" width="38" height="52" rx="4" transform="rotate(6 431 234)" fill="#1d5ea3"/>
-            <rect x="438" y="218" width="38" height="52" rx="4" transform="rotate(14 457 244)" fill="#ffd573"/>
-            <rect x="462" y="236" width="38" height="52" rx="4" transform="rotate(22 481 262)" fill="#1d5ea3"/>
-            <rect x="480" y="258" width="38" height="52" rx="4" transform="rotate(30 499 284)" fill="#ffd573"/>
+          <g transform="translate(148 151) scale(.65 .60)">
+            <!-- Spare cards fanned flat on the tabletop -->
+            <g stroke="#001a36" stroke-width="2.2">
+              <rect x="318" y="258" width="38" height="52" rx="4" transform="rotate(-26 337 284)" fill="#1d5ea3"/>
+              <rect x="336" y="236" width="38" height="52" rx="4" transform="rotate(-17 355 262)" fill="#ffd573"/>
+              <rect x="360" y="218" width="38" height="52" rx="4" transform="rotate(-9 379 244)" fill="#1d5ea3"/>
+              <rect x="386" y="207" width="38" height="52" rx="4" transform="rotate(-2 405 233)" fill="#ffd573"/>
+              <rect x="412" y="208" width="38" height="52" rx="4" transform="rotate(6 431 234)" fill="#1d5ea3"/>
+              <rect x="438" y="218" width="38" height="52" rx="4" transform="rotate(14 457 244)" fill="#ffd573"/>
+              <rect x="462" y="236" width="38" height="52" rx="4" transform="rotate(22 481 262)" fill="#1d5ea3"/>
+              <rect x="480" y="258" width="38" height="52" rx="4" transform="rotate(30 499 284)" fill="#ffd573"/>
+            </g>
+            <!-- Subtle inner trim on plain card backs (no suits/numbers) -->
+            <rect x="392" y="213" width="26" height="40" rx="2" transform="rotate(-2 405 233)" fill="none" stroke="#001a36" stroke-width="1.3" stroke-opacity=".5"/>
+            <rect x="418" y="214" width="26" height="40" rx="2" transform="rotate(6 431 234)" fill="none" stroke="#e3ecf5" stroke-width="1.3" stroke-opacity=".55"/>
           </g>
-          <!-- Subtle inner trim on plain card backs (no suits/numbers) -->
-          <rect x="392" y="213" width="26" height="40" rx="2" transform="rotate(-2 405 233)" fill="none" stroke="#001a36" stroke-width="1.3" stroke-opacity=".5"/>
-          <rect x="418" y="214" width="26" height="40" rx="2" transform="rotate(6 431 234)" fill="none" stroke="#e3ecf5" stroke-width="1.3" stroke-opacity=".55"/>
           <!-- Left dealt pile (taller, mostly blue-backed with mixed edges) -->
           <g>
             <ellipse cx="286" cy="422" rx="70" ry="15" fill="#001a36" fill-opacity=".55"/>
@@ -1106,7 +1100,7 @@ f_stat, p_value = stats.<span class="function">f_oneway</span>(*groups)</pre>
         <h2>Go fishing long enough and you'll catch something</h2>
         <div class="visual-split">
           <figure class="visual-art print-frame">
-            <svg viewBox="0 0 400 520" role="img" aria-label="A person on a pier holds many fishing lines. Every hook is empty except one, which has caught an old boot.">
+            <svg viewBox="0 0 400 520" role="img" aria-label="Six fishing lines arc from a pier into the water. Five hooks are empty and the sixth has caught an old boot.">
               <defs>
                 <radialGradient id="bootGlow" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#ffd573" stop-opacity=".55"/>
@@ -1129,29 +1123,25 @@ f_stat, p_value = stats.<span class="function">f_oneway</span>(*groups)</pre>
               <rect x="0" y="198" width="166" height="18" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
               <rect x="26" y="216" width="18" height="150" fill="#002e5d" stroke="#1d5ea3" stroke-width="2"/>
               <rect x="118" y="216" width="18" height="150" fill="#002e5d" stroke="#1d5ea3" stroke-width="2"/>
-              <!-- Seated person silhouette on pier -->
-              <circle cx="116" cy="112" r="20" fill="#e3ecf5"/>
-              <path d="M98 108 C102 90 124 88 136 102 L144 106 L96 108 Z" fill="#1d5ea3"/>
-              <path d="M90 134 C90 134 114 132 132 142 L148 198 L82 198 Z" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
-              <path d="M134 198 L168 198 L168 232 L152 232 L152 212 L134 212 Z" fill="#002e5d"/>
-              <!-- Wide fan of fishing rods / lines from hands (144,162) -->
-              <g stroke="#bcd0e6" stroke-width="1.5" fill="none">
-                <path d="M144 162 Q178 132 184 316"/>
-                <path d="M144 162 Q196 124 212 370"/>
-                <path d="M144 162 Q216 116 242 332"/>
-                <path d="M144 162 Q238 112 272 414"/>
-                <path d="M144 162 Q262 110 308 352"/>
-                <path d="M144 162 Q290 112 342 318"/>
-                <path d="M144 162 Q314 120 370 388"/>
+              <!-- Six mounted rods and their lines -->
+              <g fill="none" stroke="#86a8d1" stroke-width="3" stroke-linecap="round">
+                <path d="M30 195Q56 134 88 145M50 195Q80 122 122 135M70 195Q108 114 156 124M90 195Q146 107 190 117M110 195Q174 98 224 110M130 195Q212 94 258 119"/>
               </g>
-              <!-- Highlighted line snagging the old boot -->
-              <path d="M144 162 Q252 110 272 414" fill="none" stroke="#ffd573" stroke-width="2.6"/>
+              <path d="M24 192H139V200H24Z" fill="#1d5ea3" stroke="#e3ecf5" stroke-width="2"/>
+              <g fill="none" stroke="#bcd0e6" stroke-width="1.5">
+                <path d="M88 145Q154 144 184 316"/>
+                <path d="M122 135Q183 150 212 370"/>
+                <path d="M156 124Q231 130 242 332"/>
+                <path d="M224 110Q311 138 342 318"/>
+                <path d="M258 119Q351 146 370 388"/>
+              </g>
+              <path d="M90 195Q146 107 190 117" fill="none" stroke="#ffd573" stroke-width="3" stroke-linecap="round"/>
+              <path d="M190 117Q263 117 272 414" fill="none" stroke="#ffd573" stroke-width="2.6"/>
               <!-- Bare hooks on the other lines -->
               <g fill="none" stroke="#e3ecf5" stroke-width="2.4" stroke-linecap="round">
                 <path d="M184 316 v12 a6 6 0 0 1 -10 2"/>
                 <path d="M212 370 v12 a6 6 0 0 1 -10 2"/>
                 <path d="M242 332 v12 a6 6 0 0 1 -10 2"/>
-                <path d="M308 352 v12 a6 6 0 0 1 -10 2"/>
                 <path d="M342 318 v12 a6 6 0 0 1 -10 2"/>
                 <path d="M370 388 v12 a6 6 0 0 1 -10 2"/>
               </g>

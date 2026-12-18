@@ -18,7 +18,7 @@
     <!-- Slide 1 -->
     <section class="slide dark active title-slide" data-notes="The memo worked. The data owner read it, locked down the old file, and wrote back &quot;Approved. Clean it up.&quot; So now the mess is ours. In CIS215 you dropped nulls so your code would run. This is different. Every fix you make changes a number somebody reads later. Think of a museum conservator with a cracked bowl. They don't grab the glue. They plan, they test, and they write down what they did. Image generated for this course.&#10;&#10;Time: 0-2 minutes.&#10;Visual: Inline SVG editorial illustration created for this deck.">
       <div class="title-art">
-        <svg viewBox="0 0 560 660" role="img" aria-label="A cracked bowl on a padded ring, its shards lined up in order. A conservator plans on paper while the glue stays capped.">
+        <svg viewBox="0 0 560 660" role="img" aria-label="A cracked bowl rests on a padded ring with its shards in order beside a planning checklist and a capped glue bottle.">
           <defs>
             <linearGradient id="ch04-lamp-beam" x1="50%" y1="0%" x2="50%" y2="100%">
               <stop offset="0%" stop-color="#ffc845" stop-opacity=".28"/>
@@ -74,19 +74,17 @@
             <path d="M16 42L20 18H32L36 42Z" fill="#ffc845" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
             <rect x="19" y="8" width="14" height="12" rx="3" fill="#002e5d" stroke="#e3f2fa" stroke-width="2"/>
           </g>
-          <!-- Blank planning sheet in foreground with conservator's two resting hands -->
+          <!-- Planning checklist and resting pencil -->
           <g transform="translate(64, 434)">
             <polygon points="24,18 356,6 372,172 10,186" fill="#001a36" fill-opacity=".35"/>
             <polygon points="16,12 348,0 364,164 2,178" fill="#e3f2fa" stroke="#002e5d" stroke-width="2.5"/>
-            <!-- Faint ruled planning lines, no words -->
-            <path d="M44 46L318 36M48 78L322 68M52 110L326 100M56 142L260 134" stroke="#86a8d1" stroke-width="2" stroke-opacity=".6"/>
-            <!-- Left hand resting calmly on the blank sheet -->
-            <path d="M-24 148L58 118C74 112 94 114 106 126C114 134 108 148 92 152L46 164L-18 184Z" fill="#ffc845" stroke="#002e5d" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M58 118L94 104C102 101 110 107 104 114L78 126" fill="#ffc845" stroke="#002e5d" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- Right hand resting beside a pencil -->
-            <path d="M388 134L306 112C290 108 272 112 262 124C254 134 262 146 278 150L324 160L388 176Z" fill="#ffc845" stroke="#002e5d" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="226" y1="86" x2="314" y2="122" stroke="#002e5d" stroke-width="6" stroke-linecap="round"/>
-            <polygon points="214,81 228,82 224,91" fill="#025a8c"/>
+            <g transform="translate(37 37) skewY(-2)" fill="none" stroke="#025a8c" stroke-width="2">
+              <path d="M0 0h13v13H0ZM0 31h13v13H0ZM0 62h13v13H0ZM0 93h13v13H0Z" stroke-linejoin="round"/>
+              <path d="M2 5l4 4 9-10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 6H270M23 37H267M23 68H172M23 99H158" stroke="#86a8d1" stroke-opacity=".72"/>
+            </g>
+            <line x1="226" y1="124" x2="314" y2="147" stroke="#002e5d" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="214,121 228,119 225,129" fill="#025a8c"/>
           </g>
         </svg>
       </div>
@@ -1226,31 +1224,26 @@ ok_gpa = raw_gpa.<span class="function">where</span>(raw_gpa.<span class="functi
             <p class="field-note">Chapter 5: the file is clean. Is it the right shape for the question?</p>
           </div>
           <figure class="visual-art print-frame">
-            <svg viewBox="0 0 420 480" role="img" aria-label="Two visitors compare a repaired bowl with an open folder of treatment cards that records each piece.">
+            <svg viewBox="0 0 420 480" role="img" aria-label="A repaired bowl with a gold patch sits above an open cleaning log and test plan.">
               <!-- Quiet dark navy gallery -->
               <rect width="420" height="480" fill="#001a36"/>
               <path d="M0 240H420V480H0Z" fill="#033a72"/>
               <!-- Gallery spotlight glow -->
-              <ellipse cx="210" cy="215" rx="185" ry="150" fill="#025a8c" fill-opacity=".24"/>
-              <!-- Two museum visitors leaning in behind display -->
-              <g>
-                <!-- Left visitor -->
-                <circle cx="144" cy="96" r="24" fill="#ffc845" stroke="#001a36" stroke-width="2.5"/>
-                <path d="M84 218C88 156 112 132 146 132C176 132 198 156 206 218Z" fill="#025a8c" stroke="#001a36" stroke-width="2.5"/>
-                <!-- Right visitor -->
-                <circle cx="282" cy="102" r="23" fill="#e3f2fa" stroke="#001a36" stroke-width="2.5"/>
-                <path d="M218 218C226 158 248 136 280 136C312 136 336 160 342 218Z" fill="#03488f" stroke="#001a36" stroke-width="2.5"/>
-              </g>
+              <ellipse cx="210" cy="171" rx="185" ry="150" fill="#025a8c" fill-opacity=".24"/>
+              <path d="M156 0H264L385 245H35Z" fill="#e3f2fa" fill-opacity=".07"/>
+              <path d="M172 0H248L324 228H96Z" fill="#e3f2fa" fill-opacity=".05"/>
               <!-- Display block -->
               <polygon points="48,214 372,214 396,306 24,306" fill="#002e5d" stroke="#86a8d1" stroke-width="2.5"/>
               <rect x="116" y="254" width="188" height="36" rx="4" fill="#e3f2fa" stroke="#001a36" stroke-width="2.5"/>
-              <!-- Restored bowl on low display block, plain matte gold patch facing front right -->
-              <path d="M174 246v10c0 6 16 10 36 10s36-4 36-10v-10z" fill="#002e5d" stroke="#001a36" stroke-width="2"/>
-              <path d="M126 176C126 226 162 252 210 252C258 252 294 226 294 176Z" fill="#025a8c" stroke="#001a36" stroke-width="2.5"/>
-              <ellipse cx="210" cy="176" rx="84" ry="20" fill="#03488f" stroke="#001a36" stroke-width="2.5"/>
-              <path d="M138 206q12-8 24 0t24 0 24 0" fill="none" stroke="#e3f2fa" stroke-width="3.5" stroke-linecap="round"/>
-              <!-- Plain gold repair patch facing out -->
-              <path d="M226 192L236 218L228 242L254 244C276 232 288 210 293 182L258 190Z" fill="#ffc845" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
+              <g transform="translate(-38 -47) scale(1.18)">
+                <!-- Restored bowl on low display block, plain matte gold patch facing front right -->
+                <path d="M174 246v10c0 6 16 10 36 10s36-4 36-10v-10z" fill="#002e5d" stroke="#001a36" stroke-width="2"/>
+                <path d="M126 176C126 226 162 252 210 252C258 252 294 226 294 176Z" fill="#025a8c" stroke="#001a36" stroke-width="2.5"/>
+                <ellipse cx="210" cy="176" rx="84" ry="20" fill="#03488f" stroke="#001a36" stroke-width="2.5"/>
+                <path d="M138 206q12-8 24 0t24 0 24 0" fill="none" stroke="#e3f2fa" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Plain gold repair patch facing out -->
+                <path d="M226 192L236 218L228 242L254 244C276 232 288 210 293 182L258 190Z" fill="#ffc845" stroke="#001a36" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
               <!-- Open folder of blank ruled treatment cards in foreground -->
               <g transform="translate(34, 316)">
                 <!-- Folder cover -->
