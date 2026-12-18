@@ -1,6 +1,6 @@
 # CIS105 Chapter 10 | Where Data Lives: Tables, Records, and Relationships
 
-One client has two phone numbers on file, and one of them is dead. Follow Darnell's problem from a single booking row to a small linked base. Along the way, learn how a coat check explains records, keys, links, and who gets behind the counter.
+One client has two phone numbers on file, and one of them is dead. Follow Amari's problem from a single booking row to a small linked base. Along the way, learn how a coat check explains records, keys, links, and who gets behind the counter.
 
 - Meeting 1 covers [slides 1 to 14](index.html#slide-1) and meeting 2 covers [slides 15 to 26](index.html#slide-15). Each runs 42 minutes, with eight to spare.
 - Allow nine minutes for [reading the bookings file](index.html#slide-9) and ten for [the potluck base](index.html#slide-18). The first needs `saguaro-bookings.csv` from the chapter 10 data pack. The second needs a free Airtable account, so ask students to bring their login.

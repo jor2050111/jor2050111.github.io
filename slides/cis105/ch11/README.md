@@ -1,6 +1,6 @@
 # CIS105 Chapter 11 | From Idea to Rollout: Planning Technology Solutions
 
-Darnell had half a booking table built by lunch, and he still wasn't ready. Plan a household move in six cartons, then use the same six phases to plan a switch to new software.
+Amari had half a booking table built by lunch, and he still wasn't ready. Plan a household move in six cartons, then use the same six phases to plan a switch to new software.
 
 - Meeting 1 covers [slides 1 to 13](index.html#slide-1) and meeting 2 covers [slides 14 to 26](index.html#slide-14). Each runs 42 minutes, with eight to spare.
 - Allow ten minutes for [the clinic's three doors](index.html#slide-12) and ten for [the chores list in Airtable](index.html#slide-21). Students need `project-tasks.csv` from the Chapter 11 folder for slide 21. CSV import works on the web only, so plan on a computer and not a phone.
