@@ -139,7 +139,6 @@
 /* 8. The big carton */
 .card8 { font-weight: 750; text-align: center; letter-spacing: -.015em; }
 @media (min-width: 761px) {
-    .deep8 > svg.sleeve { inset: auto; left: calc(1542 * var(--u)); top: calc(-164 * var(--u)); width: calc(50vw - 702 * var(--u)); height: calc(420 * var(--u)); overflow: hidden; }
 }
 .label8 { font-weight: 850; letter-spacing: -.035em; }
 .deep p { font-size: 1em; }

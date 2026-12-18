@@ -54,7 +54,6 @@
 .gl { fill: var(--gold-300); }
 .k { fill: var(--ink); }
 .red { fill: var(--danger); }
-.skin { fill: #c98d5f; }
 .bl { stroke: var(--blue); stroke-linecap: round; fill: none; }
 .soft { stroke: var(--navy-300); }
 .dotted { stroke-dasharray: 2 13; }

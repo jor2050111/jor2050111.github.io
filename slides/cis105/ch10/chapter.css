@@ -67,8 +67,6 @@
 .sky { fill: var(--sky); }
 .deep { fill: #3f1a10; }
 .slab { fill: #7a4233; stroke: var(--rosy); stroke-width: 4; }
-.hb { fill: #7a3a1e; }
-.bb { fill: #2a1712; }
 .phone { fill: var(--phone, var(--ink)); }
 .cc { fill: var(--c); }
 .cl { fill: var(--l); }
@@ -76,8 +74,6 @@
 .l-gl { --l: var(--gold-200); } .l-w { --l: var(--white); } .l-sky { --l: var(--sky); } .l-rose { --l: #d08a70; } .l-sand { --l: #e3c8a8; } .l-k { --l: #75605a; }
 .tag-g { --t: var(--gold); } .tag-w { --t: var(--white); }
 .tagfill { fill: var(--t, var(--gold)); }
-.s-w, .s-b, .s-g, .s-d, .s-rose, .s-m, .s-sand { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.s-w { stroke: var(--white); } .s-b { stroke: var(--blue); } .s-g { stroke: var(--gold); } .s-d { stroke: var(--navy); } .s-rose { stroke: #b9634a; } .s-m { stroke: #ead9cd; } .s-sand { stroke: #e3c8a8; }
 .bl { stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .endtag { fill: var(--white); stroke: var(--blue); }
 .soft { stroke: var(--softline); }

@@ -43,9 +43,6 @@
 .steel { fill: var(--navy-100); }
 .rust { fill: var(--canyon-600); }
 .red { fill: var(--danger); }
-.skin { fill: #d29a6c; }
-.hair { fill: #dbe2ea; }
-.hair2 { fill: #a9b7c8; }
 .boxy { fill: var(--navy-600); }
 .dark .boxy { fill: var(--navy-500); }
 .lining { fill: var(--gold); }
