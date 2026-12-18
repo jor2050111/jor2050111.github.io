@@ -12,7 +12,7 @@ Copperwind site to a live https address over secure transfer.
 - Course level: CIS133, closing Part IV and the course
 - Prior knowledge: the client-server model, the Copperwind site through Skills Lab 11A, the checking stack, and the device-mode habit
 - Delivery: 55-minute instructor-led class with review value after class
-- Opening problem: Priya Sharma asks the question every stakeholder saves for last: "It works on your machine. When can everyone see it?"
+- Opening problem: Noa Sharma asks the question every stakeholder saves for last: "It works on your machine. When can everyone see it?"
 - Evidence and practice: The three layers, the one-line script read left to right, the drawn-lock trap, receive-recheck-store, the secure transfer family, the move test, index.html, and the eight-check pre-flight
 - Final application: Skills Lab 12A, the home page built and the whole site shipped and verified live
 
