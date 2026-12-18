@@ -1,0 +1,10 @@
+{
+    "about": "Names that AI models reach for by default. An invented person in a deck never carries one. A real person keeps their own name: add the exact phrase the deck uses to realPeople, with who they are. Mr. Vega's rule and his current list live in the claude-config repo, rules/preferences.md, 'People in Examples and Pictures'. Keep the two lists the same.",
+    "names": ["Darnell", "Elara", "Voss", "Vance", "Marcus", "Chen", "Priya"],
+    "realPeople": [
+        {
+            "phrase": "Brynjolfsson, Chandar, and Chen",
+            "who": "Authors of the Stanford Digital Economy Lab paper cited in CIS137 Chapter 9"
+        }
+    ]
+}

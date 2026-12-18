@@ -17,6 +17,23 @@ const allowedPalettes = new Set([
     "golden-hour",
 ]);
 
+const avoidedNamesPath = path.join(root, "scripts", "avoided-names.json");
+const avoidedNames = loadAvoidedNames();
+
+// The list is data, not code, so a new name or a real author is a
+// one-line edit that needs no change here.
+function loadAvoidedNames() {
+    try {
+        const data = JSON.parse(fs.readFileSync(avoidedNamesPath, "utf8"));
+        return {
+            names: data.names || [],
+            realPhrases: (data.realPeople || []).map((entry) => entry.phrase),
+        };
+    } catch (error) {
+        return null;
+    }
+}
+
 function relative(filePath) {
     return path.relative(root, filePath) || ".";
 }
@@ -65,6 +82,30 @@ function checkLocalReferences(filePath, content) {
 
         if (!fs.existsSync(target)) {
             add("error", filePath, `Broken local reference: ${reference}`);
+        }
+    }
+}
+
+// A warning, not an error: the check cannot tell an invented person
+// from a real one, so a person decides each hit.
+function checkAvoidedNames(filePath, content) {
+    if (!avoidedNames) {
+        return;
+    }
+
+    let text = content;
+    for (const phrase of avoidedNames.realPhrases) {
+        text = text.split(phrase).join(" ");
+    }
+
+    for (const name of avoidedNames.names) {
+        if (new RegExp(`\\b${name}\\b`).test(text)) {
+            add(
+                "warning",
+                filePath,
+                `Avoided name "${name}". Rename an invented person, or ` +
+                    "list a real one in scripts/avoided-names.json."
+            );
         }
     }
 }
@@ -154,6 +195,7 @@ function checkDeck(filePath) {
     }
 
     checkLocalReferences(filePath, content);
+    checkAvoidedNames(filePath, content);
 }
 
 function findDecks() {
@@ -273,6 +315,14 @@ function checkTooling() {
             add("error", filePath, "The script must be executable.");
         }
     }
+}
+
+if (!avoidedNames) {
+    add(
+        "error",
+        avoidedNamesPath,
+        "Missing or unreadable avoided-names list."
+    );
 }
 
 checkLandingPage(
