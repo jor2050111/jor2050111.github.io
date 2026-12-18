@@ -18,9 +18,11 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/waiting-at-the-bell.png`
 
-Scene: On a pale blue-gray background, a server in an apron stands relaxed behind a diner counter, both hands resting on the counter top, looking toward the customer side, waiting. One gold service bell sits on the counter in front of the server. Three round stools in front of the counter are empty. A plain round wall clock with two hands and no numerals hangs on the wall behind. The image says: the server stands ready, and nothing happens until someone rings the bell.
+Edited with built-in Codex image generation.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Original slide 5 image as the edit target. Original slide 11 image as the kitchen reference.
+
+Edit the supplied slide 5 illustration (first image). Use the second image only as the close-up reference for this diner's kitchen. Keep the wide 3:2 composition at 1536 by 1024 pixels, with the straight-on viewpoint, the long white diner counter with rounded light blue edge and deep navy front, exactly three empty gold stools, the single gold dome service bell with raised round plunger and navy base, and the unnumbered wall clock at upper right. Remove the server completely, including both arms, both hands, apron, and shadows. In that area, add a simple rectangular kitchen pass-through with a light blue frame and sill, showing the same blue range hood and three unused hanging blue pans from the second image. The pass-through should sit left of the clock, with enough breathing room around both. Give the bell a slightly stronger presence without moving it far from its original position. The still bell, clock, and empty stools convey waiting. No people, body parts, reflections of people, or ringing marks. Match the original flat geometric course illustration, soft blue shadows, light blue-gray wall, and gold, white, and navy accents. No text, numerals, symbols, or labels. Return a single opaque landscape illustration, with no slide frame.
 
 ## plated-not-served.png (slide 8)
 
@@ -34,9 +36,11 @@ Style: Flat vector course illustration, clean geometric shapes, soft shadows, no
 
 Output: `assets/ticket-by-the-bell.png`
 
-Scene: On a pale blue-gray background, a close view of a diner counter top. A gold service bell sits at the center. Beside it, a small instruction card stands upright in a ticket holder. The card shows only blank gray ruled lines and one small gold check mark pictogram. From the right edge, a hand reaches in with one finger about to tap the bell. In the background the kitchen is quiet: the stove is off and the pans hang unused on a rail. The image says: the instructions wait beside the bell until the bell rings.
+Edited with built-in Codex image generation.
 
-Style: Flat vector course illustration, clean geometric shapes, soft shadows, no gradients heavier than a subtle wash. Palette locked to these hexes only: #e3ecf5 (background), #001a36, #ffd573, #1d5ea3, #bcd0e6, white. NO text, letters, numbers, words, logos, or UI labels of any kind. Pictograms only. 1536x1024.
+Original slide 11 image as the edit target. Revised slide 5 image as the continuity reference.
+
+Edit the supplied slide 11 illustration (first image) as a close-up of the same diner shown in the second image, the finished slide 5 wide view. Keep the original 3:2 close-up composition at 1536 by 1024 pixels. Remove the reaching hand, finger, cuff, sleeve, and their shadows completely. Continue the existing pale blue backsplash and quiet kitchen behind them. Keep the stove off at left, the three unused blue pans on their rail, and the shelf at right. Match the gold bell in the second image exactly in shape and color: a raised round gold plunger, gold dome, one white curved highlight on its left, thin cream rim above a deep navy base. Match the white counter surface with its rounded light blue front edge above the dark navy panel from the second image. Keep the original order ticket upright in its dark blue holder to the bell's left. Preserve its four pale blue rules and one gold check mark, with zero writing. The ticket is ready and the bell sits idle. The plunger is fully raised. No contact, ringing marks, air movement, or activity. Match the original flat geometric illustration, soft blue shadows, and gold, white, pale blue, blue, and deep navy palette. No people or body parts. No words, numerals, logos, or labels. Return a single opaque landscape illustration, with no slide frame.
 
 ## receipt-on-the-tray.png (slide 15)
 

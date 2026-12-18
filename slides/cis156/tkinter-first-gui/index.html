@@ -87,13 +87,13 @@
       </div>
     </section>
 
-    <section class="slide" data-notes="The image for today: a diner counter. The server is mainloop(). The server stands at the counter and waits. Nothing happens until someone rings the bell, and a bell ring is an event, like a click.&#10;&#10;root.mainloop() is the line that hands control to tkinter. Every program today ends with it. Code after it does not run until the window closes.&#10;&#10;Illustration: Codex image generation.&#10;&#10;Time: 8-10 minutes.">
+    <section class="slide" data-notes="The image for today: a diner counter. The server is mainloop(), waiting just out of view. Nothing happens until someone rings the bell, and a bell ring is an event, like a click.&#10;&#10;root.mainloop() is the line that hands control to tkinter. Every program today ends with it. Code after it does not run until the window closes.&#10;&#10;Illustration: Codex image generation.&#10;&#10;Time: 8-10 minutes.">
       <div class="brand">CIS156 · tkinter</div>
       <div class="content">
         <div class="eyebrow">The event loop</div>
         <h2>mainloop() is the server at the counter.</h2>
         <div class="visual-split">
-          <figure class="ticket-frame"><img src="assets/waiting-at-the-bell.png" alt="A server in an apron stands behind a diner counter, hands resting on it, beside a gold service bell. The stools are empty."><figcaption>Nothing runs until someone rings.</figcaption></figure>
+          <figure class="ticket-frame"><img src="assets/waiting-at-the-bell.png" alt="A gold service bell sits still on a diner counter. Three empty stools face the counter, and a clock hangs beside the kitchen opening."><figcaption>Nothing runs until someone rings.</figcaption></figure>
           <div class="stack">
             <span class="code-chip">root.mainloop()</span>
             <p class="lede">This line hands your program to tkinter. From here it waits for clicks and key presses until someone closes the window.</p>
@@ -211,7 +211,7 @@ button.pack()</pre>
         <div class="eyebrow">command=</div>
         <h2>Hand over the function. Don’t call it.</h2>
         <div class="visual-split">
-          <figure class="ticket-frame"><img src="assets/ticket-by-the-bell.png" alt="An instruction card stands in a holder beside a gold service bell, and a finger reaches in to tap the bell. The kitchen behind is quiet."><figcaption>The instructions wait beside the bell until it rings.</figcaption></figure>
+          <figure class="ticket-frame"><img src="assets/ticket-by-the-bell.png" alt="An instruction card with a check mark stands beside the gold service bell. The bell's plunger is raised, and three pans hang behind the counter."><figcaption>The instructions wait beside the bell until it rings.</figcaption></figure>
           <div class="terms">
             <div class="term">
               <span class="code-chip"><span class="live">say_hello</span></span>
