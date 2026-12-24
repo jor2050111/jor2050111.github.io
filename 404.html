@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found here</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: 1.75rem; line-height: 1.25; }
+    a { color: #0b4f8a; }
+    a:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found here</h1>
+    <p>Mr. Vega's course materials live at pciti.github.io. If you followed an older link, the page you want is there.</p>
+    <p><a id="forward-link" href="https://pciti.github.io/">Open pciti.github.io</a></p>
+  </main>
+  <!-- The page reads well with no script. With script, an older link is
+       sent to the same path on the new host. -->
+  <script src="/scripts/forwarder.js"></script>
+  <script>
+    (function () {
+      if (typeof forwardTarget !== "function") { return; }
+      var target = forwardTarget(location.hostname, location.pathname,
+                                 location.search, location.hash);
+      if (!target) { return; }
+      document.getElementById("forward-link").href = target;
+      location.replace(target);
+    })();
+  </script>
+</body>
+</html>
